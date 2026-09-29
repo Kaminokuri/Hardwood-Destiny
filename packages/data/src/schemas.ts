@@ -69,3 +69,14 @@ export const NamePackSchema = z.object({
   people: z.record(z.string(), z.object({ first: z.string(), last: z.string() })),
 });
 export type NamePack = z.infer<typeof NamePackSchema>;
+
+export const UsStateSchema = z.object({
+  code: z.string().regex(/^[A-Z]{2}$/),
+  region: z.enum(['northeast', 'midwest', 'south', 'west']),
+});
+export type UsState = z.infer<typeof UsStateSchema>;
+
+export const UsStatesFileSchema = z.object({
+  meta: DatasetMetaSchema,
+  states: z.array(UsStateSchema),
+});

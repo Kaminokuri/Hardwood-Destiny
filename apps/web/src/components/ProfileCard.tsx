@@ -1,0 +1,88 @@
+import {
+  ATTRIBUTE_GROUPS,
+  ageOn,
+  overallRating,
+  seasonStartDate,
+  seasonStartYear,
+  type AttributeGroup,
+  type GameState,
+} from '@hd/engine';
+import { useTranslation } from 'react-i18next';
+import {
+  formatHeight,
+  formatHeightImperial,
+  formatHeightShort,
+  formatWeightImperial,
+} from '../format';
+import { AttributeBar } from './AttributeBar';
+import { Badge } from './Badge';
+import { PlayerFigure } from './PlayerFigure';
+
+interface ProfileCardProps {
+  state: GameState;
+}
+
+/** Fiche « PROFIL DE DÉPART » façon vidéo de référence : « 14 ANS 1M78 70 KG ». */
+export function ProfileCard({ state }: ProfileCardProps) {
+  const { t } = useTranslation();
+  const { player, clock } = state;
+  const { identity, body, attributes } = player;
+  const position = player.position.primary;
+  const age = ageOn(identity.birthDate, seasonStartDate(clock.season));
+
+  return (
+    <section className="profile">
+      <Badge label={t('profile.badge')} title={String(seasonStartYear(clock.season))} />
+
+      <div className="profile-hero">
+        <PlayerFigure heightCm={body.heightCm} weightKg={body.weightKg} />
+        <div className="profile-id">
+          <p className="profile-headline">
+            <span>{t('profile.age', { age })}</span>
+            <span className="profile-highlight">{formatHeightShort(body.heightCm)}</span>
+            <span>{Math.round(body.weightKg)} KG</span>
+          </p>
+          <h2 className="profile-name">
+            {identity.firstName} <strong>{identity.lastName}</strong>
+          </h2>
+          <div className="profile-overall">
+            <span className="profile-overall-value">{overallRating(attributes, position)}</span>
+            <span className="profile-overall-label">{t('profile.overall')}</span>
+          </div>
+          <dl className="profile-facts">
+            <dt>{t('profile.position')}</dt>
+            <dd>
+              {position} · {t(`positions.${position}.short`)}
+            </dd>
+            <dt>{t('profile.body')}</dt>
+            <dd>
+              {formatHeight(body.heightCm)} ({formatHeightImperial(body.heightCm)}) ·{' '}
+              {Math.round(body.weightKg)} kg ({formatWeightImperial(body.weightKg)})
+            </dd>
+            <dt>{t('profile.wingspan')}</dt>
+            <dd>{formatHeight(body.wingspanCm)}</dd>
+            <dt>{t('profile.standingReach')}</dt>
+            <dd>{formatHeight(body.standingReachCm)}</dd>
+            <dt>{t('profile.homeState')}</dt>
+            <dd>{t(`geo:usStates.${identity.homeState}`)}</dd>
+            <dt>{t('profile.background')}</dt>
+            <dd>{t(`backgrounds.${identity.background}.label`)}</dd>
+            <dt>{t('profile.hand')}</dt>
+            <dd>{t(`hand.${identity.hand}`)}</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div className="profile-attributes">
+        {(Object.keys(ATTRIBUTE_GROUPS) as AttributeGroup[]).map((group) => (
+          <div key={group} className="attr-group">
+            <h3>{t(`attributeGroups.${group}`)}</h3>
+            {ATTRIBUTE_GROUPS[group].map((id) => (
+              <AttributeBar key={id} label={t(`attributes.${id}`)} value={attributes[id]} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

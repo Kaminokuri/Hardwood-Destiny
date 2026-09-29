@@ -44,11 +44,7 @@ interface Player {
     wingspanCm: number;
     weightKg: number;
     standingReachCm: number;
-    bodyFatPct: number;
-    // caché :
-    adultHeightCm: number; // taille adulte « génétique »
-    growthCurve: GrowthCurveId; // précoce / normale / tardive
-  };
+  }; // recalculé à partir de hidden.genetics et de l'âge (voir engine/src/player/growth.ts)
   attributes: {
     // 0-99
     // tir
@@ -81,9 +77,19 @@ interface Player {
     composure: number;
     workEthic: number;
     leadership: number;
-    ego: number;
+    // (prévu : ego)
   };
-  hidden: { potential: number; injuryProneness: number; clutchGene: number };
+  hidden: {
+    genetics: {
+      adultHeightCm: number; // taille adulte « génétique »
+      maturityOffset: number; // avance (<0) ou retard (>0) de croissance, en années
+      wingspanRatio: number; // envergure / taille
+      frameBmiOffset: number; // ossature
+    };
+    potential: number;
+    injuryProneness: number;
+    clutchGene: number;
+  };
   status: {
     health: number; // 0-100
     injuries: Injury[];

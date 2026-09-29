@@ -36,7 +36,16 @@ body {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  /* Arène : fond violet, parquet en bas, comme la vidéo de référence. */
+  position: relative;
+  isolation: isolate;
+}
+
+/* Arène : fond violet, parquet en bas, comme la vidéo de référence. Fixe pendant le défilement. */
+.app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   background:
     radial-gradient(
       ellipse 60% 12% at 50% 92%,
@@ -194,4 +203,351 @@ body {
   color: var(--ink-dark);
   text-align: right;
   padding: 8px 16px;
+}
+
+.screen-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 7vw, 3rem);
+  text-transform: uppercase;
+  margin: 16px 0;
+  line-height: 1;
+}
+
+.panel {
+  background: rgba(10, 5, 20, 0.85);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Création */
+.creation {
+  width: 100%;
+  max-width: 640px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.field > span,
+.field > legend {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.field small {
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select {
+  font: inherit;
+  font-size: 1.125rem;
+  color: var(--ink);
+  background: var(--bg-raised);
+  border: 2px solid transparent;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--accent-2);
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--accent);
+}
+
+.field-error {
+  color: #ff8a8d;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.segmented {
+  display: flex;
+  gap: 8px;
+}
+
+.segmented button {
+  flex: 1;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.125rem;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--bg-raised);
+  border: 2px solid transparent;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.segmented button.is-selected {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+/* Options façon « A / B / C / D » de la vidéo */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choice {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg-raised);
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.08s;
+}
+
+.choice:hover {
+  transform: translateX(4px);
+}
+
+.choice:focus-visible,
+.segmented button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.choice.is-selected {
+  border-color: var(--accent-2);
+}
+
+.choice-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  background: var(--ink);
+  color: var(--ink-dark);
+}
+
+.choice.is-selected .choice-key {
+  background: var(--accent-2);
+}
+
+.choice-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px 10px 0;
+}
+
+.choice-body strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.choice-body span {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.actions-split {
+  justify-content: space-between;
+  margin: 8px 0 0;
+}
+
+/* Fiche profil */
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-hero {
+  display: grid;
+  grid-template-columns: minmax(110px, 180px) 1fr;
+  gap: 16px;
+  align-items: end;
+  background: rgba(10, 5, 20, 0.85);
+  padding: 16px;
+}
+
+.player-figure {
+  width: 100%;
+  height: auto;
+}
+
+.profile-headline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.profile-highlight {
+  color: var(--accent);
+}
+
+.profile-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  margin: 8px 0;
+}
+
+.profile-name strong {
+  font-weight: 800;
+}
+
+.profile-overall {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  background: var(--accent-2);
+  color: var(--ink-dark);
+  padding: 2px 12px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+.profile-overall-value {
+  font-weight: 800;
+  font-size: 2rem;
+}
+
+.profile-overall-label {
+  font-weight: 600;
+}
+
+.profile-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 12px 0 0;
+  font-size: 0.9375rem;
+}
+
+.profile-facts dt {
+  color: var(--ink-soft);
+}
+
+.profile-facts dd {
+  margin: 0;
+}
+
+.profile-attributes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.attr-group {
+  background: rgba(10, 5, 20, 0.85);
+  padding: 12px;
+}
+
+.attr-group h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 1rem;
+  color: var(--accent-2);
+  margin: 0 0 8px;
+}
+
+.attr {
+  display: grid;
+  grid-template-columns: 1fr 70px 26px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  padding: 2px 0;
+}
+
+.attr-track {
+  height: 6px;
+  background: var(--bg-raised);
+}
+
+.attr-fill {
+  display: block;
+  height: 100%;
+}
+
+.attr-low {
+  background: #8a7fa8;
+}
+.attr-average {
+  background: #e7e2f5;
+}
+.attr-good {
+  background: #6fd67a;
+}
+.attr-elite {
+  background: var(--accent-2);
+}
+
+.attr-value {
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+/* Outils de développement */
+.dev-panel {
+  margin-top: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px dashed var(--ink-soft);
+  padding: 8px 12px;
+  font-size: 0.875rem;
+}
+
+.dev-panel summary {
+  cursor: pointer;
+  color: var(--accent-2);
+}
+
+.dev-panel table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.dev-panel th,
+.dev-panel td {
+  text-align: left;
+  padding: 2px 8px;
+}
+
+@media (max-width: 480px) {
+  .profile-hero {
+    grid-template-columns: 90px 1fr;
+  }
 }

@@ -1,16 +1,10 @@
 import { z } from 'zod';
+import { PlayerSchema } from '../player/player';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
-export const CareerPhaseSchema = z.enum([
-  'creation',
-  'high_school',
-  'ncaa',
-  'g_league',
-  'nba',
-  'retired',
-]);
+export const CareerPhaseSchema = z.enum(['high_school', 'ncaa', 'g_league', 'nba', 'retired']);
 export type CareerPhase = z.infer<typeof CareerPhaseSchema>;
 
 const Uint32 = z.number().int().min(0).max(0xffffffff);
@@ -32,5 +26,6 @@ export const GameStateSchema = z.object({
     turnNumber: z.number().int().min(0),
   }),
   phase: CareerPhaseSchema,
+  player: PlayerSchema,
 });
 export type GameState = z.infer<typeof GameStateSchema>;

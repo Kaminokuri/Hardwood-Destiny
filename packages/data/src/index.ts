@@ -1,7 +1,15 @@
 import type { z } from 'zod';
 import nbaFile from '../teams/nba.json';
 import realNames from '../packs/real/names.json';
-import { NamePackSchema, TeamsFileSchema, type NamePack, type Team } from './schemas';
+import usStatesFile from '../geo/us-states.json';
+import {
+  NamePackSchema,
+  TeamsFileSchema,
+  UsStatesFileSchema,
+  type NamePack,
+  type Team,
+  type UsState,
+} from './schemas';
 
 export * from './schemas';
 
@@ -20,6 +28,17 @@ function load<S extends z.ZodType>(schema: S, data: unknown, file: string): z.in
 const nba = load(TeamsFileSchema, nbaFile, 'teams/nba.json');
 
 export const teams: readonly Team[] = [...nba.teams];
+
+/** Les 50 États + DC. Les noms affichés sont dans les traductions (espace « geo »). */
+export const usStates: readonly UsState[] = load(
+  UsStatesFileSchema,
+  usStatesFile,
+  'geo/us-states.json',
+).states;
+
+export function isUsState(code: string): boolean {
+  return usStates.some((s) => s.code === code);
+}
 
 /** Pack de noms actif. Changer de pack = changer cette ligne. */
 export const names: NamePack = load(NamePackSchema, realNames, 'packs/real/names.json');

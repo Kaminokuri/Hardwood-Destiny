@@ -1,7 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { IRONMAN_SLOT, MemoryStorage, SaveError, deserialize, newGame, serialize } from '../src';
+import { gameOptions } from './fixtures';
 
-const state = newGame({ seed: 'SAVE', gameVersion: '0.1.0', now: '2026-09-30T00:00:00.000Z' });
+const state = newGame(gameOptions);
+
+function reasonOf(fn: () => unknown): string | undefined {
+  try {
+    fn();
+  } catch (error) {
+    return error instanceof SaveError ? error.reason : 'autre';
+  }
+  return undefined;
+}
 
 describe('sauvegarde', () => {
   it('restaure exactement l’état sauvegardé', async () => {
@@ -13,16 +23,25 @@ describe('sauvegarde', () => {
 
   it('détecte une sauvegarde modifiée', () => {
     const tampered = serialize(state).replace('"turnNumber":0', '"turnNumber":5');
-    expect(() => deserialize(tampered)).toThrow(SaveError);
-    try {
-      deserialize(tampered);
-    } catch (error) {
-      expect((error as SaveError).reason).toBe('tampered');
-    }
+    expect(reasonOf(() => deserialize(tampered))).toBe('tampered');
   });
 
   it('rejette un fichier illisible', () => {
-    expect(() => deserialize('pas du json')).toThrow(SaveError);
-    expect(() => deserialize('{"format":"autre"}')).toThrow(SaveError);
+    expect(reasonOf(() => deserialize('pas du json'))).toBe('corrupted');
+    expect(reasonOf(() => deserialize('{"format":"autre"}'))).toBe('corrupted');
+  });
+
+  it('signale une sauvegarde 0.1 comme trop ancienne', () => {
+    // Sauvegarde réelle produite par la 0.1 « Goku ».
+    const v01 =
+      '{"format":"hardwood-destiny-save","checksum":"CHECK","state":{"meta":{"gameVersion":"0.1.0","schemaVersion":1,"createdAt":"2026-09-30T00:00:00.000Z","mode":"ironman"},"rng":{"seed":"SAVE","state":[1,2,3,4]},"clock":{"season":"2026-27","turnNumber":0},"phase":"creation"}}';
+    const stateJson = v01.slice(v01.indexOf('"state":') + 8, -1);
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < stateJson.length; i++) {
+      hash ^= stateJson.charCodeAt(i);
+      hash = Math.imul(hash, 0x01000193);
+    }
+    const save = v01.replace('CHECK', (hash >>> 0).toString(16).padStart(8, '0'));
+    expect(reasonOf(() => deserialize(save))).toBe('obsolete');
   });
 });

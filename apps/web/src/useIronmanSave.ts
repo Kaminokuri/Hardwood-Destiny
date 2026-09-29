@@ -6,6 +6,7 @@ import {
   randomSeed,
   serialize,
   type GameState,
+  type PlayerSetup,
   type SaveStorage,
 } from '@hd/engine';
 import { useCallback, useEffect, useState } from 'react';
@@ -15,7 +16,7 @@ export type SaveStatus =
   | { kind: 'loading' }
   | { kind: 'empty' }
   | { kind: 'ready'; state: GameState }
-  | { kind: 'broken' };
+  | { kind: 'broken'; reason: SaveError['reason'] };
 
 /** Gère l'emplacement unique du mode Ironman. */
 export function useIronmanSave(storage: SaveStorage) {
@@ -33,7 +34,7 @@ export function useIronmanSave(storage: SaveStorage) {
       })
       .catch((error: unknown) => {
         if (cancelled) return;
-        if (error instanceof SaveError) setStatus({ kind: 'broken' });
+        if (error instanceof SaveError) setStatus({ kind: 'broken', reason: error.reason });
         else throw error;
       });
     return () => {
@@ -41,15 +42,19 @@ export function useIronmanSave(storage: SaveStorage) {
     };
   }, [storage]);
 
-  const startCareer = useCallback(async () => {
-    const state = newGame({
-      seed: randomSeed(Math.random),
-      gameVersion: APP_VERSION,
-      now: new Date().toISOString(),
-    });
-    await storage.write(IRONMAN_SLOT, serialize(state));
-    setStatus({ kind: 'ready', state });
-  }, [storage]);
+  const startCareer = useCallback(
+    async (setup: PlayerSetup) => {
+      const state = newGame({
+        setup,
+        seed: randomSeed(Math.random),
+        gameVersion: APP_VERSION,
+        now: new Date().toISOString(),
+      });
+      await storage.write(IRONMAN_SLOT, serialize(state));
+      setStatus({ kind: 'ready', state });
+    },
+    [storage],
+  );
 
   const abandonCareer = useCallback(async () => {
     await storage.remove(IRONMAN_SLOT);

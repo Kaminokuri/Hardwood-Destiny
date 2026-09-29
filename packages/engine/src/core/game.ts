@@ -1,8 +1,13 @@
+import { isUsState } from '@hd/data';
+import { createPlayer } from '../player/create';
+import { PlayerSetupSchema, type PlayerSetup } from '../player/player';
 import { Rng } from './rng';
 import { FIRST_SEASON } from './season';
 import { SCHEMA_VERSION, type GameState } from './state';
 
 export interface NewGameOptions {
+  /** Choix du joueur à la création. */
+  setup: PlayerSetup;
   /** Graine de la partie : deux parties avec la même graine et les mêmes choix sont identiques. */
   seed: string;
   /** Version du jeu qui crée la partie (fournie par l'application). */
@@ -11,12 +16,19 @@ export interface NewGameOptions {
   now: string;
 }
 
-export function newGame({ seed, gameVersion, now }: NewGameOptions): GameState {
+export function newGame({ setup, seed, gameVersion, now }: NewGameOptions): GameState {
+  const validSetup = PlayerSetupSchema.parse(setup);
+  if (!isUsState(validSetup.homeState)) {
+    throw new RangeError(`État inconnu : ${validSetup.homeState}`);
+  }
+  const rng = Rng.fromSeed(seed);
+  const player = createPlayer(validSetup, rng, FIRST_SEASON);
   return {
     meta: { gameVersion, schemaVersion: SCHEMA_VERSION, createdAt: now, mode: 'ironman' },
-    rng: { seed, state: Rng.fromSeed(seed).snapshot() },
+    rng: { seed, state: rng.snapshot() },
     clock: { season: FIRST_SEASON, turnNumber: 0 },
-    phase: 'creation',
+    phase: 'high_school',
+    player,
   };
 }
 

@@ -1,4 +1,6 @@
 import { GameStateSchema, type GameState } from '../core/state';
+import { SaveError } from './errors';
+import { migrate } from './migrations';
 
 /** Emplacement unique du mode Ironman. */
 export const IRONMAN_SLOT = 'ironman';
@@ -9,16 +11,6 @@ interface SaveEnvelope {
   format: typeof FORMAT;
   checksum: string;
   state: unknown;
-}
-
-export class SaveError extends Error {
-  constructor(
-    message: string,
-    readonly reason: 'corrupted' | 'tampered' | 'invalid',
-  ) {
-    super(message);
-    this.name = 'SaveError';
-  }
 }
 
 /** Empreinte FNV-1a 32 bits : détecte les corruptions et les modifications manuelles simples. */
@@ -44,13 +36,13 @@ export function deserialize(data: string): GameState {
   } catch {
     throw new SaveError('Sauvegarde illisible', 'corrupted');
   }
-  if (envelope.format !== FORMAT || envelope.state === undefined) {
+  if (envelope.format !== FORMAT || typeof envelope.state !== 'object' || !envelope.state) {
     throw new SaveError("Ce fichier n'est pas une sauvegarde Hardwood Destiny", 'corrupted');
   }
   if (checksum(JSON.stringify(envelope.state)) !== envelope.checksum) {
     throw new SaveError('La sauvegarde a été modifiée', 'tampered');
   }
-  const parsed = GameStateSchema.safeParse(envelope.state);
+  const parsed = GameStateSchema.safeParse(migrate(envelope.state as Record<string, unknown>));
   if (!parsed.success) {
     throw new SaveError('Sauvegarde incompatible avec cette version du jeu', 'invalid');
   }

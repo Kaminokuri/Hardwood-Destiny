@@ -1,19 +1,39 @@
 import { describe, expect, it } from 'vitest';
 import { FIRST_SEASON, GameStateSchema, newGame, nextSeason, randomSeed } from '../src';
-
-const options = { seed: 'SEED', gameVersion: '0.1.0', now: '2026-09-30T00:00:00.000Z' };
+import { gameOptions, setup } from './fixtures';
 
 describe('newGame', () => {
-  it('crée un état valide en saison 2026-27, en phase de création', () => {
-    const state = newGame(options);
+  it('crée un état valide en saison 2026-27, au lycée', () => {
+    const state = newGame(gameOptions);
     expect(GameStateSchema.parse(state)).toEqual(state);
     expect(state.clock.season).toBe(FIRST_SEASON);
-    expect(state.phase).toBe('creation');
+    expect(state.phase).toBe('high_school');
     expect(state.meta.mode).toBe('ironman');
+    expect(state.player.identity.firstName).toBe('Son');
   });
 
   it('est déterministe', () => {
-    expect(newGame(options)).toEqual(newGame(options));
+    expect(newGame(gameOptions)).toEqual(newGame(gameOptions));
+  });
+
+  it('donne un joueur différent avec une autre graine', () => {
+    expect(newGame({ ...gameOptions, seed: 'AUTRE' }).player).not.toEqual(
+      newGame(gameOptions).player,
+    );
+  });
+
+  it('refuse une création invalide', () => {
+    expect(() => newGame({ ...gameOptions, setup: { ...setup, firstName: '' } })).toThrow();
+    expect(() => newGame({ ...gameOptions, setup: { ...setup, firstName: 'G0ku' } })).toThrow();
+    expect(() => newGame({ ...gameOptions, setup: { ...setup, homeState: 'ZZ' } })).toThrow();
+  });
+
+  it('accepte les noms composés et accentués', () => {
+    const state = newGame({
+      ...gameOptions,
+      setup: { ...setup, firstName: 'Jean-Émile', lastName: "O'Neal" },
+    });
+    expect(state.player.identity.lastName).toBe("O'Neal");
   });
 });
 

@@ -6,17 +6,124 @@ app:
 
 home:
   newCareer: Nouvelle carrière
-  continue: Reprendre la carrière
   abandon: Abandonner la carrière
   abandonConfirm: 'Mode Ironman : ta carrière sera définitivement perdue. Continuer ?'
   ironmanNotice: Mode Ironman — une seule sauvegarde, aucun retour en arrière.
 
+creation:
+  badge: Création
+  step: 'Étape {{current}}/{{total}}'
+  back: Retour
+  next: Suivant
+  cancel: Annuler
+  start: Lancer ma carrière
+  identity:
+    title: Qui es-tu ?
+    firstName: Prénom
+    lastName: Nom
+    hand: Main forte
+    invalidName: 'Lettres, espaces, apostrophes et tirets uniquement (20 caractères max).'
+  position:
+    title: Ton poste
+    intro: Tu choisis ton poste, mais ta croissance décidera si tu pourras le garder.
+  origins:
+    title: Tes origines
+    homeState: État d'origine
+    homeStateHint: Tu joueras ton lycée dans cet État.
+    background: Milieu familial
+
+hand:
+  right: Droitier
+  left: Gaucher
+
+positions:
+  PG:
+    short: Meneur
+    description: Le cerveau de l'équipe. Dribble, passe, vitesse. Souvent le plus petit sur le terrain.
+  SG:
+    short: Arrière
+    description: Le shooteur. Adresse à trois points, création de tir, défense sur l'extérieur.
+  SF:
+    short: Ailier
+    description: Le couteau suisse. Attaque, défense, athlétisme. Polyvalent par nature.
+  PF:
+    short: Ailier fort
+    description: Le travailleur de l'ombre. Rebond, jeu au poste, puissance près du cercle.
+  C:
+    short: Pivot
+    description: Le gardien de la raquette. Contres, rebonds, domination intérieure. Le plus grand.
+
+backgrounds:
+  modest:
+    label: Modeste
+    description: 'Peu de moyens, beaucoup de caractère. Bonus : éthique de travail, sang-froid, leadership.'
+  middle:
+    label: Classe moyenne
+    description: 'Une famille qui soutient sans excès. Bonus : QI basket, éthique de travail.'
+  wealthy:
+    label: Aisé
+    description: "Coachs privés depuis l'enfance. Bonus : technique et adresse. Malus : éthique de travail."
+
+attributeGroups:
+  shooting: Tir
+  offense: Attaque
+  defense: Défense
+  rebounding: Rebond
+  physical: Physique
+  mental: Mental
+
+attributes:
+  closeShot: Tir proche
+  midRange: Mi-distance
+  threePoint: Tir à 3 points
+  freeThrow: Lancers francs
+  finishing: Finition
+  dunk: Dunk
+  ballHandling: Dribble
+  passing: Passe
+  postMoves: Jeu au poste
+  perimeterD: Défense extérieure
+  interiorD: Défense intérieure
+  steal: Interceptions
+  block: Contres
+  offReb: Rebond offensif
+  defReb: Rebond défensif
+  speed: Vitesse
+  acceleration: Accélération
+  vertical: Détente
+  strength: Force
+  stamina: Endurance
+  basketballIQ: QI basket
+  composure: Sang-froid
+  workEthic: Éthique de travail
+  leadership: Leadership
+
+profile:
+  badge: Profil de départ
+  age: '{{age}} ans'
+  overall: Note
+  position: Poste
+  homeState: Origine
+  background: Milieu
+  hand: Main
+  wingspan: Envergure
+  standingReach: Hauteur de main
+  body: Morphologie
+
 career:
-  inProgress: Carrière en cours
   season: 'Saison {{season}}'
+  comingSoon: Ta première saison lycéenne arrive dans la version 0.3 « Umigame ».
   seed: 'Graine : {{seed}}'
-  comingSoon: La création du joueur arrive dans la version 0.2 « Bulma ».
-  backHome: Retour à l'accueil
+
+dev:
+  growthTitle: 'Aperçu développeur : croissance projetée'
+  growthNote: Visible uniquement en développement. Ces données sont cachées au joueur.
+  ageCol: Âge
+  heightCol: Taille
+  weightCol: Poids
+  wingspanCol: Envergure
+  hidden: 'Taille adulte {{adult}} · maturation {{offset}} an(s) · potentiel {{potential}}'
 
 errors:
   saveCorrupted: 'Ta sauvegarde est illisible ou incompatible : elle ne peut pas être reprise.'
+  saveObsolete: 'Ta carrière a été créée avec une version trop ancienne du jeu : elle ne peut pas être reprise.'

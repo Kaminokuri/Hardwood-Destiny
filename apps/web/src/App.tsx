@@ -1,6 +1,7 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CareerScreen } from './screens/CareerScreen';
+import { CreationScreen } from './screens/CreationScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { IndexedDbStorage } from './storage';
 import { useIronmanSave } from './useIronmanSave';
@@ -10,24 +11,36 @@ export function App() {
   const { t } = useTranslation();
   const storage = useMemo(() => new IndexedDbStorage(), []);
   const { status, startCareer, abandonCareer } = useIronmanSave(storage);
+  const [creating, setCreating] = useState(false);
 
   const confirmAbandon = () => {
     if (window.confirm(t('home.abandonConfirm'))) void abandonCareer();
   };
 
+  let screen;
+  if (status.kind === 'ready') {
+    screen = <CareerScreen state={status.state} onAbandon={confirmAbandon} />;
+  } else if (creating && status.kind === 'empty') {
+    screen = (
+      <CreationScreen
+        onCancel={() => setCreating(false)}
+        // L'assistant reste affiché jusqu'à ce que la carrière soit enregistrée.
+        onConfirm={(setup) => void startCareer(setup).then(() => setCreating(false))}
+      />
+    );
+  } else {
+    screen = (
+      <HomeScreen
+        status={status}
+        onNewCareer={() => setCreating(true)}
+        onAbandon={() => void abandonCareer()}
+      />
+    );
+  }
+
   return (
     <div className="app">
-      <div className="stage">
-        {status.kind === 'ready' ? (
-          <CareerScreen state={status.state} onAbandon={confirmAbandon} />
-        ) : (
-          <HomeScreen
-            status={status.kind}
-            onNewCareer={() => void startCareer()}
-            onAbandon={confirmAbandon}
-          />
-        )}
-      </div>
+      <div className="stage">{screen}</div>
       <footer className="version">
         {t('app.version', { version: APP_VERSION, codename: APP_CODENAME })}
       </footer>

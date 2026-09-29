@@ -7,7 +7,7 @@ void i18n.use(initReactI18next).init({
   lng: DEFAULT_LANGUAGE,
   fallbackLng: DEFAULT_LANGUAGE,
   defaultNS: 'ui',
-  ns: ['ui'],
+  ns: Object.keys(resources[DEFAULT_LANGUAGE]),
   interpolation: { escapeValue: false },
 });
 
