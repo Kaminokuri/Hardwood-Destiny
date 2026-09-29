@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "id": "real",
+    "label": "Noms réels"
+  },
+  "leagues": {
+    "nba": {
+      "name": "NBA",
+      "fullName": "National Basketball Association"
+    },
+    "g_league": {
+      "name": "G League",
+      "fullName": "NBA G League"
+    },
+    "ncaa": {
+      "name": "NCAA",
+      "fullName": "National Collegiate Athletic Association"
+    }
+  },
+  "conferences": {
+    "nba.east": "Eastern Conference",
+    "nba.west": "Western Conference"
+  },
+  "divisions": {
+    "nba.atlantic": "Atlantic",
+    "nba.central": "Central",
+    "nba.southeast": "Southeast",
+    "nba.northwest": "Northwest",
+    "nba.pacific": "Pacific",
+    "nba.southwest": "Southwest"
+  },
+  "teams": {
+    "nba.bos": {
+      "city": "Boston",
+      "name": "Celtics",
+      "short": "BOS"
+    },
+    "nba.bkn": {
+      "city": "Brooklyn",
+      "name": "Nets",
+      "short": "BKN"
+    },
+    "nba.nyk": {
+      "city": "New York",
+      "name": "Knicks",
+      "short": "NYK"
+    },
+    "nba.phi": {
+      "city": "Philadelphia",
+      "name": "76ers",
+      "short": "PHI"
+    },
+    "nba.tor": {
+      "city": "Toronto",
+      "name": "Raptors",
+      "short": "TOR"
+    },
+    "nba.chi": {
+      "city": "Chicago",
+      "name": "Bulls",
+      "short": "CHI"
+    },
+    "nba.cle": {
+      "city": "Cleveland",
+      "name": "Cavaliers",
+      "short": "CLE"
+    },
+    "nba.det": {
+      "city": "Detroit",
+      "name": "Pistons",
+      "short": "DET"
+    },
+    "nba.ind": {
+      "city": "Indiana",
+      "name": "Pacers",
+      "short": "IND"
+    },
+    "nba.mil": {
+      "city": "Milwaukee",
+      "name": "Bucks",
+      "short": "MIL"
+    },
+    "nba.atl": {
+      "city": "Atlanta",
+      "name": "Hawks",
+      "short": "ATL"
+    },
+    "nba.cha": {
+      "city": "Charlotte",
+      "name": "Hornets",
+      "short": "CHA"
+    },
+    "nba.mia": {
+      "city": "Miami",
+      "name": "Heat",
+      "short": "MIA"
+    },
+    "nba.orl": {
+      "city": "Orlando",
+      "name": "Magic",
+      "short": "ORL"
+    },
+    "nba.was": {
+      "city": "Washington",
+      "name": "Wizards",
+      "short": "WAS"
+    },
+    "nba.den": {
+      "city": "Denver",
+      "name": "Nuggets",
+      "short": "DEN"
+    },
+    "nba.min": {
+      "city": "Minnesota",
+      "name": "Timberwolves",
+      "short": "MIN"
+    },
+    "nba.okc": {
+      "city": "Oklahoma City",
+      "name": "Thunder",
+      "short": "OKC"
+    },
+    "nba.por": {
+      "city": "Portland",
+      "name": "Trail Blazers",
+      "short": "POR"
+    },
+    "nba.uta": {
+      "city": "Utah",
+      "name": "Jazz",
+      "short": "UTA"
+    },
+    "nba.gsw": {
+      "city": "Golden State",
+      "name": "Warriors",
+      "short": "GSW"
+    },
+    "nba.lac": {
+      "city": "Los Angeles",
+      "name": "Clippers",
+      "short": "LAC"
+    },
+    "nba.lal": {
+      "city": "Los Angeles",
+      "name": "Lakers",
+      "short": "LAL"
+    },
+    "nba.phx": {
+      "city": "Phoenix",
+      "name": "Suns",
+      "short": "PHX"
+    },
+    "nba.sac": {
+      "city": "Sacramento",
+      "name": "Kings",
+      "short": "SAC"
+    },
+    "nba.dal": {
+      "city": "Dallas",
+      "name": "Mavericks",
+      "short": "DAL"
+    },
+    "nba.hou": {
+      "city": "Houston",
+      "name": "Rockets",
+      "short": "HOU"
+    },
+    "nba.mem": {
+      "city": "Memphis",
+      "name": "Grizzlies",
+      "short": "MEM"
+    },
+    "nba.nop": {
+      "city": "New Orleans",
+      "name": "Pelicans",
+      "short": "NOP"
+    },
+    "nba.sas": {
+      "city": "San Antonio",
+      "name": "Spurs",
+      "short": "SAS"
+    }
+  },
+  "people": {}
+}

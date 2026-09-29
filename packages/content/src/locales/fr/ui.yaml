@@ -1,0 +1,22 @@
+# Textes de l'interface. Clés en anglais, valeurs en français.
+app:
+  title: Hardwood Destiny
+  tagline: De la cour du lycée au Hall of Fame.
+  version: 'v{{version}} « {{codename}} »'
+
+home:
+  newCareer: Nouvelle carrière
+  continue: Reprendre la carrière
+  abandon: Abandonner la carrière
+  abandonConfirm: 'Mode Ironman : ta carrière sera définitivement perdue. Continuer ?'
+  ironmanNotice: Mode Ironman — une seule sauvegarde, aucun retour en arrière.
+
+career:
+  inProgress: Carrière en cours
+  season: 'Saison {{season}}'
+  seed: 'Graine : {{seed}}'
+  comingSoon: La création du joueur arrive dans la version 0.2 « Bulma ».
+  backHome: Retour à l'accueil
+
+errors:
+  saveCorrupted: 'Ta sauvegarde est illisible ou incompatible : elle ne peut pas être reprise.'

@@ -1,0 +1,16 @@
+{
+  "name": "@hd/engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Moteur de simulation de Hardwood Destiny (aucune dépendance d'affichage).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  }
+}

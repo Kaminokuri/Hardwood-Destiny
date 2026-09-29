@@ -1,0 +1,16 @@
+{
+  "name": "@hd/data",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Données de référence (équipes, ligues, personnes) et packs de noms.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  }
+}

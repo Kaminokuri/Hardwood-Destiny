@@ -1,0 +1,463 @@
+{
+  "meta": {
+    "season": "2026-27",
+    "sources": [
+      "https://www.nba.com/teams",
+      "https://en.wikipedia.org/wiki/National_Basketball_Association"
+    ],
+    "updatedAt": "2026-09-30",
+    "notes": "Couleurs à revérifier sur les chartes officielles (notamment Utah Jazz après le changement d’identité de 2025)."
+  },
+  "teams": [
+    {
+      "id": "nba.bos",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.east",
+      "divisionId": "nba.atlantic",
+      "location": {
+        "country": "US",
+        "region": "MA"
+      },
+      "colors": {
+        "primary": "#007A33",
+        "secondary": "#BA9653"
+      }
+    },
+    {
+      "id": "nba.bkn",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.east",
+      "divisionId": "nba.atlantic",
+      "location": {
+        "country": "US",
+        "region": "NY"
+      },
+      "colors": {
+        "primary": "#000000",
+        "secondary": "#FFFFFF"
+      }
+    },
+    {
+      "id": "nba.nyk",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.east",
+      "divisionId": "nba.atlantic",
+      "location": {
+        "country": "US",
+        "region": "NY"
+      },
+      "colors": {
+        "primary": "#006BB6",
+        "secondary": "#F58426"
+      }
+    },
+    {
+      "id": "nba.phi",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.east",
+      "divisionId": "nba.atlantic",
+      "location": {
+        "country": "US",
+        "region": "PA"
+      },
+      "colors": {
+        "primary": "#006BB6",
+        "secondary": "#ED174C"
+      }
+    },
+    {
+      "id": "nba.tor",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.east",
+      "divisionId": "nba.atlantic",
+      "location": {
+        "country": "CA",
+        "region": "ON"
+      },
+      "colors": {
+        "primary": "#CE1141",
+        "secondary": "#000000"
+      }
+    },
+    {
+      "id": "nba.chi",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.east",
+      "divisionId": "nba.central",
+      "location": {
+        "country": "US",
+        "region": "IL"
+      },
+      "colors": {
+        "primary": "#CE1141",
+        "secondary": "#000000"
+      }
+    },
+    {
+      "id": "nba.cle",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.east",
+      "divisionId": "nba.central",
+      "location": {
+        "country": "US",
+        "region": "OH"
+      },
+      "colors": {
+        "primary": "#860038",
+        "secondary": "#FDBB30"
+      }
+    },
+    {
+      "id": "nba.det",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.east",
+      "divisionId": "nba.central",
+      "location": {
+        "country": "US",
+        "region": "MI"
+      },
+      "colors": {
+        "primary": "#C8102E",
+        "secondary": "#1D42BA"
+      }
+    },
+    {
+      "id": "nba.ind",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.east",
+      "divisionId": "nba.central",
+      "location": {
+        "country": "US",
+        "region": "IN"
+      },
+      "colors": {
+        "primary": "#002D62",
+        "secondary": "#FDBB30"
+      }
+    },
+    {
+      "id": "nba.mil",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.east",
+      "divisionId": "nba.central",
+      "location": {
+        "country": "US",
+        "region": "WI"
+      },
+      "colors": {
+        "primary": "#00471B",
+        "secondary": "#EEE1C6"
+      }
+    },
+    {
+      "id": "nba.atl",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.east",
+      "divisionId": "nba.southeast",
+      "location": {
+        "country": "US",
+        "region": "GA"
+      },
+      "colors": {
+        "primary": "#C8102E",
+        "secondary": "#FDB927"
+      }
+    },
+    {
+      "id": "nba.cha",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.east",
+      "divisionId": "nba.southeast",
+      "location": {
+        "country": "US",
+        "region": "NC"
+      },
+      "colors": {
+        "primary": "#1D1160",
+        "secondary": "#00788C"
+      }
+    },
+    {
+      "id": "nba.mia",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.east",
+      "divisionId": "nba.southeast",
+      "location": {
+        "country": "US",
+        "region": "FL"
+      },
+      "colors": {
+        "primary": "#98002E",
+        "secondary": "#F9A01B"
+      }
+    },
+    {
+      "id": "nba.orl",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.east",
+      "divisionId": "nba.southeast",
+      "location": {
+        "country": "US",
+        "region": "FL"
+      },
+      "colors": {
+        "primary": "#0077C0",
+        "secondary": "#C4CED4"
+      }
+    },
+    {
+      "id": "nba.was",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.east",
+      "divisionId": "nba.southeast",
+      "location": {
+        "country": "US",
+        "region": "DC"
+      },
+      "colors": {
+        "primary": "#002B5C",
+        "secondary": "#E31837"
+      }
+    },
+    {
+      "id": "nba.den",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.west",
+      "divisionId": "nba.northwest",
+      "location": {
+        "country": "US",
+        "region": "CO"
+      },
+      "colors": {
+        "primary": "#0E2240",
+        "secondary": "#FEC524"
+      }
+    },
+    {
+      "id": "nba.min",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.west",
+      "divisionId": "nba.northwest",
+      "location": {
+        "country": "US",
+        "region": "MN"
+      },
+      "colors": {
+        "primary": "#0C2340",
+        "secondary": "#236192"
+      }
+    },
+    {
+      "id": "nba.okc",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.west",
+      "divisionId": "nba.northwest",
+      "location": {
+        "country": "US",
+        "region": "OK"
+      },
+      "colors": {
+        "primary": "#007AC1",
+        "secondary": "#EF3B24"
+      }
+    },
+    {
+      "id": "nba.por",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.west",
+      "divisionId": "nba.northwest",
+      "location": {
+        "country": "US",
+        "region": "OR"
+      },
+      "colors": {
+        "primary": "#E03A3E",
+        "secondary": "#000000"
+      }
+    },
+    {
+      "id": "nba.uta",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.west",
+      "divisionId": "nba.northwest",
+      "location": {
+        "country": "US",
+        "region": "UT"
+      },
+      "colors": {
+        "primary": "#4E008E",
+        "secondary": "#000000"
+      }
+    },
+    {
+      "id": "nba.gsw",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.west",
+      "divisionId": "nba.pacific",
+      "location": {
+        "country": "US",
+        "region": "CA"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#FFC72C"
+      }
+    },
+    {
+      "id": "nba.lac",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.west",
+      "divisionId": "nba.pacific",
+      "location": {
+        "country": "US",
+        "region": "CA"
+      },
+      "colors": {
+        "primary": "#C8102E",
+        "secondary": "#1D428A"
+      }
+    },
+    {
+      "id": "nba.lal",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.west",
+      "divisionId": "nba.pacific",
+      "location": {
+        "country": "US",
+        "region": "CA"
+      },
+      "colors": {
+        "primary": "#552583",
+        "secondary": "#FDB927"
+      }
+    },
+    {
+      "id": "nba.phx",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.west",
+      "divisionId": "nba.pacific",
+      "location": {
+        "country": "US",
+        "region": "AZ"
+      },
+      "colors": {
+        "primary": "#1D1160",
+        "secondary": "#E56020"
+      }
+    },
+    {
+      "id": "nba.sac",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.west",
+      "divisionId": "nba.pacific",
+      "location": {
+        "country": "US",
+        "region": "CA"
+      },
+      "colors": {
+        "primary": "#5A2D81",
+        "secondary": "#63727A"
+      }
+    },
+    {
+      "id": "nba.dal",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.west",
+      "divisionId": "nba.southwest",
+      "location": {
+        "country": "US",
+        "region": "TX"
+      },
+      "colors": {
+        "primary": "#00538C",
+        "secondary": "#002B5E"
+      }
+    },
+    {
+      "id": "nba.hou",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.west",
+      "divisionId": "nba.southwest",
+      "location": {
+        "country": "US",
+        "region": "TX"
+      },
+      "colors": {
+        "primary": "#CE1141",
+        "secondary": "#000000"
+      }
+    },
+    {
+      "id": "nba.mem",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.west",
+      "divisionId": "nba.southwest",
+      "location": {
+        "country": "US",
+        "region": "TN"
+      },
+      "colors": {
+        "primary": "#5D76A9",
+        "secondary": "#12173F"
+      }
+    },
+    {
+      "id": "nba.nop",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.west",
+      "divisionId": "nba.southwest",
+      "location": {
+        "country": "US",
+        "region": "LA"
+      },
+      "colors": {
+        "primary": "#0C2340",
+        "secondary": "#C8102E"
+      }
+    },
+    {
+      "id": "nba.sas",
+      "level": "nba",
+      "leagueId": "nba",
+      "conferenceId": "nba.west",
+      "divisionId": "nba.southwest",
+      "location": {
+        "country": "US",
+        "region": "TX"
+      },
+      "colors": {
+        "primary": "#C4CED4",
+        "secondary": "#000000"
+      }
+    }
+  ]
+}

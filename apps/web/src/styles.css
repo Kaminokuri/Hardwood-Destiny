@@ -1,0 +1,197 @@
+:root {
+  --bg-deep: #150b29;
+  --bg: #1b1033;
+  --bg-raised: #2a1a4d;
+  --court: #c98a4b;
+  --court-line: #f4e3c7;
+  --accent: #e03a3e;
+  --accent-2: #ffc72c;
+  --ink: #ffffff;
+  --ink-soft: #cfc6e6;
+  --ink-dark: #150b29;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  /* Arène : fond violet, parquet en bas, comme la vidéo de référence. */
+  background:
+    radial-gradient(
+      ellipse 60% 12% at 50% 92%,
+      transparent 70%,
+      var(--court-line) 71% 72%,
+      transparent 73%
+    ),
+    linear-gradient(to bottom, var(--bg-deep) 0%, var(--bg) 74%, var(--court) 74.1%, #a86f38 100%);
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+/* Accueil */
+.home {
+  text-align: center;
+  max-width: 560px;
+}
+
+.logo {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 12vw, 6rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  display: flex;
+  flex-direction: column;
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.logo-accent {
+  color: var(--accent-2);
+}
+
+.tagline {
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  margin: 16px 0 32px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin: 24px 0 16px;
+}
+
+.button {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.375rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-dark);
+  background: var(--accent-2);
+  border: none;
+  padding: 12px 32px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #b38714;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #b38714;
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #b38714;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.button-ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.button-ghost:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.notice {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.notice-error {
+  color: var(--ink);
+  background: rgba(224, 58, 62, 0.25);
+  padding: 8px 12px;
+}
+
+/* Bandeau « CHOIX 07 — TITRE » */
+.badge {
+  display: inline-flex;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.badge-label {
+  background: var(--accent);
+  color: var(--ink);
+  padding: 6px 12px;
+}
+
+.badge-title {
+  background: var(--ink);
+  color: var(--ink-dark);
+  padding: 6px 12px;
+}
+
+/* Bandeau de narration, en bas d'écran dans la vidéo */
+.caption {
+  background: rgba(10, 5, 20, 0.85);
+  padding: 12px 16px;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.career {
+  width: 100%;
+  max-width: 720px;
+}
+
+.version {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-dark);
+  text-align: right;
+  padding: 8px 16px;
+}
