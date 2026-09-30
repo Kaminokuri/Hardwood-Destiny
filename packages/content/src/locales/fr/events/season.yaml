@@ -1,0 +1,216 @@
+# Moments décisifs, playoffs et été.
+m:
+  last_shot:
+    title: Dernière possession
+    text: "Un point de retard, huit secondes à jouer. Le coach dessine l'action sur son ardoise et te regarde : c'est pour toi."
+    options:
+      a:
+        label: Prendre le tir à mi-distance
+        success: 'Pull-up, ficelle. Le buzzer retentit, le gymnase explose : victoire !'
+        failure: Le tir rebondit sur le cercle et ressort. Défaite d'un point.
+      b:
+        label: Attaquer le cercle
+        success: Tu élimines ton défenseur et finis au cercle. Victoire sur le fil !
+        failure: Le pivot adverse te contre. C'est fini.
+      c:
+        label: Trouver le coéquipier démarqué
+        success: Tu attires deux défenseurs et ressors le ballon. Panier à trois points, victoire !
+        failure: La passe est interceptée. Défaite.
+      d:
+        label: Provoquer la faute
+        success: Faute ! Tu mets les deux lancers. Victoire.
+        failure: L'arbitre ne siffle pas. Le ballon t'échappe, défaite.
+
+  free_throws:
+    title: Lancers de la gagne
+    text: 'Égalité, deux secondes au chrono. Tu te présentes sur la ligne pour deux lancers francs. Les supporters adverses hurlent.'
+    options:
+      a:
+        label: Ta routine habituelle
+        success: Deux sur deux. Tu as donné la victoire à ton équipe.
+        failure: Deux ratés. En prolongation, ton équipe craque.
+      b:
+        label: Respirer et visualiser le panier
+        success: Calme olympien. Dedans, dedans. Victoire.
+        failure: Le premier tourne sur le cercle et ressort. Défaite.
+      c:
+        label: Fixer les supporters adverses et sourire
+        success: Tu les fais taire avec deux lancers parfaits. Légendaire.
+        failure: La provocation te retombe dessus. Deux briques, défaite.
+      d:
+        label: Laisser le coach poser un temps mort
+        success: Le temps mort casse la pression. Deux sur deux, victoire.
+        failure: Même après le temps mort, ça ne rentre pas. Défaite.
+
+  defensive_stop:
+    title: Le stop défensif
+    text: "Deux points d'avance, dix secondes à jouer. Leur meilleur joueur a le ballon et te fonce dessus."
+    options:
+      a:
+        label: Le défendre serré, sans faute
+        success: Tu le forces à un tir impossible. Air ball. Victoire !
+        failure: Il te crucifie d'un pas en arrière à trois points. Défaite.
+      b:
+        label: Tenter l'interception
+        success: Tu lis la passe et la chipes. Le match est plié !
+        failure: Tu te jettes, il te passe. Panier facile, défaite.
+      c:
+        label: Couper la pénétration avec l'aide
+        success: Contre à deux mains au moment du tir. Victoire.
+        failure: Il ressort pour l'homme que tu as laissé seul. Défaite.
+      d:
+        label: Faire faute tout de suite
+        success: Il rate un des deux lancers. Vous tenez, victoire.
+        failure: Il met ses lancers et vous perdez en prolongation.
+
+  comeback:
+    title: La remontée
+    text: "Neuf points de retard à quatre minutes de la fin. Le banc baisse la tête. Quelqu'un doit se lever."
+    options:
+      a:
+        label: Prendre les choses en main
+        success: Trois paniers d'affilée, un tir à trois points pour finir. Remontée historique !
+        failure: Tu forces trop. Défaite, malgré quelques paniers.
+      b:
+        label: Remobiliser l'équipe au temps mort
+        success: Ton discours réveille tout le monde. Victoire au bout !
+        failure: Les mots ne suffisent pas ce soir. Défaite.
+      c:
+        label: Lancer une défense tout terrain
+        success: Deux interceptions, l'adversaire panique. Victoire !
+        failure: La presse est déjouée, vous finissez épuisés. Défaite.
+      d:
+        label: Rester dans le système du coach
+        success: Patience, bonnes options, la remontée se fait sans bruit. Victoire.
+        failure: Trop lent, le temps manque. Défaite honorable.
+
+  bench_chance:
+    title: Ta chance
+    text: 'Le titulaire se tord la cheville. Le coach se retourne vers le banc : « Toi. Vas-y. »'
+    options:
+      a:
+        label: Jouer simple et propre
+        success: Pas d'erreur, deux paniers faciles. Le coach apprécie.
+        failure: Tu es tétanisé. Le coach te rassoit vite.
+      b:
+        label: Tout tenter pour te montrer
+        success: Huit points en cinq minutes. Tout le monde a retenu ton nom.
+        failure: Deux pertes de balle coup sur coup. Retour sur le banc.
+      c:
+        label: Défendre comme un forcené
+        success: Deux interceptions. Le coach hoche la tête, satisfait.
+        failure: Tu cours beaucoup, sans grand effet.
+      d:
+        label: Chercher tes coéquipiers
+        success: Trois passes décisives. Le vestiaire t'adopte.
+        failure: Trop timide, tu ne pèses pas sur le match.
+
+  varsity_callup:
+    title: L'appel de la varsity
+    text: "Le coach de l'équipe varsity t'a vu dominer en JV. Il te convoque dans son bureau : « Tu montes. Si tu veux. »"
+    options:
+      a:
+        label: Accepter tout de suite
+        result: Tu montes en varsity. Plus fort, plus rapide, plus dur. Tout recommence.
+      b:
+        label: Rester en JV pour jouer beaucoup
+        result: Tu préfères être leader en JV que remplaçant en varsity. Le coach respecte ton choix.
+      c:
+        label: Accepter, à condition de jouer
+        result: Le coach sourit. « Mérite tes minutes et tu les auras. » Tu montes.
+      d:
+        label: En parler d'abord à ta famille
+        result: Ta famille est fière. Mais le coach attendait une réponse… et l'occasion est passée.
+
+  playoff_game:
+    title: Playoffs
+    text: 'Match de playoffs, prolongation. Le gymnase est plein à craquer, les deux équipes sont à bout de souffle.'
+    options:
+      a:
+        label: Réclamer le ballon
+        success: Tu marques les six derniers points de ton équipe. Qualification !
+        failure: Ton dernier tir ne tombe pas. La saison s'arrête là.
+      b:
+        label: Jouer pour l'équipe
+        success: Chaque passe trouve preneur. Victoire collective !
+        failure: Les tirs de tes coéquipiers ne tombent pas. Élimination.
+      c:
+        label: Tout miser sur la défense
+        success: Vous tenez l'adversaire à zéro point en prolongation. Victoire !
+        failure: Tu n'as plus de jambes. L'adversaire l'emporte.
+      d:
+        label: Garder la tête froide
+        success: Tes lancers francs scellent le match. Victoire.
+        failure: La pression te rattrape. Élimination.
+
+  playoffs_missed:
+    title: Pas de playoffs
+    text: "La saison régulière est terminée, et ton équipe n'est pas qualifiée pour les playoffs. Le printemps commence plus tôt que prévu."
+    options:
+      a:
+        label: Travailler seul tout le printemps
+        result: Salle vide, cent lancers par jour. Tu reviendras plus fort.
+      b:
+        label: Aller voir les playoffs en tribune
+        result: Tu observes les meilleurs lycées de l'État. Tu comprends ce qui te manque.
+      c:
+        label: Souffler et profiter
+        result: Ton corps et ta tête te remercient.
+      d:
+        label: Demander un bilan au coach
+        result: Il te liste tes points à travailler. Tu sais où aller.
+
+s:
+  summer_camp:
+    title: Camp d'été
+    text: "Un camp d'été régional réunit les meilleurs espoirs de l'État. Tes vacances commencent… ou pas."
+    options:
+      a:
+        label: Aller au camp
+        success: Tu fais partie des révélations du camp. Des coachs universitaires notent ton nom.
+        failure: Le niveau est relevé. Tu apprends beaucoup, sans briller.
+      b:
+        label: Travailler ton physique
+        result: Musculation et sauts tout l'été. Ton corps change.
+      c:
+        label: Prendre un job d'été
+        result: Tu aides ta famille et apprends la valeur de l'effort.
+      d:
+        label: Partir en vacances en famille
+        result: Des souvenirs, du repos. Tu reviens frais.
+
+  aau_circuit:
+    title: Le circuit AAU
+    text: "L'été, c'est la saison du circuit AAU. Les recruteurs universitaires sont partout dans les tribunes."
+    options:
+      a:
+        label: Jouer le circuit à fond
+        success: Un match à 25 points devant une dizaine de recruteurs. Ton nom circule.
+        failure: Tu joues, mais sans te faire remarquer.
+      b:
+        label: Travailler ton tir tout l'été
+        result: Des milliers de tirs. Ta mécanique est plus propre.
+      c:
+        label: Te reposer
+        result: Tu recharges les batteries.
+      d:
+        label: Jouer dans l'équipe de ton coach AAU
+        result: Ton mentor te donne un rôle majeur. Les recruteurs le remarquent.
+
+  neighborhood_pro:
+    title: Les matchs du quartier
+    text: "Un ancien joueur pro de {{city}} organise des matchs à la salle du quartier. Ton meilleur pote t'y emmène."
+    options:
+      a:
+        label: Jouer contre les grands
+        success: Tu tiens tête à des adultes. L'ancien pro te félicite.
+        failure: Ils sont trop forts pour l'instant. Tu encaisses.
+      b:
+        label: Lui demander des conseils
+        result: Il te parle lecture du jeu pendant une heure. De l'or.
+      c:
+        label: Filmer pour les réseaux
+        result: Tes vidéos font le tour du quartier.
+      d:
+        label: Rester te reposer
+        result: Tu passes ton tour. Le repos aussi fait partie du métier.

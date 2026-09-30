@@ -28,6 +28,7 @@ export {
   type GameEvent,
   type EventOption,
   type CalendarStep,
+  type SeasonStep,
   type StatusId,
   type RelationId,
   type CastRole,
@@ -72,3 +73,21 @@ export {
 export { type SaveStorage, MemoryStorage } from './save/storage';
 export { serialize, deserialize, IRONMAN_SLOT } from './save/serialize';
 export { SaveError } from './save/errors';
+
+export {
+  PLAYOFF_ROUNDS,
+  EMPTY_LINE,
+  addLines,
+  type Role,
+  type TeamLevel,
+  type StatLine,
+  type GameRecord,
+  type SeasonState,
+  type SeasonRecord,
+} from './season/types';
+export { MINUTES_BY_ROLE, computeRole } from './season/role';
+export { simulateLine, simulateGame } from './season/simulate';
+export { record as seasonRecord, totals as sumLines, playerOverall } from './season/season';
+export { develop } from './player/progression';
+export { calendarSteps } from './events/context';
+export { turnDate } from './core/calendar';

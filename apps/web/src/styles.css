@@ -1021,3 +1021,187 @@ body {
 .tone-risky {
   color: #ff8a8d;
 }
+
+/* Semaine de matchs */
+.week {
+  gap: 8px;
+}
+
+.games {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.games li {
+  display: grid;
+  grid-template-columns: 28px 64px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--bg-raised);
+}
+
+.games li.is-featured {
+  background: rgba(255, 199, 44, 0.08);
+}
+
+.result {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-align: center;
+  color: var(--ink-dark);
+}
+
+.result-win {
+  background: #6fd67a;
+}
+
+.result-loss {
+  background: #ff8a8d;
+}
+
+.score {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.opponent {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.featured-tag {
+  font-style: normal;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin-left: 8px;
+}
+
+.line {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.progression {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.progression strong {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.overall-up {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--accent-2);
+}
+
+/* Bilan de saison */
+.season-summary-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  margin: 0;
+  color: var(--accent-2);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.stat-grid div {
+  background: var(--bg-raised);
+  padding: 8px;
+  text-align: center;
+}
+
+.stat-grid dt {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.stat-grid dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+
+.playoffs {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.playoffs.is-champion {
+  color: var(--accent-2);
+  font-size: 1.5rem;
+}
+
+/* Statistiques de carrière */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.career-stats table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.875rem;
+}
+
+.career-stats th,
+.career-stats td {
+  padding: 6px 8px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.career-stats thead th {
+  font-family: var(--font-display);
+  color: var(--ink-soft);
+}
+
+.career-stats tbody th {
+  text-align: left;
+  font-weight: 600;
+}
+
+.career-stats small {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 480px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .games li {
+    grid-template-columns: 24px 56px 1fr;
+  }
+  .games .line {
+    grid-column: 2 / -1;
+  }
+}

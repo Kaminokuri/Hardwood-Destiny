@@ -150,6 +150,7 @@ attributes:
 
 profile:
   badge: Profil de départ
+  badgeCurrent: Profil
   age: '{{age}} ans'
   overall: Note
   position: Poste
@@ -176,8 +177,54 @@ game:
   profile: Profil
   play: Jouer
   endTitle: À suivre…
-  endText: Tu as vécu tes premières semaines de lycée. La saison, les matchs et tes premières statistiques arrivent dans la version 0.5 « Oolong ».
-  context: '{{year}} · {{season}} · {{age}} ans'
+  context: '{{year}} · {{level}} · {{role}} · {{age}} ans'
+  contextPreseason: '{{year}} · {{season}} · {{age}} ans'
+  week: Tes matchs de la semaine
+  playoffsTitle: Playoffs
+  weekAverage: 'Moyenne : {{pts}} pts · {{reb}} reb · {{ast}} pd'
+  win: V
+  loss: D
+  featured: Match décisif
+  progression: Progression
+  overall: 'Note {{before}} → {{after}}'
+  endText: Ta première saison de lycée est terminée. Les trois années suivantes, le choix de ton lycée et le recrutement universitaire arrivent dans la version 0.6 « Yamcha ».
+  record: 'Bilan {{wins}}-{{losses}}'
+
+teams:
+  highSchool: '{{city}} High'
+
+levels:
+  varsity: Varsity
+  jv: JV
+
+roles:
+  bench: Remplaçant
+  rotation: Rotation
+  starter: Titulaire
+  star: Star de l'équipe
+
+stats:
+  games: MJ
+  min: MIN
+  pts: PTS
+  reb: REB
+  ast: PD
+  stl: INT
+  blk: CTR
+  tov: BP
+  fgPct: '%TIRS'
+  tpPct: '%3PTS'
+  ftPct: '%LF'
+
+season:
+  summaryTitle: 'Bilan de saison {{year}}'
+  record: '{{wins}} victoires, {{losses}} défaites'
+  playoffsMissed: Pas qualifié pour les playoffs
+  playoffsRound: 'Éliminé au tour {{round}} des playoffs'
+  champion: Champion d'État !
+  careerTitle: Statistiques en carrière
+  noSeason: Aucune saison terminée pour l'instant.
+  current: Saison en cours
 
 schoolYears:
   freshman: Freshman

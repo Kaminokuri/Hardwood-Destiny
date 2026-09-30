@@ -38,6 +38,7 @@ export function newGame({ setup, seed, gameVersion, now }: NewGameOptions): Game
     relations: initialRelations(validSetup.entourage),
     flags: [],
     story: { seen: {}, queue: [] },
+    career: { seasons: [] },
     log: [],
   };
 }

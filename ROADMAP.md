@@ -14,7 +14,7 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 | ✅     | Création v2 : nationalité, poste, origine, style de vie, entourage ; nom et lieu de naissance générés — 0.3                                                                         |
 | 📋     | Scolarité et choix des programmes : profils de programmes, moyenne (GPA), arbitrage basket / études, éligibilité NCAA, plan B — 0.6 à 0.10 ([détails](docs/research/US_PATHWAY.md)) |
 | 📋     | Moteur d'événements à 4 choix, interface calquée sur la vidéo de référence                                                                                                          |
-| 📋     | Matchs simulés avec statistiques et moments décisifs jouables                                                                                                                       |
+| ✅     | Matchs simulés avec statistiques et moments décisifs jouables — 0.5                                                                                                                 |
 | 📋     | Lycée (4 saisons, AAU, recrutement)                                                                                                                                                 |
 | 📋     | Argent : budget, dépenses, investissements, NIL                                                                                                                                     |
 | 📋     | NCAA                                                                                                                                                                                |

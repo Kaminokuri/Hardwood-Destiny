@@ -1,0 +1,284 @@
+# Saison : moments décisifs, playoffs, été.
+# Les effets gameResult / gameStat s'appliquent au match phare de la semaine.
+
+- id: m.last_shot
+  phase: high_school
+  when: { stage: [regular_season], role: [rotation, starter, star] }
+  weight: 18
+  cooldown: 3
+  scene: { location: hs_gym, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { midRange: 1, composure: 1 }, difficulty: 46 }
+      onSuccess:
+        [
+          { gameResult: win },
+          { gameStat: pts, delta: 2 },
+          { status: reputation, delta: 4 },
+          { status: morale, delta: 4 },
+        ]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]
+    - id: b
+      check: { attributes: { finishing: 1, speed: 0.5, strength: 0.5 }, difficulty: 46 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 2 }, { status: reputation, delta: 3 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -3 }]
+    - id: c
+      check: { attributes: { passing: 1, basketballIQ: 1 }, difficulty: 43 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: ast, delta: 1 }, { relation: teammates, delta: 5 }]
+      onFailure: [{ gameResult: loss }, { relation: teammates, delta: 1 }]
+    - id: d
+      check: { attributes: { strength: 1, freeThrow: 1 }, difficulty: 48 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 2 }, { relation: coach, delta: 3 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -3 }]
+
+- id: m.free_throws
+  phase: high_school
+  when: { stage: [regular_season], role: [rotation, starter, star] }
+  weight: 18
+  cooldown: 3
+  scene: { location: hs_gym, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { freeThrow: 1 }, difficulty: 45 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 2 }, { attribute: composure, delta: 1 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -5 }]
+    - id: b
+      check: { attributes: { freeThrow: 1, composure: 1 }, difficulty: 45 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 2 }, { status: reputation, delta: 3 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]
+    - id: c
+      check: { attributes: { composure: 2, freeThrow: 1 }, difficulty: 46 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 2 }, { attribute: composure, delta: 2 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -6 }]
+    - id: d
+      requires: { relations: { coach: { min: 10 } } }
+      check: { attributes: { freeThrow: 1 }, difficulty: 41 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 2 }, { relation: coach, delta: 3 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]
+
+- id: m.defensive_stop
+  phase: high_school
+  when: { stage: [regular_season], role: [rotation, starter, star] }
+  weight: 18
+  cooldown: 3
+  scene: { location: hs_gym, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { perimeterD: 1, speed: 0.5 }, difficulty: 46 }
+      onSuccess: [{ gameResult: win }, { relation: coach, delta: 4 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -3 }]
+    - id: b
+      check: { attributes: { steal: 1, acceleration: 0.5 }, difficulty: 50 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: stl, delta: 1 }, { status: reputation, delta: 5 }]
+      onFailure: [{ gameResult: loss }, { relation: coach, delta: -3 }]
+    - id: c
+      check: { attributes: { basketballIQ: 1, interiorD: 0.5 }, difficulty: 44 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: blk, delta: 1 }, { relation: teammates, delta: 3 }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      check: { attributes: { basketballIQ: 1 }, difficulty: 42 }
+      onSuccess: [{ gameResult: win }, { relation: coach, delta: 5 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]
+
+- id: m.comeback
+  phase: high_school
+  when: { stage: [regular_season], role: [starter, star] }
+  weight: 15
+  cooldown: 3
+  scene: { location: hs_gym, with: teammate, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { ballHandling: 1, finishing: 1, threePoint: 0.5 }, difficulty: 50 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 6 }, { status: reputation, delta: 5 }]
+      onFailure:
+        [{ gameResult: loss }, { gameStat: pts, delta: 2 }, { relation: teammates, delta: -2 }]
+    - id: b
+      check: { attributes: { leadership: 1, composure: 0.5 }, difficulty: 45 }
+      onSuccess:
+        [
+          { gameResult: win },
+          { relation: teammates, delta: 5 },
+          { attribute: leadership, delta: 1 },
+        ]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { stamina: 1, steal: 1 }, difficulty: 47 }
+      onSuccess: [{ gameResult: win }, { gameStat: stl, delta: 2 }, { status: fatigue, delta: 10 }]
+      onFailure: [{ gameResult: loss }, { status: fatigue, delta: 10 }]
+    - id: d
+      check: { attributes: { basketballIQ: 1 }, difficulty: 48 }
+      onSuccess: [{ gameResult: win }, { relation: coach, delta: 5 }]
+      onFailure: [{ gameResult: loss }, { relation: coach, delta: 2 }]
+
+- id: m.bench_chance
+  phase: high_school
+  when: { stage: [regular_season], role: [bench] }
+  weight: 25
+  cooldown: 3
+  scene: { location: hs_gym, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { basketballIQ: 1, composure: 1 }, difficulty: 42 }
+      onSuccess: [{ relation: coach, delta: 8 }, { gameStat: pts, delta: 4 }]
+      onFailure: [{ relation: coach, delta: -2 }]
+    - id: b
+      check: { attributes: { ballHandling: 1, finishing: 1 }, difficulty: 48 }
+      onSuccess:
+        [
+          { relation: coach, delta: 4 },
+          { status: reputation, delta: 5 },
+          { gameStat: pts, delta: 8 },
+        ]
+      onFailure: [{ relation: coach, delta: -6 }, { gameStat: tov, delta: 2 }]
+    - id: c
+      check: { attributes: { perimeterD: 1, stamina: 1 }, difficulty: 44 }
+      onSuccess: [{ relation: coach, delta: 10 }, { gameStat: stl, delta: 2 }]
+      onFailure: [{ status: fatigue, delta: 8 }]
+    - id: d
+      check: { attributes: { passing: 1 }, difficulty: 42 }
+      onSuccess: [{ relation: teammates, delta: 6 }, { gameStat: ast, delta: 3 }]
+      onFailure: [{ relation: coach, delta: -1 }]
+
+- id: m.varsity_callup
+  phase: high_school
+  when: { stage: [regular_season], flags: [jv], overall: { min: 44 } }
+  once: true
+  weight: 40
+  scene: { location: coach_office, with: coach, mood: celebration }
+  options:
+    - id: a
+      effects: [{ setFlag: varsity }, { clearFlag: jv }, { relation: coach, delta: 5 }]
+    - id: b
+      effects: [{ status: morale, delta: 3 }, { attribute: leadership, delta: 2 }]
+    - id: c
+      requires: { relations: { coach: { min: 10 } } }
+      effects:
+        [
+          { setFlag: varsity },
+          { clearFlag: jv },
+          { relation: coach, delta: 2 },
+          { attribute: composure, delta: 1 },
+        ]
+    - id: d
+      effects: [{ relation: family, delta: 4 }, { attribute: composure, delta: 1 }]
+
+- id: m.playoff_game
+  phase: high_school
+  when: { stage: [postseason], flags: [playoffs_qualified] }
+  weight: 1000
+  scene: { location: hs_gym, with: teammate, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { midRange: 1, finishing: 1, composure: 1 }, difficulty: 50 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 6 }, { status: reputation, delta: 8 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -8 }]
+    - id: b
+      check: { attributes: { passing: 1, basketballIQ: 1 }, difficulty: 47 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: ast, delta: 3 }, { relation: teammates, delta: 8 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -5 }]
+    - id: c
+      check: { attributes: { perimeterD: 1, stamina: 1 }, difficulty: 48 }
+      onSuccess: [{ gameResult: win }, { gameStat: stl, delta: 2 }, { relation: coach, delta: 8 }]
+      onFailure: [{ gameResult: loss }, { status: fatigue, delta: 10 }]
+    - id: d
+      check: { attributes: { composure: 2, freeThrow: 1 }, difficulty: 47 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 4 }, { attribute: composure, delta: 1 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -6 }]
+
+- id: m.playoffs_missed
+  phase: high_school
+  when: { stage: [postseason], flags: [playoffs_missed] }
+  weight: 1000
+  scene: { location: hs_gym, mood: sad }
+  options:
+    - id: a
+      effects:
+        [
+          { attribute: workEthic, delta: 2 },
+          { attribute: freeThrow, delta: 2 },
+          { status: fatigue, delta: 10 },
+        ]
+    - id: b
+      effects: [{ attribute: basketballIQ, delta: 2 }]
+    - id: c
+      effects: [{ status: morale, delta: 10 }, { status: fatigue, delta: -15 }]
+    - id: d
+      effects: [{ relation: coach, delta: 6 }, { attribute: basketballIQ, delta: 1 }]
+
+# --- Été ---
+
+- id: s.summer_camp
+  phase: high_school
+  when: { stage: [summer] }
+  weight: 1000
+  cooldown: 2
+  scene: { location: hs_gym, with: coach, mood: calm }
+  options:
+    - id: a
+      check: { attributes: { basketballIQ: 1, speed: 0.5, finishing: 0.5 }, difficulty: 47 }
+      onSuccess: [{ status: reputation, delta: 8 }, { status: morale, delta: 4 }]
+      onFailure: [{ status: morale, delta: -3 }, { attribute: basketballIQ, delta: 1 }]
+    - id: b
+      effects:
+        [
+          { attribute: strength, delta: 2 },
+          { attribute: vertical, delta: 1 },
+          { status: fatigue, delta: 10 },
+        ]
+    - id: c
+      effects: [{ attribute: workEthic, delta: 2 }, { relation: family, delta: 4 }]
+    - id: d
+      effects:
+        [
+          { relation: family, delta: 8 },
+          { status: fatigue, delta: -20 },
+          { status: morale, delta: 6 },
+        ]
+
+- id: s.aau_circuit
+  phase: high_school
+  when: { stage: [summer] }
+  weight: 1000
+  cooldown: 2
+  scene: { location: hs_gym, with: mentor, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { basketballIQ: 1, finishing: 1 }, difficulty: 48 }
+      onSuccess: [{ status: reputation, delta: 10 }]
+      onFailure: [{ status: reputation, delta: 2 }, { status: morale, delta: -2 }]
+    - id: b
+      effects: [{ attribute: threePoint, delta: 2 }, { attribute: midRange, delta: 1 }]
+    - id: c
+      effects: [{ status: fatigue, delta: -25 }, { status: morale, delta: 5 }]
+    - id: d
+      requires: { entourage: [aau_mentor] }
+      effects: [{ status: reputation, delta: 8 }, { relation: mentor, delta: 6 }]
+
+- id: s.neighborhood_pro
+  phase: high_school
+  when: { stage: [summer] }
+  weight: 1000
+  cooldown: 2
+  scene: { location: street_court, with: friend, mood: fun }
+  options:
+    - id: a
+      check: { attributes: { strength: 1, finishing: 1 }, difficulty: 52 }
+      onSuccess: [{ attribute: strength, delta: 2 }, { status: reputation, delta: 5 }]
+      onFailure: [{ status: morale, delta: -3 }, { attribute: composure, delta: 1 }]
+    - id: b
+      effects: [{ attribute: basketballIQ, delta: 3 }]
+    - id: c
+      effects: [{ status: reputation, delta: 4 }, { attribute: workEthic, delta: -1 }]
+    - id: d
+      effects: [{ status: fatigue, delta: -10 }, { status: morale, delta: 2 }]

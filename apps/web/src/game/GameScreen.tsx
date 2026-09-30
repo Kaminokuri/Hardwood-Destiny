@@ -7,6 +7,7 @@ import {
 } from '@hd/engine';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { CareerStats } from '../components/CareerStats';
 import { GrowthPreview } from '../components/GrowthPreview';
 import { ProfileCard } from '../components/ProfileCard';
 import { content } from '../content';
@@ -67,8 +68,12 @@ export function GameScreen({ state, commit, onAbandon }: GameScreenProps) {
       {tab === 'profile' ? (
         <>
           <ProfileCard state={state} />
+          <CareerStats state={state} />
           {import.meta.env.DEV && (
-            <GrowthPreview player={state.player} today={seasonStartDate(state.clock.season)} />
+            <GrowthPreview
+              player={state.player}
+              today={state.clock.date ?? seasonStartDate(state.clock.season)}
+            />
           )}
           <div className="actions">
             <button className="button button-ghost" onClick={onAbandon}>

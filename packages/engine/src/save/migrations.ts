@@ -30,6 +30,24 @@ const MIGRATIONS: Record<number, Migration | null> = {
       log: [],
     };
   },
+  // 0.4 → 0.5 : vraies saisons. La présaison passe de 8 à 2 tours : une carrière avancée
+  // reprend au début de la saison régulière, avec ses choix et souvenirs intacts.
+  4: (state) => {
+    const clock = state.clock as { turnInStep: number; calendarIndex: number };
+    const inRegularSeason = clock.calendarIndex > 0 || clock.turnInStep >= 2;
+    return {
+      ...state,
+      meta: { ...(state.meta as object), schemaVersion: 5 },
+      clock: {
+        ...clock,
+        calendarIndex: inRegularSeason ? 1 : 0,
+        turnInStep: inRegularSeason ? 0 : clock.turnInStep,
+      },
+      career: { seasons: [] },
+      // Plus de « fin de contenu » : un nouveau tour sera préparé.
+      pending: state.pending === null ? undefined : state.pending,
+    };
+  },
 };
 
 export function migrate(raw: RawState): RawState {

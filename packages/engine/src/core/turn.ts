@@ -1,11 +1,27 @@
 import { successChance } from '../events/check';
 import { matches } from '../events/conditions';
-import { currentStep } from '../events/context';
+import { calendarSteps, currentStep } from '../events/context';
 import { applyEffects } from '../events/effects';
-import type { CalendarStep, ContentPack, EventOption, GameEvent } from '../events/schema';
+import type { CalendarStep, ContentPack, Effect, EventOption, GameEvent } from '../events/schema';
 import { selectEvent } from '../events/select';
+import { bodyAt } from '../player/growth';
+import { develop } from '../player/progression';
+import { MINUTES_BY_ROLE } from '../season/role';
+import {
+  finishSeason,
+  playPlayoffs,
+  playRegularGames,
+  playerOverall,
+  qualifies,
+  startSeason,
+  type MatchEffects,
+} from '../season/season';
+import type { GameRecord, SeasonRecord } from '../season/types';
+import { gamesForTurn, turnDate } from './calendar';
 import { clone } from './clone';
+import { exactAgeOn } from './date';
 import { Rng } from './rng';
+import { nextSeason } from './season';
 import type { GameState, Outcome } from './state';
 
 export interface OptionView {
@@ -37,10 +53,24 @@ export type TurnView =
     }
   | { kind: 'end_of_content' };
 
+/** Récupération naturelle de fatigue à chaque tour. */
+const FATIGUE_RECOVERY = 8;
+
 function findEvent(content: ContentPack, id: string): GameEvent {
   const event = content.events.find((e) => e.id === id);
   if (!event) throw new Error(`Événement inconnu : ${id}`);
   return event;
+}
+
+/** Met à jour la date du tour et la morphologie du joueur (croissance). */
+function syncDate(state: GameState, content: ContentPack): void {
+  const step = currentStep(state, content);
+  if (!step) return;
+  state.clock.date = turnDate(state.clock.season, step, state.clock.turnInStep);
+  state.player.body = bodyAt(
+    state.player.hidden.genetics,
+    exactAgeOn(state.player.identity.birthDate, state.clock.date),
+  );
 }
 
 /** Tire le prochain événement et l'enregistre dans l'état (modifié en place). */
@@ -54,11 +84,14 @@ function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
  * Le tour préparé est sauvegardé : recharger la page ne change pas l'événement proposé.
  */
 export function prepareTurn(state: GameState, content: ContentPack): GameState {
-  if (state.pending !== undefined) return state;
+  if (state.pending !== undefined && state.clock.date !== undefined) return state;
   const next = clone(state);
-  const rng = Rng.restore(next.rng.state);
-  drawNext(next, content, rng);
-  next.rng.state = rng.snapshot();
+  syncDate(next, content);
+  if (next.pending === undefined) {
+    const rng = Rng.restore(next.rng.state);
+    drawNext(next, content, rng);
+    next.rng.state = rng.snapshot();
+  }
   return next;
 }
 
@@ -79,20 +112,81 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
   };
 }
 
-/** Avance le calendrier provisoire d'un tour. */
+function matchEffectsOf(effects: readonly Effect[]): MatchEffects {
+  const result: MatchEffects = { stats: {} };
+  for (const effect of effects) {
+    if ('gameResult' in effect) result.result = effect.gameResult;
+    if ('gameStat' in effect)
+      result.stats[effect.gameStat] = (result.stats[effect.gameStat] ?? 0) + effect.delta;
+  }
+  return result;
+}
+
+/** Conséquences d'une semaine de matchs sur le moral, la réputation et la fatigue. */
+function weekAftermath(state: GameState, games: readonly GameRecord[]): Effect[] {
+  if (games.length === 0) return [];
+  const wins = games.filter((g) => g.win).length;
+  const morale = Math.max(-8, Math.min(8, 2 * wins - 2 * (games.length - wins)));
+  const ppg = games.reduce((s, g) => s + g.line.pts, 0) / games.length;
+  const levelFactor = state.season?.level === 'varsity' ? 1 : 0.5;
+  // Bien jouer fait grandir la réputation ; un rôle modeste ne la fait pas baisser.
+  const reputation = Math.round(Math.max(0, Math.min(5, (ppg - 8) / 4)) * levelFactor);
+  const minutes = games.reduce((s, g) => s + g.line.min, 0);
+  return [
+    { status: 'morale', delta: morale },
+    { status: 'reputation', delta: reputation },
+    { status: 'fatigue', delta: Math.round(minutes / 25) },
+  ];
+}
+
+/** Matchs du tour selon la phase de la saison. */
+function playSeason(
+  state: GameState,
+  step: CalendarStep,
+  rng: Rng,
+  effects: MatchEffects,
+): { games: GameRecord[]; summary?: SeasonRecord } {
+  if (step.stage === 'regular_season') {
+    state.season ??= startSeason(state, rng, step.games ?? 0);
+    const games = playRegularGames(state, rng, gamesForTurn(step, state.clock.turnInStep), effects);
+    if (state.clock.turnInStep === step.turns - 1) {
+      state.flags = state.flags.filter(
+        (f) => f !== 'playoffs_qualified' && f !== 'playoffs_missed',
+      );
+      state.flags.push(qualifies(state.season) ? 'playoffs_qualified' : 'playoffs_missed');
+    }
+    return { games };
+  }
+  if (step.stage === 'postseason' && state.season && !state.season.playoffs) {
+    const games = playPlayoffs(state, rng, effects);
+    const summary = finishSeason(state, step.schoolYear);
+    state.career.seasons.push(summary);
+    return { games, summary };
+  }
+  return { games: [] };
+}
+
+/** Avance le calendrier d'un tour ; change de saison si besoin. */
 function advanceClock(state: GameState, content: ContentPack): void {
+  const steps = calendarSteps(content);
+  const before = steps[state.clock.calendarIndex];
   state.clock.turnNumber += 1;
   state.clock.turnInStep += 1;
-  const step = content.calendar[state.clock.calendarIndex];
-  if (step && state.clock.turnInStep >= step.turns) {
+  if (before && state.clock.turnInStep >= before.turns) {
     state.clock.calendarIndex += 1;
     state.clock.turnInStep = 0;
+    const after = steps[state.clock.calendarIndex];
+    if (after && after.yearIndex !== before.yearIndex) {
+      state.clock.season = nextSeason(state.clock.season);
+      delete state.season;
+      state.flags = state.flags.filter((f) => !f.startsWith('playoffs_'));
+    }
   }
 }
 
 /**
- * Joue un choix : test de réussite éventuel, effets, historique, puis tirage du tour suivant.
- * Le résultat et le tour suivant sont dans l'état renvoyé, à sauvegarder aussitôt (Ironman).
+ * Joue un choix : test de réussite éventuel, effets, matchs de la semaine, progression,
+ * puis tirage du tour suivant. Tout est dans l'état renvoyé, à sauvegarder aussitôt (Ironman).
  */
 export function choose(state: GameState, content: ContentPack, optionId: string): GameState {
   if (state.lastOutcome) throw new Error('Le résultat précédent doit être validé avant de rejouer');
@@ -104,6 +198,7 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
 
   const next = clone(state);
   const rng = Rng.restore(next.rng.state);
+  const overallBefore = playerOverall(next);
 
   let success: boolean | null = null;
   const effects = [...option.effects];
@@ -112,6 +207,24 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     effects.push(...(success ? option.onSuccess : option.onFailure));
   }
   const changes = applyEffects(next, effects);
+
+  const { games, summary } = playSeason(next, view.step, rng, matchEffectsOf(effects));
+  for (const change of applyEffects(next, weekAftermath(next, games))) {
+    const existing = changes.find((c) => c.kind === change.kind && c.id === change.id);
+    if (existing) existing.delta += change.delta;
+    else changes.push(change);
+  }
+  next.status.fatigue = Math.max(0, next.status.fatigue - FATIGUE_RECOVERY);
+
+  const age = Math.floor(
+    exactAgeOn(next.player.identity.birthDate, next.clock.date ?? '2026-09-01'),
+  );
+  const minutesShare = next.season ? MINUTES_BY_ROLE[next.season.role] / 32 : 0.3;
+  const progression = develop(next.player, rng, {
+    age,
+    minutesShare,
+    fatigue: next.status.fatigue,
+  });
 
   const turn = next.clock.turnNumber + 1;
   const seen = next.story.seen[view.event.id];
@@ -123,10 +236,27 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     (q) => !(q.eventId === view.event.id && q.dueTurn <= next.clock.turnNumber),
   );
   next.log.push({ turn, eventId: view.event.id, optionId, success });
-  const outcome: Outcome = { turn, eventId: view.event.id, optionId, success, changes };
+
+  const outcome: Outcome = {
+    turn,
+    eventId: view.event.id,
+    optionId,
+    success,
+    changes: changes.filter((c) => c.delta !== 0),
+    ...(games.length > 0 ? { games } : {}),
+    ...(summary ? { seasonSummary: summary } : {}),
+    ...(progression.length > 0 ? { progression } : {}),
+    overall: { before: overallBefore, after: playerOverall(next) },
+  };
   next.lastOutcome = outcome;
 
   advanceClock(next, content);
+  syncDate(next, content);
+  // L'équipe est constituée dès l'entrée en saison régulière (affichée dans la ligne de contexte).
+  const upcoming = currentStep(next, content);
+  if (upcoming?.stage === 'regular_season' && !next.season) {
+    next.season = startSeason(next, rng, upcoming.games ?? 0);
+  }
   drawNext(next, content, rng);
   next.rng.state = rng.snapshot();
   return next;

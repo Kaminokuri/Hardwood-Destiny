@@ -36,6 +36,10 @@ export const ConditionSchema = z
     lifestyle: z.array(LifestyleSchema).optional(),
     entourage: z.array(EntourageSchema).optional(),
     attributes: z.partialRecord(AttributeIdSchema, Range).optional(),
+    /** Note générale du joueur à son poste. */
+    overall: Range.optional(),
+    /** Rôle dans l'équipe pendant la saison. */
+    role: z.array(z.enum(['bench', 'rotation', 'starter', 'star'])).optional(),
     status: z.partialRecord(StatusIdSchema, Range).optional(),
     relations: z.partialRecord(RelationIdSchema, Range).optional(),
   })
@@ -51,6 +55,15 @@ export const EffectSchema = z.union([
   z.object({ clearFlag: z.string() }).strict(),
   /** Programme un événement de suite (arc narratif, conséquence différée). */
   z.object({ followUp: z.string(), inTurns: z.number().int().min(1) }).strict(),
+  /** Moment décisif : impose le résultat du match phare de la semaine. */
+  z.object({ gameResult: z.enum(['win', 'loss']) }).strict(),
+  /** Moment décisif : ajoute des statistiques au match phare. */
+  z
+    .object({
+      gameStat: z.enum(['pts', 'reb', 'ast', 'stl', 'blk', 'tov']),
+      delta: z.number().int(),
+    })
+    .strict(),
 ]);
 export type Effect = z.infer<typeof EffectSchema>;
 
@@ -129,19 +142,41 @@ export const EventSchema = z
   .strict();
 export type GameEvent = z.infer<typeof EventSchema>;
 
-/** Étapes du calendrier provisoire (remplacé par le vrai calendrier des saisons en 0.5). */
-export const CalendarStepSchema = z
+const MonthDay = z.string().regex(/^\d{2}-\d{2}$/);
+
+/** Une phase de la saison type : présaison, saison régulière, playoffs, été. */
+export const SeasonStepSchema = z
   .object({
-    phase: z.enum(['high_school', 'ncaa', 'g_league', 'nba']),
-    schoolYear: SchoolYearSchema.optional(),
     stage: StageSchema,
     turns: z.number().int().min(1),
+    /** Dates de début et de fin de la phase (MM-JJ). */
+    from: MonthDay,
+    to: MonthDay,
+    /** Matchs de saison régulière joués pendant la phase (répartis sur ses tours). */
+    games: z.number().int().min(0).optional(),
+  })
+  .strict();
+export type SeasonStep = z.infer<typeof SeasonStepSchema>;
+
+export const CalendarSchema = z
+  .object({
+    phase: z.enum(['high_school', 'ncaa', 'g_league', 'nba']),
+    /** Années scolaires jouables dans cette version du contenu. */
+    years: z.array(SchoolYearSchema).min(1),
+    season: z.array(SeasonStepSchema).min(1),
   })
   .strict();
 
 export const ContentPackSchema = z.object({
-  calendar: z.array(CalendarStepSchema).min(1),
+  calendar: CalendarSchema,
   events: z.array(EventSchema),
 });
 export type ContentPack = z.infer<typeof ContentPackSchema>;
-export type CalendarStep = z.infer<typeof CalendarStepSchema>;
+
+/** Étape concrète du calendrier : une phase d'une année donnée. */
+export interface CalendarStep extends SeasonStep {
+  phase: ContentPack['calendar']['phase'];
+  schoolYear: z.infer<typeof SchoolYearSchema>;
+  /** Rang de l'année (0 = première saison). */
+  yearIndex: number;
+}

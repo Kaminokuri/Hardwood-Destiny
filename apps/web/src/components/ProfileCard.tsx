@@ -4,7 +4,6 @@ import {
   ageOn,
   overallRating,
   seasonStartDate,
-  seasonStartYear,
   type AttributeGroup,
   type GameState,
 } from '@hd/engine';
@@ -29,11 +28,12 @@ export function ProfileCard({ state }: ProfileCardProps) {
   const { player, clock } = state;
   const { identity, body, attributes } = player;
   const position = player.position.primary;
-  const age = ageOn(identity.birthDate, seasonStartDate(clock.season));
+  const age = ageOn(identity.birthDate, clock.date ?? seasonStartDate(clock.season));
+  const badge = clock.turnNumber === 0 ? t('profile.badge') : t('profile.badgeCurrent');
 
   return (
     <section className="profile">
-      <Badge label={t('profile.badge')} title={String(seasonStartYear(clock.season))} />
+      <Badge label={badge} title={clock.season} />
 
       <div className="profile-hero">
         <PlayerFigure heightCm={body.heightCm} weightKg={body.weightKg} />

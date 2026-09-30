@@ -1,4 +1,5 @@
 import type { GameState } from '../core/state';
+import { overallRating } from '../player/overall';
 import type { CalendarStep, Condition } from './schema';
 
 const inRange = (value: number, range: { min?: number; max?: number }) =>
@@ -23,6 +24,13 @@ export function matches(condition: Condition, state: GameState, step: CalendarSt
   for (const [id, range] of Object.entries(condition.attributes ?? {})) {
     if (range && !inRange(attributes[id as keyof typeof attributes], range)) return false;
   }
+  if (
+    condition.overall &&
+    !inRange(overallRating(attributes, position.primary), condition.overall)
+  ) {
+    return false;
+  }
+  if (condition.role && !oneOf(condition.role, state.season?.role)) return false;
   for (const [id, range] of Object.entries(condition.status ?? {})) {
     if (range && !inRange(state.status[id as keyof typeof state.status], range)) return false;
   }

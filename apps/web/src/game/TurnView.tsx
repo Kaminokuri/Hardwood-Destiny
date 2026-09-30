@@ -20,10 +20,14 @@ interface TurnViewProps {
 }
 
 export function contextLine(state: GameState, schoolYear: string | undefined, t: TFunction) {
-  const age = ageOn(state.player.identity.birthDate, seasonStartDate(state.clock.season));
+  const date = state.clock.date ?? seasonStartDate(state.clock.season);
+  const age = ageOn(state.player.identity.birthDate, date);
+  const year = schoolYear ? t(`schoolYears.${schoolYear}`) : '';
+  if (!state.season) return t('game.contextPreseason', { year, season: state.clock.season, age });
   return t('game.context', {
-    year: schoolYear ? t(`schoolYears.${schoolYear}`) : '',
-    season: state.clock.season,
+    year,
+    level: t(`levels.${state.season.level}`),
+    role: t(`roles.${state.season.role}`),
     age,
   });
 }

@@ -12,7 +12,11 @@ import {
 import { gameOptions } from './fixtures';
 
 const content = ContentPackSchema.parse({
-  calendar: [{ phase: 'high_school', schoolYear: 'freshman', stage: 'preseason', turns: 5 }],
+  calendar: {
+    phase: 'high_school',
+    years: ['freshman'],
+    season: [{ stage: 'preseason', turns: 5, from: '11-01', to: '11-30' }],
+  },
   events: [
     {
       id: 't.intro',
@@ -95,7 +99,11 @@ describe('déroulé des tours', () => {
   it('applique les effets, bornés, et affiche les variations réelles', () => {
     const before = start();
     const after = choose(before, content, 'a');
-    expect(after.player.attributes.threePoint).toBe(before.player.attributes.threePoint + 3);
+    // +3 par le choix, éventuellement +1 par la progression du tour (affichée à part).
+    const gained = after.player.attributes.threePoint - before.player.attributes.threePoint;
+    const progressed =
+      after.lastOutcome?.progression?.find((c) => c.id === 'threePoint')?.delta ?? 0;
+    expect(gained).toBe(3 + progressed);
     expect(after.lastOutcome?.changes).toEqual([{ kind: 'attribute', id: 'threePoint', delta: 3 }]);
     expect(after.flags).toContain('started');
 

@@ -1,9 +1,10 @@
 import { z } from 'zod';
 import { RelationIdSchema, StatusIdSchema } from '../events/schema';
 import { PlayerSchema } from '../player/player';
+import { GameRecordSchema, SeasonRecordSchema, SeasonStateSchema } from '../season/types';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 export const CareerPhaseSchema = z.enum(['high_school', 'ncaa', 'g_league', 'nba', 'retired']);
 export type CareerPhase = z.infer<typeof CareerPhaseSchema>;
@@ -26,6 +27,13 @@ export const OutcomeSchema = z.object({
   /** null : option sans test de réussite. */
   success: z.boolean().nullable(),
   changes: z.array(ChangeSchema),
+  /** Matchs joués pendant le tour (semaine de saison régulière ou playoffs). */
+  games: z.array(GameRecordSchema).optional(),
+  /** Bilan affiché à la fin de la saison. */
+  seasonSummary: SeasonRecordSchema.optional(),
+  /** Progression des attributs pendant le tour. */
+  progression: z.array(ChangeSchema).optional(),
+  overall: z.object({ before: z.number(), after: z.number() }).optional(),
 });
 export type Outcome = z.infer<typeof OutcomeSchema>;
 
@@ -48,6 +56,8 @@ export const GameStateSchema = z.object({
     /** Position dans le calendrier du contenu. */
     calendarIndex: z.number().int().min(0),
     turnInStep: z.number().int().min(0),
+    /** Date du tour en cours (AAAA-MM-JJ). */
+    date: z.string().optional(),
   }),
   phase: CareerPhaseSchema,
   player: PlayerSchema,
@@ -58,6 +68,9 @@ export const GameStateSchema = z.object({
     seen: z.record(z.string(), z.object({ count: z.number().int(), lastTurn: z.number().int() })),
     queue: z.array(z.object({ eventId: z.string(), dueTurn: z.number().int() })),
   }),
+  /** Saison en cours (créée au début de la saison régulière). */
+  season: SeasonStateSchema.optional(),
+  career: z.object({ seasons: z.array(SeasonRecordSchema) }),
   /** Événement en attente de choix. Absent : à préparer ; null : plus de contenu disponible. */
   pending: z.object({ eventId: z.string() }).nullable().optional(),
   /** Résultat du dernier choix, affiché jusqu'à ce que le joueur continue. */

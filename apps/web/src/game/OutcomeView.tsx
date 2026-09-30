@@ -3,6 +3,8 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Badge';
 import { Scene } from './Scene';
+import { SeasonSummary } from './SeasonSummary';
+import { WeekRecap } from './WeekRecap';
 import { useEventText } from './useEventText';
 
 interface OutcomeViewProps {
@@ -72,6 +74,27 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
           ))}
         </ul>
       )}
+      {outcome.games && outcome.games.length > 0 && (
+        <WeekRecap state={state} games={outcome.games} />
+      )}
+      {outcome.overall && (outcome.progression?.length ?? 0) > 0 && (
+        <p className="progression">
+          <strong>{t('game.progression')}</strong>
+          {outcome.overall.after !== outcome.overall.before && (
+            <span className="overall-up">
+              {t('game.overall', { before: outcome.overall.before, after: outcome.overall.after })}
+            </span>
+          )}
+          <span>
+            {outcome
+              .progression!.slice(0, 6)
+              .map((c) => `${t(`attributes.${c.id}`)} +${c.delta}`)
+              .join(' · ')}
+            {outcome.progression!.length > 6 ? ' …' : ''}
+          </span>
+        </p>
+      )}
+      {outcome.seasonSummary && <SeasonSummary summary={outcome.seasonSummary} />}
       <div className="actions">
         <button className="button" onClick={onContinue} autoFocus>
           {t('game.continue')}

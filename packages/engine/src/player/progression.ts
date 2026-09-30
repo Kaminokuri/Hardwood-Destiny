@@ -1,0 +1,54 @@
+import type { Change } from '../core/state';
+import type { Rng } from '../core/rng';
+import { ATTRIBUTE_GROUPS, ATTRIBUTE_IDS, clampRating, type AttributeId } from './attributes';
+import { overallRating } from './overall';
+import type { Player } from './player';
+
+/** Gain moyen par attribut et par tour, à 14-17 ans, pour un joueur « standard ». */
+const BASE_GAIN = 0.45;
+
+/** Vitesse de progression selon l'âge. */
+function ageFactor(age: number): number {
+  if (age <= 17) return 1;
+  if (age <= 20) return 0.8;
+  if (age <= 23) return 0.55;
+  if (age <= 26) return 0.3;
+  if (age <= 29) return 0.1;
+  return 0;
+}
+
+const MENTAL = new Set<AttributeId>(ATTRIBUTE_GROUPS.mental);
+
+export interface DevelopmentContext {
+  age: number;
+  /** Part du temps de jeu (0 à 1). */
+  minutesShare: number;
+  fatigue: number;
+}
+
+/**
+ * Progression d'un tour : plus rapide si le joueur est loin de son potentiel, travailleur, jeune,
+ * reposé et s'il joue. Modifie le joueur en place et renvoie les gains.
+ */
+export function develop(player: Player, rng: Rng, ctx: DevelopmentContext): Change[] {
+  const overall = overallRating(player.attributes, player.position.primary);
+  const gap = Math.min(1.4, Math.max(0, (player.hidden.potential - overall) / 25));
+  const work = 0.5 + player.attributes.workEthic / 100;
+  const minutes = 0.8 + 0.4 * ctx.minutesShare;
+  const rest = ctx.fatigue > 70 ? 0.5 : 1;
+  const expected = BASE_GAIN * ageFactor(ctx.age) * gap * work * minutes * rest;
+
+  const changes: Change[] = [];
+  for (const id of ATTRIBUTE_IDS) {
+    if (id === 'workEthic') continue; // le caractère ne progresse que par les choix
+    const value = player.attributes[id];
+    if (value >= player.hidden.potential + 10) continue;
+    const e = MENTAL.has(id) ? expected / 2 : expected;
+    const gain = Math.floor(e) + (rng.chance(e - Math.floor(e)) ? 1 : 0);
+    if (gain > 0) {
+      player.attributes[id] = clampRating(value + gain);
+      changes.push({ kind: 'attribute', id, delta: player.attributes[id] - value });
+    }
+  }
+  return changes;
+}

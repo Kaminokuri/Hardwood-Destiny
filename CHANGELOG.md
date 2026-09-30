@@ -5,6 +5,31 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [0.5.0] « Oolong » — 2026-09-30
+
+Les saisons et les matchs : une première saison de lycée complète.
+
+### Ajouté
+
+- Vrai calendrier de saison : présaison, saison régulière (25 matchs), playoffs, été ; chaque tour a sa date.
+- Simulation des matchs : feuille de stats complète (minutes, points, tirs à 2 et 3 points, lancers, rebonds, passes, interceptions, contres, balles perdues) selon les attributs, le rôle, la fatigue et l'adversaire ; score et résultat de chaque match.
+- Équipe varsity ou JV selon les essais, avec montée possible en varsity en cours de saison.
+- Rôle dans l'équipe (remplaçant, rotation, titulaire, star) selon le niveau face à l'effectif et la confiance du coach, recalculé chaque semaine.
+- Moments décisifs : dernière possession, lancers francs de la gagne, stop défensif, remontée, chance du remplaçant, prolongation en playoffs ; ils décident du match phare de la semaine.
+- Playoffs à élimination directe (4 tours, titre d'État), qualification selon le bilan.
+- Récapitulatif de chaque semaine de matchs et bilan de fin de saison façon vidéo de référence.
+- Progression des attributs à chaque tour (âge, potentiel, éthique de travail, temps de jeu, fatigue) et croissance physique au fil des dates.
+- Statistiques de carrière dans le profil.
+- Ligne de contexte façon vidéo : « FRESHMAN · VARSITY · ROTATION · 15 ANS ».
+- 11 nouveaux événements (moments décisifs, playoffs, été) : 30 au total.
+- Simulation de 2 000 saisons dans les tests (bilans, statistiques, fréquence des moments, progression).
+
+### Modifié
+
+- Les essais suivent toujours le premier jour de lycée.
+- Récupération naturelle de la fatigue à chaque tour ; une semaine de matchs pèse sur le moral, la réputation et la fatigue.
+- Migration des sauvegardes 0.4 : une carrière avancée reprend au début de la saison régulière, avec ses choix intacts.
+
 ## [0.4.0] « Kame-Sennin » — 2026-09-30
 
 Le moteur d'événements : le jeu se joue enfin, choix après choix.

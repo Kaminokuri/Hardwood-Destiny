@@ -37,12 +37,13 @@ export function applyEffects(state: GameState, effects: readonly Effect[]): Chan
       if (!state.flags.includes(effect.setFlag)) state.flags.push(effect.setFlag);
     } else if ('clearFlag' in effect) {
       state.flags = state.flags.filter((f) => f !== effect.clearFlag);
-    } else {
+    } else if ('followUp' in effect) {
       state.story.queue.push({
         eventId: effect.followUp,
         dueTurn: state.clock.turnNumber + effect.inTurns,
       });
     }
+    // Les effets de match (gameResult, gameStat) sont appliqués par la simulation de la semaine.
   }
   return changes.filter((c) => c.delta !== 0);
 }

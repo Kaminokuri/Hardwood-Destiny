@@ -37,6 +37,8 @@ Un événement = **une structure** (YAML, dans `packages/content/src/events/`) +
 | `flags` / `notFlags`                               | `flags: [varsity]`, `notFlags: [ankle_injury]` |
 | `position`, `background`, `lifestyle`, `entourage` | `lifestyle: [gym_rat, student]`                |
 | `attributes`, `status`, `relations`                | `attributes: { threePoint: { min: 50 } }`      |
+| `overall` (note générale)                          | `overall: { min: 44 }`                         |
+| `role` (rôle dans l'équipe)                        | `role: [starter, star]`                        |
 
 ### Effets
 
@@ -47,6 +49,8 @@ Un événement = **une structure** (YAML, dans `packages/content/src/events/`) +
 | Relation (-100 à 100) : `coach`, `family`, `teammates`, `teachers`, `mentor` | `{ relation: coach, delta: 5 }`                                                   |
 | Drapeau (mémoire d'un choix)                                                 | `{ setFlag: rival_friend }` / `{ clearFlag: … }`                                  |
 | Suite programmée                                                             | `{ followUp: hs.rival_showdown, inTurns: 3 }` + `followUpOnly: true` sur la suite |
+| Résultat du match phare (moment décisif)                                     | `{ gameResult: win }` / `{ gameResult: loss }`                                    |
+| Stat ajoutée au match phare                                                  | `{ gameStat: pts, delta: 2 }` (`pts`, `reb`, `ast`, `stl`, `blk`, `tov`)          |
 
 ### Test de réussite
 
@@ -60,6 +64,18 @@ Le joueur voit « Favorable / Incertain / Risqué », jamais le pourcentage.
 - `location` : `hs_gym`, `school`, `home`, `street_court`, `locker_room`, `coach_office`, `hospital`
 - `with` : `coach`, `parent`, `mother`, `brother`, `mentor`, `teammate`, `rival`, `teacher`, `friend`, `trainer`
 - `mood` : `calm`, `tense`, `fun`, `sad`, `celebration`
+
+### Moments décisifs
+
+Pendant la saison régulière (et les playoffs), chaque tour joue une semaine de matchs. Le dernier match
+de la semaine est le **match phare** : un événement avec `gameResult` / `gameStat` en décide l'issue.
+Drapeaux posés automatiquement par le moteur : `varsity` / `jv` (essais), `playoffs_qualified` /
+`playoffs_missed` (fin de saison régulière).
+
+### Calendrier
+
+`src/events/calendar.yaml` décrit la saison type (phases, nombre de tours, dates, matchs) et les années
+jouables. Chaque tour de `regular_season` joue sa part des matchs (25 matchs sur 5 tours = 5 par tour).
 
 ## 2. Les textes
 
