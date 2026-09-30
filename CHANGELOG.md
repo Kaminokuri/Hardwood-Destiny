@@ -5,6 +5,29 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [0.4.0] « Kame-Sennin » — 2026-09-30
+
+Le moteur d'événements : le jeu se joue enfin, choix après choix.
+
+### Ajouté
+
+- Moteur d'événements : conditions d'apparition, tests de réussite (attributs, moral, fatigue), effets (attributs, jauges, relations, drapeaux), événements uniques, délais de réapparition, rareté, suites programmées (arcs narratifs, conséquences différées).
+- Écran « CHOIX n » façon vidéo de référence : bandeau, ligne de contexte (« FRESHMAN · 2026-27 · 14 ANS »), scène 2D avec le joueur et un personnage, narration, options A-D, validation du choix.
+- Écran de résultat : réussite / échec, texte, variations animées (« COÉQUIPIERS +6 »).
+- Indication du risque des options à test : Favorable / Incertain / Risqué (sans pourcentage).
+- Jauges Moral, Fatigue, Réputation ; relations avec le coach, la famille, les coéquipiers, les profs et le mentor.
+- Onglets Jouer / Profil pendant la partie ; raccourcis clavier (A-D puis Entrée).
+- 19 événements pour les premières semaines de lycée, dont un par style de vie, un par entourage et un arc « rival » en deux épisodes.
+- Ironman complet : le tour suivant et le résultat sont sauvegardés avant l'affichage ; recharger la page ne change rien.
+- Migration des sauvegardes 0.3 : les carrières créées en 0.3 continuent en 0.4.
+- Guide d'écriture des événements (docs/CONTENT_GUIDE.md) et simulation automatique de 2 000 carrières dans les tests.
+- Espaces insécables français automatiques dans les textes.
+
+### Modifié
+
+- L'écran de carrière provisoire est remplacé par l'écran de jeu.
+- La vérification GitHub tourne aussi sur la branche `develop`.
+
 ## [0.3.1] « Umigame » — 2026-09-30
 
 Premier correctif : le troisième chiffre de version sert désormais réellement.

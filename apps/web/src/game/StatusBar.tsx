@@ -1,0 +1,20 @@
+import { STATUS_IDS, type GameState } from '@hd/engine';
+import { useTranslation } from 'react-i18next';
+
+/** Jauges d'état toujours visibles pendant la partie. */
+export function StatusBar({ state }: { state: GameState }) {
+  const { t } = useTranslation();
+  return (
+    <div className="status-bar">
+      {STATUS_IDS.map((id) => (
+        <div key={id} className={`gauge gauge-${id}`}>
+          <span className="gauge-label">{t(`status.${id}`)}</span>
+          <span className="gauge-track" aria-hidden="true">
+            <span className="gauge-fill" style={{ width: `${state.status[id]}%` }} />
+          </span>
+          <span className="gauge-value">{Math.round(state.status[id])}</span>
+        </div>
+      ))}
+    </div>
+  );
+}

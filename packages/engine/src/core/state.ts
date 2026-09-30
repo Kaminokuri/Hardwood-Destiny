@@ -1,13 +1,33 @@
 import { z } from 'zod';
+import { RelationIdSchema, StatusIdSchema } from '../events/schema';
 import { PlayerSchema } from '../player/player';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 export const CareerPhaseSchema = z.enum(['high_school', 'ncaa', 'g_league', 'nba', 'retired']);
 export type CareerPhase = z.infer<typeof CareerPhaseSchema>;
 
 const Uint32 = z.number().int().min(0).max(0xffffffff);
+const Gauge = z.number().min(0).max(100);
+
+/** Variation affichée après un choix (« TIR À 3 POINTS +2 »). */
+export const ChangeSchema = z.object({
+  kind: z.enum(['attribute', 'status', 'relation']),
+  id: z.string(),
+  delta: z.number().int(),
+});
+export type Change = z.infer<typeof ChangeSchema>;
+
+export const OutcomeSchema = z.object({
+  turn: z.number().int().min(1),
+  eventId: z.string(),
+  optionId: z.string(),
+  /** null : option sans test de réussite. */
+  success: z.boolean().nullable(),
+  changes: z.array(ChangeSchema),
+});
+export type Outcome = z.infer<typeof OutcomeSchema>;
 
 export const GameStateSchema = z.object({
   meta: z.object({
@@ -23,9 +43,32 @@ export const GameStateSchema = z.object({
   clock: z.object({
     /** Saison au format « 2026-27 ». */
     season: z.string().regex(/^\d{4}-\d{2}$/),
+    /** Nombre de choix déjà faits. */
     turnNumber: z.number().int().min(0),
+    /** Position dans le calendrier du contenu. */
+    calendarIndex: z.number().int().min(0),
+    turnInStep: z.number().int().min(0),
   }),
   phase: CareerPhaseSchema,
   player: PlayerSchema,
+  status: z.record(StatusIdSchema, Gauge),
+  relations: z.record(RelationIdSchema, z.number().min(-100).max(100)),
+  flags: z.array(z.string()),
+  story: z.object({
+    seen: z.record(z.string(), z.object({ count: z.number().int(), lastTurn: z.number().int() })),
+    queue: z.array(z.object({ eventId: z.string(), dueTurn: z.number().int() })),
+  }),
+  /** Événement en attente de choix. Absent : à préparer ; null : plus de contenu disponible. */
+  pending: z.object({ eventId: z.string() }).nullable().optional(),
+  /** Résultat du dernier choix, affiché jusqu'à ce que le joueur continue. */
+  lastOutcome: OutcomeSchema.optional(),
+  log: z.array(
+    z.object({
+      turn: z.number().int(),
+      eventId: z.string(),
+      optionId: z.string(),
+      success: z.boolean().nullable(),
+    }),
+  ),
 });
 export type GameState = z.infer<typeof GameStateSchema>;

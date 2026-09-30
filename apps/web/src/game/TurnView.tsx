@@ -1,0 +1,92 @@
+import {
+  ageOn,
+  seasonStartDate,
+  type GameState,
+  type OptionView,
+  type TurnView as EngineTurnView,
+} from '@hd/engine';
+import type { TFunction } from 'i18next';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Badge } from '../components/Badge';
+import { ChoiceList } from '../components/ChoiceList';
+import { Scene } from './Scene';
+import { useEventText } from './useEventText';
+
+interface TurnViewProps {
+  state: GameState;
+  view: Extract<EngineTurnView, { kind: 'event' }>;
+  onChoose: (optionId: string) => void;
+}
+
+export function contextLine(state: GameState, schoolYear: string | undefined, t: TFunction) {
+  const age = ageOn(state.player.identity.birthDate, seasonStartDate(state.clock.season));
+  return t('game.context', {
+    year: schoolYear ? t(`schoolYears.${schoolYear}`) : '',
+    season: state.clock.season,
+    age,
+  });
+}
+
+/** Écran « CHOIX n » : bandeau, contexte, scène, narration et options A–D. */
+export function TurnView({ state, view, onChoose }: TurnViewProps) {
+  const { t } = useTranslation();
+  const text = useEventText(state);
+  const [selected, setSelected] = useState<OptionView['id'] | undefined>();
+  const { event } = view;
+
+  // Raccourcis clavier : A-D pour choisir, Entrée pour valider.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.repeat) return;
+      const key = e.key.toLowerCase();
+      const option = view.options.find((o) => o.id === key && o.available);
+      if (option) setSelected(option.id);
+      if (e.key === 'Enter' && selected) onChoose(selected);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [view.options, selected, onChoose]);
+
+  return (
+    <section className="turn">
+      <Badge
+        label={t('game.choice', { number: String(view.number).padStart(2, '0') })}
+        title={text(`${event.id}.title`)}
+      />
+      <p className="context-line">{contextLine(state, view.step.schoolYear, t)}</p>
+      <Scene
+        state={state}
+        location={event.scene.location}
+        mood={event.scene.mood}
+        with={event.scene.with}
+      />
+      <p className="caption">{text(`${event.id}.text`)}</p>
+      <ChoiceList
+        value={selected}
+        onChange={setSelected}
+        options={view.options.map((o) => ({
+          id: o.id,
+          prefix: o.id.toUpperCase(),
+          title: text(`${event.id}.options.${o.id}.label`),
+          disabled: !o.available,
+          badge: !o.available
+            ? t('game.unavailable')
+            : o.odds
+              ? `🎲 ${t(`game.odds.${o.odds}`)}`
+              : undefined,
+          badgeTone: o.available ? o.odds : undefined,
+        }))}
+      />
+      <div className="actions">
+        <button
+          className="button"
+          disabled={!selected}
+          onClick={() => selected && onChoose(selected)}
+        >
+          {t('game.confirm')}
+        </button>
+      </div>
+    </section>
+  );
+}

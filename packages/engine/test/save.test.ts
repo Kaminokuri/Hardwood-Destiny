@@ -31,6 +31,32 @@ describe('sauvegarde', () => {
     expect(reasonOf(() => deserialize('{"format":"autre"}'))).toBe('corrupted');
   });
 
+  it('migre une carrière 0.3 vers le format actuel', () => {
+    const current = JSON.parse(serialize(state)).state;
+    const v3 = {
+      ...current,
+      meta: { ...current.meta, schemaVersion: 3 },
+      clock: { season: '2026-27', turnNumber: 0 },
+    };
+    for (const key of ['status', 'relations', 'flags', 'story', 'log']) delete v3[key];
+    const body = JSON.stringify(v3);
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < body.length; i++) {
+      hash ^= body.charCodeAt(i);
+      hash = Math.imul(hash, 0x01000193);
+    }
+    const save = JSON.stringify({
+      format: 'hardwood-destiny-save',
+      checksum: (hash >>> 0).toString(16).padStart(8, '0'),
+      state: v3,
+    });
+    const migrated = deserialize(save);
+    expect(migrated.player).toEqual(state.player);
+    expect(migrated.status.morale).toBe(60);
+    expect(migrated.relations.family).toBe(35);
+    expect(migrated.pending).toBeUndefined();
+  });
+
   it('signale une sauvegarde 0.1 comme trop ancienne', () => {
     // Sauvegarde réelle produite par la 0.1 « Goku ».
     const v01 =

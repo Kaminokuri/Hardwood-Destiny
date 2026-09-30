@@ -162,6 +162,53 @@ profile:
   standingReach: Hauteur de main
   body: Morphologie
 
+game:
+  choice: 'Choix {{number}}'
+  confirm: Valider ce choix
+  continue: Continuer
+  success: Réussite
+  failure: Échec
+  odds:
+    favorable: Favorable
+    uncertain: Incertain
+    risky: Risqué
+  unavailable: Non disponible
+  profile: Profil
+  play: Jouer
+  endTitle: À suivre…
+  endText: Tu as vécu tes premières semaines de lycée. La saison, les matchs et tes premières statistiques arrivent dans la version 0.5 « Oolong ».
+  context: '{{year}} · {{season}} · {{age}} ans'
+
+schoolYears:
+  freshman: Freshman
+  sophomore: Sophomore
+  junior: Junior
+  senior: Senior
+
+cast:
+  coach: Ton coach
+  parent: Ta famille
+  mother: Ta mère
+  brother: Ton grand frère
+  mentor: Ton coach AAU
+  teammate: Un coéquipier
+  rival: Tyrell Banks
+  teacher: Ta professeure
+  friend: Ton meilleur pote
+  trainer: Le préparateur
+
+status:
+  morale: Moral
+  fatigue: Fatigue
+  reputation: Réputation
+
+relations:
+  coach: Coach
+  family: Famille
+  teammates: Coéquipiers
+  teachers: Profs
+  mentor: Mentor
+
 career:
   season: 'Saison {{season}}'
   comingSoon: Tes premiers choix de carrière arrivent dans la version 0.4 « Kame-Sennin ».

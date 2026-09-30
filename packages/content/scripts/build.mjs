@@ -1,28 +1,70 @@
-// Compile les fichiers YAML de src/locales en un seul JSON (generated/locales.json).
-// Chaque dossier de src/locales est une langue, chaque fichier .yaml un espace de noms.
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join } from 'node:path';
+// Compile le contenu YAML en JSON :
+// - src/locales/<langue>/<espace>.yaml       → espace de noms « espace »
+// - src/locales/<langue>/<dossier>/*.yaml    → fusionnés dans l'espace de noms « dossier »
+// - src/events/calendar.yaml + src/events/**/*.yaml → generated/content.json
+import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const localesDir = join(root, 'src', 'locales');
 const outDir = join(root, 'generated');
 
-const locales = {};
-for (const lang of readdirSync(localesDir)) {
-  locales[lang] = {};
-  for (const file of readdirSync(join(localesDir, lang)).filter((f) => f.endsWith('.yaml'))) {
-    const namespace = basename(file, '.yaml');
-    try {
-      locales[lang][namespace] = parse(readFileSync(join(localesDir, lang, file), 'utf8')) ?? {};
-    } catch (error) {
-      console.error(`Erreur YAML dans ${lang}/${file} : ${error.message}`);
-      process.exit(1);
+function readYaml(file) {
+  try {
+    return parse(readFileSync(file, 'utf8')) ?? {};
+  } catch (error) {
+    console.error(`Erreur YAML dans ${relative(root, file)} : ${error.message}`);
+    process.exit(1);
+  }
+}
+
+function deepMerge(target, source, path) {
+  for (const [key, value] of Object.entries(source)) {
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      target[key] ??= {};
+      deepMerge(target[key], value, `${path}.${key}`);
+    } else {
+      if (key in target) {
+        console.error(`Clé de traduction en double : ${path}.${key}`);
+        process.exit(1);
+      }
+      target[key] = value;
     }
   }
 }
 
+const yamlFiles = (dir) =>
+  readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) return yamlFiles(full);
+    return name.endsWith('.yaml') ? [full] : [];
+  });
+
+// Traductions
+const localesDir = join(root, 'src', 'locales');
+const locales = {};
+for (const lang of readdirSync(localesDir)) {
+  locales[lang] = {};
+  for (const entry of readdirSync(join(localesDir, lang))) {
+    const full = join(localesDir, lang, entry);
+    if (statSync(full).isDirectory()) {
+      locales[lang][entry] ??= {};
+      for (const file of yamlFiles(full)) deepMerge(locales[lang][entry], readYaml(file), entry);
+    } else if (entry.endsWith('.yaml')) {
+      locales[lang][basename(entry, '.yaml')] = readYaml(full);
+    }
+  }
+}
+
+// Événements
+const eventsDir = join(root, 'src', 'events');
+const calendar = readYaml(join(eventsDir, 'calendar.yaml'));
+const events = yamlFiles(eventsDir)
+  .filter((f) => basename(f) !== 'calendar.yaml')
+  .flatMap((f) => readYaml(f));
+
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'locales.json'), JSON.stringify(locales, null, 2) + '\n');
-console.log(`Contenu compilé : ${Object.keys(locales).join(', ')}`);
+writeFileSync(join(outDir, 'content.json'), JSON.stringify({ calendar, events }, null, 2) + '\n');
+console.log(`Contenu compilé : ${Object.keys(locales).join(', ')} · ${events.length} événements`);

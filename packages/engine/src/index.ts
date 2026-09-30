@@ -5,7 +5,34 @@ export {
   SCHEMA_VERSION,
   type GameState,
   type CareerPhase,
+  type Change,
+  type Outcome,
 } from './core/state';
+export {
+  prepareTurn,
+  getTurnView,
+  choose,
+  acknowledgeOutcome,
+  oddsOf,
+  type TurnView,
+  type OptionView,
+  type Odds,
+} from './core/turn';
+export {
+  ContentPackSchema,
+  EventSchema,
+  STATUS_IDS,
+  RELATION_IDS,
+  SCHOOL_YEARS,
+  type ContentPack,
+  type GameEvent,
+  type EventOption,
+  type CalendarStep,
+  type StatusId,
+  type RelationId,
+  type CastRole,
+} from './events/schema';
+export { successChance } from './events/check';
 export { FIRST_SEASON, MAX_CAREER_AGE, seasonStartYear, nextSeason } from './core/season';
 export { ageOn, exactAgeOn, seasonStartDate } from './core/date';
 export { newGame, randomSeed, type NewGameOptions } from './core/game';

@@ -1,11 +1,11 @@
 {
   "name": "hardwood-destiny",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "Simulateur de carrière de basketteur par choix successifs.",
   "hardwood": {
-    "codename": "Umigame"
+    "codename": "Kame-Sennin"
   },
   "packageManager": "pnpm@12.8.1",
   "engines": {

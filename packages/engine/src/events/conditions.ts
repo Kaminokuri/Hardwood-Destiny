@@ -1,0 +1,33 @@
+import type { GameState } from '../core/state';
+import type { CalendarStep, Condition } from './schema';
+
+const inRange = (value: number, range: { min?: number; max?: number }) =>
+  (range.min === undefined || value >= range.min) &&
+  (range.max === undefined || value <= range.max);
+
+const oneOf = <T>(allowed: readonly T[] | undefined, value: T | undefined) =>
+  allowed === undefined || (value !== undefined && allowed.includes(value));
+
+/** Vrai si tous les critères de la condition sont remplis. */
+export function matches(condition: Condition, state: GameState, step: CalendarStep): boolean {
+  const { identity, attributes, position } = state.player;
+  if (!oneOf(condition.stage, step.stage)) return false;
+  if (!oneOf(condition.schoolYear, step.schoolYear)) return false;
+  if (condition.minTurn !== undefined && state.clock.turnNumber < condition.minTurn) return false;
+  if (condition.flags?.some((f) => !state.flags.includes(f))) return false;
+  if (condition.notFlags?.some((f) => state.flags.includes(f))) return false;
+  if (!oneOf(condition.position, position.primary)) return false;
+  if (!oneOf(condition.background, identity.background)) return false;
+  if (!oneOf(condition.lifestyle, identity.lifestyle)) return false;
+  if (!oneOf(condition.entourage, identity.entourage)) return false;
+  for (const [id, range] of Object.entries(condition.attributes ?? {})) {
+    if (range && !inRange(attributes[id as keyof typeof attributes], range)) return false;
+  }
+  for (const [id, range] of Object.entries(condition.status ?? {})) {
+    if (range && !inRange(state.status[id as keyof typeof state.status], range)) return false;
+  }
+  for (const [id, range] of Object.entries(condition.relations ?? {})) {
+    if (range && !inRange(state.relations[id as keyof typeof state.relations], range)) return false;
+  }
+  return true;
+}

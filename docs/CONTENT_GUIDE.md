@@ -1,0 +1,95 @@
+# Écrire un événement
+
+Un événement = **une structure** (YAML, dans `packages/content/src/events/`) + **ses textes**
+(YAML, dans `packages/content/src/locales/fr/events/`). Aucune ligne de code à écrire.
+
+## 1. La structure
+
+```yaml
+- id: hs.team_dinner # unique, en minuscules : phase.nom
+  phase: high_school
+  when: { flags: [hs_started], minTurn: 2 } # conditions d'apparition (facultatif)
+  weight: 10 # probabilité relative d'être tiré (défaut 10)
+  rarity: common # common | uncommon | rare | legendary
+  once: true # une seule fois par carrière
+  cooldown: 4 # ou : délai en tours avant de revenir
+  scene: { location: home, with: teammate, mood: fun }
+  options: # toujours 4 options : a, b, c, d
+    - id: a
+      effects: [{ attribute: leadership, delta: 2 }, { relation: teammates, delta: 8 }]
+    - id: b
+      check: { attributes: { passing: 1, basketballIQ: 1 }, difficulty: 45 } # test de réussite
+      onSuccess: [{ relation: coach, delta: 6 }]
+      onFailure: [{ status: morale, delta: -4 }]
+    - id: c
+      requires: { relations: { coach: { min: 5 } } } # sinon : option grisée
+      effects: [{ setFlag: coach_trust }]
+    - id: d
+      effects: [{ followUp: hs.team_dinner_sequel, inTurns: 3 }] # suite dans 3 tours
+```
+
+### Conditions (`when`, `requires`)
+
+| Clé                                                | Exemple                                        |
+| -------------------------------------------------- | ---------------------------------------------- |
+| `stage`, `schoolYear`                              | `stage: [preseason]`, `schoolYear: [freshman]` |
+| `minTurn`                                          | `minTurn: 3`                                   |
+| `flags` / `notFlags`                               | `flags: [varsity]`, `notFlags: [ankle_injury]` |
+| `position`, `background`, `lifestyle`, `entourage` | `lifestyle: [gym_rat, student]`                |
+| `attributes`, `status`, `relations`                | `attributes: { threePoint: { min: 50 } }`      |
+
+### Effets
+
+| Effet                                                                        | Exemple                                                                           |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Attribut (0-99)                                                              | `{ attribute: threePoint, delta: 2 }`                                             |
+| Jauge (0-100) : `morale`, `fatigue`, `reputation`                            | `{ status: fatigue, delta: 10 }`                                                  |
+| Relation (-100 à 100) : `coach`, `family`, `teammates`, `teachers`, `mentor` | `{ relation: coach, delta: 5 }`                                                   |
+| Drapeau (mémoire d'un choix)                                                 | `{ setFlag: rival_friend }` / `{ clearFlag: … }`                                  |
+| Suite programmée                                                             | `{ followUp: hs.rival_showdown, inTurns: 3 }` + `followUpOnly: true` sur la suite |
+
+### Test de réussite
+
+Moyenne pondérée des attributs listés, comparée à `difficulty` : même niveau = 50 % de chances,
+6 points au-dessus ≈ 73 %. Le moral et la fatigue ajustent un peu. Bornes : 5 % à 95 %.
+Repères pour un freshman (attributs ~35-45) : **40** facile, **45** moyen, **50** dur, **55** exploit.
+Le joueur voit « Favorable / Incertain / Risqué », jamais le pourcentage.
+
+### Scène
+
+- `location` : `hs_gym`, `school`, `home`, `street_court`, `locker_room`, `coach_office`, `hospital`
+- `with` : `coach`, `parent`, `mother`, `brother`, `mentor`, `teammate`, `rival`, `teacher`, `friend`, `trainer`
+- `mood` : `calm`, `tense`, `fun`, `sad`, `celebration`
+
+## 2. Les textes
+
+```yaml
+hs:
+  team_dinner:
+    title: Soirée pizza
+    text: 'Le capitaine organise une soirée pizza chez {{firstName}}…'
+    options:
+      a:
+        label: Mettre l'ambiance
+        result: Tu fais rire tout le monde. # option sans test
+      b:
+        label: Parler tactique
+        success: Le coach t'entend et sourit. # option avec test
+        failure: Tu t'emmêles les pinceaux.
+```
+
+- Variables : `{{firstName}}`, `{{lastName}}`, `{{city}}`.
+- Mettre le texte entre guillemets s'il contient « : » ou commence par « ».
+- Les espaces insécables français sont ajoutés automatiquement.
+
+## 3. Vérifier
+
+`pnpm test` contrôle automatiquement : structure valide, 4 options, textes présents pour chaque option,
+suites existantes, et joue 2 000 carrières simulées (aucun blocage, chaque événement atteignable, variété).
+
+## Règles d'écriture
+
+- **Toujours un vrai dilemme** : chaque option gagne quelque chose et en coûte une autre.
+- **Pas d'option évidente** : une option « parfaite » tue le choix.
+- **Tutoiement**, phrases courtes, ton vivant.
+- **Aucun vrai mineur nommé** : les lycéens (coéquipiers, rivaux) sont fictifs.

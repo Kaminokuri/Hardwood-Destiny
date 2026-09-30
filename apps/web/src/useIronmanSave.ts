@@ -3,12 +3,14 @@ import {
   SaveError,
   deserialize,
   newGame,
+  prepareTurn,
   serialize,
   type GameState,
   type PlayerSetup,
   type SaveStorage,
 } from '@hd/engine';
 import { useCallback, useEffect, useState } from 'react';
+import { content } from './content';
 import { APP_VERSION } from './version';
 
 export type SaveStatus =
@@ -17,19 +19,36 @@ export type SaveStatus =
   | { kind: 'ready'; state: GameState }
   | { kind: 'broken'; reason: SaveError['reason'] };
 
-/** Gère l'emplacement unique du mode Ironman. */
+/**
+ * Gère l'emplacement unique du mode Ironman : chaque nouvel état est sauvegardé
+ * avant d'être affiché, pour qu'un rechargement ne permette jamais de revenir en arrière.
+ */
 export function useIronmanSave(storage: SaveStorage) {
   const [status, setStatus] = useState<SaveStatus>({ kind: 'loading' });
+
+  const commit = useCallback(
+    async (state: GameState) => {
+      await storage.write(IRONMAN_SLOT, serialize(state));
+      setStatus({ kind: 'ready', state });
+    },
+    [storage],
+  );
 
   useEffect(() => {
     let cancelled = false;
     storage
       .read(IRONMAN_SLOT)
-      .then((data) => {
+      .then(async (data) => {
         if (cancelled) return;
-        setStatus(
-          data === undefined ? { kind: 'empty' } : { kind: 'ready', state: deserialize(data) },
-        );
+        if (data === undefined) {
+          setStatus({ kind: 'empty' });
+          return;
+        }
+        const loaded = deserialize(data);
+        // Une sauvegarde migrée n'a pas encore de tour préparé.
+        const prepared = prepareTurn(loaded, content);
+        if (prepared !== loaded) await commit(prepared);
+        else setStatus({ kind: 'ready', state: loaded });
       })
       .catch((error: unknown) => {
         if (cancelled) return;
@@ -39,7 +58,7 @@ export function useIronmanSave(storage: SaveStorage) {
     return () => {
       cancelled = true;
     };
-  }, [storage]);
+  }, [storage, commit]);
 
   const startCareer = useCallback(
     async (setup: PlayerSetup, seed: string) => {
@@ -49,10 +68,9 @@ export function useIronmanSave(storage: SaveStorage) {
         gameVersion: APP_VERSION,
         now: new Date().toISOString(),
       });
-      await storage.write(IRONMAN_SLOT, serialize(state));
-      setStatus({ kind: 'ready', state });
+      await commit(prepareTurn(state, content));
     },
-    [storage],
+    [commit],
   );
 
   const abandonCareer = useCallback(async () => {
@@ -60,5 +78,5 @@ export function useIronmanSave(storage: SaveStorage) {
     setStatus({ kind: 'empty' });
   }, [storage]);
 
-  return { status, startCareer, abandonCareer };
+  return { status, startCareer, abandonCareer, commit };
 }

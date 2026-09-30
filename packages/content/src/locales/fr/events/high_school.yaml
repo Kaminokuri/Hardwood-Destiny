@@ -1,0 +1,339 @@
+# Textes des événements du lycée. Variables disponibles : {{firstName}}, {{lastName}}, {{city}}.
+hs:
+  first_day:
+    title: Premier jour au lycée
+    text: "Couloirs immenses, casiers qui claquent, seniors qui te dépassent d'une tête. Ton meilleur pote te glisse : « Bon, par où on commence ? »"
+    options:
+      a:
+        label: Filer au gymnase repérer les lieux
+        result: Le coach principal t'aperçoit en train de mesurer le terrain du regard. Il retient ton visage.
+      b:
+        label: Traîner avec les seniors de l'équipe
+        result: Ils te chambrent sur ta taille, puis t'acceptent à leur table. Un bon début.
+      c:
+        label: Te présenter à ton professeur principal
+        result: "« Un basketteur qui vient me voir le premier jour ? C'est rare. » Elle s'en souviendra."
+      d:
+        label: Rester discret et observer
+        result: Tu repères qui compte, qui parle trop, qui bosse. Tu apprends vite.
+
+  tryouts:
+    title: Les essais
+    text: 'Cinquante gamins pour une poignée de places. Le coach note tout sur son carnet. Seuls un ou deux freshmen iront en varsity, les autres joueront en JV. Comment veux-tu te faire remarquer ?'
+    options:
+      a:
+        label: Tout donner en défense
+        success: Tu colles aux basques d'un senior pendant tout le scrimmage. Le coach écrit ton nom en haut de la liste varsity.
+        failure: Tu cours partout, mais te fais déborder deux fois. Ce sera la JV cette année.
+      b:
+        label: Montrer ton tir
+        success: Cinq tirs de suite derrière l'arc. Le gymnase se tait. Tu es en varsity.
+        failure: Le cercle refuse tout ce que tu tentes. Direction la JV.
+      c:
+        label: Jouer simple et collectif
+        success: Bonnes passes, bons choix. « Ce gamin comprend le jeu », souffle un assistant. Varsity.
+        failure: Propre, mais trop discret pour sortir du lot. JV pour commencer.
+      d:
+        label: Faire le spectacle
+        success: Un dunk en contre-attaque, les autres essais s'arrêtent. Varsity, même si le coach lève les yeux au ciel.
+        failure: Le crossover finit dans les tribunes. Le coach n'aime pas ça. JV.
+
+  senior_challenge:
+    title: Le défi du senior
+    text: "À la fin de l'entraînement, un senior te lance le ballon : « Un-contre-un, le freshman. Montre-nous ce que tu vaux. » Tout le monde regarde."
+    options:
+      a:
+        label: Accepter et attaquer le cercle
+        success: Crossover, pas de côté, lay-up. Les bancs explosent. Le senior te tape dans la main, beau joueur.
+        failure: Il te prend le ballon deux fois de suite. Rires dans le gymnase. Ça pique.
+      b:
+        label: Accepter et le défendre durement
+        success: Il ne marque pas une seule fois. Le coach, qui passait par là, hoche la tête.
+        failure: Il te fait reculer comme un poids plume. Tu finis épuisé.
+      c:
+        label: Refuser avec le sourire
+        result: "« Une autre fois. » Certains trouvent ça malin, d'autres te trouvent froussard."
+      d:
+        label: Proposer un concours de tirs à la place
+        success: Tu gagnes 10 à 8. Il rigole et t'offre une boisson.
+        failure: Il gagne facilement. Au moins, tu as osé.
+
+  math_test:
+    title: Contrôle demain
+    text: 'Contrôle de maths demain matin. Et ce soir, le gymnase est ouvert pour une séance de tir libre.'
+    options:
+      a:
+        label: Aller à la séance de tir
+        result: Ton tir progresse. Ta copie de maths, beaucoup moins.
+      b:
+        label: Réviser toute la soirée
+        result: Bonne note. Le coach remarque ton absence, sans rien dire.
+      c:
+        label: Faire les deux, quitte à dormir peu
+        result: Tu tiens le coup, mais tu arrives au lycée les yeux cernés.
+      d:
+        label: Réviser avec un coéquipier au gymnase
+        result: Quelques tirs, beaucoup de fractions. Un peu des deux.
+
+  sprained_ankle:
+    title: La cheville
+    text: "Mauvaise réception à l'entraînement : ta cheville gonfle. Le premier match amical a lieu dans deux jours."
+    options:
+      a:
+        label: Jouer quand même
+        success: Tu serres les dents et fais un bon match. Le coach apprécie ton courage.
+        failure: La douleur te ralentit toute la soirée. Tu mettras des semaines à retrouver tes appuis.
+      b:
+        label: Te reposer complètement
+        result: Ta cheville guérit bien, mais le coach n'aime pas voir un freshman sur la touche.
+      c:
+        label: Suivre les soins du préparateur physique
+        result: Glace, bandes, exercices. Tu reviens vite et tu gagnes le respect du staff.
+      d:
+        label: Strapper et jouer moins
+        result: Quelques minutes, sans forcer. Prudent.
+
+  film_session:
+    title: Séance vidéo
+    text: 'Le coach propose une séance vidéo facultative demain à 7 h. Facultative… en théorie.'
+    options:
+      a:
+        label: Y aller et prendre des notes
+        result: Tu comprends enfin pourquoi tu te fais piéger sur les écrans. Le coach te voit au premier rang.
+      b:
+        label: Dormir
+        result: Grasse matinée bienvenue. Le coach a noté les absents.
+      c:
+        label: Y aller, mais piquer du nez
+        result: Tu retiens deux ou trois choses. Le coach t'a vu bâiller.
+      d:
+        label: Demander une séance individuelle
+        result: Une heure en tête-à-tête avec le coach. Tu vois le jeu autrement.
+
+  team_dinner:
+    title: Soirée pizza
+    text: "Le capitaine organise une soirée pizza chez lui pour souder l'équipe."
+    options:
+      a:
+        label: Mettre l'ambiance
+        result: "Tu fais rire tout le monde. Tu n'es plus « le freshman » : tu es l'un des leurs."
+      b:
+        label: Parler basket avec les seniors
+        result: Ils te racontent les pièges du coach et des adversaires. Précieux.
+      c:
+        label: Partir tôt pour dormir
+        result: Frais le lendemain, un peu à l'écart du groupe.
+      d:
+        label: Ne pas y aller et aller shooter
+        result: Cent tirs de plus. Mais on se demande pourquoi tu snobes l'équipe.
+
+  rival_intro:
+    title: L'autre freshman
+    text: "Tyrell Banks, freshman lui aussi, joue à ton poste. Le coach vous compare déjà à voix haute. Il ne reste qu'une place dans la rotation."
+    options:
+      a:
+        label: En faire ta motivation
+        result: Chaque entraînement devient une compétition. Tu bosses plus dur que jamais.
+      b:
+        label: Lui proposer de bosser ensemble
+        result: Il hésite, puis accepte. Deux freshmen qui se poussent, ça peut marcher.
+      c:
+        label: L'ignorer et te concentrer sur toi
+        result: Tu restes dans ta bulle. Il te regarde de travers.
+      d:
+        label: Le chambrer devant les autres
+        result: Les autres rigolent. Lui, beaucoup moins. La guerre est déclarée.
+
+  rival_showdown:
+    title: Le face-à-face
+    text: "Match d'entraînement : toi contre Tyrell, sous les yeux du coach. La place dans la rotation se joue maintenant."
+    options:
+      a:
+        label: L'attaquer à chaque possession
+        success: Tu le prends de vitesse encore et encore. Le coach a tranché.
+        failure: Il tient bon et te pousse à la faute. Le coach reste songeur.
+      b:
+        label: L'étouffer en défense
+        success: Il finit à 1 sur 9. Le coach te tape sur l'épaule.
+        failure: Il trouve des solutions. Tu finis sur les rotules.
+      c:
+        label: Faire briller toute l'équipe
+        success: Ton équipe gagne largement, et le coach remarque qui fait tourner le ballon.
+        failure: Tu en fais trop peu. Le coach attendait plus de caractère.
+      d:
+        label: Jouer en duo avec lui
+        result: Vous vous trouvez les yeux fermés. Le coach vous garde tous les deux dans la rotation.
+
+  janitor_keys:
+    title: Les clés du gymnase
+    text: "M. Alvarez, le concierge, t'a vu shooter tard chaque soir. Il te tend un trousseau : « La salle ouvre à 6 h. Pour toi, si tu veux. »"
+    options:
+      a:
+        label: Accepter, tous les matins
+        result: 6 h, chaque jour. Tes lancers francs deviennent automatiques. Tes nuits, courtes.
+      b:
+        label: Seulement le week-end
+        result: Un bon compromis entre travail et sommeil.
+      c:
+        label: Refuser, le sommeil compte aussi
+        result: Tu dors bien. Il comprend.
+      d:
+        label: Accepter et y emmener d'autres freshmen
+        result: Un petit groupe se forme autour de toi à l'aube. Tu deviens un meneur d'hommes.
+
+  street_tournament:
+    title: Tournoi de rue
+    text: "Tournoi de rue à {{city}} ce soir, avec 500 $ pour les vainqueurs. Même heure que l'entraînement."
+    options:
+      a:
+        label: Jouer le tournoi
+        success: Tu remportes le tournoi. On parle de toi dans tout le quartier. Le coach, lui, a noté ton absence.
+        failure: Élimination rapide, et entraînement manqué. Mauvaise soirée.
+      b:
+        label: Aller à l'entraînement
+        result: Le coach apprécie. Le tournoi se jouera sans toi.
+      c:
+        label: Jouer, puis foncer à l'entraînement
+        result: Tu arrives en retard et vidé. Mais ton dribble a encore progressé.
+      d:
+        label: Y emmener des coéquipiers
+        result: Soirée mémorable entre potes. Le coach, moins amusé.
+
+  honors_class:
+    title: La classe avancée
+    text: "Ta professeure te propose d'intégrer la classe avancée : plus de travail, moins de temps au gymnase."
+    options:
+      a:
+        label: Accepter
+        result: Les journées s'allongent, mais tes profs te voient autrement.
+      b:
+        label: Refuser pour le basket
+        result: Ta professeure est déçue. Le basket d'abord.
+      c:
+        label: Accepter et en parler au coach
+        result: Le coach aménage tes horaires. Le meilleur des deux mondes.
+      d:
+        label: Demander conseil à ta famille
+        result: Longue discussion à table. Tu te sens soutenu, quel que soit ton choix.
+
+  viral_dunk:
+    title: Dunk viral
+    text: "La vidéo de ton dunk à l'entraînement dépasse les 200 000 vues. Tout le lycée en parle."
+    options:
+      a:
+        label: Poster d'autres vidéos
+        result: Les abonnés affluent. Le coach trouve que tu passes plus de temps sur ton téléphone qu'au gymnase.
+      b:
+        label: Rester humble
+        result: "« Ce n'est qu'un dunk. » Le coach apprécie ta tête froide."
+      c:
+        label: Remercier publiquement tes coéquipiers
+        result: Tu mets en avant la passe décisive. L'équipe adore.
+      d:
+        label: Lancer ta propre chaîne
+        result: Montage, tournage, publications. Ta notoriété grimpe, tes notes baissent.
+
+  skip_practice:
+    title: La tentation
+    text: "Tes potes veulent sécher l'après-midi pour aller au parc d'attractions. L'entraînement commence dans une heure."
+    options:
+      a:
+        label: Y aller
+        result: Journée géniale. Le lendemain, le coach te fait courir jusqu'à l'épuisement.
+      b:
+        label: Refuser
+        result: Tu vas à l'entraînement. Tes potes te trouvent sérieux. Trop sérieux ?
+      c:
+        label: Y aller et inventer une excuse au coach
+        success: Le coach gobe l'histoire du rendez-vous chez le dentiste. Ouf.
+        failure: Un coéquipier a vu tes photos sur les réseaux. Le coach est furieux.
+      d:
+        label: Les inviter à venir voir l'entraînement
+        result: Ils viennent dix minutes, puis repartent. Tu as gardé les deux.
+
+  parent_camera:
+    title: La caméra de papa
+    text: 'Ton père filme chacun de tes entraînements et décortique chaque action le soir au dîner.'
+    options:
+      a:
+        label: Regarder les vidéos avec lui
+        result: Il a l'œil. Tu progresses, même si c'est parfois lourd.
+      b:
+        label: Lui demander de lever le pied
+        result: Il est vexé, mais tu respires enfin.
+      c:
+        label: Laisser faire sans rien dire
+        result: Les dîners deviennent pesants.
+      d:
+        label: Proposer qu'il filme seulement les matchs
+        result: Compromis accepté. Tout le monde y gagne.
+
+  double_shift:
+    title: Les doubles journées
+    text: 'Ta mère enchaîne les doubles journées pour payer tes chaussures et les frais du club. Elle rentre épuisée.'
+    options:
+      a:
+        label: Trouver un petit boulot
+        result: Livraisons le week-end. Tu aides à la maison, mais tes jambes sont lourdes.
+      b:
+        label: Lui promettre que ça paiera
+        result: Elle sourit. « Je sais, mon grand. »
+      c:
+        label: T'occuper de la maison le soir
+        result: Repas, lessive, petits frères. Tu grandis vite.
+      d:
+        label: Demander au coach des chaussures du lycée
+        result: Le coach trouve une paire. Une dépense de moins.
+
+  brother_playground:
+    title: Le playground des grands
+    text: "Ton grand frère t'emmène au playground où jouent ses anciens coéquipiers de fac. Ils ont vingt ans et vingt kilos de plus que toi."
+    options:
+      a:
+        label: Jouer contre eux
+        success: Tu tiens le choc. « Il a du cœur, le petit », lâche l'un d'eux.
+        failure: Tu te fais bousculer tout l'après-midi. Leçon d'humilité.
+      b:
+        label: Observer et poser des questions
+        result: Tu vois ce que la fac exige vraiment. Ça ouvre les yeux.
+      c:
+        label: Travailler ton tir avec ton frère
+        result: Il corrige ton coude. Déjà, la balle tourne mieux.
+      d:
+        label: Lui demander de raconter ses années de fac
+        result: Il te raconte tout, le bon comme le moins bon. Vous êtes plus proches que jamais.
+
+  aau_invite:
+    title: L'invitation du coach AAU
+    text: 'Ton coach AAU veut te voir jouer ce week-end avec les 15U, contre une équipe du circuit Nike.'
+    options:
+      a:
+        label: Y aller et jouer ton jeu
+        success: Tu tiens ton rang face à des joueurs plus âgés. Ton coach AAU est aux anges.
+        failure: Le niveau est trop haut pour l'instant. Ton coach reste confiant.
+      b:
+        label: Refuser, tu es fatigué
+        result: Tu te reposes. Ton coach AAU est déçu.
+      c:
+        label: Y aller et réclamer du temps de jeu
+        result: Il te fait confiance et te donne des minutes importantes.
+      d:
+        label: Proposer d'amener un coéquipier
+        result: Ton coéquipier est ravi. Le coach AAU aussi.
+
+  ride_home:
+    title: Personne pour te ramener
+    text: "Fin de l'entraînement. Tous les autres repartent avec leurs parents. Personne ne viendra te chercher, et il fait déjà nuit."
+    options:
+      a:
+        label: Rentrer en courant
+        result: Cinq kilomètres de nuit. Ton endurance s'améliore, tes jambes crient.
+      b:
+        label: Demander à la famille d'un coéquipier
+        result: Ils te ramènent volontiers. Tu te sens un peu moins seul.
+      c:
+        label: Rester shooter jusqu'à la fermeture
+        result: Le coach te trouve encore là à 21 h. Il ne dit rien, mais il a vu.
+      d:
+        label: Appeler ta famille, encore une fois
+        result: Quelqu'un finit par venir, en soupirant. Le trajet est silencieux.

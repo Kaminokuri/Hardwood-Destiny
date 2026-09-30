@@ -1,4 +1,6 @@
+import { INITIAL_STATUS, initialRelations } from '../core/initial';
 import { SCHEMA_VERSION } from '../core/state';
+import type { Entourage } from '../player/player';
 import { SaveError } from './errors';
 
 type RawState = { meta?: { schemaVersion?: unknown } } & Record<string, unknown>;
@@ -13,6 +15,21 @@ const MIGRATIONS: Record<number, Migration | null> = {
   1: null,
   // 0.2 → 0.3 : nouvelle création (nationalité, lieu de naissance, style de vie, entourage).
   2: null,
+  // 0.3 → 0.4 : ajout des jauges, relations, drapeaux et de l'historique des choix.
+  3: (state) => {
+    const player = state.player as { identity: { entourage: Entourage } };
+    const clock = state.clock as Record<string, unknown>;
+    return {
+      ...state,
+      meta: { ...(state.meta as object), schemaVersion: 4 },
+      clock: { ...clock, calendarIndex: 0, turnInStep: 0 },
+      status: { ...INITIAL_STATUS },
+      relations: initialRelations(player.identity.entourage),
+      flags: [],
+      story: { seen: {}, queue: [] },
+      log: [],
+    };
+  },
 };
 
 export function migrate(raw: RawState): RawState {

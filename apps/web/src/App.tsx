@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CareerScreen } from './screens/CareerScreen';
+import { GameScreen } from './game/GameScreen';
 import { CreationScreen } from './screens/CreationScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { IndexedDbStorage } from './storage';
@@ -10,7 +10,7 @@ import { APP_CODENAME, APP_VERSION } from './version';
 export function App() {
   const { t } = useTranslation();
   const storage = useMemo(() => new IndexedDbStorage(), []);
-  const { status, startCareer, abandonCareer } = useIronmanSave(storage);
+  const { status, startCareer, abandonCareer, commit } = useIronmanSave(storage);
   const [creating, setCreating] = useState(false);
 
   const confirmAbandon = () => {
@@ -19,7 +19,7 @@ export function App() {
 
   let screen;
   if (status.kind === 'ready') {
-    screen = <CareerScreen state={status.state} onAbandon={confirmAbandon} />;
+    screen = <GameScreen state={status.state} commit={commit} onAbandon={confirmAbandon} />;
   } else if (creating && status.kind === 'empty') {
     screen = (
       <CreationScreen

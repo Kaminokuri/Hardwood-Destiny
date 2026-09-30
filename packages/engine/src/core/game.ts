@@ -2,6 +2,7 @@ import { isPlayableNation } from '@hd/data';
 import { createPlayer } from '../player/create';
 import { isValidBirthPlace } from '../player/identity';
 import { PlayerSetupSchema, type PlayerSetup } from '../player/player';
+import { INITIAL_STATUS, initialRelations } from './initial';
 import { Rng } from './rng';
 import { FIRST_SEASON } from './season';
 import { SCHEMA_VERSION, type GameState } from './state';
@@ -30,9 +31,14 @@ export function newGame({ setup, seed, gameVersion, now }: NewGameOptions): Game
   return {
     meta: { gameVersion, schemaVersion: SCHEMA_VERSION, createdAt: now, mode: 'ironman' },
     rng: { seed, state: rng.snapshot() },
-    clock: { season: FIRST_SEASON, turnNumber: 0 },
+    clock: { season: FIRST_SEASON, turnNumber: 0, calendarIndex: 0, turnInStep: 0 },
     phase: 'high_school',
     player,
+    status: { ...INITIAL_STATUS },
+    relations: initialRelations(validSetup.entourage),
+    flags: [],
+    story: { seen: {}, queue: [] },
+    log: [],
   };
 }
 

@@ -1,0 +1,103 @@
+import {
+  acknowledgeOutcome,
+  choose,
+  getTurnView,
+  seasonStartDate,
+  type GameState,
+} from '@hd/engine';
+import { useCallback, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { GrowthPreview } from '../components/GrowthPreview';
+import { ProfileCard } from '../components/ProfileCard';
+import { content } from '../content';
+import { OutcomeView } from './OutcomeView';
+import { StatusBar } from './StatusBar';
+import { TurnView } from './TurnView';
+
+interface GameScreenProps {
+  state: GameState;
+  /** Sauvegarde puis affiche le nouvel état (Ironman). */
+  commit: (state: GameState) => Promise<void>;
+  onAbandon: () => void;
+}
+
+export function GameScreen({ state, commit, onAbandon }: GameScreenProps) {
+  const { t } = useTranslation();
+  const [tab, setTab] = useState<'play' | 'profile'>('play');
+  // Évite qu'un double clic (ou clic + Entrée) joue deux fois le même tour.
+  const busy = useRef(false);
+
+  const run = useCallback(
+    async (next: () => GameState) => {
+      if (busy.current) return;
+      busy.current = true;
+      try {
+        await commit(next());
+        window.scrollTo({ top: 0 });
+      } finally {
+        busy.current = false;
+      }
+    },
+    [commit],
+  );
+
+  const view = getTurnView(state, content);
+  const outcome = state.lastOutcome;
+  const outcomeEvent = outcome && content.events.find((e) => e.id === outcome.eventId);
+
+  return (
+    <main className="game">
+      <nav className="game-nav">
+        <div className="tabs" role="tablist">
+          {(['play', 'profile'] as const).map((id) => (
+            <button
+              key={id}
+              role="tab"
+              aria-selected={tab === id}
+              className={tab === id ? 'is-selected' : ''}
+              onClick={() => setTab(id)}
+            >
+              {t(`game.${id}`)}
+            </button>
+          ))}
+        </div>
+        <StatusBar state={state} />
+      </nav>
+
+      {tab === 'profile' ? (
+        <>
+          <ProfileCard state={state} />
+          {import.meta.env.DEV && (
+            <GrowthPreview player={state.player} today={seasonStartDate(state.clock.season)} />
+          )}
+          <div className="actions">
+            <button className="button button-ghost" onClick={onAbandon}>
+              {t('home.abandon')}
+            </button>
+          </div>
+        </>
+      ) : outcome && outcomeEvent ? (
+        <OutcomeView
+          state={state}
+          outcome={outcome}
+          event={outcomeEvent}
+          onContinue={() => void run(() => acknowledgeOutcome(state))}
+        />
+      ) : view.kind === 'event' ? (
+        <TurnView
+          key={view.number}
+          state={state}
+          view={view}
+          onChoose={(optionId) => void run(() => choose(state, content, optionId))}
+        />
+      ) : (
+        <section className="turn">
+          <h2 className="screen-title">{t('game.endTitle')}</h2>
+          <p className="caption">{t('game.endText')}</p>
+        </section>
+      )}
+
+      <p className="notice seed">{t('career.seed', { seed: state.rng.seed })}</p>
+    </main>
+  );
+}

@@ -5,6 +5,8 @@ export interface ChoiceOption<T extends string> {
   prefix?: string;
   disabled?: boolean;
   badge?: string;
+  /** Teinte du badge : favorable (vert), incertain (jaune), risqué (rouge). */
+  badgeTone?: 'favorable' | 'uncertain' | 'risky';
 }
 
 interface ChoiceListProps<T extends string> {
@@ -36,7 +38,11 @@ export function ChoiceList<T extends string>({
           <span className="choice-body">
             <strong>{option.title}</strong>
             {option.description && <span>{option.description}</span>}
-            {option.badge && <em className="choice-badge">{option.badge}</em>}
+            {option.badge && (
+              <em className={`choice-badge ${option.badgeTone ? `tone-${option.badgeTone}` : ''}`}>
+                {option.badge}
+              </em>
+            )}
           </span>
         </button>
       ))}

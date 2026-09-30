@@ -22,7 +22,7 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 | 📋     | Carrière NBA jusqu'à 42 ans maximum, fin prématurée possible                                                                                                                        |
 | 📋     | Sponsors (marques de chaussures et de vêtements)                                                                                                                                    |
 | 📋     | Objectifs, défis, succès, legacy et Hall of Fame                                                                                                                                    |
-| 📋     | Sauvegarde unique en mode Ironman                                                                                                                                                   |
+| ✅     | Sauvegarde unique en mode Ironman — 0.4                                                                                                                                             |
 
 ## Futures mises à jour
 
