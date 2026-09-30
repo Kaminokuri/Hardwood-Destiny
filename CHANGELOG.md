@@ -5,6 +5,18 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [0.3.1] « Umigame » — 2026-09-30
+
+Premier correctif : le troisième chiffre de version sert désormais réellement.
+
+### Modifié
+
+- Règles de version clarifiées (docs/VERSIONING.md) : format complet `X.Y.Z` partout, correctifs en `X.Y.Z+1` sous le même nom de code, branches `main` (versions publiées) et `develop` (étape en cours).
+
+### Ajouté
+
+- Vérification automatique de la cohérence version / nom de code / changelog, intégrée à `pnpm check` et donc à GitHub.
+
 ## [0.3.0] « Umigame » — 2026-09-30
 
 Refonte de la création du joueur.
