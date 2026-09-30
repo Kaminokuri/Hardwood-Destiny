@@ -1,5 +1,6 @@
-import { isUsState } from '@hd/data';
+import { isPlayableNation } from '@hd/data';
 import { createPlayer } from '../player/create';
+import { isValidBirthPlace } from '../player/identity';
 import { PlayerSetupSchema, type PlayerSetup } from '../player/player';
 import { Rng } from './rng';
 import { FIRST_SEASON } from './season';
@@ -18,8 +19,11 @@ export interface NewGameOptions {
 
 export function newGame({ setup, seed, gameVersion, now }: NewGameOptions): GameState {
   const validSetup = PlayerSetupSchema.parse(setup);
-  if (!isUsState(validSetup.homeState)) {
-    throw new RangeError(`État inconnu : ${validSetup.homeState}`);
+  if (!isPlayableNation(validSetup.nationality)) {
+    throw new RangeError(`Nation non jouable : ${validSetup.nationality}`);
+  }
+  if (!isValidBirthPlace(validSetup.nationality, validSetup.identity.birthPlace)) {
+    throw new RangeError('Lieu de naissance inconnu');
   }
   const rng = Rng.fromSeed(seed);
   const player = createPlayer(validSetup, rng, FIRST_SEASON);

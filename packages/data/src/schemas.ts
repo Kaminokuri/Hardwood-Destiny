@@ -70,13 +70,46 @@ export const NamePackSchema = z.object({
 });
 export type NamePack = z.infer<typeof NamePackSchema>;
 
-export const UsStateSchema = z.object({
-  code: z.string().regex(/^[A-Z]{2}$/),
-  region: z.enum(['northeast', 'midwest', 'south', 'west']),
-});
-export type UsState = z.infer<typeof UsStateSchema>;
+const Weighted = z.object({ name: z.string().min(1), weight: z.number().positive() });
 
-export const UsStatesFileSchema = z.object({
+/** Registre des nations proposées à la création. */
+export const NationsFileSchema = z.object({
   meta: DatasetMetaSchema,
-  states: z.array(UsStateSchema),
+  nations: z.array(z.object({ code: z.string().length(2), playable: z.boolean() })),
 });
+export type NationEntry = z.infer<typeof NationsFileSchema>['nations'][number];
+
+/** Lieux d'une nation : régions (États, provinces…) et villes, pondérées par la population. */
+export const PlacesFileSchema = z.object({
+  meta: DatasetMetaSchema,
+  regions: z.array(
+    z.object({
+      code: z.string().min(1),
+      /** Grande région (ex. « south ») : sert aux répartitions démographiques. */
+      region: z.string(),
+      population: z.number().int().positive(),
+      cities: z
+        .array(
+          z.object({
+            id: z.string().regex(/^[a-z0-9]+\.[a-z0-9-]+$/),
+            name: z.string(),
+            population: z.number().int().positive(),
+          }),
+        )
+        .min(1),
+    }),
+  ),
+});
+export type Places = z.infer<typeof PlacesFileSchema>;
+export type PlaceRegion = Places['regions'][number];
+
+/** Noms d'une nation, groupés par origine pour garder des combinaisons prénom + nom plausibles. */
+export const NamesFileSchema = z.object({
+  meta: DatasetMetaSchema,
+  originWeightsByRegion: z.record(z.string(), z.record(z.string(), z.number().nonnegative())),
+  origins: z.record(
+    z.string(),
+    z.object({ firstNames: z.array(Weighted).min(1), lastNames: z.array(Weighted).min(1) }),
+  ),
+});
+export type Names = z.infer<typeof NamesFileSchema>;

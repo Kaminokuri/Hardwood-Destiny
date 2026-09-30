@@ -1,0 +1,45 @@
+export interface ChoiceOption<T extends string> {
+  id: T;
+  title: string;
+  description?: string;
+  prefix?: string;
+  disabled?: boolean;
+  badge?: string;
+}
+
+interface ChoiceListProps<T extends string> {
+  options: ChoiceOption<T>[];
+  value: T | undefined;
+  onChange: (value: T) => void;
+  columns?: boolean;
+}
+
+/** Liste d'options façon « A / B / C / D » de la vidéo de référence. */
+export function ChoiceList<T extends string>({
+  options,
+  value,
+  onChange,
+  columns,
+}: ChoiceListProps<T>) {
+  return (
+    <div className={`choices ${columns ? 'choices-grid' : ''}`}>
+      {options.map((option, index) => (
+        <button
+          type="button"
+          key={option.id}
+          className={`choice ${value === option.id ? 'is-selected' : ''}`}
+          aria-pressed={value === option.id}
+          disabled={option.disabled}
+          onClick={() => onChange(option.id)}
+        >
+          <span className="choice-key">{option.prefix ?? String.fromCharCode(65 + index)}</span>
+          <span className="choice-body">
+            <strong>{option.title}</strong>
+            {option.description && <span>{option.description}</span>}
+            {option.badge && <em className="choice-badge">{option.badge}</em>}
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}

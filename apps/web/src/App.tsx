@@ -25,7 +25,7 @@ export function App() {
       <CreationScreen
         onCancel={() => setCreating(false)}
         // L'assistant reste affiché jusqu'à ce que la carrière soit enregistrée.
-        onConfirm={(setup) => void startCareer(setup).then(() => setCreating(false))}
+        onConfirm={(setup, seed) => void startCareer(setup, seed).then(() => setCreating(false))}
       />
     );
   } else {

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "season": "2026-27",
+    "sources": ["FIBA World Ranking"],
+    "updatedAt": "2026-09-30",
+    "notes": "Nations affichées à la création. Seules les nations jouables ont un dossier de données."
+  },
+  "nations": [
+    {
+      "code": "US",
+      "playable": true
+    },
+    {
+      "code": "FR",
+      "playable": false
+    },
+    {
+      "code": "CA",
+      "playable": false
+    },
+    {
+      "code": "RS",
+      "playable": false
+    },
+    {
+      "code": "ES",
+      "playable": false
+    },
+    {
+      "code": "AU",
+      "playable": false
+    },
+    {
+      "code": "DE",
+      "playable": false
+    },
+    {
+      "code": "GR",
+      "playable": false
+    },
+    {
+      "code": "LT",
+      "playable": false
+    },
+    {
+      "code": "SI",
+      "playable": false
+    },
+    {
+      "code": "NG",
+      "playable": false
+    },
+    {
+      "code": "AR",
+      "playable": false
+    },
+    {
+      "code": "TR",
+      "playable": false
+    }
+  ]
+}

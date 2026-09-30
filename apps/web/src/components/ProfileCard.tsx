@@ -1,3 +1,4 @@
+import { cityName } from '@hd/data';
 import {
   ATTRIBUTE_GROUPS,
   ageOn,
@@ -63,10 +64,17 @@ export function ProfileCard({ state }: ProfileCardProps) {
             <dd>{formatHeight(body.wingspanCm)}</dd>
             <dt>{t('profile.standingReach')}</dt>
             <dd>{formatHeight(body.standingReachCm)}</dd>
-            <dt>{t('profile.homeState')}</dt>
-            <dd>{t(`geo:usStates.${identity.homeState}`)}</dd>
+            <dt>{t('profile.birthPlace')}</dt>
+            <dd>
+              {cityName(identity.nationality, identity.birthPlace.cityId)},{' '}
+              {t(`geo:usStates.${identity.birthPlace.region}`)}
+            </dd>
             <dt>{t('profile.background')}</dt>
             <dd>{t(`backgrounds.${identity.background}.label`)}</dd>
+            <dt>{t('profile.lifestyle')}</dt>
+            <dd>{t(`lifestyles.${identity.lifestyle}.label`)}</dd>
+            <dt>{t('profile.entourage')}</dt>
+            <dd>{t(`entourages.${identity.entourage}.label`)}</dd>
             <dt>{t('profile.hand')}</dt>
             <dd>{t(`hand.${identity.hand}`)}</dd>
           </dl>

@@ -1,14 +1,20 @@
 import type { z } from 'zod';
 import nbaFile from '../teams/nba.json';
 import realNames from '../packs/real/names.json';
-import usStatesFile from '../geo/us-states.json';
+import nationsFile from '../nations/nations.json';
+import usNamesFile from '../nations/us/names.json';
+import usPlacesFile from '../nations/us/places.json';
 import {
   NamePackSchema,
   TeamsFileSchema,
-  UsStatesFileSchema,
+  NamesFileSchema,
+  NationsFileSchema,
+  PlacesFileSchema,
   type NamePack,
+  type NationEntry,
+  type Names,
+  type Places,
   type Team,
-  type UsState,
 } from './schemas';
 
 export * from './schemas';
@@ -29,15 +35,37 @@ const nba = load(TeamsFileSchema, nbaFile, 'teams/nba.json');
 
 export const teams: readonly Team[] = [...nba.teams];
 
-/** Les 50 États + DC. Les noms affichés sont dans les traductions (espace « geo »). */
-export const usStates: readonly UsState[] = load(
-  UsStatesFileSchema,
-  usStatesFile,
-  'geo/us-states.json',
-).states;
+/** Nations proposées à la création (les autres arriveront dans de futures versions). */
+export const nations: readonly NationEntry[] = load(
+  NationsFileSchema,
+  nationsFile,
+  'nations/nations.json',
+).nations;
 
-export function isUsState(code: string): boolean {
-  return usStates.some((s) => s.code === code);
+export interface NationData {
+  names: Names;
+  places: Places;
+}
+
+/**
+ * Données propres à chaque nation jouable. Ajouter une nation = créer son dossier
+ * (names.json, places.json…) et l'enregistrer ici.
+ */
+const nationData: Record<string, NationData> = {
+  US: {
+    names: load(NamesFileSchema, usNamesFile, 'nations/us/names.json'),
+    places: load(PlacesFileSchema, usPlacesFile, 'nations/us/places.json'),
+  },
+};
+
+export function isPlayableNation(code: string): boolean {
+  return nations.some((n) => n.code === code && n.playable) && code in nationData;
+}
+
+export function getNationData(code: string): NationData {
+  const data = nationData[code];
+  if (!data) throw new Error(`Nation non jouable : ${code}`);
+  return data;
 }
 
 /** Pack de noms actif. Changer de pack = changer cette ligne. */
@@ -54,4 +82,13 @@ export function teamDisplayName(id: string): string {
   const entry = names.teams[id];
   if (!entry) throw new Error(`Nom manquant pour l'équipe ${id}`);
   return `${entry.city} ${entry.name}`;
+}
+
+/** Nom d'une ville à partir de son identifiant (ex. « in.gary » → « Gary »). */
+export function cityName(nation: string, cityId: string): string {
+  for (const region of getNationData(nation).places.regions) {
+    const city = region.cities.find((c) => c.id === cityId);
+    if (city) return city.name;
+  }
+  throw new Error(`Ville inconnue : ${cityId}`);
 }

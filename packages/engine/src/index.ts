@@ -25,10 +25,22 @@ export {
   PlayerSetupSchema,
   PlayerSchema,
   FamilyBackgroundSchema,
+  LifestyleSchema,
+  EntourageSchema,
   type PlayerSetup,
   type Player,
   type FamilyBackground,
+  type Lifestyle,
+  type Entourage,
 } from './player/player';
+export {
+  rollIdentity,
+  drawBirthPlace,
+  drawName,
+  isValidBirthPlace,
+  type BirthPlace,
+  type GeneratedIdentity,
+} from './player/identity';
 
 export { type SaveStorage, MemoryStorage } from './save/storage';
 export { serialize, deserialize, IRONMAN_SLOT } from './save/serialize';

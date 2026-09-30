@@ -1,4 +1,4 @@
 {
   "extends": "../../tsconfig.base.json",
-  "include": ["src", "test", "teams/*.json", "packs/**/*.json", "geo/*.json"]
+  "include": ["src", "test", "teams/*.json", "packs/**/*.json", "nations/**/*.json"]
 }

@@ -63,8 +63,8 @@ n'est qu'un épisode.)
 | 0.3     | Umigame     |     | 0.10    | Pilaf   |
 | 0.4     | Kame-Sennin |     | 0.11    | Shu     |
 | 0.5     | Oolong      |     | 0.12    | Mai     |
-| 0.6     | Yamcha      |     | 1.1     | Krillin |
-| 0.7     | Puar        |     | 1.2     | Lunch   |
+| 0.6     | Yamcha      |     | 0.13    | Krillin |
+| 0.7     | Puar        |     | 1.1     | Lunch   |
 
 Les versions suivantes continueront la liste (ordre approximatif, à vérifier au moment de nommer) :
 Nam, Jackie Chun, Ranfan, Giran, Bacterian, Général Blue, Arale, Upa, Bora, Tao Pai Pai, Karin,

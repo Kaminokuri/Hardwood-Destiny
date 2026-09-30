@@ -32,11 +32,14 @@ interface Player {
     nickname?: string;
     sex: 'male'; // 'female' prévu (WNBA)
     nationality: CountryCode; // 'US' en V1
-    homeState: UsStateCode; // État d'origine → lycées proches, recrutement local
-    birthDate: string; // 2012 pour un départ à 14 ans en 2026-27
-    hand: 'right' | 'left';
+    birthDate: string; // 2011-2012 pour un départ à 14 ans en 2026-27
+    birthPlace: { region: string; cityId: string }; // tiré au hasard, pondéré par la population
+    homeRegion: string; // région où il grandit → lycées proches, recrutement local
+    hand: 'right' | 'left'; // tirée au hasard (~10 % de gauchers)
     jerseyNumber?: number;
-    background: FamilyBackground; // modeste / classe moyenne / aisé → budget de départ, soutien
+    background: FamilyBackground; // modeste / classe moyenne / aisé
+    lifestyle: Lifestyle; // rat de salle, streetballer, studieux, showman, insouciant
+    entourage: Entourage; // parents présents, mère seule, grand frère ancien joueur, coach AAU, famille distante
   };
   position: { primary: Position; secondary?: Position }; // PG SG SF PF C
   body: {
@@ -102,6 +105,18 @@ interface Player {
   overall(): number; // calculé selon le poste
 }
 ```
+
+## Données par nation
+
+Chaque nation jouable a son dossier `data/nations/<code>/` :
+
+- `names.json` : prénoms et noms groupés par origine, avec la répartition des origines par grande région.
+  L'origine sert seulement à garder des combinaisons plausibles ; elle n'est ni stockée ni affichée.
+- `places.json` : régions (États…) et villes, avec leur population.
+- plus tard : `pathway.json`, le système de formation (lycée → NCAA → draft aux États-Unis ; centre de
+  formation → équipe pro en Europe…).
+
+Le registre `data/nations/nations.json` liste les nations affichées à la création et celles qui sont jouables.
 
 ## Personnes réelles et personnages
 

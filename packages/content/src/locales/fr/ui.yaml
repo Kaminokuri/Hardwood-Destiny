@@ -12,25 +12,41 @@ home:
 
 creation:
   badge: Création
-  step: 'Étape {{current}}/{{total}}'
   back: Retour
   next: Suivant
   cancel: Annuler
   start: Lancer ma carrière
-  identity:
-    title: Qui es-tu ?
-    firstName: Prénom
-    lastName: Nom
-    hand: Main forte
-    invalidName: 'Lettres, espaces, apostrophes et tirets uniquement (20 caractères max).'
+  dice: Tirer au hasard
+  allRandom: Tout aléatoire
+  steps:
+    nationality: Nationalité
+    position: Poste
+    origin: Origine
+    lifestyle: Style de vie
+    entourage: Entourage
+    recap: Récapitulatif
+  nationality:
+    title: Ta nationalité
+    intro: Les autres nations arriveront dans de prochaines mises à jour.
+    comingSoon: Bientôt disponible
   position:
     title: Ton poste
     intro: Tu choisis ton poste, mais ta croissance décidera si tu pourras le garder.
-  origins:
-    title: Tes origines
-    homeState: État d'origine
-    homeStateHint: Tu joueras ton lycée dans cet État.
-    background: Milieu familial
+  origin:
+    title: Ton origine
+    birthPlace: 'Tu es né à {{city}}, {{region}}.'
+    birthPlaceHint: Ton lycée sera choisi dans ta région, au début de ta carrière.
+    background: Milieu social
+  lifestyle:
+    title: Ton style de vie
+    intro: Qui es-tu, en dehors des entraînements ?
+  entourage:
+    title: Ton entourage
+    intro: Ceux qui t'accompagnent depuis le début.
+  recap:
+    title: Ton destin commence
+    rerollName: Changer de nom
+    born: 'Né à {{city}}, {{region}}'
 
 hand:
   right: Droitier
@@ -52,6 +68,40 @@ positions:
   C:
     short: Pivot
     description: Le gardien de la raquette. Contres, rebonds, domination intérieure. Le plus grand.
+
+lifestyles:
+  gym_rat:
+    label: Rat de salle
+    description: 'Toujours le premier arrivé, le dernier parti. Bonus : éthique de travail, endurance, force. Malus : leadership.'
+  streetballer:
+    label: Streetballer
+    description: 'Formé sur les playgrounds. Bonus : dribble, finition, sang-froid. Malus : QI basket, défense.'
+  student:
+    label: Studieux
+    description: 'Le basket et les cours avec le même sérieux. Bonus : QI basket, sang-froid, lancers francs.'
+  showman:
+    label: Showman
+    description: 'Le spectacle avant tout. Bonus : dunk, dribble, passe, leadership. Malus : éthique de travail.'
+  carefree:
+    label: Insouciant
+    description: 'Du talent, peu de pression. Bonus : sang-froid, vitesse, détente. Malus : éthique de travail.'
+
+entourages:
+  involved_parents:
+    label: Parents très présents
+    description: 'Une famille derrière toi à chaque match. Bonus : éthique de travail, sang-froid.'
+  single_mother:
+    label: Mère seule
+    description: 'Elle se sacrifie pour ton rêve. Bonus : éthique de travail, leadership, sang-froid.'
+  former_player_brother:
+    label: Grand frère ancien joueur
+    description: 'Il a joué en fac et te transmet tout. Bonus : QI basket, tir, défense.'
+  aau_mentor:
+    label: Coach AAU mentor
+    description: 'Un coach de circuit qui croit en toi. Bonus : QI basket, dribble, tir à 3 points.'
+  distant_family:
+    label: Famille distante
+    description: 'Le basket, tu t’y es mis seul. Bonus : leadership. Malus : sang-froid.'
 
 backgrounds:
   modest:
@@ -103,8 +153,10 @@ profile:
   age: '{{age}} ans'
   overall: Note
   position: Poste
-  homeState: Origine
+  birthPlace: Naissance
   background: Milieu
+  lifestyle: Style de vie
+  entourage: Entourage
   hand: Main
   wingspan: Envergure
   standingReach: Hauteur de main
@@ -112,7 +164,7 @@ profile:
 
 career:
   season: 'Saison {{season}}'
-  comingSoon: Ta première saison lycéenne arrive dans la version 0.3 « Umigame ».
+  comingSoon: Tes premiers choix de carrière arrivent dans la version 0.4 « Kame-Sennin ».
   seed: 'Graine : {{seed}}'
 
 dev:

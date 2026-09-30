@@ -1,0 +1,1980 @@
+{
+  "meta": {
+    "season": "2026-27",
+    "sources": [
+      "https://www.census.gov/programs-surveys/decennial-census/decade/2020/2020-census-results.html",
+      "https://www.census.gov/geographies/reference-maps/2010/geo/2010-census-regions-and-divisions-of-the-united-states.html"
+    ],
+    "updatedAt": "2026-09-30",
+    "notes": "Populations du recensement 2020, arrondies au millier. Villes : principales communes de chaque État (pondération du lieu de naissance)."
+  },
+  "regions": [
+    {
+      "code": "AL",
+      "region": "south",
+      "population": 5024000,
+      "cities": [
+        {
+          "id": "al.birmingham",
+          "name": "Birmingham",
+          "population": 200000
+        },
+        {
+          "id": "al.montgomery",
+          "name": "Montgomery",
+          "population": 200000
+        },
+        {
+          "id": "al.huntsville",
+          "name": "Huntsville",
+          "population": 215000
+        },
+        {
+          "id": "al.mobile",
+          "name": "Mobile",
+          "population": 187000
+        },
+        {
+          "id": "al.tuscaloosa",
+          "name": "Tuscaloosa",
+          "population": 99000
+        },
+        {
+          "id": "al.hoover",
+          "name": "Hoover",
+          "population": 92000
+        },
+        {
+          "id": "al.dothan",
+          "name": "Dothan",
+          "population": 71000
+        },
+        {
+          "id": "al.auburn",
+          "name": "Auburn",
+          "population": 76000
+        }
+      ]
+    },
+    {
+      "code": "AK",
+      "region": "west",
+      "population": 733000,
+      "cities": [
+        {
+          "id": "ak.anchorage",
+          "name": "Anchorage",
+          "population": 291000
+        },
+        {
+          "id": "ak.fairbanks",
+          "name": "Fairbanks",
+          "population": 32000
+        },
+        {
+          "id": "ak.juneau",
+          "name": "Juneau",
+          "population": 32000
+        },
+        {
+          "id": "ak.wasilla",
+          "name": "Wasilla",
+          "population": 10000
+        }
+      ]
+    },
+    {
+      "code": "AZ",
+      "region": "west",
+      "population": 7152000,
+      "cities": [
+        {
+          "id": "az.phoenix",
+          "name": "Phoenix",
+          "population": 1608000
+        },
+        {
+          "id": "az.tucson",
+          "name": "Tucson",
+          "population": 543000
+        },
+        {
+          "id": "az.mesa",
+          "name": "Mesa",
+          "population": 504000
+        },
+        {
+          "id": "az.chandler",
+          "name": "Chandler",
+          "population": 275000
+        },
+        {
+          "id": "az.glendale",
+          "name": "Glendale",
+          "population": 248000
+        },
+        {
+          "id": "az.scottsdale",
+          "name": "Scottsdale",
+          "population": 241000
+        },
+        {
+          "id": "az.gilbert",
+          "name": "Gilbert",
+          "population": 267000
+        },
+        {
+          "id": "az.tempe",
+          "name": "Tempe",
+          "population": 180000
+        },
+        {
+          "id": "az.peoria",
+          "name": "Peoria",
+          "population": 190000
+        }
+      ]
+    },
+    {
+      "code": "AR",
+      "region": "south",
+      "population": 3012000,
+      "cities": [
+        {
+          "id": "ar.little-rock",
+          "name": "Little Rock",
+          "population": 202000
+        },
+        {
+          "id": "ar.fayetteville",
+          "name": "Fayetteville",
+          "population": 94000
+        },
+        {
+          "id": "ar.fort-smith",
+          "name": "Fort Smith",
+          "population": 89000
+        },
+        {
+          "id": "ar.springdale",
+          "name": "Springdale",
+          "population": 84000
+        },
+        {
+          "id": "ar.jonesboro",
+          "name": "Jonesboro",
+          "population": 78000
+        },
+        {
+          "id": "ar.pine-bluff",
+          "name": "Pine Bluff",
+          "population": 42000
+        }
+      ]
+    },
+    {
+      "code": "CA",
+      "region": "west",
+      "population": 39538000,
+      "cities": [
+        {
+          "id": "ca.los-angeles",
+          "name": "Los Angeles",
+          "population": 3899000
+        },
+        {
+          "id": "ca.san-diego",
+          "name": "San Diego",
+          "population": 1386000
+        },
+        {
+          "id": "ca.san-jose",
+          "name": "San Jose",
+          "population": 1013000
+        },
+        {
+          "id": "ca.san-francisco",
+          "name": "San Francisco",
+          "population": 874000
+        },
+        {
+          "id": "ca.fresno",
+          "name": "Fresno",
+          "population": 542000
+        },
+        {
+          "id": "ca.sacramento",
+          "name": "Sacramento",
+          "population": 524000
+        },
+        {
+          "id": "ca.long-beach",
+          "name": "Long Beach",
+          "population": 466000
+        },
+        {
+          "id": "ca.oakland",
+          "name": "Oakland",
+          "population": 440000
+        },
+        {
+          "id": "ca.bakersfield",
+          "name": "Bakersfield",
+          "population": 403000
+        },
+        {
+          "id": "ca.anaheim",
+          "name": "Anaheim",
+          "population": 346000
+        },
+        {
+          "id": "ca.riverside",
+          "name": "Riverside",
+          "population": 314000
+        },
+        {
+          "id": "ca.stockton",
+          "name": "Stockton",
+          "population": 320000
+        },
+        {
+          "id": "ca.santa-ana",
+          "name": "Santa Ana",
+          "population": 310000
+        },
+        {
+          "id": "ca.pasadena",
+          "name": "Pasadena",
+          "population": 138000
+        },
+        {
+          "id": "ca.vallejo",
+          "name": "Vallejo",
+          "population": 126000
+        },
+        {
+          "id": "ca.richmond",
+          "name": "Richmond",
+          "population": 116000
+        },
+        {
+          "id": "ca.inglewood",
+          "name": "Inglewood",
+          "population": 107000
+        },
+        {
+          "id": "ca.compton",
+          "name": "Compton",
+          "population": 95000
+        }
+      ]
+    },
+    {
+      "code": "CO",
+      "region": "west",
+      "population": 5774000,
+      "cities": [
+        {
+          "id": "co.denver",
+          "name": "Denver",
+          "population": 715000
+        },
+        {
+          "id": "co.colorado-springs",
+          "name": "Colorado Springs",
+          "population": 478000
+        },
+        {
+          "id": "co.aurora",
+          "name": "Aurora",
+          "population": 386000
+        },
+        {
+          "id": "co.fort-collins",
+          "name": "Fort Collins",
+          "population": 170000
+        },
+        {
+          "id": "co.lakewood",
+          "name": "Lakewood",
+          "population": 155000
+        },
+        {
+          "id": "co.pueblo",
+          "name": "Pueblo",
+          "population": 111000
+        },
+        {
+          "id": "co.boulder",
+          "name": "Boulder",
+          "population": 108000
+        }
+      ]
+    },
+    {
+      "code": "CT",
+      "region": "northeast",
+      "population": 3606000,
+      "cities": [
+        {
+          "id": "ct.bridgeport",
+          "name": "Bridgeport",
+          "population": 148000
+        },
+        {
+          "id": "ct.stamford",
+          "name": "Stamford",
+          "population": 135000
+        },
+        {
+          "id": "ct.new-haven",
+          "name": "New Haven",
+          "population": 134000
+        },
+        {
+          "id": "ct.hartford",
+          "name": "Hartford",
+          "population": 121000
+        },
+        {
+          "id": "ct.waterbury",
+          "name": "Waterbury",
+          "population": 114000
+        },
+        {
+          "id": "ct.norwalk",
+          "name": "Norwalk",
+          "population": 91000
+        },
+        {
+          "id": "ct.new-britain",
+          "name": "New Britain",
+          "population": 74000
+        }
+      ]
+    },
+    {
+      "code": "DE",
+      "region": "south",
+      "population": 990000,
+      "cities": [
+        {
+          "id": "de.wilmington",
+          "name": "Wilmington",
+          "population": 70000
+        },
+        {
+          "id": "de.dover",
+          "name": "Dover",
+          "population": 39000
+        },
+        {
+          "id": "de.newark",
+          "name": "Newark",
+          "population": 30000
+        },
+        {
+          "id": "de.middletown",
+          "name": "Middletown",
+          "population": 23000
+        }
+      ]
+    },
+    {
+      "code": "DC",
+      "region": "south",
+      "population": 690000,
+      "cities": [
+        {
+          "id": "dc.washington",
+          "name": "Washington",
+          "population": 690000
+        }
+      ]
+    },
+    {
+      "code": "FL",
+      "region": "south",
+      "population": 21538000,
+      "cities": [
+        {
+          "id": "fl.jacksonville",
+          "name": "Jacksonville",
+          "population": 950000
+        },
+        {
+          "id": "fl.miami",
+          "name": "Miami",
+          "population": 442000
+        },
+        {
+          "id": "fl.tampa",
+          "name": "Tampa",
+          "population": 385000
+        },
+        {
+          "id": "fl.orlando",
+          "name": "Orlando",
+          "population": 307000
+        },
+        {
+          "id": "fl.st-petersburg",
+          "name": "St. Petersburg",
+          "population": 258000
+        },
+        {
+          "id": "fl.hialeah",
+          "name": "Hialeah",
+          "population": 223000
+        },
+        {
+          "id": "fl.tallahassee",
+          "name": "Tallahassee",
+          "population": 196000
+        },
+        {
+          "id": "fl.fort-lauderdale",
+          "name": "Fort Lauderdale",
+          "population": 183000
+        },
+        {
+          "id": "fl.gainesville",
+          "name": "Gainesville",
+          "population": 141000
+        },
+        {
+          "id": "fl.lakeland",
+          "name": "Lakeland",
+          "population": 112000
+        },
+        {
+          "id": "fl.pompano-beach",
+          "name": "Pompano Beach",
+          "population": 112000
+        },
+        {
+          "id": "fl.daytona-beach",
+          "name": "Daytona Beach",
+          "population": 72000
+        },
+        {
+          "id": "fl.pensacola",
+          "name": "Pensacola",
+          "population": 54000
+        }
+      ]
+    },
+    {
+      "code": "GA",
+      "region": "south",
+      "population": 10712000,
+      "cities": [
+        {
+          "id": "ga.atlanta",
+          "name": "Atlanta",
+          "population": 499000
+        },
+        {
+          "id": "ga.columbus",
+          "name": "Columbus",
+          "population": 206000
+        },
+        {
+          "id": "ga.augusta",
+          "name": "Augusta",
+          "population": 202000
+        },
+        {
+          "id": "ga.macon",
+          "name": "Macon",
+          "population": 157000
+        },
+        {
+          "id": "ga.savannah",
+          "name": "Savannah",
+          "population": 148000
+        },
+        {
+          "id": "ga.athens",
+          "name": "Athens",
+          "population": 127000
+        },
+        {
+          "id": "ga.albany",
+          "name": "Albany",
+          "population": 69000
+        },
+        {
+          "id": "ga.marietta",
+          "name": "Marietta",
+          "population": 61000
+        }
+      ]
+    },
+    {
+      "code": "HI",
+      "region": "west",
+      "population": 1455000,
+      "cities": [
+        {
+          "id": "hi.honolulu",
+          "name": "Honolulu",
+          "population": 350000
+        },
+        {
+          "id": "hi.hilo",
+          "name": "Hilo",
+          "population": 45000
+        },
+        {
+          "id": "hi.pearl-city",
+          "name": "Pearl City",
+          "population": 45000
+        },
+        {
+          "id": "hi.kailua",
+          "name": "Kailua",
+          "population": 40000
+        }
+      ]
+    },
+    {
+      "code": "ID",
+      "region": "west",
+      "population": 1839000,
+      "cities": [
+        {
+          "id": "id.boise",
+          "name": "Boise",
+          "population": 236000
+        },
+        {
+          "id": "id.meridian",
+          "name": "Meridian",
+          "population": 117000
+        },
+        {
+          "id": "id.nampa",
+          "name": "Nampa",
+          "population": 100000
+        },
+        {
+          "id": "id.idaho-falls",
+          "name": "Idaho Falls",
+          "population": 64000
+        },
+        {
+          "id": "id.pocatello",
+          "name": "Pocatello",
+          "population": 56000
+        }
+      ]
+    },
+    {
+      "code": "IL",
+      "region": "midwest",
+      "population": 12813000,
+      "cities": [
+        {
+          "id": "il.chicago",
+          "name": "Chicago",
+          "population": 2746000
+        },
+        {
+          "id": "il.aurora",
+          "name": "Aurora",
+          "population": 180000
+        },
+        {
+          "id": "il.joliet",
+          "name": "Joliet",
+          "population": 150000
+        },
+        {
+          "id": "il.naperville",
+          "name": "Naperville",
+          "population": 149000
+        },
+        {
+          "id": "il.rockford",
+          "name": "Rockford",
+          "population": 148000
+        },
+        {
+          "id": "il.springfield",
+          "name": "Springfield",
+          "population": 114000
+        },
+        {
+          "id": "il.peoria",
+          "name": "Peoria",
+          "population": 113000
+        },
+        {
+          "id": "il.champaign",
+          "name": "Champaign",
+          "population": 88000
+        },
+        {
+          "id": "il.evanston",
+          "name": "Evanston",
+          "population": 78000
+        }
+      ]
+    },
+    {
+      "code": "IN",
+      "region": "midwest",
+      "population": 6786000,
+      "cities": [
+        {
+          "id": "in.indianapolis",
+          "name": "Indianapolis",
+          "population": 887000
+        },
+        {
+          "id": "in.fort-wayne",
+          "name": "Fort Wayne",
+          "population": 264000
+        },
+        {
+          "id": "in.evansville",
+          "name": "Evansville",
+          "population": 118000
+        },
+        {
+          "id": "in.south-bend",
+          "name": "South Bend",
+          "population": 103000
+        },
+        {
+          "id": "in.bloomington",
+          "name": "Bloomington",
+          "population": 79000
+        },
+        {
+          "id": "in.lafayette",
+          "name": "Lafayette",
+          "population": 70000
+        },
+        {
+          "id": "in.gary",
+          "name": "Gary",
+          "population": 69000
+        },
+        {
+          "id": "in.muncie",
+          "name": "Muncie",
+          "population": 65000
+        },
+        {
+          "id": "in.anderson",
+          "name": "Anderson",
+          "population": 55000
+        }
+      ]
+    },
+    {
+      "code": "IA",
+      "region": "midwest",
+      "population": 3190000,
+      "cities": [
+        {
+          "id": "ia.des-moines",
+          "name": "Des Moines",
+          "population": 214000
+        },
+        {
+          "id": "ia.cedar-rapids",
+          "name": "Cedar Rapids",
+          "population": 137000
+        },
+        {
+          "id": "ia.davenport",
+          "name": "Davenport",
+          "population": 101000
+        },
+        {
+          "id": "ia.sioux-city",
+          "name": "Sioux City",
+          "population": 85000
+        },
+        {
+          "id": "ia.iowa-city",
+          "name": "Iowa City",
+          "population": 75000
+        },
+        {
+          "id": "ia.waterloo",
+          "name": "Waterloo",
+          "population": 67000
+        }
+      ]
+    },
+    {
+      "code": "KS",
+      "region": "midwest",
+      "population": 2938000,
+      "cities": [
+        {
+          "id": "ks.wichita",
+          "name": "Wichita",
+          "population": 397000
+        },
+        {
+          "id": "ks.overland-park",
+          "name": "Overland Park",
+          "population": 197000
+        },
+        {
+          "id": "ks.kansas-city",
+          "name": "Kansas City",
+          "population": 156000
+        },
+        {
+          "id": "ks.olathe",
+          "name": "Olathe",
+          "population": 141000
+        },
+        {
+          "id": "ks.topeka",
+          "name": "Topeka",
+          "population": 126000
+        },
+        {
+          "id": "ks.lawrence",
+          "name": "Lawrence",
+          "population": 94000
+        }
+      ]
+    },
+    {
+      "code": "KY",
+      "region": "south",
+      "population": 4506000,
+      "cities": [
+        {
+          "id": "ky.louisville",
+          "name": "Louisville",
+          "population": 633000
+        },
+        {
+          "id": "ky.lexington",
+          "name": "Lexington",
+          "population": 322000
+        },
+        {
+          "id": "ky.bowling-green",
+          "name": "Bowling Green",
+          "population": 72000
+        },
+        {
+          "id": "ky.owensboro",
+          "name": "Owensboro",
+          "population": 60000
+        },
+        {
+          "id": "ky.covington",
+          "name": "Covington",
+          "population": 41000
+        }
+      ]
+    },
+    {
+      "code": "LA",
+      "region": "south",
+      "population": 4658000,
+      "cities": [
+        {
+          "id": "la.new-orleans",
+          "name": "New Orleans",
+          "population": 384000
+        },
+        {
+          "id": "la.baton-rouge",
+          "name": "Baton Rouge",
+          "population": 227000
+        },
+        {
+          "id": "la.shreveport",
+          "name": "Shreveport",
+          "population": 188000
+        },
+        {
+          "id": "la.lafayette",
+          "name": "Lafayette",
+          "population": 121000
+        },
+        {
+          "id": "la.lake-charles",
+          "name": "Lake Charles",
+          "population": 84000
+        },
+        {
+          "id": "la.monroe",
+          "name": "Monroe",
+          "population": 47000
+        }
+      ]
+    },
+    {
+      "code": "ME",
+      "region": "northeast",
+      "population": 1362000,
+      "cities": [
+        {
+          "id": "me.portland",
+          "name": "Portland",
+          "population": 68000
+        },
+        {
+          "id": "me.lewiston",
+          "name": "Lewiston",
+          "population": 37000
+        },
+        {
+          "id": "me.bangor",
+          "name": "Bangor",
+          "population": 32000
+        }
+      ]
+    },
+    {
+      "code": "MD",
+      "region": "south",
+      "population": 6177000,
+      "cities": [
+        {
+          "id": "md.baltimore",
+          "name": "Baltimore",
+          "population": 586000
+        },
+        {
+          "id": "md.columbia",
+          "name": "Columbia",
+          "population": 105000
+        },
+        {
+          "id": "md.germantown",
+          "name": "Germantown",
+          "population": 91000
+        },
+        {
+          "id": "md.silver-spring",
+          "name": "Silver Spring",
+          "population": 81000
+        },
+        {
+          "id": "md.frederick",
+          "name": "Frederick",
+          "population": 78000
+        },
+        {
+          "id": "md.rockville",
+          "name": "Rockville",
+          "population": 67000
+        },
+        {
+          "id": "md.bowie",
+          "name": "Bowie",
+          "population": 58000
+        }
+      ]
+    },
+    {
+      "code": "MA",
+      "region": "northeast",
+      "population": 7030000,
+      "cities": [
+        {
+          "id": "ma.boston",
+          "name": "Boston",
+          "population": 676000
+        },
+        {
+          "id": "ma.worcester",
+          "name": "Worcester",
+          "population": 207000
+        },
+        {
+          "id": "ma.springfield",
+          "name": "Springfield",
+          "population": 156000
+        },
+        {
+          "id": "ma.cambridge",
+          "name": "Cambridge",
+          "population": 118000
+        },
+        {
+          "id": "ma.lowell",
+          "name": "Lowell",
+          "population": 115000
+        },
+        {
+          "id": "ma.brockton",
+          "name": "Brockton",
+          "population": 105000
+        },
+        {
+          "id": "ma.lynn",
+          "name": "Lynn",
+          "population": 101000
+        }
+      ]
+    },
+    {
+      "code": "MI",
+      "region": "midwest",
+      "population": 10077000,
+      "cities": [
+        {
+          "id": "mi.detroit",
+          "name": "Detroit",
+          "population": 639000
+        },
+        {
+          "id": "mi.grand-rapids",
+          "name": "Grand Rapids",
+          "population": 199000
+        },
+        {
+          "id": "mi.warren",
+          "name": "Warren",
+          "population": 139000
+        },
+        {
+          "id": "mi.sterling-heights",
+          "name": "Sterling Heights",
+          "population": 134000
+        },
+        {
+          "id": "mi.ann-arbor",
+          "name": "Ann Arbor",
+          "population": 124000
+        },
+        {
+          "id": "mi.lansing",
+          "name": "Lansing",
+          "population": 113000
+        },
+        {
+          "id": "mi.dearborn",
+          "name": "Dearborn",
+          "population": 110000
+        },
+        {
+          "id": "mi.flint",
+          "name": "Flint",
+          "population": 81000
+        },
+        {
+          "id": "mi.saginaw",
+          "name": "Saginaw",
+          "population": 44000
+        }
+      ]
+    },
+    {
+      "code": "MN",
+      "region": "midwest",
+      "population": 5706000,
+      "cities": [
+        {
+          "id": "mn.minneapolis",
+          "name": "Minneapolis",
+          "population": 430000
+        },
+        {
+          "id": "mn.saint-paul",
+          "name": "Saint Paul",
+          "population": 311000
+        },
+        {
+          "id": "mn.rochester",
+          "name": "Rochester",
+          "population": 121000
+        },
+        {
+          "id": "mn.bloomington",
+          "name": "Bloomington",
+          "population": 89000
+        },
+        {
+          "id": "mn.duluth",
+          "name": "Duluth",
+          "population": 87000
+        }
+      ]
+    },
+    {
+      "code": "MS",
+      "region": "south",
+      "population": 2961000,
+      "cities": [
+        {
+          "id": "ms.jackson",
+          "name": "Jackson",
+          "population": 154000
+        },
+        {
+          "id": "ms.gulfport",
+          "name": "Gulfport",
+          "population": 72000
+        },
+        {
+          "id": "ms.southaven",
+          "name": "Southaven",
+          "population": 55000
+        },
+        {
+          "id": "ms.biloxi",
+          "name": "Biloxi",
+          "population": 49000
+        },
+        {
+          "id": "ms.hattiesburg",
+          "name": "Hattiesburg",
+          "population": 48000
+        }
+      ]
+    },
+    {
+      "code": "MO",
+      "region": "midwest",
+      "population": 6155000,
+      "cities": [
+        {
+          "id": "mo.kansas-city",
+          "name": "Kansas City",
+          "population": 508000
+        },
+        {
+          "id": "mo.st-louis",
+          "name": "St. Louis",
+          "population": 301000
+        },
+        {
+          "id": "mo.springfield",
+          "name": "Springfield",
+          "population": 169000
+        },
+        {
+          "id": "mo.columbia",
+          "name": "Columbia",
+          "population": 126000
+        },
+        {
+          "id": "mo.independence",
+          "name": "Independence",
+          "population": 123000
+        }
+      ]
+    },
+    {
+      "code": "MT",
+      "region": "west",
+      "population": 1084000,
+      "cities": [
+        {
+          "id": "mt.billings",
+          "name": "Billings",
+          "population": 117000
+        },
+        {
+          "id": "mt.missoula",
+          "name": "Missoula",
+          "population": 74000
+        },
+        {
+          "id": "mt.great-falls",
+          "name": "Great Falls",
+          "population": 60000
+        },
+        {
+          "id": "mt.bozeman",
+          "name": "Bozeman",
+          "population": 53000
+        }
+      ]
+    },
+    {
+      "code": "NE",
+      "region": "midwest",
+      "population": 1962000,
+      "cities": [
+        {
+          "id": "ne.omaha",
+          "name": "Omaha",
+          "population": 486000
+        },
+        {
+          "id": "ne.lincoln",
+          "name": "Lincoln",
+          "population": 291000
+        },
+        {
+          "id": "ne.bellevue",
+          "name": "Bellevue",
+          "population": 64000
+        },
+        {
+          "id": "ne.grand-island",
+          "name": "Grand Island",
+          "population": 53000
+        }
+      ]
+    },
+    {
+      "code": "NV",
+      "region": "west",
+      "population": 3105000,
+      "cities": [
+        {
+          "id": "nv.las-vegas",
+          "name": "Las Vegas",
+          "population": 641000
+        },
+        {
+          "id": "nv.henderson",
+          "name": "Henderson",
+          "population": 317000
+        },
+        {
+          "id": "nv.reno",
+          "name": "Reno",
+          "population": 264000
+        },
+        {
+          "id": "nv.north-las-vegas",
+          "name": "North Las Vegas",
+          "population": 262000
+        }
+      ]
+    },
+    {
+      "code": "NH",
+      "region": "northeast",
+      "population": 1378000,
+      "cities": [
+        {
+          "id": "nh.manchester",
+          "name": "Manchester",
+          "population": 115000
+        },
+        {
+          "id": "nh.nashua",
+          "name": "Nashua",
+          "population": 91000
+        },
+        {
+          "id": "nh.concord",
+          "name": "Concord",
+          "population": 44000
+        }
+      ]
+    },
+    {
+      "code": "NJ",
+      "region": "northeast",
+      "population": 9289000,
+      "cities": [
+        {
+          "id": "nj.newark",
+          "name": "Newark",
+          "population": 311000
+        },
+        {
+          "id": "nj.jersey-city",
+          "name": "Jersey City",
+          "population": 292000
+        },
+        {
+          "id": "nj.paterson",
+          "name": "Paterson",
+          "population": 159000
+        },
+        {
+          "id": "nj.elizabeth",
+          "name": "Elizabeth",
+          "population": 137000
+        },
+        {
+          "id": "nj.edison",
+          "name": "Edison",
+          "population": 107000
+        },
+        {
+          "id": "nj.trenton",
+          "name": "Trenton",
+          "population": 90000
+        },
+        {
+          "id": "nj.camden",
+          "name": "Camden",
+          "population": 71000
+        }
+      ]
+    },
+    {
+      "code": "NM",
+      "region": "west",
+      "population": 2118000,
+      "cities": [
+        {
+          "id": "nm.albuquerque",
+          "name": "Albuquerque",
+          "population": 564000
+        },
+        {
+          "id": "nm.las-cruces",
+          "name": "Las Cruces",
+          "population": 111000
+        },
+        {
+          "id": "nm.rio-rancho",
+          "name": "Rio Rancho",
+          "population": 104000
+        },
+        {
+          "id": "nm.santa-fe",
+          "name": "Santa Fe",
+          "population": 88000
+        }
+      ]
+    },
+    {
+      "code": "NY",
+      "region": "northeast",
+      "population": 20201000,
+      "cities": [
+        {
+          "id": "ny.brooklyn",
+          "name": "Brooklyn",
+          "population": 2736000
+        },
+        {
+          "id": "ny.queens",
+          "name": "Queens",
+          "population": 2405000
+        },
+        {
+          "id": "ny.manhattan",
+          "name": "Manhattan",
+          "population": 1694000
+        },
+        {
+          "id": "ny.the-bronx",
+          "name": "The Bronx",
+          "population": 1472000
+        },
+        {
+          "id": "ny.staten-island",
+          "name": "Staten Island",
+          "population": 495000
+        },
+        {
+          "id": "ny.buffalo",
+          "name": "Buffalo",
+          "population": 278000
+        },
+        {
+          "id": "ny.rochester",
+          "name": "Rochester",
+          "population": 211000
+        },
+        {
+          "id": "ny.yonkers",
+          "name": "Yonkers",
+          "population": 211000
+        },
+        {
+          "id": "ny.syracuse",
+          "name": "Syracuse",
+          "population": 148000
+        },
+        {
+          "id": "ny.albany",
+          "name": "Albany",
+          "population": 99000
+        },
+        {
+          "id": "ny.mount-vernon",
+          "name": "Mount Vernon",
+          "population": 73000
+        }
+      ]
+    },
+    {
+      "code": "NC",
+      "region": "south",
+      "population": 10439000,
+      "cities": [
+        {
+          "id": "nc.charlotte",
+          "name": "Charlotte",
+          "population": 875000
+        },
+        {
+          "id": "nc.raleigh",
+          "name": "Raleigh",
+          "population": 467000
+        },
+        {
+          "id": "nc.greensboro",
+          "name": "Greensboro",
+          "population": 299000
+        },
+        {
+          "id": "nc.durham",
+          "name": "Durham",
+          "population": 284000
+        },
+        {
+          "id": "nc.winston-salem",
+          "name": "Winston-Salem",
+          "population": 250000
+        },
+        {
+          "id": "nc.fayetteville",
+          "name": "Fayetteville",
+          "population": 208000
+        },
+        {
+          "id": "nc.wilmington",
+          "name": "Wilmington",
+          "population": 115000
+        },
+        {
+          "id": "nc.high-point",
+          "name": "High Point",
+          "population": 114000
+        }
+      ]
+    },
+    {
+      "code": "ND",
+      "region": "midwest",
+      "population": 779000,
+      "cities": [
+        {
+          "id": "nd.fargo",
+          "name": "Fargo",
+          "population": 126000
+        },
+        {
+          "id": "nd.bismarck",
+          "name": "Bismarck",
+          "population": 74000
+        },
+        {
+          "id": "nd.grand-forks",
+          "name": "Grand Forks",
+          "population": 59000
+        }
+      ]
+    },
+    {
+      "code": "OH",
+      "region": "midwest",
+      "population": 11799000,
+      "cities": [
+        {
+          "id": "oh.columbus",
+          "name": "Columbus",
+          "population": 906000
+        },
+        {
+          "id": "oh.cleveland",
+          "name": "Cleveland",
+          "population": 373000
+        },
+        {
+          "id": "oh.cincinnati",
+          "name": "Cincinnati",
+          "population": 309000
+        },
+        {
+          "id": "oh.toledo",
+          "name": "Toledo",
+          "population": 270000
+        },
+        {
+          "id": "oh.akron",
+          "name": "Akron",
+          "population": 190000
+        },
+        {
+          "id": "oh.dayton",
+          "name": "Dayton",
+          "population": 137000
+        },
+        {
+          "id": "oh.canton",
+          "name": "Canton",
+          "population": 71000
+        },
+        {
+          "id": "oh.youngstown",
+          "name": "Youngstown",
+          "population": 60000
+        }
+      ]
+    },
+    {
+      "code": "OK",
+      "region": "south",
+      "population": 3959000,
+      "cities": [
+        {
+          "id": "ok.oklahoma-city",
+          "name": "Oklahoma City",
+          "population": 681000
+        },
+        {
+          "id": "ok.tulsa",
+          "name": "Tulsa",
+          "population": 413000
+        },
+        {
+          "id": "ok.norman",
+          "name": "Norman",
+          "population": 128000
+        },
+        {
+          "id": "ok.broken-arrow",
+          "name": "Broken Arrow",
+          "population": 113000
+        },
+        {
+          "id": "ok.lawton",
+          "name": "Lawton",
+          "population": 90000
+        }
+      ]
+    },
+    {
+      "code": "OR",
+      "region": "west",
+      "population": 4237000,
+      "cities": [
+        {
+          "id": "or.portland",
+          "name": "Portland",
+          "population": 652000
+        },
+        {
+          "id": "or.eugene",
+          "name": "Eugene",
+          "population": 177000
+        },
+        {
+          "id": "or.salem",
+          "name": "Salem",
+          "population": 175000
+        },
+        {
+          "id": "or.gresham",
+          "name": "Gresham",
+          "population": 114000
+        },
+        {
+          "id": "or.beaverton",
+          "name": "Beaverton",
+          "population": 97000
+        }
+      ]
+    },
+    {
+      "code": "PA",
+      "region": "northeast",
+      "population": 13003000,
+      "cities": [
+        {
+          "id": "pa.philadelphia",
+          "name": "Philadelphia",
+          "population": 1603000
+        },
+        {
+          "id": "pa.pittsburgh",
+          "name": "Pittsburgh",
+          "population": 303000
+        },
+        {
+          "id": "pa.allentown",
+          "name": "Allentown",
+          "population": 125000
+        },
+        {
+          "id": "pa.erie",
+          "name": "Erie",
+          "population": 95000
+        },
+        {
+          "id": "pa.reading",
+          "name": "Reading",
+          "population": 95000
+        },
+        {
+          "id": "pa.scranton",
+          "name": "Scranton",
+          "population": 76000
+        },
+        {
+          "id": "pa.harrisburg",
+          "name": "Harrisburg",
+          "population": 50000
+        },
+        {
+          "id": "pa.chester",
+          "name": "Chester",
+          "population": 33000
+        }
+      ]
+    },
+    {
+      "code": "RI",
+      "region": "northeast",
+      "population": 1097000,
+      "cities": [
+        {
+          "id": "ri.providence",
+          "name": "Providence",
+          "population": 190000
+        },
+        {
+          "id": "ri.warwick",
+          "name": "Warwick",
+          "population": 83000
+        },
+        {
+          "id": "ri.cranston",
+          "name": "Cranston",
+          "population": 83000
+        },
+        {
+          "id": "ri.pawtucket",
+          "name": "Pawtucket",
+          "population": 75000
+        }
+      ]
+    },
+    {
+      "code": "SC",
+      "region": "south",
+      "population": 5118000,
+      "cities": [
+        {
+          "id": "sc.charleston",
+          "name": "Charleston",
+          "population": 150000
+        },
+        {
+          "id": "sc.columbia",
+          "name": "Columbia",
+          "population": 137000
+        },
+        {
+          "id": "sc.north-charleston",
+          "name": "North Charleston",
+          "population": 114000
+        },
+        {
+          "id": "sc.rock-hill",
+          "name": "Rock Hill",
+          "population": 74000
+        },
+        {
+          "id": "sc.greenville",
+          "name": "Greenville",
+          "population": 70000
+        },
+        {
+          "id": "sc.spartanburg",
+          "name": "Spartanburg",
+          "population": 38000
+        }
+      ]
+    },
+    {
+      "code": "SD",
+      "region": "midwest",
+      "population": 887000,
+      "cities": [
+        {
+          "id": "sd.sioux-falls",
+          "name": "Sioux Falls",
+          "population": 192000
+        },
+        {
+          "id": "sd.rapid-city",
+          "name": "Rapid City",
+          "population": 75000
+        },
+        {
+          "id": "sd.aberdeen",
+          "name": "Aberdeen",
+          "population": 28000
+        }
+      ]
+    },
+    {
+      "code": "TN",
+      "region": "south",
+      "population": 6910000,
+      "cities": [
+        {
+          "id": "tn.nashville",
+          "name": "Nashville",
+          "population": 689000
+        },
+        {
+          "id": "tn.memphis",
+          "name": "Memphis",
+          "population": 633000
+        },
+        {
+          "id": "tn.knoxville",
+          "name": "Knoxville",
+          "population": 190000
+        },
+        {
+          "id": "tn.chattanooga",
+          "name": "Chattanooga",
+          "population": 181000
+        },
+        {
+          "id": "tn.clarksville",
+          "name": "Clarksville",
+          "population": 166000
+        },
+        {
+          "id": "tn.murfreesboro",
+          "name": "Murfreesboro",
+          "population": 152000
+        },
+        {
+          "id": "tn.jackson",
+          "name": "Jackson",
+          "population": 68000
+        }
+      ]
+    },
+    {
+      "code": "TX",
+      "region": "south",
+      "population": 29146000,
+      "cities": [
+        {
+          "id": "tx.houston",
+          "name": "Houston",
+          "population": 2304000
+        },
+        {
+          "id": "tx.san-antonio",
+          "name": "San Antonio",
+          "population": 1434000
+        },
+        {
+          "id": "tx.dallas",
+          "name": "Dallas",
+          "population": 1304000
+        },
+        {
+          "id": "tx.austin",
+          "name": "Austin",
+          "population": 961000
+        },
+        {
+          "id": "tx.fort-worth",
+          "name": "Fort Worth",
+          "population": 918000
+        },
+        {
+          "id": "tx.el-paso",
+          "name": "El Paso",
+          "population": 678000
+        },
+        {
+          "id": "tx.arlington",
+          "name": "Arlington",
+          "population": 394000
+        },
+        {
+          "id": "tx.corpus-christi",
+          "name": "Corpus Christi",
+          "population": 317000
+        },
+        {
+          "id": "tx.plano",
+          "name": "Plano",
+          "population": 285000
+        },
+        {
+          "id": "tx.lubbock",
+          "name": "Lubbock",
+          "population": 257000
+        },
+        {
+          "id": "tx.irving",
+          "name": "Irving",
+          "population": 256000
+        },
+        {
+          "id": "tx.laredo",
+          "name": "Laredo",
+          "population": 255000
+        },
+        {
+          "id": "tx.garland",
+          "name": "Garland",
+          "population": 246000
+        },
+        {
+          "id": "tx.waco",
+          "name": "Waco",
+          "population": 138000
+        },
+        {
+          "id": "tx.beaumont",
+          "name": "Beaumont",
+          "population": 115000
+        }
+      ]
+    },
+    {
+      "code": "UT",
+      "region": "west",
+      "population": 3272000,
+      "cities": [
+        {
+          "id": "ut.salt-lake-city",
+          "name": "Salt Lake City",
+          "population": 200000
+        },
+        {
+          "id": "ut.west-valley-city",
+          "name": "West Valley City",
+          "population": 140000
+        },
+        {
+          "id": "ut.west-jordan",
+          "name": "West Jordan",
+          "population": 116000
+        },
+        {
+          "id": "ut.provo",
+          "name": "Provo",
+          "population": 115000
+        },
+        {
+          "id": "ut.orem",
+          "name": "Orem",
+          "population": 98000
+        },
+        {
+          "id": "ut.ogden",
+          "name": "Ogden",
+          "population": 87000
+        }
+      ]
+    },
+    {
+      "code": "VT",
+      "region": "northeast",
+      "population": 643000,
+      "cities": [
+        {
+          "id": "vt.burlington",
+          "name": "Burlington",
+          "population": 45000
+        },
+        {
+          "id": "vt.south-burlington",
+          "name": "South Burlington",
+          "population": 20000
+        },
+        {
+          "id": "vt.rutland",
+          "name": "Rutland",
+          "population": 15000
+        }
+      ]
+    },
+    {
+      "code": "VA",
+      "region": "south",
+      "population": 8631000,
+      "cities": [
+        {
+          "id": "va.virginia-beach",
+          "name": "Virginia Beach",
+          "population": 459000
+        },
+        {
+          "id": "va.chesapeake",
+          "name": "Chesapeake",
+          "population": 249000
+        },
+        {
+          "id": "va.norfolk",
+          "name": "Norfolk",
+          "population": 238000
+        },
+        {
+          "id": "va.richmond",
+          "name": "Richmond",
+          "population": 226000
+        },
+        {
+          "id": "va.newport-news",
+          "name": "Newport News",
+          "population": 186000
+        },
+        {
+          "id": "va.alexandria",
+          "name": "Alexandria",
+          "population": 159000
+        },
+        {
+          "id": "va.hampton",
+          "name": "Hampton",
+          "population": 137000
+        },
+        {
+          "id": "va.roanoke",
+          "name": "Roanoke",
+          "population": 100000
+        }
+      ]
+    },
+    {
+      "code": "WA",
+      "region": "west",
+      "population": 7705000,
+      "cities": [
+        {
+          "id": "wa.seattle",
+          "name": "Seattle",
+          "population": 737000
+        },
+        {
+          "id": "wa.spokane",
+          "name": "Spokane",
+          "population": 229000
+        },
+        {
+          "id": "wa.tacoma",
+          "name": "Tacoma",
+          "population": 219000
+        },
+        {
+          "id": "wa.vancouver",
+          "name": "Vancouver",
+          "population": 190000
+        },
+        {
+          "id": "wa.bellevue",
+          "name": "Bellevue",
+          "population": 151000
+        },
+        {
+          "id": "wa.kent",
+          "name": "Kent",
+          "population": 136000
+        },
+        {
+          "id": "wa.everett",
+          "name": "Everett",
+          "population": 110000
+        }
+      ]
+    },
+    {
+      "code": "WV",
+      "region": "south",
+      "population": 1794000,
+      "cities": [
+        {
+          "id": "wv.charleston",
+          "name": "Charleston",
+          "population": 48000
+        },
+        {
+          "id": "wv.huntington",
+          "name": "Huntington",
+          "population": 46000
+        },
+        {
+          "id": "wv.morgantown",
+          "name": "Morgantown",
+          "population": 30000
+        },
+        {
+          "id": "wv.parkersburg",
+          "name": "Parkersburg",
+          "population": 29000
+        },
+        {
+          "id": "wv.wheeling",
+          "name": "Wheeling",
+          "population": 27000
+        }
+      ]
+    },
+    {
+      "code": "WI",
+      "region": "midwest",
+      "population": 5894000,
+      "cities": [
+        {
+          "id": "wi.milwaukee",
+          "name": "Milwaukee",
+          "population": 577000
+        },
+        {
+          "id": "wi.madison",
+          "name": "Madison",
+          "population": 269000
+        },
+        {
+          "id": "wi.green-bay",
+          "name": "Green Bay",
+          "population": 107000
+        },
+        {
+          "id": "wi.kenosha",
+          "name": "Kenosha",
+          "population": 99000
+        },
+        {
+          "id": "wi.racine",
+          "name": "Racine",
+          "population": 77000
+        }
+      ]
+    },
+    {
+      "code": "WY",
+      "region": "west",
+      "population": 577000,
+      "cities": [
+        {
+          "id": "wy.cheyenne",
+          "name": "Cheyenne",
+          "population": 65000
+        },
+        {
+          "id": "wy.casper",
+          "name": "Casper",
+          "population": 59000
+        },
+        {
+          "id": "wy.laramie",
+          "name": "Laramie",
+          "population": 31000
+        }
+      ]
+    }
+  ]
+}

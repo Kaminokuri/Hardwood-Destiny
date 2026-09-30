@@ -51,3 +51,18 @@ usStates:
   WV: Virginie-Occidentale
   WI: Wisconsin
   WY: Wyoming
+
+countries:
+  US: États-Unis
+  FR: France
+  CA: Canada
+  RS: Serbie
+  ES: Espagne
+  AU: Australie
+  DE: Allemagne
+  GR: Grèce
+  LT: Lituanie
+  SI: Slovénie
+  NG: Nigeria
+  AR: Argentine
+  TR: Turquie

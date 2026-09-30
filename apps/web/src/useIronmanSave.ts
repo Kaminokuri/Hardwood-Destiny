@@ -3,7 +3,6 @@ import {
   SaveError,
   deserialize,
   newGame,
-  randomSeed,
   serialize,
   type GameState,
   type PlayerSetup,
@@ -43,10 +42,10 @@ export function useIronmanSave(storage: SaveStorage) {
   }, [storage]);
 
   const startCareer = useCallback(
-    async (setup: PlayerSetup) => {
+    async (setup: PlayerSetup, seed: string) => {
       const state = newGame({
         setup,
-        seed: randomSeed(Math.random),
+        seed,
         gameVersion: APP_VERSION,
         now: new Date().toISOString(),
       });

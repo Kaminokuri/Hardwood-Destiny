@@ -5,6 +5,33 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [0.3.0] « Umigame » — 2026-09-30
+
+Refonte de la création du joueur.
+
+### Ajouté
+
+- Création en 5 étapes avec indicateur de progression : nationalité, poste, origine, style de vie, entourage, puis récapitulatif.
+- Écran des nations : États-Unis jouables, 12 grandes nations du basket affichées grisées avec « Bientôt disponible ».
+- Nom généré automatiquement et cohérent : origine tirée selon la démographie de la région, puis prénom et nom de cette même origine (recensement US, prénoms 2011-2012). Bouton « Changer de nom ».
+- Lieu de naissance tiré au hasard, pondéré par la population : État puis ville (51 États, 322 villes).
+- Main forte tirée au hasard (~10 % de gauchers).
+- Styles de vie (rat de salle, streetballer, studieux, showman, insouciant) et entourages (parents très présents, mère seule, grand frère ancien joueur, coach AAU mentor, famille distante), avec leurs effets sur les attributs.
+- Bouton dé sur chaque étape et bouton « Tout aléatoire ».
+- Architecture par nation (`data/nations/<pays>/`) pour ajouter facilement de nouveaux pays.
+- Note de recherche sur le parcours lycée / université / scolarité (`docs/research/US_PATHWAY.md`).
+
+### Modifié
+
+- Le joueur ne choisit plus son nom, son État ni sa main forte.
+- La fiche profil affiche le lieu de naissance, le style de vie et l'entourage.
+- Plan de développement renuméroté : le moteur d'événements devient la 0.4 « Kame-Sennin ».
+- Format de sauvegarde v3 : les carrières 0.2 ne peuvent pas être reprises.
+
+### Supprimé
+
+- Étape « Identité » (prénom, nom, main forte saisis à la main).
+
 ## [0.2.0] « Bulma » — 2026-09-30
 
 Création du joueur et croissance physique.

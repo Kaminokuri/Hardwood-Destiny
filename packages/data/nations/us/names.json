@@ -1,0 +1,2260 @@
+{
+  "meta": {
+    "season": "2026-27",
+    "sources": [
+      "US Census Bureau — Frequently Occurring Surnames from the 2010 Census (répartition par origine)",
+      "Social Security Administration — Popular Baby Names 2011-2012",
+      "Tzioumis (2018), Demographic aspects of first names, Scientific Data"
+    ],
+    "updatedAt": "2026-09-30",
+    "notes": "Poids relatifs approximatifs, établis à partir de ces sources. Les listes sont à enrichir au fil du projet. L’origine ne sert qu’à garder des combinaisons prénom + nom plausibles : elle n’est ni stockée ni affichée."
+  },
+  "originWeightsByRegion": {
+    "northeast": {
+      "white": 55,
+      "hispanic": 20,
+      "black": 15,
+      "asian": 10
+    },
+    "midwest": {
+      "white": 70,
+      "hispanic": 11,
+      "black": 14,
+      "asian": 5
+    },
+    "south": {
+      "white": 48,
+      "hispanic": 25,
+      "black": 22,
+      "asian": 5
+    },
+    "west": {
+      "white": 42,
+      "hispanic": 38,
+      "black": 6,
+      "asian": 14
+    }
+  },
+  "origins": {
+    "white": {
+      "firstNames": [
+        {
+          "name": "Liam",
+          "weight": 9
+        },
+        {
+          "name": "Mason",
+          "weight": 10
+        },
+        {
+          "name": "William",
+          "weight": 10
+        },
+        {
+          "name": "Jacob",
+          "weight": 10
+        },
+        {
+          "name": "Noah",
+          "weight": 9
+        },
+        {
+          "name": "Ethan",
+          "weight": 9
+        },
+        {
+          "name": "Michael",
+          "weight": 8
+        },
+        {
+          "name": "Alexander",
+          "weight": 7
+        },
+        {
+          "name": "Aiden",
+          "weight": 8
+        },
+        {
+          "name": "Logan",
+          "weight": 8
+        },
+        {
+          "name": "Benjamin",
+          "weight": 7
+        },
+        {
+          "name": "James",
+          "weight": 8
+        },
+        {
+          "name": "Owen",
+          "weight": 6
+        },
+        {
+          "name": "Jackson",
+          "weight": 7
+        },
+        {
+          "name": "Carter",
+          "weight": 6
+        },
+        {
+          "name": "Wyatt",
+          "weight": 6
+        },
+        {
+          "name": "Hunter",
+          "weight": 6
+        },
+        {
+          "name": "Landon",
+          "weight": 6
+        },
+        {
+          "name": "Gavin",
+          "weight": 6
+        },
+        {
+          "name": "Brayden",
+          "weight": 6
+        },
+        {
+          "name": "Connor",
+          "weight": 5
+        },
+        {
+          "name": "Tyler",
+          "weight": 5
+        },
+        {
+          "name": "Luke",
+          "weight": 6
+        },
+        {
+          "name": "Caleb",
+          "weight": 5
+        },
+        {
+          "name": "Evan",
+          "weight": 5
+        },
+        {
+          "name": "Jack",
+          "weight": 6
+        },
+        {
+          "name": "Henry",
+          "weight": 5
+        },
+        {
+          "name": "Cole",
+          "weight": 4
+        },
+        {
+          "name": "Colton",
+          "weight": 5
+        },
+        {
+          "name": "Chase",
+          "weight": 4
+        },
+        {
+          "name": "Blake",
+          "weight": 4
+        },
+        {
+          "name": "Brody",
+          "weight": 4
+        },
+        {
+          "name": "Hudson",
+          "weight": 4
+        },
+        {
+          "name": "Grayson",
+          "weight": 4
+        },
+        {
+          "name": "Cooper",
+          "weight": 4
+        },
+        {
+          "name": "Parker",
+          "weight": 4
+        },
+        {
+          "name": "Nolan",
+          "weight": 4
+        },
+        {
+          "name": "Carson",
+          "weight": 4
+        },
+        {
+          "name": "Tanner",
+          "weight": 3
+        },
+        {
+          "name": "Garrett",
+          "weight": 3
+        },
+        {
+          "name": "Tucker",
+          "weight": 3
+        },
+        {
+          "name": "Bentley",
+          "weight": 4
+        },
+        {
+          "name": "Easton",
+          "weight": 4
+        },
+        {
+          "name": "Ryder",
+          "weight": 3
+        },
+        {
+          "name": "Maxwell",
+          "weight": 3
+        },
+        {
+          "name": "Brady",
+          "weight": 3
+        },
+        {
+          "name": "Jake",
+          "weight": 3
+        },
+        {
+          "name": "Wesley",
+          "weight": 3
+        },
+        {
+          "name": "Sawyer",
+          "weight": 3
+        },
+        {
+          "name": "Declan",
+          "weight": 2
+        },
+        {
+          "name": "Grant",
+          "weight": 2
+        },
+        {
+          "name": "Nathan",
+          "weight": 5
+        },
+        {
+          "name": "Andrew",
+          "weight": 6
+        },
+        {
+          "name": "Matthew",
+          "weight": 6
+        },
+        {
+          "name": "Ryan",
+          "weight": 6
+        },
+        {
+          "name": "Dylan",
+          "weight": 5
+        },
+        {
+          "name": "Austin",
+          "weight": 4
+        },
+        {
+          "name": "Zachary",
+          "weight": 4
+        },
+        {
+          "name": "Thomas",
+          "weight": 4
+        },
+        {
+          "name": "Charles",
+          "weight": 3
+        },
+        {
+          "name": "Samuel",
+          "weight": 5
+        },
+        {
+          "name": "Joseph",
+          "weight": 5
+        },
+        {
+          "name": "Daniel",
+          "weight": 5
+        },
+        {
+          "name": "Christopher",
+          "weight": 5
+        },
+        {
+          "name": "John",
+          "weight": 5
+        },
+        {
+          "name": "Nicholas",
+          "weight": 4
+        },
+        {
+          "name": "Kyle",
+          "weight": 3
+        },
+        {
+          "name": "Cody",
+          "weight": 2
+        },
+        {
+          "name": "Seth",
+          "weight": 2
+        },
+        {
+          "name": "Eli",
+          "weight": 3
+        },
+        {
+          "name": "Levi",
+          "weight": 3
+        },
+        {
+          "name": "Max",
+          "weight": 3
+        },
+        {
+          "name": "Bryce",
+          "weight": 3
+        },
+        {
+          "name": "Trevor",
+          "weight": 2
+        },
+        {
+          "name": "Drew",
+          "weight": 2
+        },
+        {
+          "name": "Reid",
+          "weight": 2
+        },
+        {
+          "name": "Brock",
+          "weight": 2
+        },
+        {
+          "name": "Beckett",
+          "weight": 2
+        },
+        {
+          "name": "Tristan",
+          "weight": 3
+        }
+      ],
+      "lastNames": [
+        {
+          "name": "Smith",
+          "weight": 1200
+        },
+        {
+          "name": "Johnson",
+          "weight": 600
+        },
+        {
+          "name": "Williams",
+          "weight": 420
+        },
+        {
+          "name": "Brown",
+          "weight": 470
+        },
+        {
+          "name": "Jones",
+          "weight": 380
+        },
+        {
+          "name": "Miller",
+          "weight": 840
+        },
+        {
+          "name": "Davis",
+          "weight": 420
+        },
+        {
+          "name": "Wilson",
+          "weight": 360
+        },
+        {
+          "name": "Anderson",
+          "weight": 420
+        },
+        {
+          "name": "Taylor",
+          "weight": 320
+        },
+        {
+          "name": "Thomas",
+          "weight": 250
+        },
+        {
+          "name": "Moore",
+          "weight": 340
+        },
+        {
+          "name": "Martin",
+          "weight": 380
+        },
+        {
+          "name": "Thompson",
+          "weight": 320
+        },
+        {
+          "name": "White",
+          "weight": 300
+        },
+        {
+          "name": "Harris",
+          "weight": 200
+        },
+        {
+          "name": "Clark",
+          "weight": 280
+        },
+        {
+          "name": "Lewis",
+          "weight": 220
+        },
+        {
+          "name": "Walker",
+          "weight": 230
+        },
+        {
+          "name": "Young",
+          "weight": 250
+        },
+        {
+          "name": "Allen",
+          "weight": 240
+        },
+        {
+          "name": "King",
+          "weight": 240
+        },
+        {
+          "name": "Wright",
+          "weight": 240
+        },
+        {
+          "name": "Scott",
+          "weight": 200
+        },
+        {
+          "name": "Hill",
+          "weight": 220
+        },
+        {
+          "name": "Green",
+          "weight": 180
+        },
+        {
+          "name": "Adams",
+          "weight": 230
+        },
+        {
+          "name": "Baker",
+          "weight": 280
+        },
+        {
+          "name": "Nelson",
+          "weight": 280
+        },
+        {
+          "name": "Hall",
+          "weight": 220
+        },
+        {
+          "name": "Campbell",
+          "weight": 210
+        },
+        {
+          "name": "Mitchell",
+          "weight": 190
+        },
+        {
+          "name": "Carter",
+          "weight": 170
+        },
+        {
+          "name": "Roberts",
+          "weight": 260
+        },
+        {
+          "name": "Phillips",
+          "weight": 220
+        },
+        {
+          "name": "Evans",
+          "weight": 190
+        },
+        {
+          "name": "Turner",
+          "weight": 180
+        },
+        {
+          "name": "Parker",
+          "weight": 180
+        },
+        {
+          "name": "Collins",
+          "weight": 200
+        },
+        {
+          "name": "Edwards",
+          "weight": 170
+        },
+        {
+          "name": "Stewart",
+          "weight": 170
+        },
+        {
+          "name": "Morris",
+          "weight": 160
+        },
+        {
+          "name": "Murphy",
+          "weight": 230
+        },
+        {
+          "name": "Cook",
+          "weight": 180
+        },
+        {
+          "name": "Rogers",
+          "weight": 170
+        },
+        {
+          "name": "Morgan",
+          "weight": 170
+        },
+        {
+          "name": "Cooper",
+          "weight": 160
+        },
+        {
+          "name": "Peterson",
+          "weight": 170
+        },
+        {
+          "name": "Bailey",
+          "weight": 140
+        },
+        {
+          "name": "Reed",
+          "weight": 140
+        },
+        {
+          "name": "Kelly",
+          "weight": 170
+        },
+        {
+          "name": "Cox",
+          "weight": 140
+        },
+        {
+          "name": "Ward",
+          "weight": 150
+        },
+        {
+          "name": "Wood",
+          "weight": 140
+        },
+        {
+          "name": "Watson",
+          "weight": 120
+        },
+        {
+          "name": "Bennett",
+          "weight": 130
+        },
+        {
+          "name": "Gray",
+          "weight": 120
+        },
+        {
+          "name": "Hughes",
+          "weight": 130
+        },
+        {
+          "name": "Price",
+          "weight": 120
+        },
+        {
+          "name": "Myers",
+          "weight": 140
+        },
+        {
+          "name": "Long",
+          "weight": 110
+        },
+        {
+          "name": "Ross",
+          "weight": 110
+        },
+        {
+          "name": "Foster",
+          "weight": 110
+        },
+        {
+          "name": "Sullivan",
+          "weight": 140
+        },
+        {
+          "name": "Fisher",
+          "weight": 110
+        },
+        {
+          "name": "Schmidt",
+          "weight": 110
+        },
+        {
+          "name": "Meyer",
+          "weight": 90
+        },
+        {
+          "name": "Olson",
+          "weight": 110
+        },
+        {
+          "name": "Larson",
+          "weight": 100
+        },
+        {
+          "name": "Snyder",
+          "weight": 110
+        },
+        {
+          "name": "Hansen",
+          "weight": 90
+        },
+        {
+          "name": "O'Brien",
+          "weight": 60
+        },
+        {
+          "name": "Kowalski",
+          "weight": 40
+        },
+        {
+          "name": "Schneider",
+          "weight": 60
+        },
+        {
+          "name": "Becker",
+          "weight": 60
+        },
+        {
+          "name": "Hoffman",
+          "weight": 80
+        },
+        {
+          "name": "Wagner",
+          "weight": 90
+        },
+        {
+          "name": "Novak",
+          "weight": 30
+        },
+        {
+          "name": "Russo",
+          "weight": 40
+        },
+        {
+          "name": "Romano",
+          "weight": 30
+        },
+        {
+          "name": "Marino",
+          "weight": 30
+        },
+        {
+          "name": "Keller",
+          "weight": 70
+        },
+        {
+          "name": "Weber",
+          "weight": 60
+        },
+        {
+          "name": "Brennan",
+          "weight": 40
+        },
+        {
+          "name": "Gallagher",
+          "weight": 50
+        },
+        {
+          "name": "Walsh",
+          "weight": 60
+        },
+        {
+          "name": "Doyle",
+          "weight": 50
+        },
+        {
+          "name": "Burke",
+          "weight": 60
+        },
+        {
+          "name": "Lynch",
+          "weight": 60
+        },
+        {
+          "name": "Nielsen",
+          "weight": 40
+        },
+        {
+          "name": "Jensen",
+          "weight": 70
+        },
+        {
+          "name": "Swanson",
+          "weight": 70
+        }
+      ]
+    },
+    "black": {
+      "firstNames": [
+        {
+          "name": "Jayden",
+          "weight": 10
+        },
+        {
+          "name": "Jaylen",
+          "weight": 7
+        },
+        {
+          "name": "Elijah",
+          "weight": 9
+        },
+        {
+          "name": "Isaiah",
+          "weight": 8
+        },
+        {
+          "name": "Jeremiah",
+          "weight": 8
+        },
+        {
+          "name": "Josiah",
+          "weight": 7
+        },
+        {
+          "name": "Christian",
+          "weight": 7
+        },
+        {
+          "name": "Joshua",
+          "weight": 6
+        },
+        {
+          "name": "Michael",
+          "weight": 6
+        },
+        {
+          "name": "Jordan",
+          "weight": 6
+        },
+        {
+          "name": "Cameron",
+          "weight": 5
+        },
+        {
+          "name": "Malachi",
+          "weight": 6
+        },
+        {
+          "name": "Xavier",
+          "weight": 5
+        },
+        {
+          "name": "Justin",
+          "weight": 4
+        },
+        {
+          "name": "Chase",
+          "weight": 4
+        },
+        {
+          "name": "Caleb",
+          "weight": 5
+        },
+        {
+          "name": "Amir",
+          "weight": 4
+        },
+        {
+          "name": "Zion",
+          "weight": 5
+        },
+        {
+          "name": "Messiah",
+          "weight": 5
+        },
+        {
+          "name": "Kingston",
+          "weight": 5
+        },
+        {
+          "name": "Micah",
+          "weight": 4
+        },
+        {
+          "name": "Marcus",
+          "weight": 4
+        },
+        {
+          "name": "Malik",
+          "weight": 4
+        },
+        {
+          "name": "Darius",
+          "weight": 3
+        },
+        {
+          "name": "Tyrese",
+          "weight": 3
+        },
+        {
+          "name": "DeAndre",
+          "weight": 2
+        },
+        {
+          "name": "Jalen",
+          "weight": 4
+        },
+        {
+          "name": "Kameron",
+          "weight": 3
+        },
+        {
+          "name": "Ayden",
+          "weight": 4
+        },
+        {
+          "name": "Aiden",
+          "weight": 4
+        },
+        {
+          "name": "Carter",
+          "weight": 4
+        },
+        {
+          "name": "Karter",
+          "weight": 3
+        },
+        {
+          "name": "Kendrick",
+          "weight": 2
+        },
+        {
+          "name": "Khalil",
+          "weight": 3
+        },
+        {
+          "name": "Dominic",
+          "weight": 3
+        },
+        {
+          "name": "Bryson",
+          "weight": 4
+        },
+        {
+          "name": "Braylon",
+          "weight": 4
+        },
+        {
+          "name": "Brandon",
+          "weight": 3
+        },
+        {
+          "name": "Anthony",
+          "weight": 4
+        },
+        {
+          "name": "Andre",
+          "weight": 3
+        },
+        {
+          "name": "Trey",
+          "weight": 2
+        },
+        {
+          "name": "Donovan",
+          "weight": 3
+        },
+        {
+          "name": "Desmond",
+          "weight": 2
+        },
+        {
+          "name": "Tristan",
+          "weight": 3
+        },
+        {
+          "name": "Isaac",
+          "weight": 3
+        },
+        {
+          "name": "Nasir",
+          "weight": 2
+        },
+        {
+          "name": "Omari",
+          "weight": 3
+        },
+        {
+          "name": "Jace",
+          "weight": 3
+        },
+        {
+          "name": "Amari",
+          "weight": 4
+        },
+        {
+          "name": "Kayden",
+          "weight": 4
+        },
+        {
+          "name": "Jaden",
+          "weight": 4
+        },
+        {
+          "name": "Jaylon",
+          "weight": 3
+        },
+        {
+          "name": "Kobe",
+          "weight": 3
+        },
+        {
+          "name": "Tyler",
+          "weight": 3
+        },
+        {
+          "name": "Noah",
+          "weight": 4
+        },
+        {
+          "name": "William",
+          "weight": 3
+        },
+        {
+          "name": "James",
+          "weight": 4
+        },
+        {
+          "name": "David",
+          "weight": 3
+        },
+        {
+          "name": "Daniel",
+          "weight": 3
+        },
+        {
+          "name": "Joseph",
+          "weight": 2
+        },
+        {
+          "name": "Terrance",
+          "weight": 2
+        },
+        {
+          "name": "Cedric",
+          "weight": 1
+        },
+        {
+          "name": "Devin",
+          "weight": 3
+        },
+        {
+          "name": "Deshawn",
+          "weight": 2
+        },
+        {
+          "name": "Jamari",
+          "weight": 3
+        },
+        {
+          "name": "Jamir",
+          "weight": 2
+        },
+        {
+          "name": "Kamari",
+          "weight": 3
+        },
+        {
+          "name": "Ja'Kobe",
+          "weight": 1
+        },
+        {
+          "name": "Tre'Von",
+          "weight": 1
+        }
+      ],
+      "lastNames": [
+        {
+          "name": "Williams",
+          "weight": 430
+        },
+        {
+          "name": "Johnson",
+          "weight": 390
+        },
+        {
+          "name": "Smith",
+          "weight": 540
+        },
+        {
+          "name": "Jones",
+          "weight": 380
+        },
+        {
+          "name": "Brown",
+          "weight": 350
+        },
+        {
+          "name": "Jackson",
+          "weight": 360
+        },
+        {
+          "name": "Davis",
+          "weight": 330
+        },
+        {
+          "name": "Thomas",
+          "weight": 260
+        },
+        {
+          "name": "Harris",
+          "weight": 250
+        },
+        {
+          "name": "Robinson",
+          "weight": 230
+        },
+        {
+          "name": "Taylor",
+          "weight": 230
+        },
+        {
+          "name": "Wilson",
+          "weight": 200
+        },
+        {
+          "name": "Moore",
+          "weight": 200
+        },
+        {
+          "name": "White",
+          "weight": 180
+        },
+        {
+          "name": "Washington",
+          "weight": 160
+        },
+        {
+          "name": "Jefferson",
+          "weight": 75
+        },
+        {
+          "name": "Banks",
+          "weight": 60
+        },
+        {
+          "name": "Jenkins",
+          "weight": 90
+        },
+        {
+          "name": "Coleman",
+          "weight": 90
+        },
+        {
+          "name": "Brooks",
+          "weight": 90
+        },
+        {
+          "name": "Freeman",
+          "weight": 60
+        },
+        {
+          "name": "Mitchell",
+          "weight": 100
+        },
+        {
+          "name": "Walker",
+          "weight": 150
+        },
+        {
+          "name": "Thompson",
+          "weight": 150
+        },
+        {
+          "name": "Anderson",
+          "weight": 150
+        },
+        {
+          "name": "Green",
+          "weight": 110
+        },
+        {
+          "name": "Lewis",
+          "weight": 130
+        },
+        {
+          "name": "Young",
+          "weight": 90
+        },
+        {
+          "name": "Allen",
+          "weight": 110
+        },
+        {
+          "name": "Wright",
+          "weight": 110
+        },
+        {
+          "name": "Scott",
+          "weight": 100
+        },
+        {
+          "name": "King",
+          "weight": 100
+        },
+        {
+          "name": "Hill",
+          "weight": 100
+        },
+        {
+          "name": "Carter",
+          "weight": 90
+        },
+        {
+          "name": "Wallace",
+          "weight": 55
+        },
+        {
+          "name": "Bryant",
+          "weight": 60
+        },
+        {
+          "name": "Gordon",
+          "weight": 50
+        },
+        {
+          "name": "Simmons",
+          "weight": 50
+        },
+        {
+          "name": "Bell",
+          "weight": 60
+        },
+        {
+          "name": "Butler",
+          "weight": 70
+        },
+        {
+          "name": "Henderson",
+          "weight": 60
+        },
+        {
+          "name": "Hayes",
+          "weight": 40
+        },
+        {
+          "name": "Holmes",
+          "weight": 50
+        },
+        {
+          "name": "Grant",
+          "weight": 40
+        },
+        {
+          "name": "Dixon",
+          "weight": 50
+        },
+        {
+          "name": "Payne",
+          "weight": 30
+        },
+        {
+          "name": "Byrd",
+          "weight": 30
+        },
+        {
+          "name": "Mack",
+          "weight": 25
+        },
+        {
+          "name": "Joseph",
+          "weight": 50
+        },
+        {
+          "name": "Pierre",
+          "weight": 35
+        },
+        {
+          "name": "Gaines",
+          "weight": 20
+        },
+        {
+          "name": "Boyd",
+          "weight": 50
+        },
+        {
+          "name": "Barnes",
+          "weight": 50
+        },
+        {
+          "name": "Reed",
+          "weight": 70
+        },
+        {
+          "name": "Owens",
+          "weight": 45
+        },
+        {
+          "name": "Edwards",
+          "weight": 70
+        },
+        {
+          "name": "Parker",
+          "weight": 70
+        },
+        {
+          "name": "Howard",
+          "weight": 70
+        },
+        {
+          "name": "Ford",
+          "weight": 50
+        },
+        {
+          "name": "Hunter",
+          "weight": 45
+        },
+        {
+          "name": "Richardson",
+          "weight": 60
+        },
+        {
+          "name": "Hamilton",
+          "weight": 45
+        },
+        {
+          "name": "Graham",
+          "weight": 40
+        },
+        {
+          "name": "Sims",
+          "weight": 30
+        },
+        {
+          "name": "Webb",
+          "weight": 35
+        },
+        {
+          "name": "Tucker",
+          "weight": 40
+        },
+        {
+          "name": "Warren",
+          "weight": 35
+        },
+        {
+          "name": "Porter",
+          "weight": 35
+        },
+        {
+          "name": "Fields",
+          "weight": 35
+        },
+        {
+          "name": "Battle",
+          "weight": 15
+        },
+        {
+          "name": "Okafor",
+          "weight": 5
+        },
+        {
+          "name": "Adebayo",
+          "weight": 5
+        },
+        {
+          "name": "Mensah",
+          "weight": 5
+        }
+      ]
+    },
+    "hispanic": {
+      "firstNames": [
+        {
+          "name": "Jose",
+          "weight": 9
+        },
+        {
+          "name": "Luis",
+          "weight": 8
+        },
+        {
+          "name": "Angel",
+          "weight": 9
+        },
+        {
+          "name": "Juan",
+          "weight": 7
+        },
+        {
+          "name": "Carlos",
+          "weight": 7
+        },
+        {
+          "name": "Jesus",
+          "weight": 6
+        },
+        {
+          "name": "Diego",
+          "weight": 7
+        },
+        {
+          "name": "Miguel",
+          "weight": 6
+        },
+        {
+          "name": "Alejandro",
+          "weight": 6
+        },
+        {
+          "name": "Santiago",
+          "weight": 6
+        },
+        {
+          "name": "Adrian",
+          "weight": 6
+        },
+        {
+          "name": "Anthony",
+          "weight": 7
+        },
+        {
+          "name": "Daniel",
+          "weight": 7
+        },
+        {
+          "name": "Gabriel",
+          "weight": 6
+        },
+        {
+          "name": "Sebastian",
+          "weight": 6
+        },
+        {
+          "name": "Christopher",
+          "weight": 5
+        },
+        {
+          "name": "David",
+          "weight": 6
+        },
+        {
+          "name": "Jonathan",
+          "weight": 5
+        },
+        {
+          "name": "Isaac",
+          "weight": 5
+        },
+        {
+          "name": "Matthew",
+          "weight": 5
+        },
+        {
+          "name": "Julian",
+          "weight": 5
+        },
+        {
+          "name": "Mateo",
+          "weight": 5
+        },
+        {
+          "name": "Leonardo",
+          "weight": 4
+        },
+        {
+          "name": "Eduardo",
+          "weight": 4
+        },
+        {
+          "name": "Jorge",
+          "weight": 4
+        },
+        {
+          "name": "Cristian",
+          "weight": 4
+        },
+        {
+          "name": "Javier",
+          "weight": 4
+        },
+        {
+          "name": "Fernando",
+          "weight": 3
+        },
+        {
+          "name": "Ricardo",
+          "weight": 3
+        },
+        {
+          "name": "Francisco",
+          "weight": 3
+        },
+        {
+          "name": "Josue",
+          "weight": 3
+        },
+        {
+          "name": "Cesar",
+          "weight": 3
+        },
+        {
+          "name": "Manuel",
+          "weight": 3
+        },
+        {
+          "name": "Erick",
+          "weight": 3
+        },
+        {
+          "name": "Edgar",
+          "weight": 3
+        },
+        {
+          "name": "Hector",
+          "weight": 2
+        },
+        {
+          "name": "Emiliano",
+          "weight": 3
+        },
+        {
+          "name": "Emmanuel",
+          "weight": 3
+        },
+        {
+          "name": "Alexis",
+          "weight": 3
+        },
+        {
+          "name": "Andres",
+          "weight": 3
+        },
+        {
+          "name": "Ivan",
+          "weight": 3
+        },
+        {
+          "name": "Antonio",
+          "weight": 3
+        },
+        {
+          "name": "Oscar",
+          "weight": 3
+        },
+        {
+          "name": "Rafael",
+          "weight": 2
+        },
+        {
+          "name": "Sergio",
+          "weight": 2
+        },
+        {
+          "name": "Pedro",
+          "weight": 2
+        },
+        {
+          "name": "Roberto",
+          "weight": 2
+        },
+        {
+          "name": "Victor",
+          "weight": 3
+        },
+        {
+          "name": "Joel",
+          "weight": 2
+        },
+        {
+          "name": "Omar",
+          "weight": 2
+        },
+        {
+          "name": "Axel",
+          "weight": 3
+        },
+        {
+          "name": "Damian",
+          "weight": 3
+        },
+        {
+          "name": "Elias",
+          "weight": 3
+        },
+        {
+          "name": "Aaron",
+          "weight": 3
+        },
+        {
+          "name": "Nicolas",
+          "weight": 3
+        },
+        {
+          "name": "Alan",
+          "weight": 3
+        },
+        {
+          "name": "Kevin",
+          "weight": 3
+        },
+        {
+          "name": "Brian",
+          "weight": 3
+        },
+        {
+          "name": "Bryan",
+          "weight": 3
+        },
+        {
+          "name": "Jason",
+          "weight": 3
+        },
+        {
+          "name": "Dylan",
+          "weight": 3
+        },
+        {
+          "name": "Ethan",
+          "weight": 3
+        },
+        {
+          "name": "Aiden",
+          "weight": 3
+        },
+        {
+          "name": "Liam",
+          "weight": 3
+        },
+        {
+          "name": "Noah",
+          "weight": 2
+        },
+        {
+          "name": "Jayden",
+          "weight": 3
+        },
+        {
+          "name": "Joaquin",
+          "weight": 2
+        },
+        {
+          "name": "Marco",
+          "weight": 2
+        },
+        {
+          "name": "Fabian",
+          "weight": 2
+        },
+        {
+          "name": "Ruben",
+          "weight": 2
+        },
+        {
+          "name": "Gerardo",
+          "weight": 2
+        },
+        {
+          "name": "Enrique",
+          "weight": 1
+        },
+        {
+          "name": "Pablo",
+          "weight": 1
+        },
+        {
+          "name": "Armando",
+          "weight": 1
+        },
+        {
+          "name": "Adan",
+          "weight": 1
+        },
+        {
+          "name": "Mario",
+          "weight": 2
+        },
+        {
+          "name": "Israel",
+          "weight": 2
+        },
+        {
+          "name": "Abel",
+          "weight": 1
+        },
+        {
+          "name": "Abraham",
+          "weight": 2
+        },
+        {
+          "name": "Jacob",
+          "weight": 3
+        }
+      ],
+      "lastNames": [
+        {
+          "name": "Garcia",
+          "weight": 860
+        },
+        {
+          "name": "Rodriguez",
+          "weight": 800
+        },
+        {
+          "name": "Martinez",
+          "weight": 780
+        },
+        {
+          "name": "Hernandez",
+          "weight": 750
+        },
+        {
+          "name": "Lopez",
+          "weight": 620
+        },
+        {
+          "name": "Gonzalez",
+          "weight": 600
+        },
+        {
+          "name": "Perez",
+          "weight": 470
+        },
+        {
+          "name": "Sanchez",
+          "weight": 420
+        },
+        {
+          "name": "Ramirez",
+          "weight": 390
+        },
+        {
+          "name": "Torres",
+          "weight": 320
+        },
+        {
+          "name": "Flores",
+          "weight": 330
+        },
+        {
+          "name": "Rivera",
+          "weight": 310
+        },
+        {
+          "name": "Gomez",
+          "weight": 260
+        },
+        {
+          "name": "Diaz",
+          "weight": 250
+        },
+        {
+          "name": "Reyes",
+          "weight": 230
+        },
+        {
+          "name": "Morales",
+          "weight": 230
+        },
+        {
+          "name": "Cruz",
+          "weight": 220
+        },
+        {
+          "name": "Ortiz",
+          "weight": 210
+        },
+        {
+          "name": "Gutierrez",
+          "weight": 200
+        },
+        {
+          "name": "Chavez",
+          "weight": 200
+        },
+        {
+          "name": "Ramos",
+          "weight": 190
+        },
+        {
+          "name": "Ruiz",
+          "weight": 160
+        },
+        {
+          "name": "Alvarez",
+          "weight": 170
+        },
+        {
+          "name": "Mendoza",
+          "weight": 160
+        },
+        {
+          "name": "Vasquez",
+          "weight": 140
+        },
+        {
+          "name": "Castillo",
+          "weight": 150
+        },
+        {
+          "name": "Jimenez",
+          "weight": 140
+        },
+        {
+          "name": "Moreno",
+          "weight": 150
+        },
+        {
+          "name": "Romero",
+          "weight": 140
+        },
+        {
+          "name": "Herrera",
+          "weight": 140
+        },
+        {
+          "name": "Medina",
+          "weight": 120
+        },
+        {
+          "name": "Aguilar",
+          "weight": 120
+        },
+        {
+          "name": "Vargas",
+          "weight": 120
+        },
+        {
+          "name": "Guzman",
+          "weight": 110
+        },
+        {
+          "name": "Mendez",
+          "weight": 100
+        },
+        {
+          "name": "Castro",
+          "weight": 110
+        },
+        {
+          "name": "Salazar",
+          "weight": 90
+        },
+        {
+          "name": "Soto",
+          "weight": 90
+        },
+        {
+          "name": "Delgado",
+          "weight": 85
+        },
+        {
+          "name": "Contreras",
+          "weight": 80
+        },
+        {
+          "name": "Guerrero",
+          "weight": 80
+        },
+        {
+          "name": "Pena",
+          "weight": 80
+        },
+        {
+          "name": "Rios",
+          "weight": 75
+        },
+        {
+          "name": "Estrada",
+          "weight": 75
+        },
+        {
+          "name": "Ortega",
+          "weight": 75
+        },
+        {
+          "name": "Nunez",
+          "weight": 70
+        },
+        {
+          "name": "Figueroa",
+          "weight": 60
+        },
+        {
+          "name": "Espinoza",
+          "weight": 70
+        },
+        {
+          "name": "Navarro",
+          "weight": 60
+        },
+        {
+          "name": "Santiago",
+          "weight": 60
+        },
+        {
+          "name": "Dominguez",
+          "weight": 60
+        },
+        {
+          "name": "Acosta",
+          "weight": 55
+        },
+        {
+          "name": "Silva",
+          "weight": 60
+        },
+        {
+          "name": "Campos",
+          "weight": 55
+        },
+        {
+          "name": "Valdez",
+          "weight": 55
+        },
+        {
+          "name": "Sandoval",
+          "weight": 50
+        },
+        {
+          "name": "Luna",
+          "weight": 50
+        },
+        {
+          "name": "Cabrera",
+          "weight": 45
+        },
+        {
+          "name": "Molina",
+          "weight": 55
+        },
+        {
+          "name": "Fuentes",
+          "weight": 45
+        }
+      ]
+    },
+    "asian": {
+      "firstNames": [
+        {
+          "name": "Ethan",
+          "weight": 9
+        },
+        {
+          "name": "Ryan",
+          "weight": 7
+        },
+        {
+          "name": "Daniel",
+          "weight": 7
+        },
+        {
+          "name": "Jayden",
+          "weight": 6
+        },
+        {
+          "name": "Aiden",
+          "weight": 6
+        },
+        {
+          "name": "Lucas",
+          "weight": 6
+        },
+        {
+          "name": "Nathan",
+          "weight": 6
+        },
+        {
+          "name": "Andrew",
+          "weight": 6
+        },
+        {
+          "name": "Kevin",
+          "weight": 5
+        },
+        {
+          "name": "Justin",
+          "weight": 5
+        },
+        {
+          "name": "Brandon",
+          "weight": 4
+        },
+        {
+          "name": "Brian",
+          "weight": 4
+        },
+        {
+          "name": "Jason",
+          "weight": 5
+        },
+        {
+          "name": "Eric",
+          "weight": 4
+        },
+        {
+          "name": "Alexander",
+          "weight": 5
+        },
+        {
+          "name": "Matthew",
+          "weight": 5
+        },
+        {
+          "name": "Benjamin",
+          "weight": 5
+        },
+        {
+          "name": "Joshua",
+          "weight": 4
+        },
+        {
+          "name": "Jonathan",
+          "weight": 4
+        },
+        {
+          "name": "Aaron",
+          "weight": 4
+        },
+        {
+          "name": "Isaac",
+          "weight": 4
+        },
+        {
+          "name": "Dylan",
+          "weight": 4
+        },
+        {
+          "name": "Evan",
+          "weight": 4
+        },
+        {
+          "name": "Kyle",
+          "weight": 3
+        },
+        {
+          "name": "Leo",
+          "weight": 3
+        },
+        {
+          "name": "Max",
+          "weight": 3
+        },
+        {
+          "name": "Oliver",
+          "weight": 3
+        },
+        {
+          "name": "Samuel",
+          "weight": 4
+        },
+        {
+          "name": "David",
+          "weight": 4
+        },
+        {
+          "name": "Timothy",
+          "weight": 3
+        },
+        {
+          "name": "Vincent",
+          "weight": 3
+        },
+        {
+          "name": "Derek",
+          "weight": 3
+        },
+        {
+          "name": "Ian",
+          "weight": 3
+        },
+        {
+          "name": "Owen",
+          "weight": 3
+        },
+        {
+          "name": "Joseph",
+          "weight": 3
+        },
+        {
+          "name": "Michael",
+          "weight": 4
+        },
+        {
+          "name": "William",
+          "weight": 4
+        },
+        {
+          "name": "Andy",
+          "weight": 3
+        },
+        {
+          "name": "Kai",
+          "weight": 3
+        },
+        {
+          "name": "Arjun",
+          "weight": 4
+        },
+        {
+          "name": "Aarav",
+          "weight": 4
+        },
+        {
+          "name": "Rohan",
+          "weight": 3
+        },
+        {
+          "name": "Aryan",
+          "weight": 3
+        },
+        {
+          "name": "Dev",
+          "weight": 2
+        },
+        {
+          "name": "Ishaan",
+          "weight": 2
+        },
+        {
+          "name": "Vivaan",
+          "weight": 2
+        },
+        {
+          "name": "Krish",
+          "weight": 2
+        },
+        {
+          "name": "Neil",
+          "weight": 2
+        },
+        {
+          "name": "Rahul",
+          "weight": 2
+        },
+        {
+          "name": "Sahil",
+          "weight": 2
+        },
+        {
+          "name": "Minh",
+          "weight": 2
+        },
+        {
+          "name": "Bao",
+          "weight": 1
+        },
+        {
+          "name": "Khoa",
+          "weight": 1
+        },
+        {
+          "name": "Jin",
+          "weight": 1
+        },
+        {
+          "name": "Hiro",
+          "weight": 1
+        }
+      ],
+      "lastNames": [
+        {
+          "name": "Nguyen",
+          "weight": 430
+        },
+        {
+          "name": "Lee",
+          "weight": 200
+        },
+        {
+          "name": "Kim",
+          "weight": 170
+        },
+        {
+          "name": "Tran",
+          "weight": 160
+        },
+        {
+          "name": "Chen",
+          "weight": 110
+        },
+        {
+          "name": "Wang",
+          "weight": 110
+        },
+        {
+          "name": "Le",
+          "weight": 100
+        },
+        {
+          "name": "Patel",
+          "weight": 150
+        },
+        {
+          "name": "Pham",
+          "weight": 90
+        },
+        {
+          "name": "Li",
+          "weight": 80
+        },
+        {
+          "name": "Zhang",
+          "weight": 80
+        },
+        {
+          "name": "Liu",
+          "weight": 70
+        },
+        {
+          "name": "Park",
+          "weight": 70
+        },
+        {
+          "name": "Wong",
+          "weight": 60
+        },
+        {
+          "name": "Yang",
+          "weight": 50
+        },
+        {
+          "name": "Huang",
+          "weight": 50
+        },
+        {
+          "name": "Chang",
+          "weight": 50
+        },
+        {
+          "name": "Singh",
+          "weight": 60
+        },
+        {
+          "name": "Wu",
+          "weight": 45
+        },
+        {
+          "name": "Lin",
+          "weight": 50
+        },
+        {
+          "name": "Choi",
+          "weight": 40
+        },
+        {
+          "name": "Shah",
+          "weight": 35
+        },
+        {
+          "name": "Truong",
+          "weight": 25
+        },
+        {
+          "name": "Vo",
+          "weight": 30
+        },
+        {
+          "name": "Hoang",
+          "weight": 25
+        },
+        {
+          "name": "Cho",
+          "weight": 25
+        },
+        {
+          "name": "Chan",
+          "weight": 40
+        },
+        {
+          "name": "Yu",
+          "weight": 35
+        },
+        {
+          "name": "Lam",
+          "weight": 35
+        },
+        {
+          "name": "Kang",
+          "weight": 30
+        },
+        {
+          "name": "Chung",
+          "weight": 30
+        },
+        {
+          "name": "Ho",
+          "weight": 35
+        },
+        {
+          "name": "Xiong",
+          "weight": 25
+        },
+        {
+          "name": "Tanaka",
+          "weight": 15
+        },
+        {
+          "name": "Nakamura",
+          "weight": 12
+        },
+        {
+          "name": "Santos",
+          "weight": 40
+        },
+        {
+          "name": "Bautista",
+          "weight": 20
+        },
+        {
+          "name": "Aquino",
+          "weight": 15
+        },
+        {
+          "name": "Villanueva",
+          "weight": 15
+        },
+        {
+          "name": "Gupta",
+          "weight": 25
+        },
+        {
+          "name": "Kumar",
+          "weight": 30
+        }
+      ]
+    }
+  }
+}

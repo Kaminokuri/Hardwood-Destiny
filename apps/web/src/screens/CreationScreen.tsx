@@ -1,76 +1,133 @@
-import { usStates } from '@hd/data';
+import { cityName, nations } from '@hd/data';
 import {
+  EntourageSchema,
   FamilyBackgroundSchema,
+  LifestyleSchema,
   POSITIONS,
-  PlayerSetupSchema,
+  randomSeed,
+  rollIdentity,
+  type Entourage,
   type FamilyBackground,
+  type Lifestyle,
   type PlayerSetup,
   type Position,
 } from '@hd/engine';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Badge';
+import { ChoiceList } from '../components/ChoiceList';
+import { DiceButton } from '../components/DiceButton';
+import { Stepper } from '../components/Stepper';
+import { flagEmoji } from '../flags';
 
 interface CreationScreenProps {
   onCancel: () => void;
-  onConfirm: (setup: PlayerSetup) => void;
+  onConfirm: (setup: PlayerSetup, seed: string) => void;
 }
 
-const STEPS = ['identity', 'position', 'origins'] as const;
+const STEPS = ['nationality', 'position', 'origin', 'lifestyle', 'entourage', 'recap'] as const;
+type Step = (typeof STEPS)[number];
+
 const BACKGROUNDS = FamilyBackgroundSchema.options;
-const nameSchema = PlayerSetupSchema.shape.firstName;
+const LIFESTYLES = LifestyleSchema.options;
+const ENTOURAGES = EntourageSchema.options;
+const PLAYABLE = nations.filter((n) => n.playable).map((n) => n.code);
+
+interface Choices {
+  nationality: string;
+  position?: Position;
+  background?: FamilyBackground;
+  lifestyle?: Lifestyle;
+  entourage?: Entourage;
+}
+
+// Le hasard de l'assistant relève de l'interface : le moteur, lui, reste déterministe via la graine.
+const pick = <T,>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)]!;
 
 export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [step, setStep] = useState(0);
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [hand, setHand] = useState<PlayerSetup['hand']>('right');
-  const [position, setPosition] = useState<Position | undefined>();
-  const [homeState, setHomeState] = useState('');
-  const [background, setBackground] = useState<FamilyBackground | undefined>();
+  const [seed, setSeed] = useState(() => randomSeed(Math.random));
+  const [nameAttempt, setNameAttempt] = useState(0);
+  const [choices, setChoices] = useState<Choices>({ nationality: 'US' });
 
-  const sortedStates = useMemo(
-    () =>
-      usStates
-        .map((s) => ({ code: s.code, name: t(`geo:usStates.${s.code}`) }))
-        .sort((a, b) => a.name.localeCompare(b.name, i18n.language)),
-    [t, i18n.language],
+  const identity = useMemo(
+    () => rollIdentity(choices.nationality, seed, nameAttempt),
+    [choices.nationality, seed, nameAttempt],
   );
+  const birthCity = cityName(choices.nationality, identity.birthPlace.cityId);
+  const birthRegion = t(`geo:usStates.${identity.birthPlace.region}`);
 
-  const firstNameOk = nameSchema.safeParse(firstName).success;
-  const lastNameOk = nameSchema.safeParse(lastName).success;
-  const canContinue = [
-    firstNameOk && lastNameOk,
-    position !== undefined,
-    homeState !== '' && background !== undefined,
-  ][step];
+  const current: Step = STEPS[step]!;
+  const set = <K extends keyof Choices>(key: K, value: Choices[K]) =>
+    setChoices((c) => ({ ...c, [key]: value }));
+
+  const randomize: Record<Step, () => void> = {
+    nationality: () => set('nationality', pick(PLAYABLE)),
+    position: () => set('position', pick(POSITIONS)),
+    origin: () => set('background', pick(BACKGROUNDS)),
+    lifestyle: () => set('lifestyle', pick(LIFESTYLES)),
+    entourage: () => set('entourage', pick(ENTOURAGES)),
+    recap: () => setNameAttempt((n) => n + 1),
+  };
+
+  const allRandom = () => {
+    setSeed(randomSeed(Math.random));
+    setNameAttempt(0);
+    setChoices({
+      nationality: pick(PLAYABLE),
+      position: pick(POSITIONS),
+      background: pick(BACKGROUNDS),
+      lifestyle: pick(LIFESTYLES),
+      entourage: pick(ENTOURAGES),
+    });
+    setStep(STEPS.length - 1);
+  };
+
+  const complete: Record<Step, boolean> = {
+    nationality: PLAYABLE.includes(choices.nationality),
+    position: choices.position !== undefined,
+    origin: choices.background !== undefined,
+    lifestyle: choices.lifestyle !== undefined,
+    entourage: choices.entourage !== undefined,
+    recap: true,
+  };
 
   const next = () => {
-    if (!canContinue) return;
-    if (step < STEPS.length - 1) {
+    if (!complete[current]) return;
+    if (current !== 'recap') {
       setStep(step + 1);
       return;
     }
-    onConfirm({
-      firstName,
-      lastName,
-      hand,
-      position: position!,
-      homeState,
-      background: background!,
-    });
+    onConfirm(
+      {
+        nationality: choices.nationality,
+        position: choices.position!,
+        background: choices.background!,
+        lifestyle: choices.lifestyle!,
+        entourage: choices.entourage!,
+        identity,
+      },
+      seed,
+    );
   };
-
-  const current = STEPS[step]!;
 
   return (
     <main className="creation">
-      <Badge
-        label={t('creation.badge')}
-        title={t('creation.step', { current: step + 1, total: STEPS.length })}
+      <div className="creation-header">
+        <Badge label={t('creation.badge')} title={t(`creation.steps.${current}`)} />
+        <DiceButton label={t('creation.allRandom')} onClick={allRandom} />
+      </div>
+      <Stepper
+        steps={STEPS.map((s) => t(`creation.steps.${s}`))}
+        current={step}
+        onSelect={setStep}
       />
-      <h2 className="screen-title">{t(`creation.${current}.title`)}</h2>
+
+      <div className="screen-title-row">
+        <h2 className="screen-title">{t(`creation.${current}.title`)}</h2>
+        {current !== 'recap' && <DiceButton onClick={randomize[current]} />}
+      </div>
 
       <form
         className="panel"
@@ -79,113 +136,116 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
           next();
         }}
       >
-        {current === 'identity' && (
+        {current === 'nationality' && (
           <>
-            <label className="field">
-              <span>{t('creation.identity.firstName')}</span>
-              <input
-                value={firstName}
-                onChange={(e) => setFirstName(e.target.value)}
-                maxLength={20}
-                autoComplete="off"
-                autoFocus
-                aria-invalid={firstName !== '' && !firstNameOk}
-              />
-            </label>
-            <label className="field">
-              <span>{t('creation.identity.lastName')}</span>
-              <input
-                value={lastName}
-                onChange={(e) => setLastName(e.target.value)}
-                maxLength={20}
-                autoComplete="off"
-                aria-invalid={lastName !== '' && !lastNameOk}
-              />
-            </label>
-            {((firstName !== '' && !firstNameOk) || (lastName !== '' && !lastNameOk)) && (
-              <p className="field-error">{t('creation.identity.invalidName')}</p>
-            )}
-            <fieldset className="field">
-              <legend>{t('creation.identity.hand')}</legend>
-              <div className="segmented">
-                {(['right', 'left'] as const).map((h) => (
-                  <button
-                    type="button"
-                    key={h}
-                    className={hand === h ? 'is-selected' : ''}
-                    aria-pressed={hand === h}
-                    onClick={() => setHand(h)}
-                  >
-                    {t(`hand.${h}`)}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
+            <p className="notice">{t('creation.nationality.intro')}</p>
+            <ChoiceList
+              columns
+              value={choices.nationality}
+              onChange={(code) => set('nationality', code)}
+              options={nations.map((n) => ({
+                id: n.code,
+                prefix: flagEmoji(n.code),
+                title: t(`geo:countries.${n.code}`),
+                disabled: !n.playable,
+                badge: n.playable ? undefined : t('creation.nationality.comingSoon'),
+              }))}
+            />
           </>
         )}
 
         {current === 'position' && (
           <>
             <p className="notice">{t('creation.position.intro')}</p>
-            <div className="choices">
-              {POSITIONS.map((p, index) => (
-                <button
-                  type="button"
-                  key={p}
-                  className={`choice ${position === p ? 'is-selected' : ''}`}
-                  aria-pressed={position === p}
-                  onClick={() => setPosition(p)}
-                >
-                  <span className="choice-key">{String.fromCharCode(65 + index)}</span>
-                  <span className="choice-body">
-                    <strong>
-                      {p} · {t(`positions.${p}.short`)}
-                    </strong>
-                    <span>{t(`positions.${p}.description`)}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
+            <ChoiceList
+              value={choices.position}
+              onChange={(p) => set('position', p)}
+              options={POSITIONS.map((p) => ({
+                id: p,
+                title: `${p} · ${t(`positions.${p}.short`)}`,
+                description: t(`positions.${p}.description`),
+              }))}
+            />
           </>
         )}
 
-        {current === 'origins' && (
+        {current === 'origin' && (
           <>
-            <label className="field">
-              <span>{t('creation.origins.homeState')}</span>
-              <select value={homeState} onChange={(e) => setHomeState(e.target.value)}>
-                <option value="" disabled>
-                  —
-                </option>
-                {sortedStates.map((s) => (
-                  <option key={s.code} value={s.code}>
-                    {s.name}
-                  </option>
-                ))}
-              </select>
-              <small>{t('creation.origins.homeStateHint')}</small>
-            </label>
-            <fieldset className="field">
-              <legend>{t('creation.origins.background')}</legend>
-              <div className="choices">
-                {BACKGROUNDS.map((b, index) => (
-                  <button
-                    type="button"
-                    key={b}
-                    className={`choice ${background === b ? 'is-selected' : ''}`}
-                    aria-pressed={background === b}
-                    onClick={() => setBackground(b)}
-                  >
-                    <span className="choice-key">{String.fromCharCode(65 + index)}</span>
-                    <span className="choice-body">
-                      <strong>{t(`backgrounds.${b}.label`)}</strong>
-                      <span>{t(`backgrounds.${b}.description`)}</span>
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </fieldset>
+            <div className="reveal">
+              <p className="reveal-main">
+                {t('creation.origin.birthPlace', { city: birthCity, region: birthRegion })}
+              </p>
+              <p className="notice">{t('creation.origin.birthPlaceHint')}</p>
+            </div>
+            <h3 className="panel-subtitle">{t('creation.origin.background')}</h3>
+            <ChoiceList
+              value={choices.background}
+              onChange={(b) => set('background', b)}
+              options={BACKGROUNDS.map((b) => ({
+                id: b,
+                title: t(`backgrounds.${b}.label`),
+                description: t(`backgrounds.${b}.description`),
+              }))}
+            />
           </>
+        )}
+
+        {current === 'lifestyle' && (
+          <>
+            <p className="notice">{t('creation.lifestyle.intro')}</p>
+            <ChoiceList
+              value={choices.lifestyle}
+              onChange={(l) => set('lifestyle', l)}
+              options={LIFESTYLES.map((l) => ({
+                id: l,
+                title: t(`lifestyles.${l}.label`),
+                description: t(`lifestyles.${l}.description`),
+              }))}
+            />
+          </>
+        )}
+
+        {current === 'entourage' && (
+          <>
+            <p className="notice">{t('creation.entourage.intro')}</p>
+            <ChoiceList
+              value={choices.entourage}
+              onChange={(e) => set('entourage', e)}
+              options={ENTOURAGES.map((e) => ({
+                id: e,
+                title: t(`entourages.${e}.label`),
+                description: t(`entourages.${e}.description`),
+              }))}
+            />
+          </>
+        )}
+
+        {current === 'recap' && (
+          <div className="recap">
+            <div className="recap-name">
+              <h3>
+                {identity.firstName} <strong>{identity.lastName}</strong>
+              </h3>
+              <DiceButton label={t('creation.recap.rerollName')} onClick={randomize.recap} />
+            </div>
+            <p className="notice">
+              {flagEmoji(choices.nationality)}{' '}
+              {t('creation.recap.born', { city: birthCity, region: birthRegion })} ·{' '}
+              {t(`hand.${identity.hand}`)}
+            </p>
+            <dl className="profile-facts">
+              <dt>{t('creation.steps.position')}</dt>
+              <dd>
+                {choices.position} · {t(`positions.${choices.position}.short`)}
+              </dd>
+              <dt>{t('creation.steps.origin')}</dt>
+              <dd>{t(`backgrounds.${choices.background}.label`)}</dd>
+              <dt>{t('creation.steps.lifestyle')}</dt>
+              <dd>{t(`lifestyles.${choices.lifestyle}.label`)}</dd>
+              <dt>{t('creation.steps.entourage')}</dt>
+              <dd>{t(`entourages.${choices.entourage}.label`)}</dd>
+            </dl>
+          </div>
         )}
 
         <div className="actions actions-split">
@@ -196,8 +256,8 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
           >
             {step === 0 ? t('creation.cancel') : t('creation.back')}
           </button>
-          <button type="submit" className="button" disabled={!canContinue}>
-            {step === STEPS.length - 1 ? t('creation.start') : t('creation.next')}
+          <button type="submit" className="button" disabled={!complete[current]}>
+            {current === 'recap' ? t('creation.start') : t('creation.next')}
           </button>
         </div>
       </form>

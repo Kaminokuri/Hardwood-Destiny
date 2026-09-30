@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest';
+import { getNationData, isPlayableNation, nations } from '../src';
+
+describe('nations', () => {
+  it('ne rend jouables que les États-Unis en V1', () => {
+    expect(isPlayableNation('US')).toBe(true);
+    expect(nations.filter((n) => n.playable).map((n) => n.code)).toEqual(['US']);
+    expect(isPlayableNation('FR')).toBe(false);
+    expect(() => getNationData('FR')).toThrow();
+  });
+});
+
+describe('données US', () => {
+  const { names, places } = getNationData('US');
+
+  it('couvre les 50 États + DC, pour ~331 millions d’habitants', () => {
+    expect(places.regions).toHaveLength(51);
+    const total = places.regions.reduce((sum, r) => sum + r.population, 0);
+    expect(total).toBeGreaterThan(325_000_000);
+    expect(total).toBeLessThan(335_000_000);
+  });
+
+  it('a des identifiants de ville uniques, préfixés par leur État', () => {
+    const ids = places.regions.flatMap((r) => r.cities.map((c) => c.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const region of places.regions) {
+      for (const city of region.cities)
+        expect(city.id.startsWith(`${region.code.toLowerCase()}.`)).toBe(true);
+    }
+  });
+
+  it('a une répartition des origines pour chaque grande région, vers des origines existantes', () => {
+    for (const region of new Set(places.regions.map((r) => r.region))) {
+      const weights = names.originWeightsByRegion[region];
+      expect(weights, region).toBeDefined();
+      for (const origin of Object.keys(weights!))
+        expect(names.origins[origin], origin).toBeDefined();
+    }
+  });
+
+  it('respecte le format des noms du jeu', () => {
+    const valid = /^[\p{L}][\p{L}' -]*$/u;
+    for (const origin of Object.values(names.origins)) {
+      for (const { name } of [...origin.firstNames, ...origin.lastNames]) {
+        expect(name, name).toMatch(valid);
+        expect(name.length).toBeLessThanOrEqual(20);
+      }
+    }
+  });
+});

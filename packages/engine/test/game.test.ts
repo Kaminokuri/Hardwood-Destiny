@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FIRST_SEASON, GameStateSchema, newGame, nextSeason, randomSeed } from '../src';
-import { gameOptions, setup } from './fixtures';
+import { gameOptions, setup, withIdentity } from './fixtures';
 
 describe('newGame', () => {
   it('crée un état valide en saison 2026-27, au lycée', () => {
@@ -9,7 +9,8 @@ describe('newGame', () => {
     expect(state.clock.season).toBe(FIRST_SEASON);
     expect(state.phase).toBe('high_school');
     expect(state.meta.mode).toBe('ironman');
-    expect(state.player.identity.firstName).toBe('Son');
+    expect(state.player.identity.firstName).toBe('Marcus');
+    expect(state.player.identity.homeRegion).toBe('IN');
   });
 
   it('est déterministe', () => {
@@ -23,15 +24,29 @@ describe('newGame', () => {
   });
 
   it('refuse une création invalide', () => {
-    expect(() => newGame({ ...gameOptions, setup: { ...setup, firstName: '' } })).toThrow();
-    expect(() => newGame({ ...gameOptions, setup: { ...setup, firstName: 'G0ku' } })).toThrow();
-    expect(() => newGame({ ...gameOptions, setup: { ...setup, homeState: 'ZZ' } })).toThrow();
+    expect(() => newGame({ ...gameOptions, setup: withIdentity({ firstName: '' }) })).toThrow();
+    expect(() => newGame({ ...gameOptions, setup: withIdentity({ firstName: 'G0ku' }) })).toThrow();
+    expect(() =>
+      newGame({
+        ...gameOptions,
+        setup: withIdentity({ birthPlace: { region: 'ZZ', cityId: 'zz.x' } }),
+      }),
+    ).toThrow();
+    // Ville qui n'appartient pas à l'État indiqué.
+    expect(() =>
+      newGame({
+        ...gameOptions,
+        setup: withIdentity({ birthPlace: { region: 'IN', cityId: 'tx.dallas' } }),
+      }),
+    ).toThrow();
+    // Nation affichée mais pas encore jouable.
+    expect(() => newGame({ ...gameOptions, setup: { ...setup, nationality: 'FR' } })).toThrow();
   });
 
   it('accepte les noms composés et accentués', () => {
     const state = newGame({
       ...gameOptions,
-      setup: { ...setup, firstName: 'Jean-Émile', lastName: "O'Neal" },
+      setup: withIdentity({ firstName: 'Jean-Émile', lastName: "O'Neal" }),
     });
     expect(state.player.identity.lastName).toBe("O'Neal");
   });

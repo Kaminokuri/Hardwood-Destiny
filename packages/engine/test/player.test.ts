@@ -72,6 +72,31 @@ describe('création du joueur', () => {
     expect(avg('SG', 'threePoint')).toBeGreaterThan(avg('PF', 'threePoint') + 8);
   });
 
+  it('applique les effets du style de vie et de l’entourage', () => {
+    const rngA = Rng.fromSeed('LS');
+    const rngB = Rng.fromSeed('LS');
+    const gymRats = Array.from({ length: N }, () =>
+      createPlayer({ ...setup, lifestyle: 'gym_rat' }, rngA, FIRST_SEASON),
+    );
+    const carefree = Array.from({ length: N }, () =>
+      createPlayer({ ...setup, lifestyle: 'carefree' }, rngB, FIRST_SEASON),
+    );
+    expect(mean(gymRats.map((p) => p.attributes.workEthic))).toBeGreaterThan(
+      mean(carefree.map((p) => p.attributes.workEthic)) + 10,
+    );
+    const rngC = Rng.fromSeed('ENT');
+    const rngD = Rng.fromSeed('ENT');
+    const brothers = Array.from({ length: N }, () =>
+      createPlayer({ ...setup, entourage: 'former_player_brother' }, rngC, FIRST_SEASON),
+    );
+    const distant = Array.from({ length: N }, () =>
+      createPlayer({ ...setup, entourage: 'distant_family' }, rngD, FIRST_SEASON),
+    );
+    expect(mean(brothers.map((p) => p.attributes.basketballIQ))).toBeGreaterThan(
+      mean(distant.map((p) => p.attributes.basketballIQ)) + 3,
+    );
+  });
+
   it('valorise le milieu familial', () => {
     const rngA = Rng.fromSeed('BG');
     const rngB = Rng.fromSeed('BG');

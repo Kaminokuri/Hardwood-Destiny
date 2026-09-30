@@ -10,7 +10,7 @@ import {
 } from './attributes';
 import { bodyAt, type Genetics } from './growth';
 import { ADULT_HEIGHT_BY_POSITION, POSITION_TEMPLATES, type Position } from './positions';
-import type { FamilyBackground, Player, PlayerSetup } from './player';
+import type { Entourage, FamilyBackground, Lifestyle, Player, PlayerSetup } from './player';
 
 /** Âge au premier jour de la première saison. */
 export const STARTING_AGE = 14;
@@ -43,6 +43,31 @@ const BACKGROUND_EFFECTS: Record<FamilyBackground, Partial<Record<AttributeId, n
   },
 };
 
+/** Effets du style de vie : la personnalité façonne le joueur dès 14 ans. */
+const LIFESTYLE_EFFECTS: Record<Lifestyle, Partial<Record<AttributeId, number>>> = {
+  gym_rat: { workEthic: 8, stamina: 3, strength: 2, freeThrow: 2, leadership: -2 },
+  streetballer: {
+    ballHandling: 5,
+    finishing: 3,
+    dunk: 2,
+    composure: 3,
+    basketballIQ: -3,
+    perimeterD: -2,
+  },
+  student: { basketballIQ: 6, composure: 2, freeThrow: 2, passing: 1 },
+  showman: { dunk: 4, ballHandling: 2, passing: 2, leadership: 2, composure: 2, workEthic: -3 },
+  carefree: { speed: 2, vertical: 2, composure: 4, workEthic: -7, basketballIQ: -1 },
+};
+
+/** Effets de l'entourage : le soutien (ou son absence) laisse des traces. */
+const ENTOURAGE_EFFECTS: Record<Entourage, Partial<Record<AttributeId, number>>> = {
+  involved_parents: { workEthic: 3, composure: 3, basketballIQ: 1 },
+  single_mother: { workEthic: 5, leadership: 3, composure: 2 },
+  former_player_brother: { basketballIQ: 5, closeShot: 2, midRange: 2, perimeterD: 2 },
+  aau_mentor: { basketballIQ: 2, ballHandling: 2, threePoint: 2, leadership: 1 },
+  distant_family: { leadership: 4, composure: -2, workEthic: 1 },
+};
+
 const MENTAL_BASE: Partial<Record<AttributeId, { mean: number; sd: number }>> = {
   basketballIQ: { mean: 40, sd: 7 },
   composure: { mean: 45, sd: 10 },
@@ -62,7 +87,11 @@ function drawGenetics(position: Position, rng: Rng): Genetics {
 
 function drawAttributes(setup: PlayerSetup, genetics: Genetics, rng: Rng): Attributes {
   const template = POSITION_TEMPLATES[setup.position];
-  const background = BACKGROUND_EFFECTS[setup.background];
+  const effects = [
+    BACKGROUND_EFFECTS[setup.background],
+    LIFESTYLE_EFFECTS[setup.lifestyle],
+    ENTOURAGE_EFFECTS[setup.entourage],
+  ];
 
   // Plus grand que la moyenne du poste : meilleur au rebond et au contre, moins vif balle en main.
   const heightZ = (genetics.adultHeightCm - ADULT_HEIGHT_BY_POSITION[setup.position].mean) / 7;
@@ -93,7 +122,8 @@ function drawAttributes(setup: PlayerSetup, genetics: Genetics, rng: Rng): Attri
     const base = mental.has(id)
       ? rng.normal(MENTAL_BASE[id]!.mean, MENTAL_BASE[id]!.sd)
       : rng.normal(BASE_RATING + talent, 5);
-    const value = base + (template[id] ?? 0) + (background[id] ?? 0) + (size[id] ?? 0);
+    const bonus = effects.reduce((sum, table) => sum + (table[id] ?? 0), 0);
+    const value = base + (template[id] ?? 0) + bonus + (size[id] ?? 0);
     attributes[id] = clampRating(clamp(value, START_MIN, START_MAX));
   }
   return attributes;
@@ -110,14 +140,17 @@ export function createPlayer(setup: PlayerSetup, rng: Rng, season: string): Play
 
   return {
     identity: {
-      firstName: setup.firstName.trim(),
-      lastName: setup.lastName.trim(),
+      firstName: setup.identity.firstName.trim(),
+      lastName: setup.identity.lastName.trim(),
       sex: 'male',
-      nationality: 'US',
-      homeState: setup.homeState,
+      nationality: setup.nationality,
       birthDate,
-      hand: setup.hand,
+      birthPlace: setup.identity.birthPlace,
+      homeRegion: setup.identity.birthPlace.region,
+      hand: setup.identity.hand,
       background: setup.background,
+      lifestyle: setup.lifestyle,
+      entourage: setup.entourage,
     },
     position: { primary: setup.position },
     body: bodyAt(genetics, exactAgeOn(birthDate, start)),

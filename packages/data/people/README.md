@@ -20,4 +20,4 @@ Un fichier par groupe (ex. `nba-staff.json`, `agents.json`), au format :
 - **Aucun mineur réel** : un joueur n'est ajouté qu'à partir de ses 18 ans (voir `docs/DATA_MODEL.md`).
 - Rôles courants : `head_coach`, `assistant_coach`, `gm`, `trainer`, `player`, `agent`.
 
-Les données seront saisies au fil des étapes (lycée 0.5, NCAA 0.7, NBA/agents 0.8-0.9).
+Les données seront saisies au fil des étapes (lycée 0.6, NCAA 0.8, NBA/agents 0.9-0.10).

@@ -3,8 +3,29 @@ import { AttributesSchema } from './attributes';
 import { BodySchema, GeneticsSchema } from './growth';
 import { PositionSchema } from './positions';
 
+/** Milieu social (étape « Origine »). */
 export const FamilyBackgroundSchema = z.enum(['modest', 'middle', 'wealthy']);
 export type FamilyBackground = z.infer<typeof FamilyBackgroundSchema>;
+
+/** Personnalité du jeune joueur (étape « Style de vie »). */
+export const LifestyleSchema = z.enum([
+  'gym_rat',
+  'streetballer',
+  'student',
+  'showman',
+  'carefree',
+]);
+export type Lifestyle = z.infer<typeof LifestyleSchema>;
+
+/** Cercle proche (étape « Entourage »). */
+export const EntourageSchema = z.enum([
+  'involved_parents',
+  'single_mother',
+  'former_player_brother',
+  'aau_mentor',
+  'distant_family',
+]);
+export type Entourage = z.infer<typeof EntourageSchema>;
 
 export const HandSchema = z.enum(['right', 'left']);
 
@@ -15,14 +36,22 @@ const NameSchema = z
   .max(20)
   .regex(/^[\p{L}][\p{L}' -]*$/u, 'Lettres, espaces, apostrophes et tirets uniquement');
 
-/** Ce que le joueur choisit à la création. */
+const BirthPlaceSchema = z.object({ region: z.string().min(1), cityId: z.string().min(1) });
+
+/** Ce que l'assistant de création transmet au moteur. */
 export const PlayerSetupSchema = z.object({
-  firstName: NameSchema,
-  lastName: NameSchema,
+  nationality: z.string().length(2),
   position: PositionSchema,
-  homeState: z.string().regex(/^[A-Z]{2}$/),
   background: FamilyBackgroundSchema,
-  hand: HandSchema,
+  lifestyle: LifestyleSchema,
+  entourage: EntourageSchema,
+  /** Identité générée (voir `rollIdentity`). */
+  identity: z.object({
+    firstName: NameSchema,
+    lastName: NameSchema,
+    birthPlace: BirthPlaceSchema,
+    hand: HandSchema,
+  }),
 });
 export type PlayerSetup = z.infer<typeof PlayerSetupSchema>;
 
@@ -32,10 +61,14 @@ export const PlayerSchema = z.object({
     lastName: z.string(),
     sex: z.enum(['male']), // 'female' prévu (WNBA)
     nationality: z.string().length(2),
-    homeState: z.string(),
     birthDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    birthPlace: BirthPlaceSchema,
+    /** Région où le joueur grandit et joue au lycée (pour l'instant : sa région de naissance). */
+    homeRegion: z.string(),
     hand: HandSchema,
     background: FamilyBackgroundSchema,
+    lifestyle: LifestyleSchema,
+    entourage: EntourageSchema,
   }),
   position: z.object({ primary: PositionSchema, secondary: PositionSchema.optional() }),
   body: BodySchema,

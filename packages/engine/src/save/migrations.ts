@@ -11,6 +11,8 @@ type Migration = (state: RawState) => RawState;
 const MIGRATIONS: Record<number, Migration | null> = {
   // 0.1 → 0.2 : la sauvegarde 0.1 ne contient pas encore de joueur.
   1: null,
+  // 0.2 → 0.3 : nouvelle création (nationalité, lieu de naissance, style de vie, entourage).
+  2: null,
 };
 
 export function migrate(raw: RawState): RawState {
