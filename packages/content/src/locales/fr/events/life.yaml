@@ -1,0 +1,139 @@
+# Vie de lycéen : événements récurrents.
+l:
+  skill_focus:
+    title: Séance individuelle
+    text: "Le coach t'offre une heure de travail individuel après l'entraînement. Sur quoi veux-tu progresser ?"
+    options:
+      a:
+        label: Le tir extérieur
+        result: Des centaines de tirs corrigés un par un. Ta mécanique s'affine.
+      b:
+        label: Le dribble et la création
+        result: Changements de rythme, protection du ballon. Tu gagnes en assurance.
+      c:
+        label: La défense sur l'homme
+        result: Appuis, glissements, mains actives. Plus personne ne te passe facilement.
+      d:
+        label: Le jeu dos au panier
+        result: Pivots, feintes, crochets. Tu deviens redoutable près du cercle.
+
+  weight_room:
+    title: Salle de musculation
+    text: 'Séance de musculation avec le préparateur physique. Les seniors poussent des charges impressionnantes.'
+    options:
+      a:
+        label: Aller au maximum
+        result: Records personnels battus. Tes muscles crient pendant trois jours.
+      b:
+        label: Soigner la technique
+        result: Charges modérées, mouvements parfaits. Solide.
+      c:
+        label: Sécher la séance
+        result: Tu te reposes. Le préparateur note ton absence.
+      d:
+        label: Motiver les coéquipiers
+        result: Toute l'équipe finit la séance ensemble. Bonne ambiance.
+
+  party:
+    title: La soirée
+    text: 'Un senior organise une grosse soirée samedi soir. Tout le lycée y sera. Match le lundi.'
+    options:
+      a:
+        label: Y aller et profiter
+        success: Soirée géniale, sans excès. Tu reviens lundi en forme.
+        failure: Ça dérape, des photos circulent. Le coach n'apprécie pas du tout.
+      b:
+        label: Rester à la maison
+        result: Tu te couches tôt. Lundi, tu seras prêt.
+      c:
+        label: Passer une heure et rentrer
+        result: Juste assez pour voir tout le monde.
+      d:
+        label: Organiser ta propre soirée
+        result: Tout le monde en parle. Tes profs aussi, lundi matin.
+
+  team_conflict:
+    title: Tension au vestiaire
+    text: 'Deux coéquipiers en viennent presque aux mains au vestiaire après une défaite. Tout le monde te regarde.'
+    options:
+      a:
+        label: Intervenir et calmer tout le monde
+        result: Tu sépares les deux, trouves les mots. L'équipe se ressoude.
+      b:
+        label: Laisser le coach gérer
+        result: Le coach règle ça à sa manière. Il apprécie que tu ne t'en mêles pas.
+      c:
+        label: Prendre parti
+        result: Un clan se forme. L'ambiance devient pesante.
+      d:
+        label: Désamorcer avec une blague
+        result: Tout le monde éclate de rire. Crise évitée.
+
+  local_press:
+    title: Le journal local
+    text: 'Le journal local veut faire un portrait de toi. Le journaliste attend dans le hall du lycée.'
+    options:
+      a:
+        label: Parler de tes ambitions NBA
+        result: Titre accrocheur en une. Certains trouvent ça prétentieux.
+      b:
+        label: Rester humble
+        result: Un portrait sobre et flatteur. Ton coach apprécie.
+      c:
+        label: Parler surtout de l'équipe
+        result: Tes coéquipiers découpent l'article pour l'afficher au vestiaire.
+      d:
+        label: Refuser poliment
+        result: Tu préfères parler sur le terrain.
+
+  rest_day:
+    title: Le corps dit stop
+    text: 'Tes jambes sont lourdes, tu dors mal. Ton corps réclame une pause.'
+    options:
+      a:
+        label: Repos complet
+        result: Une journée sans ballon. Tu revis.
+      b:
+        label: Quelques lancers francs, sans forcer
+        result: Juste assez pour garder le rythme.
+      c:
+        label: Serrer les dents et t'entraîner quand même
+        result: Tu tiens, mais ton corps garde la trace.
+      d:
+        label: Une journée tranquille en famille
+        result: Repos et rires. Tu repars regonflé.
+
+  fall_league:
+    title: Ligue d'automne
+    text: "Avant la saison, une ligue d'automne réunit les meilleurs joueurs de la région. Les coachs universitaires passent parfois."
+    options:
+      a:
+        label: Jouer et te montrer
+        success: Tu domines la ligue. Un assistant universitaire prend des notes.
+        failure: Tu manques de rythme. Mais tu apprends.
+      b:
+        label: Récupérer avant la saison
+        result: Tu arrives frais pour la reprise.
+      c:
+        label: Jouer les matchs d'entraînement de ton lycée
+        result: Le coach apprécie ton implication.
+      d:
+        label: Travailler ton tir seul
+        result: Des centaines de tirs, dans le calme.
+
+  family_dinner:
+    title: Dîner de famille
+    text: 'Dîner de famille un dimanche soir. On te demande comment ça va, au lycée comme au basket.'
+    options:
+      a:
+        label: Tout raconter
+        result: Tout le monde t'écoute. Ça fait du bien.
+      b:
+        label: Parler uniquement basket
+        result: Ta famille aimerait parfois parler d'autre chose.
+      c:
+        label: Écouter les conseils des anciens
+        result: Des histoires de famille qui remettent les pieds sur terre.
+      d:
+        label: Parler de tes cours et de tes projets
+        result: Ta famille est rassurée. Toi aussi.

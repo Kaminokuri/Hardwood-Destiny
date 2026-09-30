@@ -51,8 +51,8 @@ export function addLines(a: StatLine, b: StatLine): StatLine {
 }
 
 export const GameRecordSchema = z.object({
-  /** Ville de l'adversaire (son lycée porte son nom en attendant la base des lycées). */
-  opponentCityId: z.string(),
+  /** Adversaire : un lycée réel (« hs.… ») ou le lycée d'une ville (identifiant de ville). */
+  opponentId: z.string(),
   opponentRating: z.number(),
   teamPts: Count,
   oppPts: Count,
@@ -75,7 +75,7 @@ export const SeasonStateSchema = z.object({
   /** Niveau moyen de l'effectif, pour situer le joueur. */
   rosterRating: z.number(),
   role: RoleSchema,
-  schedule: z.array(z.object({ opponentCityId: z.string(), opponentRating: z.number() })),
+  schedule: z.array(z.object({ opponentId: z.string(), opponentRating: z.number() })),
   games: z.array(GameRecordSchema),
   playoffs: z
     .object({

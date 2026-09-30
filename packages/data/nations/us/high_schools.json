@@ -1,0 +1,886 @@
+{
+  "meta": {
+    "season": "2026-27",
+    "sources": [
+      "MaxPreps",
+      "ESPN / 247Sports (classements des lycées)",
+      "Sites officiels des établissements"
+    ],
+    "updatedAt": "2026-09-30",
+    "notes": "Programmes reconnus. Les profils (encadrement, exposition, niveau, concurrence) et les frais de scolarité sont des estimations de jeu, à affiner. Les coachs réels seront ajoutés dans un correctif dédié."
+  },
+  "schools": [
+    {
+      "id": "hs.montverde",
+      "region": "FL",
+      "cityId": "fl.orlando",
+      "type": "national_prep",
+      "profile": {
+        "coaching": 98,
+        "exposure": 99,
+        "level": 94,
+        "depth": 99
+      },
+      "tuition": 55000
+    },
+    {
+      "id": "hs.img",
+      "region": "FL",
+      "cityId": "fl.tampa",
+      "type": "national_prep",
+      "profile": {
+        "coaching": 94,
+        "exposure": 96,
+        "level": 90,
+        "depth": 98
+      },
+      "tuition": 55000
+    },
+    {
+      "id": "hs.oak-hill",
+      "region": "VA",
+      "type": "national_prep",
+      "profile": {
+        "coaching": 94,
+        "exposure": 96,
+        "level": 90,
+        "depth": 98
+      },
+      "tuition": 55000
+    },
+    {
+      "id": "hs.la-lumiere",
+      "region": "IN",
+      "type": "national_prep",
+      "profile": {
+        "coaching": 90,
+        "exposure": 92,
+        "level": 86,
+        "depth": 94
+      },
+      "tuition": 55000
+    },
+    {
+      "id": "hs.link",
+      "region": "MO",
+      "type": "national_prep",
+      "profile": {
+        "coaching": 92,
+        "exposure": 94,
+        "level": 88,
+        "depth": 96
+      },
+      "tuition": 55000
+    },
+    {
+      "id": "hs.sunrise-christian",
+      "region": "KS",
+      "cityId": "ks.wichita",
+      "type": "national_prep",
+      "profile": {
+        "coaching": 92,
+        "exposure": 94,
+        "level": 88,
+        "depth": 96
+      },
+      "tuition": 55000
+    },
+    {
+      "id": "hs.prolific-prep",
+      "region": "CA",
+      "type": "national_prep",
+      "profile": {
+        "coaching": 90,
+        "exposure": 92,
+        "level": 86,
+        "depth": 94
+      },
+      "tuition": 55000
+    },
+    {
+      "id": "hs.brewster",
+      "region": "NH",
+      "type": "national_prep",
+      "profile": {
+        "coaching": 90,
+        "exposure": 92,
+        "level": 86,
+        "depth": 94
+      },
+      "tuition": 55000
+    },
+    {
+      "id": "hs.az-compass",
+      "region": "AZ",
+      "cityId": "az.chandler",
+      "type": "national_prep",
+      "profile": {
+        "coaching": 88,
+        "exposure": 90,
+        "level": 84,
+        "depth": 92
+      },
+      "tuition": 55000
+    },
+    {
+      "id": "hs.wasatch",
+      "region": "UT",
+      "type": "national_prep",
+      "profile": {
+        "coaching": 88,
+        "exposure": 90,
+        "level": 84,
+        "depth": 92
+      },
+      "tuition": 55000
+    },
+    {
+      "id": "hs.hillcrest-prep",
+      "region": "AZ",
+      "cityId": "az.phoenix",
+      "type": "national_prep",
+      "profile": {
+        "coaching": 86,
+        "exposure": 88,
+        "level": 82,
+        "depth": 90
+      },
+      "tuition": 55000
+    },
+    {
+      "id": "hs.putnam-science",
+      "region": "CT",
+      "type": "national_prep",
+      "profile": {
+        "coaching": 84,
+        "exposure": 86,
+        "level": 80,
+        "depth": 88
+      },
+      "tuition": 55000
+    },
+    {
+      "id": "hs.worcester-academy",
+      "region": "MA",
+      "cityId": "ma.worcester",
+      "type": "national_prep",
+      "profile": {
+        "coaching": 82,
+        "exposure": 84,
+        "level": 78,
+        "depth": 86
+      },
+      "tuition": 55000
+    },
+    {
+      "id": "hs.hargrave",
+      "region": "VA",
+      "type": "national_prep",
+      "profile": {
+        "coaching": 82,
+        "exposure": 84,
+        "level": 78,
+        "depth": 86
+      },
+      "tuition": 55000
+    },
+    {
+      "id": "hs.sierra-canyon",
+      "region": "CA",
+      "cityId": "ca.los-angeles",
+      "type": "private",
+      "profile": {
+        "coaching": 86,
+        "exposure": 84,
+        "level": 84,
+        "depth": 86
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.mater-dei",
+      "region": "CA",
+      "cityId": "ca.santa-ana",
+      "type": "private",
+      "profile": {
+        "coaching": 82,
+        "exposure": 80,
+        "level": 80,
+        "depth": 82
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.harvard-westlake",
+      "region": "CA",
+      "cityId": "ca.los-angeles",
+      "type": "private",
+      "profile": {
+        "coaching": 78,
+        "exposure": 76,
+        "level": 76,
+        "depth": 78
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.corona-centennial",
+      "region": "CA",
+      "cityId": "ca.riverside",
+      "type": "public",
+      "profile": {
+        "coaching": 74,
+        "exposure": 72,
+        "level": 76,
+        "depth": 74
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.etiwanda",
+      "region": "CA",
+      "cityId": "ca.riverside",
+      "type": "public",
+      "profile": {
+        "coaching": 70,
+        "exposure": 68,
+        "level": 72,
+        "depth": 70
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.bishop-gorman",
+      "region": "NV",
+      "cityId": "nv.las-vegas",
+      "type": "private",
+      "profile": {
+        "coaching": 80,
+        "exposure": 78,
+        "level": 78,
+        "depth": 80
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.dematha",
+      "region": "MD",
+      "type": "private",
+      "profile": {
+        "coaching": 84,
+        "exposure": 82,
+        "level": 82,
+        "depth": 84
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.st-frances",
+      "region": "MD",
+      "cityId": "md.baltimore",
+      "type": "private",
+      "profile": {
+        "coaching": 76,
+        "exposure": 74,
+        "level": 74,
+        "depth": 76
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.mount-st-joseph",
+      "region": "MD",
+      "cityId": "md.baltimore",
+      "type": "private",
+      "profile": {
+        "coaching": 76,
+        "exposure": 74,
+        "level": 74,
+        "depth": 76
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.gonzaga-dc",
+      "region": "DC",
+      "cityId": "dc.washington",
+      "type": "private",
+      "profile": {
+        "coaching": 80,
+        "exposure": 78,
+        "level": 78,
+        "depth": 80
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.archbishop-carroll",
+      "region": "DC",
+      "cityId": "dc.washington",
+      "type": "private",
+      "profile": {
+        "coaching": 76,
+        "exposure": 74,
+        "level": 74,
+        "depth": 76
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.sidwell",
+      "region": "DC",
+      "cityId": "dc.washington",
+      "type": "private",
+      "profile": {
+        "coaching": 74,
+        "exposure": 72,
+        "level": 72,
+        "depth": 74
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.paul-vi",
+      "region": "VA",
+      "type": "private",
+      "profile": {
+        "coaching": 82,
+        "exposure": 80,
+        "level": 80,
+        "depth": 82
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.bishop-oconnell",
+      "region": "VA",
+      "cityId": "va.alexandria",
+      "type": "private",
+      "profile": {
+        "coaching": 74,
+        "exposure": 72,
+        "level": 72,
+        "depth": 74
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.svsm",
+      "region": "OH",
+      "cityId": "oh.akron",
+      "type": "private",
+      "profile": {
+        "coaching": 76,
+        "exposure": 74,
+        "level": 74,
+        "depth": 76
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.pickerington-central",
+      "region": "OH",
+      "cityId": "oh.columbus",
+      "type": "public",
+      "profile": {
+        "coaching": 66,
+        "exposure": 64,
+        "level": 68,
+        "depth": 66
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.roman-catholic",
+      "region": "PA",
+      "cityId": "pa.philadelphia",
+      "type": "private",
+      "profile": {
+        "coaching": 80,
+        "exposure": 78,
+        "level": 78,
+        "depth": 80
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.neumann-goretti",
+      "region": "PA",
+      "cityId": "pa.philadelphia",
+      "type": "private",
+      "profile": {
+        "coaching": 76,
+        "exposure": 74,
+        "level": 74,
+        "depth": 76
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.bishop-loughlin",
+      "region": "NY",
+      "cityId": "ny.brooklyn",
+      "type": "private",
+      "profile": {
+        "coaching": 74,
+        "exposure": 72,
+        "level": 72,
+        "depth": 74
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.christ-the-king",
+      "region": "NY",
+      "cityId": "ny.queens",
+      "type": "private",
+      "profile": {
+        "coaching": 76,
+        "exposure": 74,
+        "level": 74,
+        "depth": 76
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.long-island-lutheran",
+      "region": "NY",
+      "type": "private",
+      "profile": {
+        "coaching": 78,
+        "exposure": 76,
+        "level": 76,
+        "depth": 78
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.archbishop-stepinac",
+      "region": "NY",
+      "type": "private",
+      "profile": {
+        "coaching": 74,
+        "exposure": 72,
+        "level": 72,
+        "depth": 74
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.st-benedicts",
+      "region": "NJ",
+      "cityId": "nj.newark",
+      "type": "private",
+      "profile": {
+        "coaching": 80,
+        "exposure": 78,
+        "level": 78,
+        "depth": 80
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.roselle-catholic",
+      "region": "NJ",
+      "cityId": "nj.elizabeth",
+      "type": "private",
+      "profile": {
+        "coaching": 74,
+        "exposure": 72,
+        "level": 72,
+        "depth": 74
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.camden",
+      "region": "NJ",
+      "cityId": "nj.camden",
+      "type": "public",
+      "profile": {
+        "coaching": 72,
+        "exposure": 70,
+        "level": 74,
+        "depth": 72
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.simeon",
+      "region": "IL",
+      "cityId": "il.chicago",
+      "type": "public",
+      "profile": {
+        "coaching": 72,
+        "exposure": 70,
+        "level": 74,
+        "depth": 72
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.whitney-young",
+      "region": "IL",
+      "cityId": "il.chicago",
+      "type": "public",
+      "profile": {
+        "coaching": 70,
+        "exposure": 68,
+        "level": 72,
+        "depth": 70
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.morgan-park",
+      "region": "IL",
+      "cityId": "il.chicago",
+      "type": "public",
+      "profile": {
+        "coaching": 68,
+        "exposure": 66,
+        "level": 70,
+        "depth": 68
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.duncanville",
+      "region": "TX",
+      "cityId": "tx.dallas",
+      "type": "public",
+      "profile": {
+        "coaching": 74,
+        "exposure": 72,
+        "level": 76,
+        "depth": 74
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.dallas-kimball",
+      "region": "TX",
+      "cityId": "tx.dallas",
+      "type": "public",
+      "profile": {
+        "coaching": 68,
+        "exposure": 66,
+        "level": 70,
+        "depth": 68
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.wheeler",
+      "region": "GA",
+      "cityId": "ga.marietta",
+      "type": "public",
+      "profile": {
+        "coaching": 72,
+        "exposure": 70,
+        "level": 74,
+        "depth": 72
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.norcross",
+      "region": "GA",
+      "cityId": "ga.atlanta",
+      "type": "public",
+      "profile": {
+        "coaching": 68,
+        "exposure": 66,
+        "level": 70,
+        "depth": 68
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.pace-academy",
+      "region": "GA",
+      "cityId": "ga.atlanta",
+      "type": "private",
+      "profile": {
+        "coaching": 74,
+        "exposure": 72,
+        "level": 72,
+        "depth": 74
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.ben-davis",
+      "region": "IN",
+      "cityId": "in.indianapolis",
+      "type": "public",
+      "profile": {
+        "coaching": 70,
+        "exposure": 68,
+        "level": 72,
+        "depth": 70
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.lawrence-north",
+      "region": "IN",
+      "cityId": "in.indianapolis",
+      "type": "public",
+      "profile": {
+        "coaching": 68,
+        "exposure": 66,
+        "level": 70,
+        "depth": 68
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.memphis-east",
+      "region": "TN",
+      "cityId": "tn.memphis",
+      "type": "public",
+      "profile": {
+        "coaching": 70,
+        "exposure": 68,
+        "level": 72,
+        "depth": 70
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.rainier-beach",
+      "region": "WA",
+      "cityId": "wa.seattle",
+      "type": "public",
+      "profile": {
+        "coaching": 70,
+        "exposure": 68,
+        "level": 72,
+        "depth": 70
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.garfield",
+      "region": "WA",
+      "cityId": "wa.seattle",
+      "type": "public",
+      "profile": {
+        "coaching": 66,
+        "exposure": 64,
+        "level": 68,
+        "depth": 66
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.minnehaha",
+      "region": "MN",
+      "cityId": "mn.minneapolis",
+      "type": "private",
+      "profile": {
+        "coaching": 74,
+        "exposure": 72,
+        "level": 72,
+        "depth": 74
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.hopkins",
+      "region": "MN",
+      "cityId": "mn.minneapolis",
+      "type": "public",
+      "profile": {
+        "coaching": 66,
+        "exposure": 64,
+        "level": 68,
+        "depth": 66
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.calvary-christian",
+      "region": "FL",
+      "cityId": "fl.fort-lauderdale",
+      "type": "private",
+      "profile": {
+        "coaching": 76,
+        "exposure": 74,
+        "level": 74,
+        "depth": 76
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.columbus-miami",
+      "region": "FL",
+      "cityId": "fl.miami",
+      "type": "private",
+      "profile": {
+        "coaching": 72,
+        "exposure": 70,
+        "level": 70,
+        "depth": 72
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.louisville-male",
+      "region": "KY",
+      "cityId": "ky.louisville",
+      "type": "public",
+      "profile": {
+        "coaching": 64,
+        "exposure": 62,
+        "level": 66,
+        "depth": 64
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.trinity-louisville",
+      "region": "KY",
+      "cityId": "ky.louisville",
+      "type": "private",
+      "profile": {
+        "coaching": 68,
+        "exposure": 66,
+        "level": 66,
+        "depth": 68
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.greensboro-day",
+      "region": "NC",
+      "cityId": "nc.greensboro",
+      "type": "private",
+      "profile": {
+        "coaching": 72,
+        "exposure": 70,
+        "level": 70,
+        "depth": 72
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.charlotte-christian",
+      "region": "NC",
+      "cityId": "nc.charlotte",
+      "type": "private",
+      "profile": {
+        "coaching": 70,
+        "exposure": 68,
+        "level": 68,
+        "depth": 70
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.udj",
+      "region": "MI",
+      "cityId": "mi.detroit",
+      "type": "private",
+      "profile": {
+        "coaching": 70,
+        "exposure": 68,
+        "level": 68,
+        "depth": 70
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.perry",
+      "region": "AZ",
+      "cityId": "az.gilbert",
+      "type": "public",
+      "profile": {
+        "coaching": 66,
+        "exposure": 64,
+        "level": 68,
+        "depth": 66
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.vashon",
+      "region": "MO",
+      "cityId": "mo.st-louis",
+      "type": "public",
+      "profile": {
+        "coaching": 68,
+        "exposure": 66,
+        "level": 70,
+        "depth": 68
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.chaminade",
+      "region": "MO",
+      "cityId": "mo.st-louis",
+      "type": "private",
+      "profile": {
+        "coaching": 70,
+        "exposure": 68,
+        "level": 68,
+        "depth": 70
+      },
+      "tuition": 18000
+    },
+    {
+      "id": "hs.scotlandville",
+      "region": "LA",
+      "cityId": "la.baton-rouge",
+      "type": "public",
+      "profile": {
+        "coaching": 66,
+        "exposure": 64,
+        "level": 68,
+        "depth": 66
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.callaway",
+      "region": "MS",
+      "cityId": "ms.jackson",
+      "type": "public",
+      "profile": {
+        "coaching": 62,
+        "exposure": 60,
+        "level": 64,
+        "depth": 62
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.gray-collegiate",
+      "region": "SC",
+      "cityId": "sc.columbia",
+      "type": "public",
+      "profile": {
+        "coaching": 68,
+        "exposure": 66,
+        "level": 70,
+        "depth": 68
+      },
+      "tuition": 0
+    },
+    {
+      "id": "hs.jesuit-beaverton",
+      "region": "OR",
+      "cityId": "or.beaverton",
+      "type": "private",
+      "profile": {
+        "coaching": 66,
+        "exposure": 64,
+        "level": 64,
+        "depth": 66
+      },
+      "tuition": 18000
+    }
+  ]
+}

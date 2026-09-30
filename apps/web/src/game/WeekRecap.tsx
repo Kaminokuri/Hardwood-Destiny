@@ -24,7 +24,7 @@ export function WeekRecap({ state, games }: { state: GameState; games: GameRecor
             </span>
             <span className="opponent">
               {g.playoffRound ? `#${g.playoffRound} · ` : ''}
-              {teamName(g.opponentCityId)}
+              {teamName(g.opponentId)}
               {g.featured && <em className="featured-tag">{t('game.featured')}</em>}
             </span>
             <span className="line">

@@ -3,7 +3,7 @@
 
 - id: hs.first_day
   phase: high_school
-  when: { stage: [preseason] }
+  when: { stage: [preseason], schoolYear: [freshman], flags: [school_chosen] }
   weight: 1000
   once: true
   scene: { location: school, with: friend, mood: fun }
@@ -43,35 +43,41 @@
 
 - id: hs.tryouts
   phase: high_school
-  when: { flags: [hs_started], stage: [preseason] }
+  when: { flags: [hs_started], stage: [preseason], schoolYear: [freshman] }
   weight: 1000
   once: true
   scene: { location: hs_gym, with: coach, mood: tense }
   options:
     - id: a
-      check: { attributes: { perimeterD: 1, strength: 0.5, stamina: 0.5 }, difficulty: 46 }
+      check:
+        {
+          attributes: { perimeterD: 1, strength: 0.5, stamina: 0.5 },
+          difficulty: 46,
+          vsProgram: true,
+        }
       onSuccess:
         [{ setFlag: varsity }, { relation: coach, delta: 10 }, { status: reputation, delta: 5 }]
       onFailure: [{ setFlag: jv }, { status: fatigue, delta: 10 }, { relation: coach, delta: 2 }]
     - id: b
-      check: { attributes: { threePoint: 1, midRange: 1 }, difficulty: 47 }
+      check: { attributes: { threePoint: 1, midRange: 1 }, difficulty: 47, vsProgram: true }
       onSuccess:
         [{ setFlag: varsity }, { status: reputation, delta: 6 }, { relation: coach, delta: 5 }]
       onFailure: [{ setFlag: jv }, { status: morale, delta: -5 }]
     - id: c
-      check: { attributes: { passing: 1, basketballIQ: 1 }, difficulty: 45 }
+      check: { attributes: { passing: 1, basketballIQ: 1 }, difficulty: 45, vsProgram: true }
       onSuccess:
         [{ setFlag: varsity }, { relation: coach, delta: 6 }, { relation: teammates, delta: 4 }]
       onFailure: [{ setFlag: jv }, { relation: coach, delta: 3 }]
     - id: d
-      check: { attributes: { dunk: 1, ballHandling: 1 }, difficulty: 50 }
+      check: { attributes: { dunk: 1, ballHandling: 1 }, difficulty: 50, vsProgram: true }
       onSuccess:
         [{ setFlag: varsity }, { status: reputation, delta: 10 }, { relation: coach, delta: -3 }]
       onFailure: [{ setFlag: jv }, { relation: coach, delta: -6 }, { status: morale, delta: -5 }]
 
 - id: hs.senior_challenge
   phase: high_school
-  when: { flags: [hs_started], minTurn: 2, stage: [preseason, regular_season] }
+  when:
+    { flags: [hs_started], minTurn: 2, stage: [preseason, regular_season], schoolYear: [freshman] }
   once: true
   scene: { location: hs_gym, with: teammate, mood: tense }
   options:
@@ -203,7 +209,8 @@
 # Arc « rival » : une présentation, puis la confrontation quelques tours plus tard.
 - id: hs.rival_intro
   phase: high_school
-  when: { flags: [hs_started], minTurn: 1, stage: [preseason, regular_season] }
+  when:
+    { flags: [hs_started], minTurn: 1, stage: [preseason, regular_season], schoolYear: [freshman] }
   once: true
   weight: 20
   scene: { location: hs_gym, with: rival, mood: tense }

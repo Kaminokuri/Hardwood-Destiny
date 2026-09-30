@@ -40,6 +40,13 @@ export const ConditionSchema = z
     overall: Range.optional(),
     /** Rôle dans l'équipe pendant la saison. */
     role: z.array(z.enum(['bench', 'rotation', 'starter', 'star'])).optional(),
+    /** Moyenne scolaire (0 à 4). */
+    gpa: Range.optional(),
+    /** Étoiles du recrutement (0 à 5). */
+    stars: Range.optional(),
+    /** Nombre d'offres universitaires reçues. */
+    offers: Range.optional(),
+    schoolType: z.array(z.enum(['national_prep', 'private', 'public'])).optional(),
     status: z.partialRecord(StatusIdSchema, Range).optional(),
     relations: z.partialRecord(RelationIdSchema, Range).optional(),
   })
@@ -55,6 +62,12 @@ export const EffectSchema = z.union([
   z.object({ clearFlag: z.string() }).strict(),
   /** Programme un événement de suite (arc narratif, conséquence différée). */
   z.object({ followUp: z.string(), inTurns: z.number().int().min(1) }).strict(),
+  /** Priorité de la saison : basket, équilibre ou études. */
+  z.object({ setFocus: z.enum(['basketball', 'balanced', 'academics']) }).strict(),
+  /** Variation de la moyenne scolaire (ex. 0.2). */
+  z.object({ gpa: z.number().min(-4).max(4) }).strict(),
+  /** Transfert vers un autre lycée (choisi par le moteur dans la catégorie demandée). */
+  z.object({ transferSchool: z.enum(['national_prep', 'powerhouse']) }).strict(),
   /** Moment décisif : impose le résultat du match phare de la semaine. */
   z.object({ gameResult: z.enum(['win', 'loss']) }).strict(),
   /** Moment décisif : ajoute des statistiques au match phare. */
@@ -72,6 +85,8 @@ export const CheckSchema = z
   .object({
     attributes: z.partialRecord(AttributeIdSchema, z.number().positive()),
     difficulty: z.number().min(0).max(99),
+    /** La difficulté s'ajuste au niveau du programme (plus dur dans un grand lycée). */
+    vsProgram: z.boolean().optional(),
   })
   .strict();
 export type Check = z.infer<typeof CheckSchema>;
@@ -129,6 +144,11 @@ export const EventSchema = z
     cooldown: z.number().int().min(0).default(0),
     /** Événement qui n'apparaît que comme suite d'un autre (followUp). */
     followUpOnly: z.boolean().default(false),
+    /**
+     * Options générées par le moteur (lycées proposés, offres universitaires) : les options du
+     * contenu servent alors de gabarit (identifiants a-d, textes génériques).
+     */
+    dynamic: z.enum(['school_choice', 'commitment']).optional(),
     scene: z
       .object({
         location: LocationSchema,

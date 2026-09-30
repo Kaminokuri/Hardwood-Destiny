@@ -2,9 +2,12 @@ import { z } from 'zod';
 import { RelationIdSchema, StatusIdSchema } from '../events/schema';
 import { PlayerSchema } from '../player/player';
 import { GameRecordSchema, SeasonRecordSchema, SeasonStateSchema } from '../season/types';
+import { AcademicsSchema } from '../player/academics';
+import { CommitChoiceSchema, RecruitingSchema, TierSchema } from '../player/recruiting';
+import { SchoolChoiceSchema, SchoolSchema } from '../player/school';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 export const CareerPhaseSchema = z.enum(['high_school', 'ncaa', 'g_league', 'nba', 'retired']);
 export type CareerPhase = z.infer<typeof CareerPhaseSchema>;
@@ -34,6 +37,16 @@ export const OutcomeSchema = z.object({
   /** Progression des attributs pendant le tour. */
   progression: z.array(ChangeSchema).optional(),
   overall: z.object({ before: z.number(), after: z.number() }).optional(),
+  /** Lycée choisi ou rejoint pendant le tour. */
+  school: SchoolSchema.optional(),
+  /** Engagement universitaire pris pendant le tour. */
+  commitment: z.string().optional(),
+  /** Nouvelles offres universitaires reçues pendant le tour. */
+  newOffers: z.array(TierSchema).optional(),
+  stars: z.object({ before: z.number(), after: z.number() }).optional(),
+  /** Le joueur n'a pas pu jouer (moyenne sous 2,0). */
+  ineligible: z.boolean().optional(),
+  gpa: z.object({ before: z.number(), after: z.number() }).optional(),
 });
 export type Outcome = z.infer<typeof OutcomeSchema>;
 
@@ -71,8 +84,21 @@ export const GameStateSchema = z.object({
   /** Saison en cours (créée au début de la saison régulière). */
   season: SeasonStateSchema.optional(),
   career: z.object({ seasons: z.array(SeasonRecordSchema) }),
+  /** Lycée actuel (choisi au premier tour). */
+  school: SchoolSchema.optional(),
+  academics: AcademicsSchema,
+  recruiting: RecruitingSchema,
   /** Événement en attente de choix. Absent : à préparer ; null : plus de contenu disponible. */
-  pending: z.object({ eventId: z.string() }).nullable().optional(),
+  pending: z
+    .object({
+      eventId: z.string(),
+      /** Options générées : lycées proposés. */
+      schools: z.array(SchoolChoiceSchema).optional(),
+      /** Options générées : engagements universitaires possibles. */
+      commits: z.array(CommitChoiceSchema).optional(),
+    })
+    .nullable()
+    .optional(),
   /** Résultat du dernier choix, affiché jusqu'à ce que le joueur continue. */
   lastOutcome: OutcomeSchema.optional(),
   log: z.array(

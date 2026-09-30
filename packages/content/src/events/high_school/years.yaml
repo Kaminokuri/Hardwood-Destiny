@@ -1,0 +1,330 @@
+# Lycée : choix du lycée, scolarité, recrutement et vie des années sophomore à senior.
+
+- id: hs.school_choice
+  phase: high_school
+  when: { stage: [preseason], schoolYear: [freshman] }
+  weight: 100000
+  once: true
+  dynamic: school_choice
+  scene: { location: home, with: parent, mood: tense }
+  options:
+    - { id: a, effects: [] }
+    - { id: b, effects: [] }
+    - { id: c, effects: [] }
+    - { id: d, effects: [] }
+
+# --- Scolarité ---
+
+- id: a.focus
+  phase: high_school
+  when: { flags: [hs_started], stage: [preseason, regular_season] }
+  weight: 5000
+  cooldown: 8
+  scene: { location: school, with: teacher, mood: calm }
+  options:
+    - id: a
+      effects: [{ setFocus: basketball }]
+    - id: b
+      effects: [{ setFocus: balanced }]
+    - id: c
+      effects: [{ setFocus: academics }, { relation: teachers, delta: 3 }]
+    - id: d
+      requires: { relations: { teachers: { min: 15 } } }
+      effects: [{ setFocus: academics }, { gpa: 0.2 }, { relation: teachers, delta: 3 }]
+
+- id: a.no_pass_no_play
+  phase: high_school
+  when: { gpa: { max: 1.99 }, stage: [regular_season] }
+  weight: 3000
+  cooldown: 4
+  scene: { location: coach_office, with: coach, mood: sad }
+  options:
+    - id: a
+      effects: [{ gpa: 0.3 }, { status: fatigue, delta: 10 }, { relation: coach, delta: -2 }]
+    - id: b
+      effects: [{ gpa: 0.15 }, { setFocus: academics }]
+    - id: c
+      effects: [{ relation: teachers, delta: -10 }, { status: morale, delta: -5 }]
+    - id: d
+      requires: { relations: { coach: { min: 20 } } }
+      effects: [{ gpa: 0.25 }, { relation: coach, delta: -3 }]
+
+- id: a.cheating
+  phase: high_school
+  when: { gpa: { max: 2.5 }, stage: [regular_season], schoolYear: [sophomore, junior, senior] }
+  once: true
+  weight: 20
+  scene: { location: school, with: friend, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { composure: 1 }, difficulty: 50 }
+      onSuccess: [{ gpa: 0.3 }]
+      onFailure:
+        [
+          { setFlag: cheating_scandal },
+          { status: reputation, delta: -10 },
+          { relation: coach, delta: -10 },
+          { gpa: -0.2 },
+        ]
+    - id: b
+      effects: [{ relation: teachers, delta: 3 }, { attribute: composure, delta: 1 }]
+    - id: c
+      effects: [{ relation: teachers, delta: 10 }, { relation: teammates, delta: -5 }]
+    - id: d
+      effects: [{ gpa: 0.1 }, { status: fatigue, delta: 10 }]
+
+- id: a.teacher_mentor
+  phase: high_school
+  when: { relations: { teachers: { min: 15 } }, stage: [preseason, regular_season] }
+  once: true
+  weight: 30
+  scene: { location: school, with: teacher, mood: calm }
+  options:
+    - id: a
+      effects: [{ gpa: 0.25 }, { status: fatigue, delta: 6 }, { relation: teachers, delta: 5 }]
+    - id: b
+      effects: [{ relation: teachers, delta: -3 }]
+    - id: c
+      effects: [{ gpa: 0.1 }, { attribute: basketballIQ, delta: 1 }]
+    - id: d
+      effects: [{ relation: teachers, delta: 8 }, { attribute: leadership, delta: 1 }]
+
+# --- Recrutement ---
+
+- id: r.first_offer
+  phase: high_school
+  when: { offers: { min: 1 }, notFlags: [committed] }
+  once: true
+  weight: 3000
+  scene: { location: home, with: parent, mood: celebration }
+  options:
+    - id: a
+      effects: [{ status: reputation, delta: 4 }, { attribute: composure, delta: -1 }]
+    - id: b
+      effects: [{ attribute: composure, delta: 1 }, { relation: coach, delta: 3 }]
+    - id: c
+      effects: [{ relation: family, delta: 6 }, { status: morale, delta: 5 }]
+    - id: d
+      effects: [{ attribute: workEthic, delta: 1 }]
+
+- id: r.ranking
+  phase: high_school
+  when: { stars: { min: 3 }, schoolYear: [sophomore, junior], notFlags: [committed] }
+  once: true
+  weight: 200
+  scene: { location: school, with: friend, mood: celebration }
+  options:
+    - id: a
+      effects: [{ status: reputation, delta: 5 }, { attribute: workEthic, delta: -1 }]
+    - id: b
+      effects: [{ attribute: workEthic, delta: 2 }]
+    - id: c
+      effects: [{ relation: teammates, delta: 5 }]
+    - id: d
+      effects: [{ attribute: composure, delta: 2 }, { status: morale, delta: 3 }]
+
+- id: r.official_visit
+  phase: high_school
+  when: { schoolYear: [senior], stage: [preseason], offers: { min: 1 }, notFlags: [committed] }
+  once: true
+  weight: 3000
+  scene: { location: coach_office, with: parent, mood: fun }
+  options:
+    - id: a
+      effects: [{ status: morale, delta: 5 }, { status: reputation, delta: 2 }]
+    - id: b
+      effects: [{ relation: family, delta: 8 }]
+    - id: c
+      effects: [{ attribute: basketballIQ, delta: 1 }, { attribute: composure, delta: 1 }]
+    - id: d
+      effects: [{ attribute: workEthic, delta: 1 }, { relation: coach, delta: 3 }]
+
+- id: r.commitment
+  phase: high_school
+  when: { schoolYear: [senior], stage: [regular_season], notFlags: [committed] }
+  once: true
+  weight: 5000
+  dynamic: commitment
+  scene: { location: home, with: parent, mood: celebration }
+  options:
+    - { id: a, effects: [] }
+    - { id: b, effects: [] }
+    - { id: c, effects: [] }
+    - { id: d, effects: [] }
+
+- id: r.transfer_offer
+  phase: high_school
+  when:
+    {
+      schoolType: [public, private],
+      overall: { min: 50 },
+      schoolYear: [sophomore, junior],
+      stage: [summer],
+    }
+  once: true
+  weight: 3000
+  scene: { location: home, with: parent, mood: tense }
+  options:
+    - id: a
+      effects: [{ transferSchool: national_prep }, { relation: family, delta: -5 }]
+    - id: b
+      effects: [{ relation: coach, delta: 10 }, { relation: teammates, delta: 5 }]
+    - id: c
+      effects: [{ relation: family, delta: 5 }, { attribute: composure, delta: 1 }]
+    - id: d
+      requires: { schoolType: [public] }
+      effects: [{ transferSchool: powerhouse }]
+
+# --- Vie de lycéen ---
+
+- id: y.growth_spurt
+  phase: high_school
+  when: { schoolYear: [sophomore], stage: [preseason] }
+  once: true
+  weight: 40
+  scene: { location: hs_gym, with: trainer, mood: fun }
+  options:
+    - id: a
+      effects:
+        [
+          { attribute: ballHandling, delta: 1 },
+          { attribute: speed, delta: -1 },
+          { attribute: block, delta: 2 },
+        ]
+    - id: b
+      effects: [{ attribute: strength, delta: 2 }, { status: fatigue, delta: 8 }]
+    - id: c
+      effects: [{ attribute: stamina, delta: 1 }, { attribute: composure, delta: 1 }]
+    - id: d
+      effects: [{ attribute: defReb, delta: 2 }, { attribute: offReb, delta: 1 }]
+
+- id: y.knee_injury
+  phase: high_school
+  when: { schoolYear: [sophomore, junior], stage: [regular_season] }
+  once: true
+  rarity: uncommon
+  weight: 12
+  scene: { location: hospital, with: trainer, mood: sad }
+  options:
+    - id: a
+      effects:
+        [
+          { status: morale, delta: -8 },
+          { attribute: speed, delta: -1 },
+          { attribute: workEthic, delta: 2 },
+          { status: fatigue, delta: -30 },
+        ]
+    - id: b
+      check: { attributes: { stamina: 1, strength: 1 }, difficulty: 50 }
+      onSuccess: [{ relation: coach, delta: 5 }, { status: reputation, delta: 3 }]
+      onFailure:
+        [
+          { attribute: speed, delta: -3 },
+          { attribute: acceleration, delta: -3 },
+          { attribute: vertical, delta: -2 },
+        ]
+    - id: c
+      effects:
+        [
+          { relation: coach, delta: 3 },
+          { attribute: strength, delta: 1 },
+          { status: fatigue, delta: 5 },
+        ]
+    - id: d
+      effects:
+        [
+          { status: morale, delta: -5 },
+          { status: fatigue, delta: -30 },
+          { attribute: basketballIQ, delta: 2 },
+        ]
+
+- id: y.captain
+  phase: high_school
+  when: { schoolYear: [senior], stage: [preseason], flags: [varsity] }
+  once: true
+  weight: 3000
+  scene: { location: locker_room, with: coach, mood: celebration }
+  options:
+    - id: a
+      effects: [{ attribute: leadership, delta: 3 }, { relation: coach, delta: 5 }]
+    - id: b
+      effects: [{ relation: teammates, delta: 6 }, { attribute: leadership, delta: 1 }]
+    - id: c
+      effects: [{ attribute: composure, delta: 1 }, { relation: coach, delta: -2 }]
+    - id: d
+      effects:
+        [
+          { attribute: leadership, delta: 2 },
+          { relation: teammates, delta: 4 },
+          { status: fatigue, delta: 5 },
+        ]
+
+- id: y.mcdonalds
+  phase: high_school
+  when: { schoolYear: [senior], stage: [regular_season], stars: { min: 5 } }
+  once: true
+  weight: 3000
+  scene: { location: hs_gym, with: coach, mood: celebration }
+  options:
+    - id: a
+      effects: [{ status: reputation, delta: 10 }, { status: morale, delta: 8 }]
+    - id: b
+      effects: [{ relation: coach, delta: 6 }, { relation: teammates, delta: 6 }]
+    - id: c
+      effects: [{ relation: family, delta: 10 }]
+    - id: d
+      effects: [{ attribute: workEthic, delta: 2 }, { attribute: composure, delta: 1 }]
+
+- id: y.senior_night
+  phase: high_school
+  when: { schoolYear: [senior], stage: [regular_season] }
+  once: true
+  weight: 200
+  scene: { location: hs_gym, with: parent, mood: celebration }
+  options:
+    - id: a
+      check: { attributes: { finishing: 1, composure: 1 }, difficulty: 45 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 4 }, { relation: family, delta: 8 }]
+      onFailure: [{ gameResult: loss }, { relation: family, delta: 4 }]
+    - id: b
+      check: { attributes: { passing: 1, leadership: 1 }, difficulty: 44 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: ast, delta: 3 }, { relation: teammates, delta: 8 }]
+      onFailure: [{ gameResult: loss }, { relation: teammates, delta: 3 }]
+    - id: c
+      effects: [{ relation: coach, delta: 8 }, { status: morale, delta: 5 }]
+    - id: d
+      effects: [{ status: reputation, delta: 3 }, { relation: family, delta: 5 }]
+
+- id: y.prom
+  phase: high_school
+  when: { schoolYear: [junior], stage: [summer] }
+  once: true
+  weight: 1500
+  scene: { location: school, with: friend, mood: fun }
+  options:
+    - id: a
+      effects: [{ status: morale, delta: 10 }, { relation: teammates, delta: 4 }]
+    - id: b
+      effects: [{ attribute: workEthic, delta: 2 }, { status: morale, delta: -3 }]
+    - id: c
+      effects: [{ status: reputation, delta: 4 }, { status: fatigue, delta: 8 }]
+    - id: d
+      effects: [{ relation: family, delta: 5 }, { status: morale, delta: 4 }]
+
+- id: y.graduation
+  phase: high_school
+  when: { schoolYear: [senior], stage: [summer] }
+  once: true
+  weight: 5000
+  scene: { location: school, with: parent, mood: celebration }
+  options:
+    - id: a
+      effects: [{ relation: family, delta: 10 }, { status: morale, delta: 8 }]
+    - id: b
+      effects: [{ attribute: workEthic, delta: 1 }, { attribute: strength, delta: 1 }]
+    - id: c
+      requires: { gpa: { min: 3.5 } }
+      effects: [{ status: reputation, delta: 3 }, { relation: teachers, delta: 10 }]
+    - id: d
+      effects: [{ relation: coach, delta: 10 }, { attribute: composure, delta: 1 }]

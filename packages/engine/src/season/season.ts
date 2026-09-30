@@ -1,6 +1,7 @@
 import { getNationData } from '@hd/data';
 import type { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
+import { NO_PASS_NO_PLAY_GPA } from '../player/academics';
 import { overallRating } from '../player/overall';
 import { MINUTES_BY_ROLE, computeRole } from './role';
 import { forceResult, simulateGame, type PlayerContext } from './simulate';
@@ -20,40 +21,79 @@ export interface MatchEffects {
   stats: Partial<Record<keyof StatLine, number>>;
 }
 
-/** Niveau moyen des équipes et des effectifs (échelle des attributs). */
-const LEVELS = {
-  varsity: { team: 50, roster: 47 },
-  jv: { team: 40, roster: 37 },
-} as const;
+/** Niveau du programme (0-99) quand le joueur n'a pas encore de lycée. */
+const DEFAULT_LEVEL = 46;
+
+/**
+ * Force de l'équipe et de l'effectif (échelle des attributs) selon le niveau du programme :
+ * un lycée public moyen (46) ≈ 47, une prep school nationale (94) ≈ 66. La JV est 10 points en dessous.
+ */
+function levelsFor(state: GameState, level: 'varsity' | 'jv'): { team: number; roster: number } {
+  const profile = state.school?.profile;
+  const programLevel = profile?.level ?? DEFAULT_LEVEL;
+  const team = 30 + programLevel * 0.38;
+  const roster = team - 3 + ((profile?.depth ?? programLevel) - programLevel) * 0.1;
+  const offset = level === 'jv' ? 10 : 0;
+  return { team: team - offset, roster: roster - offset };
+}
 
 export function playerOverall(state: GameState): number {
   return overallRating(state.player.attributes, state.player.position.primary);
 }
 
-/** Adversaires : les autres villes de la région (ou de la grande région si elle est trop petite). */
+/**
+ * Adversaires : une prep school nationale affronte les grands programmes du pays ;
+ * les autres lycées jouent contre les lycées des villes de leur région.
+ */
+function opponents(state: GameState): string[] {
+  if (state.school?.type === 'national_prep') {
+    const { highSchools } = getNationData(state.player.identity.nationality);
+    return highSchools
+      .filter((s) => s.id !== state.school?.id && s.profile.level >= 72)
+      .map((s) => s.id);
+  }
+  return opponentCities(state);
+}
+
+/** Villes de la région du lycée (ou de la grande région si elle est trop petite). */
 function opponentCities(state: GameState): string[] {
   const { places } = getNationData(state.player.identity.nationality);
-  const home = state.player.identity.birthPlace;
-  const region = places.regions.find((r) => r.code === state.player.identity.homeRegion);
-  let cities = (region?.cities ?? []).map((c) => c.id).filter((id) => id !== home.cityId);
+  const homeCity = state.school?.cityId ?? state.player.identity.birthPlace.cityId;
+  const region = places.regions.find(
+    (r) => r.code === (state.school?.region ?? state.player.identity.homeRegion),
+  );
+  let cities = (region?.cities ?? []).map((c) => c.id).filter((id) => id !== homeCity);
   if (cities.length < 3) {
     cities = places.regions
       .filter((r) => r.region === region?.region)
       .flatMap((r) => r.cities.map((c) => c.id))
-      .filter((id) => id !== home.cityId);
+      .filter((id) => id !== homeCity);
   }
   return cities;
 }
 
-/** Début de saison : niveau d'équipe (selon les essais), force, effectif, calendrier, rôle. */
-export function startSeason(state: GameState, rng: Rng, games: number): SeasonState {
-  const level = state.flags.includes('varsity') ? 'varsity' : 'jv';
-  const base = LEVELS[level];
+/**
+ * Équipe de la saison : en freshman, selon les essais ; ensuite, un joueur déjà en varsity y reste
+ * et un joueur de JV monte s'il a le niveau de l'effectif varsity.
+ */
+function decideLevel(state: GameState, yearIndex: number): 'varsity' | 'jv' {
+  if (yearIndex === 0) return state.flags.includes('varsity') ? 'varsity' : 'jv';
+  const last = state.career.seasons[state.career.seasons.length - 1];
+  if (last?.level === 'varsity') return 'varsity';
+  return playerOverall(state) >= levelsFor(state, 'varsity').roster - 6 ? 'varsity' : 'jv';
+}
+
+/** Début de saison : niveau d'équipe, force, effectif, calendrier, rôle. */
+export function startSeason(state: GameState, rng: Rng, games: number, yearIndex = 0): SeasonState {
+  const level = decideLevel(state, yearIndex);
+  state.flags = state.flags.filter((f) => f !== 'varsity' && f !== 'jv');
+  state.flags.push(level);
+  const base = levelsFor(state, level);
   const teamRating = Math.round(rng.normal(base.team, 5));
   const rosterRating = Math.round(rng.normal(base.roster, 2));
-  const cities = opponentCities(state);
+  const pool = opponents(state);
   const schedule = Array.from({ length: games }, () => ({
-    opponentCityId: rng.pick(cities),
+    opponentId: rng.pick(pool),
     opponentRating: Math.round(rng.normal(base.team, 6)),
   }));
   return {
@@ -106,8 +146,8 @@ function applyFeatured(games: GameRecord[], effects: MatchEffects): GameRecord[]
 }
 
 /** Montée de la JV vers la varsity en cours de saison : nouvelle équipe, nouveaux adversaires. */
-function promote(season: SeasonState, rng: Rng): void {
-  const base = LEVELS.varsity;
+function promote(state: GameState, season: SeasonState, rng: Rng): void {
+  const base = levelsFor(state, 'varsity');
   season.level = 'varsity';
   season.teamRating = Math.round(rng.normal(base.team, 5));
   season.rosterRating = Math.round(rng.normal(base.roster, 2));
@@ -124,16 +164,21 @@ export function playRegularGames(
   effects: MatchEffects,
 ): GameRecord[] {
   const season = state.season!;
-  if (season.level === 'jv' && state.flags.includes('varsity')) promote(season, rng);
+  if (season.level === 'jv' && state.flags.includes('varsity')) promote(state, season, rng);
+  const ineligible = state.academics.gpa < NO_PASS_NO_PLAY_GPA;
   season.role = computeRole(playerOverall(state), season.rosterRating, state.relations.coach);
   const upcoming = season.schedule.slice(season.games.length, season.games.length + count);
   const games = upcoming.map((g) =>
-    simulateGame(rng, playerContext(state, season), effectiveTeamRating(state, season), {
-      cityId: g.opponentCityId,
-      rating: g.opponentRating,
-    }),
+    simulateGame(
+      rng,
+      playerContext(state, season),
+      ineligible ? season.teamRating : effectiveTeamRating(state, season),
+      { id: g.opponentId, rating: g.opponentRating },
+      undefined,
+      ineligible,
+    ),
   );
-  const played = applyFeatured(games, effects);
+  const played = ineligible ? games : applyFeatured(games, effects);
   season.games.push(...played);
   return played;
 }
@@ -157,25 +202,27 @@ export function playPlayoffs(state: GameState, rng: Rng, effects: MatchEffects):
   season.playoffs = { qualified, roundReached: 0, champion: false };
   if (!qualified) return [];
 
-  const cities = opponentCities(state);
+  const pool = opponents(state);
+  const ineligible = state.academics.gpa < NO_PASS_NO_PLAY_GPA;
   const games: GameRecord[] = [];
   for (let round = 1; round <= PLAYOFF_ROUNDS; round++) {
     const opponent = {
-      cityId: rng.pick(cities),
+      id: rng.pick(pool),
       rating: season.teamRating + (round - 1) * 2 + rng.normal(0, 3),
     };
     const game = simulateGame(
       rng,
       playerContext(state, season),
-      effectiveTeamRating(state, season),
+      ineligible ? season.teamRating : effectiveTeamRating(state, season),
       opponent,
       round,
+      ineligible,
     );
     games.push(game);
     season.playoffs.roundReached = round;
     if (!game.win) break;
   }
-  const played = applyFeatured(games, effects);
+  const played = ineligible ? games : applyFeatured(games, effects);
   // Un moment décisif peut changer l'issue du dernier match : on recalcule le parcours.
   const firstLoss = played.findIndex((g) => !g.win);
   const kept = firstLoss === -1 ? played : played.slice(0, firstLoss + 1);

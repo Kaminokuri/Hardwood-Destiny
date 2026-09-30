@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getNationData, isPlayableNation, nations } from '../src';
+import { getNationData, isPlayableNation, names, nations } from '../src';
 
 describe('nations', () => {
   it('ne rend jouables que les États-Unis en V1', () => {
@@ -46,5 +46,36 @@ describe('données US', () => {
         expect(name.length).toBeLessThanOrEqual(20);
       }
     }
+  });
+});
+
+describe('lycées US', () => {
+  const { highSchools, places } = getNationData('US');
+
+  it('a des lycées aux identifiants uniques, dans des États et villes existants', () => {
+    expect(highSchools.length).toBeGreaterThan(50);
+    expect(new Set(highSchools.map((s) => s.id)).size).toBe(highSchools.length);
+    for (const school of highSchools) {
+      const region = places.regions.find((r) => r.code === school.region);
+      expect(region, school.id).toBeDefined();
+      if (school.cityId)
+        expect(
+          region!.cities.some((c) => c.id === school.cityId),
+          school.id,
+        ).toBe(true);
+    }
+  });
+
+  it('a un nom pour chaque lycée dans le pack', () => {
+    for (const school of highSchools) expect(names.schools[school.id], school.id).toBeDefined();
+  });
+
+  it('place les prep schools nationales au-dessus du reste', () => {
+    const avg = (type: string) => {
+      const list = highSchools.filter((s) => s.type === type);
+      return list.reduce((sum, s) => sum + s.profile.level, 0) / list.length;
+    };
+    expect(avg('national_prep')).toBeGreaterThan(avg('private'));
+    expect(avg('private')).toBeGreaterThan(avg('public'));
   });
 });

@@ -187,11 +187,73 @@ game:
   featured: Match décisif
   progression: Progression
   overall: 'Note {{before}} → {{after}}'
-  endText: Ta première saison de lycée est terminée. Les trois années suivantes, le choix de ton lycée et le recrutement universitaire arrivent dans la version 0.6 « Yamcha ».
+  endText: "Tes quatre années de lycée sont terminées. L'université arrive dans la version 0.8 « Chi-Chi » ; la 0.7 « Puar » apportera d'abord l'argent."
   record: 'Bilan {{wins}}-{{losses}}'
 
 teams:
   highSchool: '{{city}} High'
+
+schools:
+  localPublic: '{{city}} High School'
+  localCatholic: '{{city}} Catholic High School'
+  types:
+    national_prep: Prep school nationale
+    private: Lycée privé
+    public: Lycée public
+  profile:
+    coaching: Encadrement
+    exposure: Exposition
+    level: Niveau
+    depth: Concurrence
+  locked: Ne te recrute pas (encore)
+  tuition: 'Frais : {{amount}} $/an'
+  free: Gratuit
+
+focus:
+  basketball: Basket avant tout
+  balanced: Équilibre
+  academics: Études d'abord
+
+eligibility:
+  qualifier: Éligible NCAA
+  redshirt: Redshirt académique
+  nonqualifier: Non qualifié NCAA
+
+tiers:
+  power: Université d'une grande conférence
+  mid_major: Université mid-major
+  low_major: Petite université de Division I
+  d2: Université de Division II
+  juco: Fac communautaire (JUCO)
+  prep_year: Une année de prep school
+  no_college: Pas d'université
+  short:
+    power: Grande conférence
+    mid_major: Mid-major
+    low_major: Petite D1
+    d2: Division II
+    juco: JUCO
+    prep_year: Prep school
+    no_college: Aucune
+
+recruiting:
+  stars: '{{count}} étoile(s)'
+  unranked: Non classé
+  offers: Offres
+  noOffers: Aucune offre pour l'instant
+  committed: 'Engagé : {{target}}'
+  newOffer: 'Nouvelle offre : {{tier}}'
+  starsUp: 'Recrutement : {{before}} → {{after}} étoiles'
+  commitNote: Les universités réelles arriveront avec la NCAA (version 0.8).
+
+academicsPanel:
+  title: Scolarité et recrutement
+  gpa: Moyenne (GPA)
+  focus: Priorité
+  core: 'Moyenne sur le lycée : {{gpa}}'
+  school: Lycée
+  ineligible: "Moyenne sous 2,0 : tu n'as pas pu jouer cette semaine."
+  gpaChange: 'Moyenne {{before}} → {{after}}'
 
 levels:
   varsity: Varsity

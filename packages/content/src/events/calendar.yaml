@@ -1,9 +1,9 @@
-# Saison type d'un lycée américain. Années jouables dans cette version : freshman.
-# Les années suivantes arrivent en 0.6 « Yamcha ».
+# Saison type d'un lycée américain, sur les quatre années de lycée.
+# L'université arrive en 0.8 « Chi-Chi ».
 phase: high_school
-years: [freshman]
+years: [freshman, sophomore, junior, senior]
 season:
-  - { stage: preseason, turns: 2, from: '11-01', to: '11-25' }
+  - { stage: preseason, turns: 3, from: '08-20', to: '11-25' }
   - { stage: regular_season, turns: 5, from: '12-01', to: '02-20', games: 25 }
   - { stage: postseason, turns: 1, from: '02-25', to: '03-20' }
   - { stage: summer, turns: 1, from: '06-15', to: '08-15' }

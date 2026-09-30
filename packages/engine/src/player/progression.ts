@@ -24,6 +24,8 @@ export interface DevelopmentContext {
   /** Part du temps de jeu (0 à 1). */
   minutesShare: number;
   fatigue: number;
+  /** Encadrement du programme × priorité de la saison (1 = neutre). */
+  multiplier?: number;
 }
 
 /**
@@ -36,7 +38,8 @@ export function develop(player: Player, rng: Rng, ctx: DevelopmentContext): Chan
   const work = 0.5 + player.attributes.workEthic / 100;
   const minutes = 0.8 + 0.4 * ctx.minutesShare;
   const rest = ctx.fatigue > 70 ? 0.5 : 1;
-  const expected = BASE_GAIN * ageFactor(ctx.age) * gap * work * minutes * rest;
+  const expected =
+    BASE_GAIN * ageFactor(ctx.age) * gap * work * minutes * rest * (ctx.multiplier ?? 1);
 
   const changes: Change[] = [];
   for (const id of ATTRIBUTE_IDS) {

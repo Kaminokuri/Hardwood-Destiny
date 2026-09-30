@@ -5,7 +5,10 @@ import { applyEffects } from '../events/effects';
 import type { CalendarStep, ContentPack, Effect, EventOption, GameEvent } from '../events/schema';
 import { selectEvent } from '../events/select';
 import { bodyAt } from '../player/growth';
+import { FOCUS_PROGRESS, applyGpa, coreGpa, eligibilityOf, gpaDrift } from '../player/academics';
 import { develop } from '../player/progression';
+import { commitChoices, prospectScore, updateRecruiting, type Tier } from '../player/recruiting';
+import { schoolChoices, transferTarget, type School } from '../player/school';
 import { MINUTES_BY_ROLE } from '../season/role';
 import {
   finishSeason,
@@ -16,6 +19,7 @@ import {
   startSeason,
   type MatchEffects,
 } from '../season/season';
+import { totals as sumLines } from '../season/season';
 import type { GameRecord, SeasonRecord } from '../season/types';
 import { gamesForTurn, turnDate } from './calendar';
 import { clone } from './clone';
@@ -32,6 +36,11 @@ export interface OptionView {
    * favorable (≥ 60 %), incertain (35-60 %), risqué (< 35 %).
    */
   odds?: Odds;
+  /** Option générée : lycée proposé (et son verrou éventuel). */
+  school?: School;
+  locked?: 'level';
+  /** Option générée : engagement universitaire. */
+  commit?: string;
 }
 
 export type Odds = 'favorable' | 'uncertain' | 'risky';
@@ -76,7 +85,17 @@ function syncDate(state: GameState, content: ContentPack): void {
 /** Tire le prochain événement et l'enregistre dans l'état (modifié en place). */
 function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
   const event = currentStep(state, content) ? selectEvent(state, content, rng) : undefined;
-  state.pending = event ? { eventId: event.id } : null;
+  if (!event) {
+    state.pending = null;
+    return;
+  }
+  state.pending = { eventId: event.id };
+  // Événements dynamiques : les options sont générées maintenant et sauvegardées (Ironman).
+  if (event.dynamic === 'school_choice') {
+    state.pending.schools = schoolChoices(state, rng, playerOverall(state));
+  } else if (event.dynamic === 'commitment') {
+    state.pending.commits = commitChoices(state);
+  }
 }
 
 /**
@@ -104,11 +123,31 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
     number: state.clock.turnNumber + 1,
     event,
     step,
-    options: event.options.map((o) => ({
-      id: o.id,
-      available: !o.requires || matches(o.requires, state, step),
-      odds: o.check ? oddsOf(successChance(state, o.check)) : undefined,
-    })),
+    options: event.options.flatMap((o): OptionView[] => {
+      if (event.dynamic === 'school_choice') {
+        const choice = state.pending?.schools?.find((c) => c.id === o.id);
+        if (!choice) return [];
+        return [
+          {
+            id: o.id,
+            available: !choice.locked,
+            school: choice.school,
+            ...(choice.locked ? { locked: choice.locked } : {}),
+          },
+        ];
+      }
+      if (event.dynamic === 'commitment') {
+        const choice = state.pending?.commits?.find((c) => c.id === o.id);
+        return choice ? [{ id: o.id, available: true, commit: choice.target }] : [];
+      }
+      return [
+        {
+          id: o.id,
+          available: !o.requires || matches(o.requires, state, step),
+          odds: o.check ? oddsOf(successChance(state, o.check)) : undefined,
+        },
+      ];
+    }),
   };
 }
 
@@ -130,7 +169,9 @@ function weekAftermath(state: GameState, games: readonly GameRecord[]): Effect[]
   const ppg = games.reduce((s, g) => s + g.line.pts, 0) / games.length;
   const levelFactor = state.season?.level === 'varsity' ? 1 : 0.5;
   // Bien jouer fait grandir la réputation ; un rôle modeste ne la fait pas baisser.
-  const reputation = Math.round(Math.max(0, Math.min(5, (ppg - 8) / 4)) * levelFactor);
+  // Un lycée exposé amplifie la réputation acquise sur le terrain.
+  const exposure = 0.6 + (state.school?.profile.exposure ?? 45) / 125;
+  const reputation = Math.round(Math.max(0, Math.min(5, (ppg - 8) / 4)) * levelFactor * exposure);
   const minutes = games.reduce((s, g) => s + g.line.min, 0);
   return [
     { status: 'morale', delta: morale },
@@ -147,7 +188,7 @@ function playSeason(
   effects: MatchEffects,
 ): { games: GameRecord[]; summary?: SeasonRecord } {
   if (step.stage === 'regular_season') {
-    state.season ??= startSeason(state, rng, step.games ?? 0);
+    state.season ??= startSeason(state, rng, step.games ?? 0, step.yearIndex);
     const games = playRegularGames(state, rng, gamesForTurn(step, state.clock.turnInStep), effects);
     if (state.clock.turnInStep === step.turns - 1) {
       state.flags = state.flags.filter(
@@ -161,6 +202,12 @@ function playSeason(
     const games = playPlayoffs(state, rng, effects);
     const summary = finishSeason(state, step.schoolYear);
     state.career.seasons.push(summary);
+    // Moyenne de l'année ; à la fin du lycée, vérification de l'éligibilité NCAA.
+    state.academics.yearGpas.push(state.academics.gpa);
+    if (step.schoolYear === 'senior') {
+      state.academics.eligibility = eligibilityOf(coreGpa(state.academics));
+      state.flags.push(`ncaa_${state.academics.eligibility}`);
+    }
     return { games, summary };
   }
   return { games: [] };
@@ -208,6 +255,36 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   }
   const changes = applyEffects(next, effects);
 
+  // Options générées : lycée choisi, engagement universitaire.
+  let school: School | undefined;
+  let commitment: string | undefined;
+  if (view.event.dynamic === 'school_choice') {
+    school = next.pending?.schools?.find((c) => c.id === optionId)?.school;
+  } else if (view.event.dynamic === 'commitment') {
+    const target = next.pending?.commits?.find((c) => c.id === optionId)?.target;
+    if (target) {
+      next.recruiting.committed = target;
+      next.flags.push('committed');
+      commitment = target;
+    }
+  }
+  for (const effect of effects) {
+    if ('transferSchool' in effect)
+      school = transferTarget(next, rng, effect.transferSchool) ?? school;
+  }
+  if (school) {
+    const isTransfer = next.school !== undefined;
+    next.school = school;
+    next.player.identity.homeRegion = school.region;
+    if (!next.flags.includes('school_chosen')) next.flags.push('school_chosen');
+    if (isTransfer) {
+      // Nouveau lycée : tout est à reconstruire avec le coach et les coéquipiers.
+      next.relations.coach = 0;
+      next.relations.teammates = 0;
+      next.flags.push('transferred');
+    }
+  }
+
   const { games, summary } = playSeason(next, view.step, rng, matchEffectsOf(effects));
   for (const change of applyEffects(next, weekAftermath(next, games))) {
     const existing = changes.find((c) => c.kind === change.kind && c.id === change.id);
@@ -216,15 +293,37 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   }
   next.status.fatigue = Math.max(0, next.status.fatigue - FATIGUE_RECOVERY);
 
+  // Scolarité : la moyenne évolue pendant l'année scolaire (pas l'été).
+  const gpaBefore = next.academics.gpa;
+  if (view.step.stage !== 'summer') applyGpa(next.academics, gpaDrift(next, rng));
+  const ineligible = games.length > 0 && gpaBefore < 2 && games.every((g) => g.line.min === 0);
+
   const age = Math.floor(
     exactAgeOn(next.player.identity.birthDate, next.clock.date ?? '2026-09-01'),
   );
   const minutesShare = next.season ? MINUTES_BY_ROLE[next.season.role] / 32 : 0.3;
+  const coaching = 0.8 + (next.school?.profile.coaching ?? 46) / 250;
   const progression = develop(next.player, rng, {
     age,
     minutesShare,
     fatigue: next.status.fatigue,
+    multiplier: coaching * FOCUS_PROGRESS[next.academics.focus],
   });
+
+  // Recrutement : à partir de l'été qui suit la saison freshman.
+  let newOffers: Tier[] = [];
+  let stars: { before: number; after: number } | undefined;
+  if (view.step.yearIndex >= 1 || view.step.stage === 'summer') {
+    const current = next.season && !next.season.playoffs ? sumLines(next.season.games) : undefined;
+    const last = next.career.seasons[next.career.seasons.length - 1]?.totals;
+    const line = current && current.games > 0 ? current : last;
+    const ppg = line && line.games > 0 ? line.pts / line.games : 0;
+    const result = updateRecruiting(next, rng, prospectScore(next, playerOverall(next), age, ppg));
+    newOffers = result.newOffers;
+    if (result.starsBefore !== next.recruiting.stars) {
+      stars = { before: result.starsBefore, after: next.recruiting.stars };
+    }
+  }
 
   const turn = next.clock.turnNumber + 1;
   const seen = next.story.seen[view.event.id];
@@ -247,6 +346,14 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     ...(summary ? { seasonSummary: summary } : {}),
     ...(progression.length > 0 ? { progression } : {}),
     overall: { before: overallBefore, after: playerOverall(next) },
+    ...(school ? { school } : {}),
+    ...(commitment ? { commitment } : {}),
+    ...(newOffers.length > 0 ? { newOffers } : {}),
+    ...(stars ? { stars } : {}),
+    ...(ineligible ? { ineligible } : {}),
+    ...(Math.abs(next.academics.gpa - gpaBefore) >= 0.01
+      ? { gpa: { before: gpaBefore, after: next.academics.gpa } }
+      : {}),
   };
   next.lastOutcome = outcome;
 
@@ -255,7 +362,7 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   // L'équipe est constituée dès l'entrée en saison régulière (affichée dans la ligne de contexte).
   const upcoming = currentStep(next, content);
   if (upcoming?.stage === 'regular_season' && !next.season) {
-    next.season = startSeason(next, rng, upcoming.games ?? 0);
+    next.season = startSeason(next, rng, upcoming.games ?? 0, upcoming.yearIndex);
   }
   drawNext(next, content, rng);
   next.rng.state = rng.snapshot();

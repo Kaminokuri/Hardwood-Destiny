@@ -9,7 +9,9 @@ import type { TFunction } from 'i18next';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Badge';
-import { ChoiceList } from '../components/ChoiceList';
+import { ChoiceList, type ChoiceOption } from '../components/ChoiceList';
+import { ProfileBars } from '../components/ProfileBars';
+import { useSchoolName } from './useSchoolName';
 import { Scene } from './Scene';
 import { useEventText } from './useEventText';
 
@@ -36,6 +38,7 @@ export function contextLine(state: GameState, schoolYear: string | undefined, t:
 export function TurnView({ state, view, onChoose }: TurnViewProps) {
   const { t } = useTranslation();
   const text = useEventText(state);
+  const schoolName = useSchoolName(state);
   const [selected, setSelected] = useState<OptionView['id'] | undefined>();
   const { event } = view;
 
@@ -69,18 +72,40 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
       <ChoiceList
         value={selected}
         onChange={setSelected}
-        options={view.options.map((o) => ({
-          id: o.id,
-          prefix: o.id.toUpperCase(),
-          title: text(`${event.id}.options.${o.id}.label`),
-          disabled: !o.available,
-          badge: !o.available
-            ? t('game.unavailable')
-            : o.odds
-              ? `🎲 ${t(`game.odds.${o.odds}`)}`
-              : undefined,
-          badgeTone: o.available ? o.odds : undefined,
-        }))}
+        options={view.options.map((o): ChoiceOption<OptionView['id']> => {
+          if (o.school) {
+            return {
+              id: o.id,
+              prefix: o.id.toUpperCase(),
+              title: schoolName(o.school),
+              description: [
+                t(`schools.types.${o.school.type}`),
+                o.school.tuition > 0
+                  ? t('schools.tuition', { amount: o.school.tuition.toLocaleString('fr-FR') })
+                  : t('schools.free'),
+              ].join(' · '),
+              extra: <ProfileBars profile={o.school.profile} />,
+              disabled: !o.available,
+              badge: o.locked ? t('schools.locked') : undefined,
+              badgeTone: o.locked ? 'risky' : undefined,
+            };
+          }
+          if (o.commit) {
+            return { id: o.id, prefix: o.id.toUpperCase(), title: t(`tiers.${o.commit}`) };
+          }
+          return {
+            id: o.id,
+            prefix: o.id.toUpperCase(),
+            title: text(`${event.id}.options.${o.id}.label`),
+            disabled: !o.available,
+            badge: !o.available
+              ? t('game.unavailable')
+              : o.odds
+                ? `🎲 ${t(`game.odds.${o.odds}`)}`
+                : undefined,
+            badgeTone: o.available ? o.odds : undefined,
+          };
+        })}
       />
       <div className="actions">
         <button

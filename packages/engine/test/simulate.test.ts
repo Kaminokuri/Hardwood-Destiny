@@ -89,7 +89,7 @@ describe('matchs', () => {
     const player = { attributes: base, role: 'rotation' as const, rosterRating: 47, fatigue: 10 };
     let wins = 0;
     for (let i = 0; i < 1000; i++) {
-      const g = simulateGame(rng, player, 56, { cityId: 'x', rating: 48 });
+      const g = simulateGame(rng, player, 56, { id: 'x', rating: 48 });
       expect(g.teamPts).not.toBe(g.oppPts);
       expect(g.teamPts).toBeGreaterThanOrEqual(g.line.pts);
       if (g.win) wins++;

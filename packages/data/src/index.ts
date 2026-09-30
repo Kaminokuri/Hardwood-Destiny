@@ -4,12 +4,15 @@ import realNames from '../packs/real/names.json';
 import nationsFile from '../nations/nations.json';
 import usNamesFile from '../nations/us/names.json';
 import usPlacesFile from '../nations/us/places.json';
+import usHighSchoolsFile from '../nations/us/high_schools.json';
 import {
   NamePackSchema,
   TeamsFileSchema,
+  HighSchoolsFileSchema,
   NamesFileSchema,
   NationsFileSchema,
   PlacesFileSchema,
+  type HighSchool,
   type NamePack,
   type NationEntry,
   type Names,
@@ -45,6 +48,8 @@ export const nations: readonly NationEntry[] = load(
 export interface NationData {
   names: Names;
   places: Places;
+  /** Programmes de lycée reconnus (les lycées locaux sont générés par le moteur). */
+  highSchools: HighSchool[];
 }
 
 /**
@@ -55,6 +60,8 @@ const nationData: Record<string, NationData> = {
   US: {
     names: load(NamesFileSchema, usNamesFile, 'nations/us/names.json'),
     places: load(PlacesFileSchema, usPlacesFile, 'nations/us/places.json'),
+    highSchools: load(HighSchoolsFileSchema, usHighSchoolsFile, 'nations/us/high_schools.json')
+      .schools,
   },
 };
 

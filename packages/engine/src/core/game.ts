@@ -1,5 +1,7 @@
 import { isPlayableNation } from '@hd/data';
+import { initialAcademics } from '../player/academics';
 import { createPlayer } from '../player/create';
+import { INITIAL_RECRUITING } from '../player/recruiting';
 import { isValidBirthPlace } from '../player/identity';
 import { PlayerSetupSchema, type PlayerSetup } from '../player/player';
 import { INITIAL_STATUS, initialRelations } from './initial';
@@ -28,6 +30,7 @@ export function newGame({ setup, seed, gameVersion, now }: NewGameOptions): Game
   }
   const rng = Rng.fromSeed(seed);
   const player = createPlayer(validSetup, rng, FIRST_SEASON);
+  const academics = initialAcademics(player, rng);
   return {
     meta: { gameVersion, schemaVersion: SCHEMA_VERSION, createdAt: now, mode: 'ironman' },
     rng: { seed, state: rng.snapshot() },
@@ -39,6 +42,8 @@ export function newGame({ setup, seed, gameVersion, now }: NewGameOptions): Game
     flags: [],
     story: { seen: {}, queue: [] },
     career: { seasons: [] },
+    academics,
+    recruiting: { ...INITIAL_RECRUITING, offers: [] },
     log: [],
   };
 }

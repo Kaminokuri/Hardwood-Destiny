@@ -1,4 +1,5 @@
 import type { Change, GameState } from '../core/state';
+import { applyGpa } from '../player/academics';
 import { clampRating } from '../player/attributes';
 import type { Effect } from './schema';
 
@@ -37,13 +38,17 @@ export function applyEffects(state: GameState, effects: readonly Effect[]): Chan
       if (!state.flags.includes(effect.setFlag)) state.flags.push(effect.setFlag);
     } else if ('clearFlag' in effect) {
       state.flags = state.flags.filter((f) => f !== effect.clearFlag);
+    } else if ('setFocus' in effect) {
+      state.academics.focus = effect.setFocus;
+    } else if ('gpa' in effect) {
+      applyGpa(state.academics, effect.gpa);
     } else if ('followUp' in effect) {
       state.story.queue.push({
         eventId: effect.followUp,
         dueTurn: state.clock.turnNumber + effect.inTurns,
       });
     }
-    // Les effets de match (gameResult, gameStat) sont appliqués par la simulation de la semaine.
+    // Les effets de match (gameResult, gameStat) et les transferts sont appliqués par le tour de jeu.
   }
   return changes.filter((c) => c.delta !== 0);
 }

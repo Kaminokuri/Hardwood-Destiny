@@ -30,15 +30,18 @@ Un événement = **une structure** (YAML, dans `packages/content/src/events/`) +
 
 ### Conditions (`when`, `requires`)
 
-| Clé                                                | Exemple                                        |
-| -------------------------------------------------- | ---------------------------------------------- |
-| `stage`, `schoolYear`                              | `stage: [preseason]`, `schoolYear: [freshman]` |
-| `minTurn`                                          | `minTurn: 3`                                   |
-| `flags` / `notFlags`                               | `flags: [varsity]`, `notFlags: [ankle_injury]` |
-| `position`, `background`, `lifestyle`, `entourage` | `lifestyle: [gym_rat, student]`                |
-| `attributes`, `status`, `relations`                | `attributes: { threePoint: { min: 50 } }`      |
-| `overall` (note générale)                          | `overall: { min: 44 }`                         |
-| `role` (rôle dans l'équipe)                        | `role: [starter, star]`                        |
+| Clé                                                           | Exemple                                           |
+| ------------------------------------------------------------- | ------------------------------------------------- |
+| `stage`, `schoolYear`                                         | `stage: [preseason]`, `schoolYear: [freshman]`    |
+| `minTurn`                                                     | `minTurn: 3`                                      |
+| `flags` / `notFlags`                                          | `flags: [varsity]`, `notFlags: [ankle_injury]`    |
+| `position`, `background`, `lifestyle`, `entourage`            | `lifestyle: [gym_rat, student]`                   |
+| `attributes`, `status`, `relations`                           | `attributes: { threePoint: { min: 50 } }`         |
+| `overall` (note générale)                                     | `overall: { min: 44 }`                            |
+| `role` (rôle dans l'équipe)                                   | `role: [starter, star]`                           |
+| `gpa` (moyenne scolaire, 0 à 4)                               | `gpa: { max: 1.99 }`                              |
+| `stars` (étoiles du recrutement) / `offers` (nombre d’offres) | `stars: { min: 3 }`                               |
+| `schoolType`                                                  | `schoolType: [public, private]` (`national_prep`) |
 
 ### Effets
 
@@ -51,6 +54,9 @@ Un événement = **une structure** (YAML, dans `packages/content/src/events/`) +
 | Suite programmée                                                             | `{ followUp: hs.rival_showdown, inTurns: 3 }` + `followUpOnly: true` sur la suite |
 | Résultat du match phare (moment décisif)                                     | `{ gameResult: win }` / `{ gameResult: loss }`                                    |
 | Stat ajoutée au match phare                                                  | `{ gameStat: pts, delta: 2 }` (`pts`, `reb`, `ast`, `stl`, `blk`, `tov`)          |
+| Priorité de la saison                                                        | `{ setFocus: academics }` (`basketball`, `balanced`, `academics`)                 |
+| Variation de la moyenne                                                      | `{ gpa: 0.2 }`                                                                    |
+| Transfert de lycée                                                           | `{ transferSchool: national_prep }` (`powerhouse`)                                |
 
 ### Test de réussite
 
@@ -64,6 +70,16 @@ Le joueur voit « Favorable / Incertain / Risqué », jamais le pourcentage.
 - `location` : `hs_gym`, `school`, `home`, `street_court`, `locker_room`, `coach_office`, `hospital`
 - `with` : `coach`, `parent`, `mother`, `brother`, `mentor`, `teammate`, `rival`, `teacher`, `friend`, `trainer`
 - `mood` : `calm`, `tense`, `fun`, `sad`, `celebration`
+
+### Événements dynamiques
+
+`dynamic: school_choice` (choix du lycée) et `dynamic: commitment` (engagement universitaire) : les
+options sont générées par le moteur (lycées de la région, offres reçues). Le contenu déclare 4 options
+vides (a à d) et, dans les textes, un seul `result` avec les variables `{{school}}` ou `{{target}}`.
+
+Drapeaux posés par le moteur : `school_chosen`, `transferred`, `committed`, `ncaa_qualifier` /
+`ncaa_redshirt` / `ncaa_nonqualifier` (fin du lycée). Ajouter `vsProgram: true` à un test le rend plus
+difficile dans un grand programme.
 
 ### Moments décisifs
 

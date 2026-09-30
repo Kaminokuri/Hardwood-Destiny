@@ -12,5 +12,6 @@ export function useEventText(state: GameState) {
     lastName: identity.lastName,
     city: cityName(identity.nationality, identity.birthPlace.cityId),
   };
-  return (key: string) => frenchTypography(t(`events:${key}`, params));
+  return (key: string, extra: Record<string, string> = {}) =>
+    frenchTypography(t(`events:${key}`, { ...params, ...extra }));
 }

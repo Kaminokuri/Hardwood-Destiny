@@ -67,6 +67,7 @@ export const NamePackSchema = z.object({
     z.object({ city: z.string(), name: z.string(), short: z.string().min(2).max(4) }),
   ),
   people: z.record(z.string(), z.object({ first: z.string(), last: z.string() })),
+  schools: z.record(z.string(), z.string()).default({}),
 });
 export type NamePack = z.infer<typeof NamePackSchema>;
 
@@ -113,3 +114,34 @@ export const NamesFileSchema = z.object({
   ),
 });
 export type Names = z.infer<typeof NamesFileSchema>;
+
+const Rating = z.number().int().min(0).max(99);
+
+/** Profil d'un programme de basket (lycée ou université). */
+export const ProgramProfileSchema = z.object({
+  /** Qualité de l'encadrement : vitesse de progression. */
+  coaching: Rating,
+  /** Visibilité auprès des recruteurs. */
+  exposure: Rating,
+  /** Niveau de l'équipe et de son calendrier. */
+  level: Rating,
+  /** Profondeur de l'effectif : concurrence pour le temps de jeu. */
+  depth: Rating,
+});
+export type ProgramProfile = z.infer<typeof ProgramProfileSchema>;
+
+export const HighSchoolSchema = z.object({
+  id: z.string().regex(/^hs\.[a-z0-9-]+$/),
+  region: z.string(),
+  cityId: z.string().optional(),
+  type: z.enum(['national_prep', 'private', 'public']),
+  profile: ProgramProfileSchema,
+  /** Frais de scolarité annuels (USD). */
+  tuition: z.number().int().min(0),
+});
+export type HighSchool = z.infer<typeof HighSchoolSchema>;
+
+export const HighSchoolsFileSchema = z.object({
+  meta: DatasetMetaSchema,
+  schools: z.array(HighSchoolSchema),
+});

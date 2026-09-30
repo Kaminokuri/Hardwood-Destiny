@@ -15,7 +15,7 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 | 📋     | Scolarité et choix des programmes : profils de programmes, moyenne (GPA), arbitrage basket / études, éligibilité NCAA, plan B — 0.6 à 0.10 ([détails](docs/research/US_PATHWAY.md)) |
 | 📋     | Moteur d'événements à 4 choix, interface calquée sur la vidéo de référence                                                                                                          |
 | ✅     | Matchs simulés avec statistiques et moments décisifs jouables — 0.5                                                                                                                 |
-| 📋     | Lycée (4 saisons, AAU, recrutement)                                                                                                                                                 |
+| ✅     | Lycée (4 saisons, vrais lycées, choix du lycée, recrutement) — 0.6                                                                                                                  |
 | 📋     | Argent : budget, dépenses, investissements, NIL                                                                                                                                     |
 | 📋     | NCAA                                                                                                                                                                                |
 | 📋     | Draft et G League                                                                                                                                                                   |
@@ -41,5 +41,6 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 | 💡     | Noms modifiés                         | Nouveau pack de noms (`packs/alt`) à la place de `packs/real`                                           |
 | 💡     | Autres joueurs nommés                 | Avec leurs vrais noms, via les packs de noms                                                            |
 | 💡     | Apparence du joueur (teint, coiffure) | Personnalisation de la silhouette à la création                                                         |
+| 📋     | Coachs réels des lycées               | Recherche documentaire, puis ajout dans `data/people/` (correctif 0.6.x)                                |
 | 💡     | Écran des nations complet             | Nations aujourd'hui grisées : noms, villes et parcours de formation propres à chaque pays               |
 | 💡     | Rendu 3D                              | Style low-poly de la vidéo de référence (React Three Fiber)                                             |

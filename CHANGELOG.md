@@ -5,6 +5,30 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [0.6.0] « Yamcha » — 2026-09-30
+
+Le lycée complet : quatre années, de 14 à 18 ans. Premier grand jalon jouable.
+
+### Ajouté
+
+- Base de 68 vrais programmes de lycée (prep schools nationales, privés, publics) avec leurs notes : encadrement, exposition, niveau, concurrence ; lycées locaux générés pour chaque ville.
+- Choix du lycée au premier tour (« CHOIX 01 ») : lycée du quartier, lycée catholique, grand programme de la région, prep school nationale (verrouillés si le joueur n'a pas le niveau).
+- Événements dynamiques : options générées par le moteur (lycées, engagements universitaires).
+- Quatre saisons : freshman, sophomore, junior, senior (10 tours chacune) ; varsity ou JV selon le niveau du programme ; les prep schools affrontent les grands lycées du pays.
+- Effets du programme : encadrement (progression), exposition (réputation, recrutement), niveau (force de l'équipe, difficulté des essais).
+- Scolarité : moyenne (GPA), priorité de la saison (basket / équilibre / études), règle « no pass, no play » (matchs manqués sous 2,0), vérification d'éligibilité NCAA en fin de lycée (qualifié, redshirt académique, non qualifié).
+- Recrutement : étoiles (1 à 5, ~3 % de 5 étoiles), offres par niveau d'université, visite officielle, engagement ; un dossier scolaire faible fait fuir les universités de Division I.
+- Transferts de lycée (invitation d'une prep school).
+- 25 nouveaux événements (scolarité, recrutement, vie de lycéen, dont 8 récurrents) : 55 au total.
+- Panneau « Scolarité et recrutement » dans le profil, moyenne dans la barre d'état, étoiles et nouvelles offres affichées après chaque tour.
+- Note de recherche appliquée : docs/research/US_PATHWAY.md.
+
+### Modifié
+
+- La présaison dure 3 tours (choix du lycée, premier jour, essais en freshman).
+- Si aucun événement n'est disponible, le moteur relâche les délais de réapparition plutôt que de bloquer la carrière.
+- Migration des sauvegardes 0.5 : la carrière continue dans le lycée public du quartier ; une saison freshman terminée enchaîne sur l'année sophomore.
+
 ## [0.5.0] « Oolong » — 2026-09-30
 
 Les saisons et les matchs : une première saison de lycée complète.

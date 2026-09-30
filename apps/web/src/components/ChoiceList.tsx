@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 export interface ChoiceOption<T extends string> {
   id: T;
   title: string;
@@ -7,6 +9,8 @@ export interface ChoiceOption<T extends string> {
   badge?: string;
   /** Teinte du badge : favorable (vert), incertain (jaune), risqué (rouge). */
   badgeTone?: 'favorable' | 'uncertain' | 'risky';
+  /** Contenu supplémentaire (ex. notes d'un lycée). */
+  extra?: ReactNode;
 }
 
 interface ChoiceListProps<T extends string> {
@@ -38,6 +42,7 @@ export function ChoiceList<T extends string>({
           <span className="choice-body">
             <strong>{option.title}</strong>
             {option.description && <span>{option.description}</span>}
+            {option.extra}
             {option.badge && (
               <em className={`choice-badge ${option.badgeTone ? `tone-${option.badgeTone}` : ''}`}>
                 {option.badge}

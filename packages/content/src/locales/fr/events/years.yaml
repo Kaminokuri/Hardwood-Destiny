@@ -1,0 +1,273 @@
+# Lycée : choix du lycée, scolarité, recrutement, vie de lycéen.
+hs:
+  school_choice:
+    title: Le choix du lycée
+    text: "L'été touche à sa fin. Avant d'entrer au lycée, ta famille et toi devez choisir où tu vas jouer ces quatre prochaines années. Chaque programme a ses atouts : du temps de jeu tout de suite, un encadrement de haut niveau, ou l'exposition nationale."
+    result: "C'est décidé : tu rejoins {{school}}. Une nouvelle vie commence."
+
+a:
+  focus:
+    title: Ta priorité cette saison
+    text: 'Nouvelle année scolaire. Entre les entraînements, les matchs et les cours, tu ne pourras pas tout faire à fond. Où mets-tu ton énergie ?'
+    options:
+      a:
+        label: Le basket avant tout
+        result: Tu vis au gymnase. Tu progresseras vite, mais tes notes risquent de glisser.
+      b:
+        label: L'équilibre entre les deux
+        result: Ni tout basket, ni tout cours. Un rythme tenable.
+      c:
+        label: Les études d'abord
+        result: Tes profs apprécient. Tu progresseras un peu moins vite sur le terrain.
+      d:
+        label: Les études, avec l'aide de ta professeure
+        result: Elle te prend sous son aile. Ton dossier scolaire va s'améliorer.
+
+  no_pass_no_play:
+    title: No pass, no play
+    text: "Ta moyenne est passée sous 2,0. Le règlement de l'État est clair : tant que tes notes ne remontent pas, tu ne joues pas. Le coach est furieux."
+    options:
+      a:
+        label: Cours de soutien tous les soirs
+        result: Tu passes tes soirées à rattraper ton retard. Tes notes remontent.
+      b:
+        label: Promettre de tout miser sur les études
+        result: Tu changes de priorité. Il faudra tenir parole.
+      c:
+        label: Accuser les profs
+        result: Personne n'est dupe, et les profs n'oublieront pas.
+      d:
+        label: Demander au coach d'intervenir
+        result: Il te trouve un tuteur, mais il te le fera payer à l'entraînement.
+
+  cheating:
+    title: La tentation
+    text: "Un camarade te propose les réponses de l'examen final. Ta moyenne est fragile, et les recruteurs regardent aussi les bulletins."
+    options:
+      a:
+        label: Accepter
+        success: Personne ne remarque rien. Ta moyenne remonte… mais tu le sais, toi.
+        failure: Le prof découvre la fraude. Scandale au lycée, et les universités l'apprennent.
+      b:
+        label: Refuser
+        result: Tu refuses net. Tu dormiras tranquille.
+      c:
+        label: Prévenir le professeur
+        result: Les profs te respectent. Certains de tes coéquipiers, beaucoup moins.
+      d:
+        label: Réviser pour de bon
+        result: Des nuits courtes, mais une note méritée.
+
+  teacher_mentor:
+    title: La professeure
+    text: "Ta professeure principale croit en toi. Elle te propose un suivi personnalisé chaque semaine pour préparer l'université."
+    options:
+      a:
+        label: Accepter le suivi
+        result: Chaque mardi, une heure de travail ciblé. Ton dossier s'améliore.
+      b:
+        label: Décliner poliment
+        result: Elle est déçue, mais respecte ton choix.
+      c:
+        label: Lui parler de basket et de stratégie
+        result: Elle adore les échecs. Tu vois le jeu autrement.
+      d:
+        label: Proposer d'aider d'autres élèves
+        result: Tu deviens tuteur à ton tour. Tout le lycée te voit différemment.
+
+r:
+  first_offer:
+    title: Première offre
+    text: "Ton téléphone vibre : un coach universitaire t'offre une bourse. Ta première offre. Ta famille n'en revient pas."
+    options:
+      a:
+        label: L'annoncer sur les réseaux
+        result: Ta publication explose. Les autres universités la voient aussi.
+      b:
+        label: Rester humble et remercier ton coach
+        result: Ton coach de lycée est touché. Les recruteurs apprécient les joueurs discrets.
+      c:
+        label: Fêter ça en famille
+        result: Soirée inoubliable. Tout le monde est fier de toi.
+      d:
+        label: Retourner à la salle dès ce soir
+        result: Ce n'est qu'un début. Tu veux plus.
+
+  ranking:
+    title: Le classement national
+    text: 'Tu fais ton entrée dans le classement national des lycéens. Ton nom circule parmi les meilleurs espoirs du pays.'
+    options:
+      a:
+        label: Partager ton classement partout
+        result: La notoriété grimpe. Attention à ne pas t'endormir.
+      b:
+        label: Viser plus haut
+        result: Tu affiches ton classement dans ta chambre. Tu veux monter.
+      c:
+        label: Remercier tes coéquipiers
+        result: Sans eux, tu ne serais rien. Ils le savent, et apprécient.
+      d:
+        label: Ne pas lire les classements
+        result: Tu restes concentré sur ton jeu.
+
+  official_visit:
+    title: Visite officielle
+    text: "Plusieurs universités t'invitent en visite officielle : campus, vestiaires, match à guichets fermés. Tu ne peux pas toutes les faire."
+    options:
+      a:
+        label: Visiter le programme le plus prestigieux
+        result: Tu en prends plein les yeux. Tu te vois déjà sur ce parquet.
+      b:
+        label: Visiter la fac la plus proche de ta famille
+        result: Ta famille pourra venir à chaque match. Ça compte.
+      c:
+        label: Visiter celle qui te promet des minutes
+        result: Le coach te montre exactement ton rôle. Rassurant.
+      d:
+        label: Ne rien visiter, rester concentré
+        result: Ton coach de lycée apprécie ta concentration.
+
+  commitment:
+    title: L'engagement
+    text: "C'est le moment. Devant ta famille et les caméras du lycée, tu vas annoncer où tu joueras à l'université."
+    result: "C'est officiel : {{target}}."
+
+  transfer_offer:
+    title: L'invitation
+    text: "Cet été, le coach d'une prep school nationale t'appelle : il veut t'accueillir dans son internat, face aux meilleurs lycéens du pays."
+    options:
+      a:
+        label: Accepter et partir
+        result: Tu fais tes valises. Nouveau lycée, nouveaux coéquipiers, nouveau niveau.
+      b:
+        label: Rester fidèle à ton lycée
+        result: Ton coach et tes coéquipiers n'oublieront pas ta loyauté.
+      c:
+        label: En parler en famille et rester
+        result: Vous décidez ensemble que ce n'est pas le moment.
+      d:
+        label: Rejoindre plutôt le meilleur lycée de l'État
+        result: Un grand programme, sans quitter ta région.
+
+y:
+  growth_spurt:
+    title: Poussée de croissance
+    text: 'Tu as grandi cet été. Tes pantalons sont trop courts, et tes gestes ne sont plus tout à fait les mêmes.'
+    options:
+      a:
+        label: Réapprendre ton dribble avec ce nouveau corps
+        result: Maladroit au début, puis tu contrôles mieux ta taille.
+      b:
+        label: Muscler ce nouveau corps
+        result: Tu remplis enfin ton gabarit.
+      c:
+        label: Travailler ta coordination
+        result: Tu retrouves tes repères, en plus grand.
+      d:
+        label: Aller chercher tous les rebonds
+        result: Tes nouveaux centimètres font des merveilles sous le panier.
+
+  knee_injury:
+    title: Le genou
+    text: 'Réception ratée après un rebond. Le verdict tombe : entorse sérieuse du genou. Le médecin te laisse le choix du traitement.'
+    options:
+      a:
+        label: Opération et longue rééducation
+        result: Des semaines difficiles, mais ton genou sera solide.
+      b:
+        label: Revenir vite avec une genouillère
+        success: Ton genou tient. Retour express, respect du vestiaire.
+        failure: Le genou lâche à nouveau. Tu perds de ton explosivité.
+      c:
+        label: Rééducation intensive avec le préparateur
+        result: Un travail de fourmi. Tu reviens plus fort du haut du corps.
+      d:
+        label: Couper jusqu'à la fin de la saison
+        result: Tu regardes les matchs du banc. Tu apprends le jeu autrement.
+
+  captain:
+    title: Capitaine
+    text: "Pour ta dernière année, le coach réunit l'équipe et t'appelle devant tout le monde : il veut faire de toi le capitaine."
+    options:
+      a:
+        label: Accepter avec fierté
+        result: Le brassard te va bien. Tout le monde te suit.
+      b:
+        label: Partager le rôle avec un autre senior
+        result: Deux capitaines, un seul vestiaire. L'équipe apprécie.
+      c:
+        label: Refuser pour rester concentré sur ton jeu
+        result: Le coach est surpris, un peu déçu.
+      d:
+        label: Accepter et organiser des séances en plus
+        result: Tu montres l'exemple, chaque matin.
+
+  mcdonalds:
+    title: McDonald's All-American
+    text: "La nouvelle tombe : tu es sélectionné pour le McDonald's All-American Game, qui réunit les meilleurs lycéens du pays. Une consécration."
+    options:
+      a:
+        label: Savourer le moment
+        result: Ton nom entre dans l'histoire du basket lycéen.
+      b:
+        label: Remercier ton coach et ton équipe
+        result: Tu partages la lumière. Ils ne l'oublieront pas.
+      c:
+        label: Dédier la sélection à ta famille
+        result: Larmes à la maison. Ils ont tout sacrifié pour ça.
+      d:
+        label: Te préparer comme jamais pour le match
+        result: Tu veux y briller, pas seulement y figurer.
+
+  senior_night:
+    title: Senior night
+    text: "Dernier match à domicile de ta carrière au lycée. Ta famille est au premier rang, ton maillot t'attend encadré."
+    options:
+      a:
+        label: Jouer pour ta famille
+        success: Ton meilleur match de l'année. Victoire, et ta famille en larmes.
+        failure: L'émotion te paralyse. Défaite, mais une soirée inoubliable.
+      b:
+        label: Faire briller tes coéquipiers seniors
+        success: Chacun de tes coéquipiers seniors marque. Victoire collective.
+        failure: La défense adverse ne vous laisse rien. Défaite.
+      c:
+        label: Remercier le coach au micro
+        result: Discours émouvant. Le coach a du mal à cacher ses larmes.
+      d:
+        label: Signer des autographes aux plus jeunes
+        result: Les gamins du quartier repartent avec ta signature.
+
+  prom:
+    title: Le bal de promo
+    text: "Fin d'année : c'est le bal de promo. Tout le lycée ne parle que de ça."
+    options:
+      a:
+        label: Y aller avec toute l'équipe
+        result: Une soirée mémorable entre coéquipiers.
+      b:
+        label: Rester t'entraîner
+        result: Pendant que les autres dansent, tu shootes.
+      c:
+        label: Devenir la star de la soirée
+        result: Tout le monde parle de toi le lendemain.
+      d:
+        label: Y aller, puis rentrer tôt en famille
+        result: Un peu de fête, un peu de repos.
+
+  graduation:
+    title: Remise des diplômes
+    text: "Toge, chapeau, diplôme en main. Quatre ans de lycée s'achèvent. Tes parents sont là."
+    options:
+      a:
+        label: Célébrer en famille
+        result: Tout le monde est réuni. Tu mesures le chemin parcouru.
+      b:
+        label: Filer à la salle dès la cérémonie finie
+        result: Le diplôme est dans le sac, le ballon déjà dans tes mains.
+      c:
+        label: Prononcer le discours de fin d'année
+        result: Un élève-athlète modèle au micro. Standing ovation.
+      d:
+        label: Remercier ton coach de lycée
+        result: Il te serre dans ses bras. « Va leur montrer. »

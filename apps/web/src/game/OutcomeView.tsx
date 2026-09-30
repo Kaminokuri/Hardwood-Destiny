@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Badge';
 import { Scene } from './Scene';
+import { useSchoolName } from './useSchoolName';
 import { SeasonSummary } from './SeasonSummary';
 import { WeekRecap } from './WeekRecap';
 import { useEventText } from './useEventText';
@@ -22,11 +23,24 @@ function isGood(change: Change): boolean {
 export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewProps) {
   const { t } = useTranslation();
   const text = useEventText(state);
+  const schoolName = useSchoolName(state);
   const base = `${event.id}.options.${outcome.optionId}`;
-  const resultKey =
-    outcome.success === null
+  const resultKey = event.dynamic
+    ? `${event.id}.result`
+    : outcome.success === null
       ? `${base}.result`
       : `${base}.${outcome.success ? 'success' : 'failure'}`;
+  const resultParams = {
+    school: outcome.school ? schoolName(outcome.school) : '',
+    target: outcome.commitment ? t(`tiers.${outcome.commitment}`) : '',
+  };
+  const chosenLabel = event.dynamic
+    ? outcome.school
+      ? schoolName(outcome.school)
+      : outcome.commitment
+        ? t(`tiers.${outcome.commitment}`)
+        : ''
+    : text(`${base}.label`);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -57,14 +71,44 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
       />
       <p className="choice-recall">
         <span className="choice-key-inline">{outcome.optionId.toUpperCase()}</span>
-        {text(`${base}.label`)}
+        {chosenLabel}
         {outcome.success !== null && (
           <span className={`verdict ${outcome.success ? 'verdict-success' : 'verdict-failure'}`}>
             {t(outcome.success ? 'game.success' : 'game.failure')}
           </span>
         )}
       </p>
-      <p className="caption">{text(resultKey)}</p>
+      <p className="caption">{text(resultKey, resultParams)}</p>
+      {outcome.school && !event.dynamic && (
+        <p className="notice notice-highlight">{schoolName(outcome.school)}</p>
+      )}
+      {outcome.ineligible && (
+        <p className="notice notice-error">{t('academicsPanel.ineligible')}</p>
+      )}
+      {(outcome.newOffers?.length || outcome.stars || outcome.gpa) && (
+        <ul className="changes changes-secondary">
+          {outcome.stars && (
+            <li
+              className={outcome.stars.after > outcome.stars.before ? 'change-good' : 'change-bad'}
+            >
+              {t('recruiting.starsUp', outcome.stars)}
+            </li>
+          )}
+          {outcome.newOffers?.map((tier, i) => (
+            <li key={`${tier}-${i}`} className="change-good">
+              {t('recruiting.newOffer', { tier: t(`tiers.short.${tier}`) })}
+            </li>
+          ))}
+          {outcome.gpa && Math.abs(outcome.gpa.after - outcome.gpa.before) >= 0.05 && (
+            <li className={outcome.gpa.after > outcome.gpa.before ? 'change-good' : 'change-bad'}>
+              {t('academicsPanel.gpaChange', {
+                before: outcome.gpa.before.toFixed(2).replace('.', ','),
+                after: outcome.gpa.after.toFixed(2).replace('.', ','),
+              })}
+            </li>
+          )}
+        </ul>
+      )}
       {outcome.changes.length > 0 && (
         <ul className="changes">
           {outcome.changes.map((c) => (

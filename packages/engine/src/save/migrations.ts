@@ -1,4 +1,5 @@
 import { INITIAL_STATUS, initialRelations } from '../core/initial';
+import { nextSeason } from '../core/season';
 import { SCHEMA_VERSION } from '../core/state';
 import type { Entourage } from '../player/player';
 import { SaveError } from './errors';
@@ -45,6 +46,66 @@ const MIGRATIONS: Record<number, Migration | null> = {
       },
       career: { seasons: [] },
       // Plus de « fin de contenu » : un nouveau tour sera préparé.
+      pending: state.pending === null ? undefined : state.pending,
+    };
+  },
+  // 0.5 → 0.6 : lycées, scolarité, recrutement, 4 années. La carrière continue dans le lycée
+  // public du quartier, et une saison freshman terminée enchaîne sur l'année sophomore.
+  5: (state) => {
+    const player = state.player as { identity: { birthPlace: { region: string; cityId: string } } };
+    const home = player.identity.birthPlace;
+    const renameOpponent = (items: unknown) =>
+      Array.isArray(items)
+        ? items.map(({ opponentCityId, ...rest }: Record<string, unknown>) => ({
+            ...rest,
+            opponentId: opponentCityId ?? rest.opponentId,
+          }))
+        : items;
+    const clock = state.clock as { season: string; calendarIndex: number };
+    let season = state.season as Record<string, unknown> | undefined;
+    let flags = [...(state.flags as string[]), 'school_chosen'];
+    // En 0.5, le contenu s'arrêtait après l'été freshman (4 phases) : on passe à la saison suivante.
+    const freshmanDone = clock.calendarIndex >= 4;
+    if (freshmanDone) {
+      season = undefined;
+      flags = flags.filter((f) => !f.startsWith('playoffs_'));
+    }
+    const outcome = state.lastOutcome as Record<string, unknown> | undefined;
+    const { season: _drop, ...rest } = state;
+    void _drop;
+    return {
+      ...rest,
+      meta: { ...(state.meta as object), schemaVersion: 6 },
+      clock: freshmanDone ? { ...clock, season: nextSeason(clock.season) } : clock,
+      school: {
+        id: `local.${home.cityId}.public`,
+        kind: 'local',
+        type: 'public',
+        region: home.region,
+        cityId: home.cityId,
+        profile: { coaching: 46, exposure: 38, level: 46, depth: 42 },
+        tuition: 0,
+      },
+      academics: { gpa: 3, focus: 'balanced', yearGpas: freshmanDone ? [3] : [] },
+      recruiting: { stars: 0, score: 0, offers: [] },
+      flags,
+      ...(season
+        ? {
+            season: {
+              ...season,
+              games: renameOpponent(season.games),
+              schedule: renameOpponent(season.schedule),
+            },
+          }
+        : {}),
+      ...(outcome
+        ? {
+            lastOutcome: {
+              ...outcome,
+              ...(outcome.games ? { games: renameOpponent(outcome.games) } : {}),
+            },
+          }
+        : {}),
       pending: state.pending === null ? undefined : state.pending,
     };
   },

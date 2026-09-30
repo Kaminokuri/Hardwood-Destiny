@@ -7,6 +7,7 @@ import {
 } from '@hd/engine';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AcademicsPanel } from '../components/AcademicsPanel';
 import { CareerStats } from '../components/CareerStats';
 import { GrowthPreview } from '../components/GrowthPreview';
 import { ProfileCard } from '../components/ProfileCard';
@@ -68,6 +69,7 @@ export function GameScreen({ state, commit, onAbandon }: GameScreenProps) {
       {tab === 'profile' ? (
         <>
           <ProfileCard state={state} />
+          <AcademicsPanel state={state} />
           <CareerStats state={state} />
           {import.meta.env.DEV && (
             <GrowthPreview
@@ -99,6 +101,8 @@ export function GameScreen({ state, commit, onAbandon }: GameScreenProps) {
         <section className="turn">
           <h2 className="screen-title">{t('game.endTitle')}</h2>
           <p className="caption">{t('game.endText')}</p>
+          <AcademicsPanel state={state} />
+          <CareerStats state={state} />
         </section>
       )}
 

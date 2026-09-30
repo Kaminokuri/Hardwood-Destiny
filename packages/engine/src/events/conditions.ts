@@ -31,6 +31,10 @@ export function matches(condition: Condition, state: GameState, step: CalendarSt
     return false;
   }
   if (condition.role && !oneOf(condition.role, state.season?.role)) return false;
+  if (condition.gpa && !inRange(state.academics.gpa, condition.gpa)) return false;
+  if (condition.stars && !inRange(state.recruiting.stars, condition.stars)) return false;
+  if (condition.offers && !inRange(state.recruiting.offers.length, condition.offers)) return false;
+  if (condition.schoolType && !oneOf(condition.schoolType, state.school?.type)) return false;
   for (const [id, range] of Object.entries(condition.status ?? {})) {
     if (range && !inRange(state.status[id as keyof typeof state.status], range)) return false;
   }

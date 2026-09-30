@@ -42,6 +42,11 @@ describe('contenu narratif', () => {
     for (const event of content.events) {
       expect(lookup('events', `${event.id}.title`), `${event.id}.title`).toBeTypeOf('string');
       expect(lookup('events', `${event.id}.text`), `${event.id}.text`).toBeTypeOf('string');
+      if (event.dynamic) {
+        // Options générées par le moteur : un seul texte de résultat, avec variables.
+        expect(lookup('events', `${event.id}.result`), `${event.id}.result`).toBeTypeOf('string');
+        continue;
+      }
       for (const option of event.options) {
         const base = `${event.id}.options.${option.id}`;
         expect(lookup('events', `${base}.label`), `${base}.label`).toBeTypeOf('string');

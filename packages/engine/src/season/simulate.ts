@@ -101,10 +101,12 @@ export function simulateGame(
   rng: Rng,
   player: PlayerContext,
   teamRating: number,
-  opponent: { cityId: string; rating: number },
+  opponent: { id: string; rating: number },
   playoffRound?: number,
+  sitOut = false,
 ): GameRecord {
-  const line = simulateLine(rng, player, opponent.rating);
+  // Un joueur inéligible (moyenne trop basse) regarde le match depuis le banc.
+  const line = sitOut ? { ...EMPTY_LINE } : simulateLine(rng, player, opponent.rating);
   let teamPts = Math.max(teamScore(rng, teamRating, opponent.rating), line.pts + 8);
   let oppPts = teamScore(rng, opponent.rating, teamRating);
   // Pas de match nul : prolongation.
@@ -113,7 +115,7 @@ export function simulateGame(
     oppPts += rng.int(0, 8);
   }
   return {
-    opponentCityId: opponent.cityId,
+    opponentId: opponent.id,
     opponentRating: Math.round(opponent.rating),
     teamPts,
     oppPts,

@@ -15,6 +15,12 @@ export function StatusBar({ state }: { state: GameState }) {
           <span className="gauge-value">{Math.round(state.status[id])}</span>
         </div>
       ))}
+      <div className="gauge gauge-gpa">
+        <span className="gauge-label">GPA</span>
+        <span className={`gauge-value ${state.academics.gpa < 2 ? 'is-danger' : ''}`}>
+          {state.academics.gpa.toFixed(2).replace('.', ',')}
+        </span>
+      </div>
     </div>
   );
 }

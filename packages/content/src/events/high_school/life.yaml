@@ -1,0 +1,151 @@
+# Vie de lycéen : événements récurrents (avec délai de réapparition) qui nourrissent les quatre années.
+
+- id: l.skill_focus
+  phase: high_school
+  when: { flags: [hs_started], stage: [preseason, regular_season] }
+  cooldown: 6
+  scene: { location: hs_gym, with: coach, mood: calm }
+  options:
+    - id: a
+      effects: [{ attribute: threePoint, delta: 2 }, { attribute: midRange, delta: 1 }]
+    - id: b
+      effects: [{ attribute: ballHandling, delta: 2 }, { attribute: passing, delta: 1 }]
+    - id: c
+      effects: [{ attribute: perimeterD, delta: 2 }, { attribute: steal, delta: 1 }]
+    - id: d
+      effects: [{ attribute: postMoves, delta: 2 }, { attribute: closeShot, delta: 1 }]
+
+- id: l.weight_room
+  phase: high_school
+  when: { flags: [hs_started], stage: [preseason, regular_season] }
+  cooldown: 7
+  scene: { location: hs_gym, with: trainer, mood: tense }
+  options:
+    - id: a
+      effects: [{ attribute: strength, delta: 2 }, { status: fatigue, delta: 12 }]
+    - id: b
+      effects: [{ attribute: strength, delta: 1 }, { attribute: vertical, delta: 1 }]
+    - id: c
+      effects: [{ status: fatigue, delta: -10 }, { relation: coach, delta: -1 }]
+    - id: d
+      effects: [{ relation: teammates, delta: 4 }, { attribute: strength, delta: 1 }]
+
+- id: l.party
+  phase: high_school
+  when:
+    {
+      flags: [hs_started],
+      stage: [preseason, regular_season],
+      schoolYear: [sophomore, junior, senior],
+    }
+  cooldown: 9
+  scene: { location: home, with: friend, mood: fun }
+  options:
+    - id: a
+      check: { attributes: { composure: 1 }, difficulty: 44 }
+      onSuccess:
+        [
+          { status: morale, delta: 8 },
+          { relation: teammates, delta: 3 },
+          { status: fatigue, delta: 8 },
+        ]
+      onFailure:
+        [
+          { status: morale, delta: 3 },
+          { relation: coach, delta: -8 },
+          { status: reputation, delta: -3 },
+        ]
+    - id: b
+      effects: [{ attribute: workEthic, delta: 1 }, { status: morale, delta: -2 }]
+    - id: c
+      effects: [{ relation: teammates, delta: 3 }, { status: morale, delta: 3 }]
+    - id: d
+      effects:
+        [
+          { status: reputation, delta: 3 },
+          { relation: teachers, delta: -2 },
+          { status: fatigue, delta: 10 },
+        ]
+
+- id: l.team_conflict
+  phase: high_school
+  when: { flags: [hs_started], stage: [regular_season] }
+  cooldown: 9
+  scene: { location: locker_room, with: teammate, mood: tense }
+  options:
+    - id: a
+      effects: [{ attribute: leadership, delta: 2 }, { relation: teammates, delta: 4 }]
+    - id: b
+      effects: [{ relation: coach, delta: 2 }]
+    - id: c
+      effects: [{ relation: teammates, delta: -3 }, { status: reputation, delta: 1 }]
+    - id: d
+      effects: [{ status: morale, delta: 2 }, { relation: teammates, delta: 2 }]
+
+- id: l.local_press
+  phase: high_school
+  when: { flags: [hs_started], status: { reputation: { min: 15 } } }
+  cooldown: 9
+  scene: { location: school, mood: fun }
+  options:
+    - id: a
+      effects: [{ status: reputation, delta: 4 }, { attribute: composure, delta: -1 }]
+    - id: b
+      effects: [{ relation: coach, delta: 3 }, { attribute: composure, delta: 1 }]
+    - id: c
+      effects: [{ relation: teammates, delta: 4 }]
+    - id: d
+      effects: [{ attribute: composure, delta: 1 }]
+
+- id: l.rest_day
+  phase: high_school
+  when: { flags: [hs_started], status: { fatigue: { min: 22 } } }
+  cooldown: 5
+  weight: 25
+  scene: { location: home, with: parent, mood: calm }
+  options:
+    - id: a
+      effects: [{ status: fatigue, delta: -20 }]
+    - id: b
+      effects: [{ attribute: freeThrow, delta: 1 }, { status: fatigue, delta: -8 }]
+    - id: c
+      effects: [{ attribute: workEthic, delta: 1 }, { status: fatigue, delta: 5 }]
+    - id: d
+      effects:
+        [
+          { status: fatigue, delta: -12 },
+          { status: morale, delta: 4 },
+          { relation: family, delta: 2 },
+        ]
+
+- id: l.fall_league
+  phase: high_school
+  when: { stage: [preseason], schoolYear: [sophomore, junior, senior] }
+  cooldown: 9
+  scene: { location: hs_gym, with: teammate, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { finishing: 1, basketballIQ: 1 }, difficulty: 48 }
+      onSuccess: [{ status: reputation, delta: 5 }, { status: morale, delta: 3 }]
+      onFailure: [{ status: morale, delta: -2 }, { attribute: basketballIQ, delta: 1 }]
+    - id: b
+      effects: [{ status: fatigue, delta: -10 }]
+    - id: c
+      effects: [{ relation: coach, delta: 4 }, { attribute: basketballIQ, delta: 1 }]
+    - id: d
+      effects: [{ attribute: threePoint, delta: 1 }, { attribute: freeThrow, delta: 1 }]
+
+- id: l.family_dinner
+  phase: high_school
+  when: { flags: [hs_started], stage: [preseason, regular_season] }
+  cooldown: 10
+  scene: { location: home, with: parent, mood: calm }
+  options:
+    - id: a
+      effects: [{ relation: family, delta: 6 }, { status: morale, delta: 3 }]
+    - id: b
+      effects: [{ relation: family, delta: -3 }, { attribute: basketballIQ, delta: 1 }]
+    - id: c
+      effects: [{ relation: family, delta: 4 }, { attribute: composure, delta: 1 }]
+    - id: d
+      effects: [{ relation: family, delta: 3 }, { relation: teachers, delta: 2 }]

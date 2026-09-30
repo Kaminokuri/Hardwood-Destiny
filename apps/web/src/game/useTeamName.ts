@@ -1,10 +1,12 @@
-import { cityName } from '@hd/data';
+import { cityName, names } from '@hd/data';
 import type { GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 
-/** Nom d'un lycée à partir de sa ville (en attendant la base des vrais lycées, en 0.6). */
+/** Nom d'un adversaire : vrai lycée (« hs.… ») ou lycée désigné par sa ville. */
 export function useTeamName(state: GameState) {
   const { t } = useTranslation();
-  return (cityId: string) =>
-    t('teams.highSchool', { city: cityName(state.player.identity.nationality, cityId) });
+  return (opponentId: string) =>
+    opponentId.startsWith('hs.')
+      ? (names.schools[opponentId] ?? opponentId)
+      : t('teams.highSchool', { city: cityName(state.player.identity.nationality, opponentId) });
 }

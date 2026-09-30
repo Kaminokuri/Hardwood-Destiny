@@ -11,12 +11,18 @@ const RARITY_FACTOR: Record<GameEvent['rarity'], number> = {
   legendary: 0.05,
 };
 
-function isAvailable(event: GameEvent, state: GameState, content: ContentPack): boolean {
+function isAvailable(
+  event: GameEvent,
+  state: GameState,
+  content: ContentPack,
+  ignoreCooldown = false,
+): boolean {
   const step = currentStep(state, content);
   if (!step || event.phase !== step.phase) return false;
   const seen = state.story.seen[event.id];
   if (event.once && seen) return false;
-  if (seen && state.clock.turnNumber - seen.lastTurn < event.cooldown) return false;
+  if (!ignoreCooldown && seen && state.clock.turnNumber - seen.lastTurn < event.cooldown)
+    return false;
   return matches(event.when, state, step);
 }
 
@@ -38,7 +44,18 @@ export function selectEvent(
     .find((e): e is GameEvent => e !== undefined && isAvailable(e, state, content));
   if (due) return due;
 
-  const pool = content.events.filter((e) => !e.followUpOnly && isAvailable(e, state, content));
+  let pool = content.events.filter((e) => !e.followUpOnly && isAvailable(e, state, content));
+  if (pool.length === 0) {
+    // Filet de sécurité : plutôt que de bloquer la carrière, on accepte un événement récurrent
+    // dont le délai de réapparition n'est pas écoulé (le moins récent en priorité).
+    pool = content.events
+      .filter((e) => !e.followUpOnly && isAvailable(e, state, content, true))
+      .sort(
+        (a, b) =>
+          (state.story.seen[a.id]?.lastTurn ?? -1) - (state.story.seen[b.id]?.lastTurn ?? -1),
+      )
+      .slice(0, 1);
+  }
   if (pool.length === 0) return undefined;
   return rng.weighted(
     pool.map((event) => ({
