@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Badge';
 import { formatMoneyDelta } from '../money';
 import { Scene } from './Scene';
+import { DraftResultLine } from './DraftResultLine';
 import { useSchoolName } from './useSchoolName';
 import { useCollegeName } from './useCollegeName';
 import { SeasonSummary } from './SeasonSummary';
@@ -92,6 +93,14 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         )}
       </p>
       <p className="caption">{text(resultKey, resultParams)}</p>
+      {outcome.draft && (
+        <section className="panel draft-result">
+          <h3 className="season-summary-title">{t('pro.draftNightTitle')}</h3>
+          <p className="draft-result-line">
+            <DraftResultLine draft={outcome.draft} />
+          </p>
+        </section>
+      )}
       {outcome.school && !event.dynamic && (
         <p className="notice notice-highlight">{schoolName(outcome.school)}</p>
       )}

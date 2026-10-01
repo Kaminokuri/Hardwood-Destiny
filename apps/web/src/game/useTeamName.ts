@@ -1,4 +1,4 @@
-import { cityName, names } from '@hd/data';
+import { cityName, names, teamDisplayName } from '@hd/data';
 import type { GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 
@@ -12,6 +12,8 @@ export function useTeamName(state: GameState) {
   return (opponentId: string) => {
     if (opponentId.startsWith('hs.')) return names.schools[opponentId] ?? opponentId;
     if (opponentId.startsWith('ncaa.')) return names.colleges[opponentId]?.name ?? opponentId;
+    if (opponentId.startsWith('gl.') || opponentId.startsWith('nba.'))
+      return teamDisplayName(opponentId);
     if (opponentId.startsWith('cc.')) {
       return t('teams.communityCollege', { city: cityName(nation, opponentId.slice(3)) });
     }

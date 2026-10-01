@@ -23,6 +23,9 @@ export const SCHOOL_YEARS = [
   'senior',
   'postgrad',
   'graduate',
+  /** Année de la draft, puis années professionnelles. */
+  'draft',
+  'pro',
 ] as const;
 export const SchoolYearSchema = z.enum(SCHOOL_YEARS);
 
@@ -32,6 +35,11 @@ export const StageSchema = z.enum([
   'regular_season',
   'postseason',
   'offseason',
+  /** Phase de draft : combine, séances d'essai, soirée de draft, Summer League. */
+  'combine',
+  'workouts',
+  'draft_night',
+  'summer_league',
 ]);
 export type Stage = z.infer<typeof StageSchema>;
 
@@ -99,6 +107,10 @@ export const EffectSchema = z.union([
   z.object({ setJob: z.enum(['fast_food', 'gym', 'none']) }).strict(),
   /** Transfert vers un autre lycée (choisi par le moteur dans la catégorie demandée). */
   z.object({ transferSchool: z.enum(['national_prep', 'powerhouse']) }).strict(),
+  /** Cote auprès des équipes NBA avant la draft (combine, entretiens). */
+  z.object({ draftStock: z.number() }).strict(),
+  /** Appel en NBA : contrat de 10 jours (salaire versé, compteur d'appels). */
+  z.object({ callUp: z.literal(true) }).strict(),
   /** Moment décisif : impose le résultat du match phare de la semaine. */
   z.object({ gameResult: z.enum(['win', 'loss']) }).strict(),
   /** Moment décisif : ajoute des statistiques au match phare. */
@@ -167,7 +179,7 @@ export type CastRole = z.infer<typeof CastRoleSchema>;
 export const EventSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9_.]+$/),
-    phase: z.enum(['high_school', 'ncaa', 'g_league', 'nba']),
+    phase: z.enum(['high_school', 'ncaa', 'draft', 'g_league', 'nba']),
     when: ConditionSchema.default({}),
     weight: z.number().positive().default(10),
     rarity: z.enum(['common', 'uncommon', 'rare', 'legendary']).default('common'),
@@ -214,7 +226,7 @@ export type SeasonStep = z.infer<typeof SeasonStepSchema>;
 /** Calendrier d'une phase de carrière : ses années et sa saison type. */
 export const PhaseCalendarSchema = z
   .object({
-    phase: z.enum(['high_school', 'ncaa', 'g_league', 'nba']),
+    phase: z.enum(['high_school', 'ncaa', 'draft', 'g_league', 'nba']),
     /** Libellé de chaque année de la phase (la transition d'une année à l'autre est décidée par le moteur). */
     years: z.array(SchoolYearSchema).min(1),
     season: z.array(SeasonStepSchema).min(1),

@@ -18,7 +18,7 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 | ✅     | Lycée (4 saisons, vrais lycées, choix du lycée, recrutement) — 0.6                                                                                                                                                |
 | ✅     | Argent : budget, dépenses, services, petit boulot, frais de scolarité, NIL au lycée — 0.7                                                                                                                         |
 | ✅     | NCAA : ~180 universités, transition lycée-fac (redshirt, JUCO, prep school), saisons, March Madness, NIL, transfer portal, décision de draft — 0.8                                                                |
-| 📋     | Draft et G League                                                                                                                                                                                                 |
+| ✅     | Draft (combine, entretiens, soirée de draft) et G League (31 équipes, appels en NBA, contrats) — 0.9                                                                                                              |
 | 📋     | Carrière NBA jusqu'à 42 ans maximum, fin prématurée possible                                                                                                                                                      |
 | 📋     | Sponsors (marques de chaussures et de vêtements)                                                                                                                                                                  |
 | 📋     | Objectifs, défis, succès, legacy et Hall of Fame                                                                                                                                                                  |
@@ -45,5 +45,7 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 | 💡     | NIL au lycée selon l'État             | Certains États interdisent encore la rémunération des lycéens : à vérifier et à modéliser par État      |
 | 📋     | NCAA complète                         | Compléter les ~360 programmes de Division I et vérifier les conférences 2026-27 (correctif 0.8.x)       |
 | 💡     | Récompenses universitaires            | All-American, joueur de l'année de conférence, Wooden Award                                             |
+| 📋     | Barèmes salariaux NBA à jour          | Échelle rookie, minimum, two-way, G League : approximations 2026-27 à vérifier                          |
+| 💡     | Loterie de la draft réaliste          | Bilans des équipes et probabilités officielles de la loterie                                            |
 | 💡     | Écran des nations complet             | Nations aujourd'hui grisées : noms, villes et parcours de formation propres à chaque pays               |
 | 💡     | Rendu 3D                              | Style low-poly de la vidéo de référence (React Three Fiber)                                             |

@@ -4,6 +4,7 @@ import { createPlayer } from '../player/create';
 import { initialFinances } from '../player/finances';
 import { INITIAL_RECRUITING } from '../player/recruiting';
 import { INITIAL_NCAA } from '../career/college';
+import { INITIAL_PRO } from '../career/pro';
 import { isValidBirthPlace } from '../player/identity';
 import { PlayerSetupSchema, type PlayerSetup } from '../player/player';
 import { INITIAL_STATUS, initialRelations } from './initial';
@@ -47,6 +48,7 @@ export function newGame({ setup, seed, gameVersion, now }: NewGameOptions): Game
     academics,
     finances: initialFinances(validSetup.background),
     ncaa: { ...INITIAL_NCAA },
+    pro: { ...INITIAL_PRO },
     recruiting: { ...INITIAL_RECRUITING, offers: [] },
     log: [],
   };

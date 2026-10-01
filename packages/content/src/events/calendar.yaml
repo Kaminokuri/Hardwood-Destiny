@@ -19,3 +19,21 @@
     - { stage: postseason, turns: 1, from: '03-10', to: '04-08' }
     - { stage: offseason, turns: 2, from: '04-15', to: '05-30' }
     - { stage: summer, turns: 1, from: '06-15', to: '08-15' }
+
+- phase: draft
+  # La draft a lieu en juin, dans la foulée de la dernière saison universitaire.
+  years: [draft]
+  season:
+    - { stage: combine, turns: 1, from: '05-12', to: '05-20' }
+    - { stage: workouts, turns: 1, from: '06-01', to: '06-20' }
+    - { stage: draft_night, turns: 1, from: '06-25', to: '06-26' }
+    - { stage: summer_league, turns: 1, from: '07-10', to: '07-20' }
+
+- phase: g_league
+  years: [pro, pro, pro, pro, pro]
+  season:
+    - { stage: preseason, turns: 1, from: '10-20', to: '11-05' }
+    - { stage: regular_season, turns: 5, from: '11-08', to: '03-25', games: 34 }
+    - { stage: postseason, turns: 1, from: '03-28', to: '04-12' }
+    - { stage: offseason, turns: 1, from: '04-20', to: '06-10' }
+    - { stage: summer, turns: 1, from: '07-05', to: '08-15' }

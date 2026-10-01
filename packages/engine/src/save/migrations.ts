@@ -2,6 +2,7 @@ import { INITIAL_STATUS, initialRelations } from '../core/initial';
 import { nextSeason } from '../core/season';
 import { initialFinances } from '../player/finances';
 import { INITIAL_NCAA } from '../career/college';
+import { INITIAL_PRO } from '../career/pro';
 import type { FamilyBackground } from '../player/player';
 import { SCHEMA_VERSION } from '../core/state';
 import type { Entourage } from '../player/player';
@@ -136,6 +137,33 @@ const MIGRATIONS: Record<number, Migration | null> = {
       meta: { ...(state.meta as object), schemaVersion: 8 },
       clock: { ...clock, yearIndex, stepIndex },
       ncaa: { ...INITIAL_NCAA },
+      pending: state.pending === null ? undefined : state.pending,
+    };
+  },
+  // 0.8 → 0.9 : carrière pro. Un joueur qui attendait la draft la vit maintenant (en juin de
+  // l'année de sa dernière saison) ; la voie pro sans université passe par la G League.
+  8: (state) => {
+    const clock = state.clock as { season: string } & Record<string, unknown>;
+    const waitingDraft = state.phase === 'draft';
+    const previous = (season: string) => {
+      const start = Number(season.slice(0, 4)) - 1;
+      return `${start}-${String((start + 1) % 100).padStart(2, '0')}`;
+    };
+    return {
+      ...state,
+      meta: { ...(state.meta as object), schemaVersion: 9 },
+      pro: { ...INITIAL_PRO },
+      ...(waitingDraft
+        ? {
+            clock: {
+              ...clock,
+              season: previous(clock.season),
+              yearIndex: 0,
+              stepIndex: 0,
+              turnInStep: 0,
+            },
+          }
+        : {}),
       pending: state.pending === null ? undefined : state.pending,
     };
   },

@@ -1,0 +1,443 @@
+{
+  "meta": {
+    "season": "2026-27",
+    "sources": ["https://gleague.nba.com/teams", "https://en.wikipedia.org/wiki/NBA_G_League"],
+    "updatedAt": "2026-10-01",
+    "notes": "Affiliations NBA à revérifier chaque saison (déménagements et changements de nom fréquents)."
+  },
+  "teams": [
+    {
+      "id": "gl.college-park",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "GA"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.atl"
+    },
+    {
+      "id": "gl.maine",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "ME"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.bos"
+    },
+    {
+      "id": "gl.long-island",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "NY"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.bkn"
+    },
+    {
+      "id": "gl.greensboro",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "NC"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.cha"
+    },
+    {
+      "id": "gl.windy-city",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "IL"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.chi"
+    },
+    {
+      "id": "gl.cleveland",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "OH"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.cle"
+    },
+    {
+      "id": "gl.texas",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "TX"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.dal"
+    },
+    {
+      "id": "gl.grand-rapids",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "MI"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.den"
+    },
+    {
+      "id": "gl.motor-city",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "MI"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.det"
+    },
+    {
+      "id": "gl.santa-cruz",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "CA"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.gsw"
+    },
+    {
+      "id": "gl.rgv",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "TX"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.hou"
+    },
+    {
+      "id": "gl.noblesville",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "IN"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.ind"
+    },
+    {
+      "id": "gl.san-diego",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "CA"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.lac"
+    },
+    {
+      "id": "gl.south-bay",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "CA"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.lal"
+    },
+    {
+      "id": "gl.memphis",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "TN"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.mem"
+    },
+    {
+      "id": "gl.sioux-falls",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "SD"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.mia"
+    },
+    {
+      "id": "gl.wisconsin",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "WI"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.mil"
+    },
+    {
+      "id": "gl.iowa",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "IA"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.min"
+    },
+    {
+      "id": "gl.birmingham",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "AL"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.nop"
+    },
+    {
+      "id": "gl.westchester",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "NY"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.nyk"
+    },
+    {
+      "id": "gl.okc-blue",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "OK"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.okc"
+    },
+    {
+      "id": "gl.osceola",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "FL"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.orl"
+    },
+    {
+      "id": "gl.delaware",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "DE"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.phi"
+    },
+    {
+      "id": "gl.valley",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "AZ"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.phx"
+    },
+    {
+      "id": "gl.rip-city",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "OR"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.por"
+    },
+    {
+      "id": "gl.stockton",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "CA"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.sac"
+    },
+    {
+      "id": "gl.austin",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "TX"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.sas"
+    },
+    {
+      "id": "gl.raptors-905",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "CA",
+        "region": "ON"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.tor"
+    },
+    {
+      "id": "gl.salt-lake-city",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "UT"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.uta"
+    },
+    {
+      "id": "gl.capital-city",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "US",
+        "region": "DC"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      },
+      "affiliateId": "nba.was"
+    },
+    {
+      "id": "gl.mexico-city",
+      "level": "g_league",
+      "leagueId": "g_league",
+      "location": {
+        "country": "MX",
+        "region": "CMX"
+      },
+      "colors": {
+        "primary": "#1D428A",
+        "secondary": "#C8102E"
+      }
+    }
+  ]
+}

@@ -7,6 +7,13 @@ import { overallRating } from '../player/overall';
 import { prospectScore, starsFor } from '../player/recruiting';
 import { transferTarget } from '../player/school';
 import { INITIAL_NCAA, collegeFor, tierForStars } from './college';
+import {
+  MAX_G_LEAGUE_SEASONS,
+  affiliateOf,
+  randomNbaTeam,
+  signContract,
+  type ContractKind,
+} from './pro';
 
 /** Dernière année « normale » du lycée (senior) ; l'année post-bac (prep school) vient après. */
 const SENIOR_INDEX = 3;
@@ -48,7 +55,7 @@ function leaveHighSchool(state: GameState, rng: Rng): void {
     return;
   }
   if (target === 'no_college' || target === 'prep_year') {
-    state.phase = 'pro_pending';
+    enterGLeague(state, rng, 'g_league');
     return;
   }
 
@@ -72,23 +79,120 @@ function leaveHighSchool(state: GameState, rng: Rng): void {
   freshStart(state);
 }
 
-/** Fin d'une année universitaire : draft, sortie de JUCO, ou année suivante. */
-function endCollegeYear(state: GameState, rng: Rng): void {
+/** Compte l'année universitaire écoulée (saison jouée ou redshirt). */
+function closeCollegeYear(state: GameState): void {
   const ncaa = state.ncaa;
   ncaa.yearsEnrolled += 1;
   if (!state.flags.includes('redshirt_year')) ncaa.seasonsPlayed += 1;
   else ncaa.redshirtUsed = true;
   removeFlags(state, 'redshirt_year', 'transferred_college', 'juco_transfer', 'rerouted_juco');
   if (state.college?.tier === 'juco') ncaa.jucoYears += 1;
+}
 
-  if (state.flags.includes('declared_draft')) {
-    ncaa.declared = true;
-    state.phase = 'draft';
-    return;
+/** Entrée dans la phase de draft (même année civile : la draft a lieu en juin). */
+function toDraft(state: GameState): void {
+  delete state.finances.job;
+  state.phase = 'draft';
+  state.clock.yearIndex = 0;
+  state.clock.stepIndex = 0;
+  state.clock.turnInStep = 0;
+  delete state.season;
+  removeFlags(state, 'declared_draft', 'nba_interest', 'draft_eligible_gl');
+}
+
+/**
+ * Fin d'une phase de la saison : un joueur qui se présente à la draft (ou qui a épuisé son
+ * éligibilité) quitte l'université dès la fin de l'intersaison, sans attendre l'été.
+ */
+export function afterStep(state: GameState, stage: string): void {
+  if (stage !== 'offseason') return;
+  if (state.phase === 'ncaa') {
+    const playing = !state.flags.includes('redshirt_year');
+    const exhausts =
+      state.ncaa.seasonsPlayed + (playing ? 1 : 0) >= MAX_SEASONS ||
+      state.ncaa.yearsEnrolled + 1 >= MAX_YEARS;
+    const declared = state.flags.includes('declared_draft');
+    if ((declared || exhausts) && state.college?.tier !== 'juco') {
+      closeCollegeYear(state);
+      if (declared) state.ncaa.declared = true;
+      else addFlag(state, 'eligibility_exhausted');
+      toDraft(state);
+    }
+  } else if (state.phase === 'g_league' && state.flags.includes('declared_draft')) {
+    toDraft(state);
   }
+}
+
+/** Entrée en G League (contrat G League, two-way ou Exhibit 10). */
+export function enterGLeague(state: GameState, rng: Rng, kind: ContractKind): void {
+  delete state.finances.job;
+  state.phase = 'g_league';
+  state.clock.yearIndex = 0;
+  const nbaTeam = kind === 'g_league' ? undefined : (state.pro.draft?.teamId ?? randomNbaTeam(rng));
+  state.pro.gLeagueTeamId = affiliateOf(nbaTeam, rng);
+  state.pro.contract = signContract(state, rng, kind);
+  if (nbaTeam) state.pro.contract.teamId = nbaTeam;
+  freshStart(state);
+}
+
+/** Contrat pris à la fin de la phase de draft, selon les choix du joueur (drapeaux contract_*). */
+function leaveDraft(state: GameState, rng: Rng): void {
+  const has = (flag: string) => state.flags.includes(flag);
+  const drafted = state.pro.draft;
+  if (has('contract_overseas')) state.phase = 'overseas';
+  else if (has('retire')) state.phase = 'retired';
+  else if (has('contract_nba') || (drafted?.round === 1 && !has('contract_two_way'))) {
+    state.phase = 'nba';
+    state.pro.contract = signContract(
+      state,
+      rng,
+      drafted?.round === 1 ? 'rookie_scale' : 'second_round',
+    );
+  } else if (has('contract_two_way') || drafted) enterGLeague(state, rng, 'two_way');
+  else if (has('contract_exhibit10')) enterGLeague(state, rng, 'exhibit_10');
+  else enterGLeague(state, rng, 'g_league');
+  removeFlags(
+    state,
+    'contract_nba',
+    'contract_two_way',
+    'contract_exhibit10',
+    'contract_gleague',
+    'contract_overseas',
+    'drafted_r1',
+    'drafted_r2',
+    'drafted_early_r2',
+    'undrafted',
+  );
+}
+
+/** Fin d'une saison de G League : contrat NBA, étranger, retraite ou nouvelle saison. */
+function endGLeagueYear(state: GameState, rng: Rng): void {
+  const has = (flag: string) => state.flags.includes(flag);
+  state.pro.callUps = 0;
+  state.pro.gLeagueSeasons += 1;
+  if (has('contract_nba')) {
+    state.phase = 'nba';
+    state.pro.contract = signContract(state, rng, 'standard');
+  } else if (has('contract_overseas')) state.phase = 'overseas';
+  else if (has('retire')) state.phase = 'retired';
+  else if (state.pro.gLeagueSeasons >= MAX_G_LEAGUE_SEASONS) {
+    addFlag(state, 'gleague_exhausted');
+    state.phase = 'overseas';
+  } else {
+    state.clock.yearIndex = Math.min(state.clock.yearIndex + 1, 4);
+    const kind = state.pro.contract?.kind === 'two_way' ? 'two_way' : 'g_league';
+    state.pro.contract = signContract(state, rng, kind);
+  }
+  removeFlags(state, 'contract_nba', 'contract_overseas', 'nba_interest', 'draft_eligible_gl');
+}
+
+/** Fin d'une année universitaire : sortie de JUCO, ou année suivante. */
+function endCollegeYear(state: GameState, rng: Rng): void {
+  const ncaa = state.ncaa;
+  closeCollegeYear(state);
   if (ncaa.seasonsPlayed >= MAX_SEASONS || ncaa.yearsEnrolled >= MAX_YEARS) {
     addFlag(state, 'eligibility_exhausted');
-    state.phase = 'draft';
+    toDraft(state);
     return;
   }
   if (state.college?.tier === 'juco' && ncaa.jucoYears >= JUCO_YEARS) {
@@ -120,5 +224,9 @@ export function endOfYear(state: GameState, rng: Rng): void {
     else leaveHighSchool(state, rng);
   } else if (state.phase === 'ncaa') {
     endCollegeYear(state, rng);
+  } else if (state.phase === 'draft') {
+    leaveDraft(state, rng);
+  } else if (state.phase === 'g_league') {
+    endGLeagueYear(state, rng);
   }
 }

@@ -24,8 +24,30 @@ export function draftScore(state: GameState, age: number): number {
 
 /** Seuils calés par simulation : ~2,5 % de loterie, ~6 % de premier tour, ~13 % de second tour. */
 export function draftProjection(score: number): DraftProjection {
-  if (score >= 86) return 'lottery';
-  if (score >= 82) return 'first_round';
-  if (score >= 77) return 'second_round';
+  if (score >= 90) return 'lottery';
+  if (score >= 86) return 'first_round';
+  if (score >= 81) return 'second_round';
   return 'undrafted';
+}
+
+/**
+ * Rang du joueur sur les « big boards » des équipes : 90 points ≈ 14e (fin de la loterie),
+ * 86 ≈ 30e (fin du 1er tour), 81 ≈ 60e (dernier choix). Au-delà : non drafté.
+ */
+const BOARD: [score: number, rank: number][] = [
+  [100, 1],
+  [96, 4],
+  [90, 14],
+  [86, 30],
+  [81, 60],
+];
+
+export function boardRank(score: number): number {
+  if (score >= BOARD[0]![0]) return 1;
+  for (let i = 1; i < BOARD.length; i++) {
+    const [s1, r1] = BOARD[i]!;
+    const [s0, r0] = BOARD[i - 1]!;
+    if (score >= s1) return r0 + ((r1 - r0) * (s0 - score)) / (s0 - s1);
+  }
+  return 61 + (BOARD[BOARD.length - 1]![0] - score) * 3;
 }

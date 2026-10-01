@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { GameState } from '../core/state';
 import type { FamilyBackground } from './player';
+import { NET_RATE } from '../career/pro';
 
 /** Services payés à chaque tour. */
 export const SERVICE_IDS = ['trainer', 'tutor', 'physio'] as const;
@@ -85,11 +86,26 @@ export function cashFlow(
   const f = state.finances;
   const before = f.cash;
   const background = state.player.identity.background;
-  record(f, turn, 'allowance', Math.max(0, ALLOWANCE[background] - tuitionShare(state)));
-  if (f.job) record(f, turn, `job.${f.job}`, JOB_INCOME[f.job]);
+  // L'argent de poche s'arrête à la sortie du lycée ; le petit boulot, à l'arrivée chez les pros.
+  if (state.phase === 'high_school') {
+    record(f, turn, 'allowance', Math.max(0, ALLOWANCE[background] - tuitionShare(state)));
+  }
+  if (f.job && (state.phase === 'high_school' || state.phase === 'ncaa')) {
+    record(f, turn, `job.${f.job}`, JOB_INCOME[f.job]);
+  }
   if (state.phase === 'ncaa') {
     record(f, turn, 'nil', nilIncome(state));
     record(f, turn, 'revenue_share', revenueShare(state));
+  }
+  // Salaire professionnel, net d'impôts et de commission d'agent, réparti sur les tours de l'année.
+  const contract = state.pro.contract;
+  if (contract && (state.phase === 'g_league' || state.phase === 'nba')) {
+    record(
+      f,
+      turn,
+      'salary',
+      Math.round((contract.salary * NET_RATE[contract.kind]) / TURNS_PER_YEAR),
+    );
   }
   const cancelled: ServiceId[] = [];
   for (const service of [...f.services]) {

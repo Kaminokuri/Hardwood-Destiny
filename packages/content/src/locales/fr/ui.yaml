@@ -234,8 +234,36 @@ ncaa:
   tournamentReached: 'March Madness : {{round}}'
   champion: Champion NCAA !
   conferenceChampion: Champion de conférence
-  endDraft: 'Tu te présentes à la draft NBA. La draft, la G League et la NBA arrivent dans la version 0.9 « Gyumao ».'
-  endPro: "Tu tentes ta chance chez les pros sans passer par l'université. La G League et la NBA arrivent dans la version 0.9 « Gyumao »."
+
+pro:
+  panelTitle: Carrière pro
+  draftResult: '{{round}} tour, {{pick}}e choix · {{team}}'
+  draftResultFirst: '1er choix de la draft · {{team}}'
+  undrafted: Non drafté
+  round1: 1er
+  round2: 2e
+  contract: Contrat
+  salary: '{{amount}} par an'
+  years: '{{count}} an(s)'
+  guaranteed: garanti
+  notGuaranteed: non garanti
+  gLeagueTeam: Équipe de G League
+  callUps: 'Appels en NBA cette saison : {{count}}'
+  draftNightTitle: Soirée de draft
+  draftContext: 'Draft {{year}} · {{age}} ans'
+  gLeagueContext: 'G League · {{team}} · {{role}} · {{age}} ans'
+  gLeagueContextPreseason: 'G League · {{team}} · {{season}} · {{age}} ans'
+  kinds:
+    rookie_scale: Contrat rookie (1er tour)
+    second_round: Contrat de second tour
+    two_way: Contrat two-way
+    exhibit_10: Contrat Exhibit 10
+    g_league: Contrat G League
+    standard: Contrat NBA standard
+    ten_day: Contrat de 10 jours
+  endNba: 'Tu signes en NBA. Ta carrière NBA (saisons, playoffs, récompenses, free agency) arrive dans la version 0.10 « Pilaf ».'
+  endOverseas: "Tu pars jouer à l'étranger. Les championnats étrangers arriveront avec la version 2.0 « Kaio »."
+  endRetired: Tu raccroches les baskets. L'écran de fin de carrière et la legacy arrivent dans une prochaine version.
 
 draft:
   lottery: à la loterie (top 14)
@@ -293,6 +321,8 @@ finances:
     cost: Achat
     nil: NIL
     revenue_share: Partage de revenus
+    salary: Salaire
+    ten_day: Contrat de 10 jours
 
 services:
   trainer: Préparateur physique
@@ -383,6 +413,10 @@ season:
   current: Saison en cours
 
 schoolYears:
+  draft: Draft
+  pro: Pro
+  postgrad: Post-bac
+  graduate: Graduate
   freshman: Freshman
   sophomore: Sophomore
   junior: Junior

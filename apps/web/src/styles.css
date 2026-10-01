@@ -1337,3 +1337,11 @@ body {
 .is-positive {
   color: #6fd67a;
 }
+
+.draft-result-line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  text-transform: uppercase;
+}

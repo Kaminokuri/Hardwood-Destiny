@@ -1,0 +1,270 @@
+# Draft et G League. Variables : {{projection}}, {{college}}.
+p:
+  combine:
+    title: La combine
+    text: 'La combine NBA : mesures, tests physiques et matchs, sous les yeux des 30 équipes. Chaque centimètre et chaque dixième de seconde comptent.'
+    options:
+      a:
+        label: Tout donner aux tests athlétiques
+        success: Détente et vitesse hors normes. Les recruteurs se regardent.
+        failure: Un jour sans. Tes chiffres déçoivent.
+      b:
+        label: Briller aux exercices de tir
+        success: Tout rentre. Ton tir devient un argument majeur.
+        failure: Ton tir te lâche. Les doutes s'installent.
+      c:
+        label: Jouer les matchs à 5 contre 5
+        success: Tu domines les matchs. Ta cote grimpe en flèche.
+        failure: Tu te noies dans le collectif. Ta cote baisse.
+      d:
+        label: Te contenter des mesures et des entretiens
+        result: Tu ne prends aucun risque. Ta cote ne bouge pas.
+
+  interviews:
+    title: Les entretiens
+    text: "Séances d'essai et entretiens avec les équipes NBA. Les dirigeants veulent savoir qui tu es vraiment."
+    options:
+      a:
+        label: Répondre avec honnêteté et maturité
+        success: Les dirigeants apprécient ta maturité.
+        failure: Tu restes trop réservé. Ils ne te cernent pas.
+      b:
+        label: Afficher une confiance totale
+        success: '« Ce gamin a un mental de gagnant. » Ta cote grimpe.'
+        failure: Ils te trouvent arrogant. Mauvais point.
+      c:
+        label: Laisser ton agent obtenir une promesse
+        result: Une équipe du premier tour promet de te choisir. Ça rassure.
+      d:
+        label: Refuser de travailler pour les pires équipes
+        result: Un pari risqué. Certaines équipes te rayent de leur liste.
+
+  draft_night:
+    title: La soirée de draft
+    text: 'Le soir de la draft. Projeté {{projection}}, tu attends que le commissaire prononce ton nom.'
+    options:
+      a:
+        label: Attendre dans la « green room », devant les caméras
+        result: Costume taillé sur mesure, famille à tes côtés, caméras braquées sur toi.
+      b:
+        label: Regarder chez toi, en famille
+        result: Tout le monde est serré sur le canapé, les yeux rivés sur l'écran.
+      c:
+        label: Organiser une soirée avec tes amis
+        result: Le salon est plein. Chaque choix fait monter la tension.
+      d:
+        label: Attendre seul, au calme
+        result: Tu préfères vivre ce moment loin du bruit.
+
+  rookie_contract:
+    title: Ton premier contrat NBA
+    text: 'Choisi au premier tour, tu signes ton contrat rookie : quatre ans, dont deux garantis. Des millions de dollars. Ta vie change.'
+    options:
+      a:
+        label: Fêter ça comme il se doit
+        result: Une soirée que personne n'oubliera.
+      b:
+        label: Retourner à la salle dès le lendemain
+        result: Le contrat n'est qu'un début. Le travail commence.
+      c:
+        label: Offrir une maison à ta famille
+        result: Ta famille n'en revient pas. Le plus beau jour de ta vie.
+      d:
+        label: Annoncer ta signature aux fans
+        result: Les fans de ta nouvelle équipe t'adoptent déjà.
+
+  r2_contract:
+    title: Second tour
+    text: "Choisi au second tour, rien n'est garanti. Ton équipe te propose plusieurs options."
+    options:
+      a:
+        label: Un contrat NBA standard
+        result: Une place dans l'effectif NBA. À toi de la garder.
+      b:
+        label: Un contrat two-way (NBA et G League)
+        result: Tu partageras ta saison entre la NBA et sa G League.
+      c:
+        label: Faire tes preuves en G League
+        result: Direction la G League, pour forcer la porte de la NBA.
+      d:
+        label: Un contrat en Europe, mieux payé
+        result: Un club européen t'offre un beau contrat. Tu fais tes valises.
+
+  undrafted:
+    title: Non drafté
+    text: 'Soixante noms ont été appelés. Pas le tien. Mais dès la fin de la soirée, le téléphone sonne : des équipes veulent te donner ta chance.'
+    options:
+      a:
+        label: Un contrat Exhibit 10 (camp NBA, puis G League)
+        result: Tu feras le camp d'entraînement d'une équipe NBA, avec une prime si tu restes en G League.
+      b:
+        label: Un contrat two-way
+        result: Malgré la déception, une équipe NBA croit en toi.
+      c:
+        label: Un essai en G League
+        result: Tu repars d'en bas. Rien ne t'arrêtera.
+      d:
+        label: Partir jouer en Europe
+        result: Un club européen t'offre un vrai salaire. Nouveau départ.
+
+g:
+  arrival:
+    title: La G League
+    text: 'Bienvenue en G League : longs trajets en bus, petites salles, et le rêve de la NBA à portée de main.'
+    options:
+      a:
+        label: Travailler plus que tout le monde
+        result: Le staff remarque ta détermination.
+      b:
+        label: Souder le groupe
+        result: Une équipe de rêveurs, unie par le même objectif.
+      c:
+        label: Râler sur les conditions
+        result: Les autres aussi en ont marre. Ça n'aide personne.
+      d:
+        label: Écouter les vétérans
+        result: Ils ont tout vu. Leurs conseils valent de l'or.
+
+  callup:
+    title: L'appel de la NBA
+    text: 'Ton coach te convoque : une équipe NBA veut te signer pour un contrat de 10 jours. Ta chance est là.'
+    options:
+      a:
+        label: Sauter dans le premier avion
+        result: Tu foules un parquet NBA. Personne ne pourra te l'enlever.
+      b:
+        label: Appeler ton agent avant tout
+        result: Ton agent négocie les détails. Tu pars l'esprit tranquille.
+      c:
+        label: Fêter la nouvelle avec tes coéquipiers
+        result: Tout le vestiaire est fier de toi.
+      d:
+        label: Refuser pour finir la saison avec ton équipe
+        result: Un choix rare. Ton coach et tes coéquipiers ne l'oublieront jamais.
+
+  last_shot:
+    title: Le dernier tir
+    text: 'Fin de match serrée, des recruteurs NBA dans les tribunes. Le ballon est pour toi.'
+    options:
+      a:
+        label: Le tir à mi-distance
+        success: Dedans. Les recruteurs notent.
+        failure: Le cercle recrache. Défaite.
+      b:
+        label: Attaquer le cercle
+        success: Tu finis dans le trafic. Victoire.
+        failure: Contré. Défaite.
+      c:
+        label: Trouver le coéquipier démarqué
+        success: Passe décisive, victoire collective.
+        failure: Passe interceptée. Défaite.
+      d:
+        label: Le tir à trois points de la gagne
+        success: Du parking. Les tribunes explosent.
+        failure: Trop court. Défaite.
+
+  grind:
+    title: La vie en G League
+    text: 'Douze heures de bus, un hôtel sans charme, un salaire qui paie à peine le loyer. Le rêve a un prix.'
+    options:
+      a:
+        label: Faire des exercices dans le bus
+        result: Chaque minute compte, même sur l'autoroute.
+      b:
+        label: Dormir pendant le trajet
+        result: Tu arrives reposé.
+      c:
+        label: Animer le bus
+        result: Fous rires et cartes. Le trajet passe vite.
+      d:
+        label: Te plaindre sur les réseaux
+        result: Ton post fait parler. Pas forcément en bien.
+
+  film:
+    title: Séance individuelle
+    text: "Un assistant de l'équipe NBA affiliée vient travailler avec toi. Sur quoi te concentrer ?"
+    options:
+      a:
+        label: Le tir
+        result: Ta mécanique s'affine encore.
+      b:
+        label: La création
+        result: Tu gagnes en assurance balle en main.
+      c:
+        label: La défense
+        result: Les coachs NBA adorent les défenseurs.
+      d:
+        label: Le physique
+        result: Tu tiens mieux les contacts.
+
+  playoffs:
+    title: Playoffs de G League
+    text: 'Les playoffs de G League. Des dirigeants NBA ont fait le déplacement.'
+    options:
+      a:
+        label: Prendre le match à ton compte
+        success: Tu portes ton équipe. Les dirigeants prennent note.
+        failure: Ça ne passe pas ce soir. Élimination.
+      b:
+        label: Faire jouer les autres
+        success: Ta vision du jeu fait la différence.
+        failure: L'adversaire était plus fort.
+      c:
+        label: Défendre sur leur meilleur joueur
+        success: Tu l'éteins complètement.
+        failure: Il t'échappe. Élimination.
+      d:
+        label: Rester calme et suivre le plan
+        result: Tu fais ton match, sans fausse note.
+
+  missed:
+    title: Saison terminée
+    text: 'Pas de playoffs cette année. Le printemps sera long.'
+    options:
+      a:
+        label: Retourner à la salle dès demain
+        result: Tu prépares déjà la saison prochaine.
+      b:
+        label: Te reposer
+        result: Ton corps en avait besoin.
+      c:
+        label: Regarder les playoffs NBA pour apprendre
+        result: Tu étudies les meilleurs. Tu sais ce qui te manque.
+      d:
+        label: Rentrer voir ta famille
+        result: Un peu de chaleur après une saison difficile.
+
+  offseason:
+    title: L'intersaison
+    text: 'La saison de G League est terminée. Quelle suite donner à ta carrière ?'
+    options:
+      a:
+        label: Signer le contrat NBA qu'on te propose
+        result: Une équipe NBA t'offre un contrat. Le rêve devient réalité.
+      b:
+        label: Rester une saison de plus en G League
+        result: Encore un an pour forcer la porte.
+      c:
+        label: Te présenter à la draft
+        result: Tu tentes ta chance à la draft NBA.
+      d:
+        label: Partir jouer en Europe
+        result: Un club européen t'offre un contrat confortable.
+
+  summer:
+    title: L'été
+    text: "L'été : Summer League, préparation physique ou repos ?"
+    options:
+      a:
+        label: Jouer la Summer League
+        success: Tu brilles à Las Vegas. Les équipes NBA appellent ton agent.
+        failure: Tu passes inaperçu.
+      b:
+        label: 'Préparation physique privée (5 000 $)'
+        result: Plus fort et plus rapide.
+      c:
+        label: Te reposer en famille
+        result: Un été pour recharger les batteries.
+      d:
+        label: Animer des camps pour les jeunes
+        result: Tu gagnes un peu d'argent et tu inspires les gamins.

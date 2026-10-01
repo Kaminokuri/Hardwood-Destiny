@@ -1,0 +1,163 @@
+# G League : la porte d'entrée de la NBA.
+
+- id: g.arrival
+  phase: g_league
+  when: { stage: [preseason] }
+  weight: 100000
+  cooldown: 9
+  scene: { location: locker_room, with: coach, mood: calm }
+  options:
+    - id: a
+      effects: [{ attribute: workEthic, delta: 2 }, { relation: coach, delta: 5 }]
+    - id: b
+      effects: [{ relation: teammates, delta: 8 }]
+    - id: c
+      effects: [{ status: morale, delta: -6 }]
+    - id: d
+      effects: [{ attribute: basketballIQ, delta: 2 }]
+
+- id: g.callup
+  phase: g_league
+  when: { stage: [regular_season], overall: { min: 66 } }
+  cooldown: 4
+  weight: 25
+  scene: { location: coach_office, with: coach, mood: celebration }
+  options:
+    - id: a
+      effects: [{ callUp: true }, { setFlag: nba_interest }, { status: reputation, delta: 6 }]
+    - id: b
+      effects: [{ callUp: true }, { setFlag: nba_interest }, { attribute: composure, delta: 1 }]
+    - id: c
+      effects: [{ callUp: true }, { setFlag: nba_interest }, { status: morale, delta: 8 }]
+    - id: d
+      effects: [{ relation: coach, delta: 8 }, { relation: teammates, delta: 6 }]
+
+- id: g.last_shot
+  phase: g_league
+  when: { stage: [regular_season], role: [rotation, starter, star] }
+  weight: 18
+  cooldown: 3
+  scene: { location: hs_gym, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { midRange: 1, composure: 1 }, difficulty: 64 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 2 }, { status: reputation, delta: 4 }]
+      onFailure: [{ gameResult: loss }]
+    - id: b
+      check: { attributes: { finishing: 1, strength: 1 }, difficulty: 64 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 2 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { passing: 1, basketballIQ: 1 }, difficulty: 61 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: ast, delta: 1 }, { relation: teammates, delta: 4 }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      check: { attributes: { threePoint: 1, composure: 1 }, difficulty: 66 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 3 }, { status: reputation, delta: 6 }]
+      onFailure: [{ gameResult: loss }]
+
+- id: g.grind
+  phase: g_league
+  when: { stage: [preseason, regular_season] }
+  cooldown: 6
+  scene: { location: locker_room, with: teammate, mood: sad }
+  options:
+    - id: a
+      effects: [{ attribute: workEthic, delta: 1 }, { status: fatigue, delta: 6 }]
+    - id: b
+      effects: [{ status: fatigue, delta: -12 }]
+    - id: c
+      effects: [{ relation: teammates, delta: 5 }, { status: morale, delta: 3 }]
+    - id: d
+      effects: [{ status: morale, delta: -5 }, { status: reputation, delta: 2 }]
+
+- id: g.film
+  phase: g_league
+  when: { stage: [preseason, regular_season] }
+  cooldown: 5
+  scene: { location: coach_office, with: coach, mood: calm }
+  options:
+    - id: a
+      effects: [{ attribute: threePoint, delta: 2 }, { attribute: freeThrow, delta: 1 }]
+    - id: b
+      effects: [{ attribute: ballHandling, delta: 2 }, { attribute: passing, delta: 1 }]
+    - id: c
+      effects: [{ attribute: perimeterD, delta: 2 }, { attribute: steal, delta: 1 }]
+    - id: d
+      effects: [{ attribute: strength, delta: 2 }, { attribute: interiorD, delta: 1 }]
+
+- id: g.playoffs
+  phase: g_league
+  when: { stage: [postseason], flags: [playoffs_qualified] }
+  weight: 1000
+  scene: { location: hs_gym, with: teammate, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { finishing: 1, composure: 1 }, difficulty: 64 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 6 }, { status: reputation, delta: 6 }]
+      onFailure: [{ gameResult: loss }]
+    - id: b
+      check: { attributes: { passing: 1, basketballIQ: 1 }, difficulty: 62 }
+      onSuccess: [{ gameResult: win }, { gameStat: ast, delta: 3 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { perimeterD: 1, stamina: 1 }, difficulty: 63 }
+      onSuccess: [{ gameResult: win }, { relation: coach, delta: 6 }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      effects: [{ attribute: composure, delta: 1 }]
+
+- id: g.missed
+  phase: g_league
+  when: { stage: [postseason], flags: [playoffs_missed] }
+  weight: 1000
+  scene: { location: hs_gym, mood: sad }
+  options:
+    - id: a
+      effects: [{ attribute: workEthic, delta: 2 }]
+    - id: b
+      effects: [{ status: fatigue, delta: -20 }]
+    - id: c
+      effects: [{ attribute: basketballIQ, delta: 2 }]
+    - id: d
+      effects: [{ relation: family, delta: 6 }]
+
+- id: g.offseason
+  phase: g_league
+  when: { stage: [offseason] }
+  weight: 5000
+  cooldown: 8
+  scene: { location: coach_office, with: parent, mood: tense }
+  options:
+    - id: a
+      requires: { flags: [nba_interest] }
+      effects: [{ setFlag: contract_nba }, { status: morale, delta: 10 }]
+    - id: b
+      effects: [{ attribute: workEthic, delta: 1 }]
+    - id: c
+      requires: { flags: [draft_eligible_gl] }
+      effects: [{ setFlag: declared_draft }]
+    - id: d
+      effects: [{ setFlag: contract_overseas }, { money: 120000 }]
+
+- id: g.summer
+  phase: g_league
+  when: { stage: [summer] }
+  weight: 1000
+  scene: { location: hs_gym, with: trainer, mood: calm }
+  options:
+    - id: a
+      check: { attributes: { finishing: 1, basketballIQ: 1 }, difficulty: 62 }
+      onSuccess: [{ status: reputation, delta: 6 }, { setFlag: nba_interest }]
+      onFailure: [{ status: morale, delta: -3 }]
+    - id: b
+      cost: 5000
+      effects: [{ attribute: strength, delta: 2 }, { attribute: speed, delta: 1 }]
+    - id: c
+      effects: [{ status: fatigue, delta: -25 }, { relation: family, delta: 4 }]
+    - id: d
+      effects: [{ money: 10000 }, { attribute: leadership, delta: 1 }]

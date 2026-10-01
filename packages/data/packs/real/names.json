@@ -194,6 +194,161 @@
       "city": "San Antonio",
       "name": "Spurs",
       "short": "SAS"
+    },
+    "gl.college-park": {
+      "city": "College Park",
+      "name": "Skyhawks",
+      "short": "COL"
+    },
+    "gl.maine": {
+      "city": "Maine",
+      "name": "Celtics",
+      "short": "MAI"
+    },
+    "gl.long-island": {
+      "city": "Long Island",
+      "name": "Nets",
+      "short": "LON"
+    },
+    "gl.greensboro": {
+      "city": "Greensboro",
+      "name": "Swarm",
+      "short": "GRE"
+    },
+    "gl.windy-city": {
+      "city": "Windy City",
+      "name": "Bulls",
+      "short": "WIN"
+    },
+    "gl.cleveland": {
+      "city": "Cleveland",
+      "name": "Charge",
+      "short": "CLE"
+    },
+    "gl.texas": {
+      "city": "Texas",
+      "name": "Legends",
+      "short": "TEX"
+    },
+    "gl.grand-rapids": {
+      "city": "Grand Rapids",
+      "name": "Gold",
+      "short": "GRA"
+    },
+    "gl.motor-city": {
+      "city": "Motor City",
+      "name": "Cruise",
+      "short": "MOT"
+    },
+    "gl.santa-cruz": {
+      "city": "Santa Cruz",
+      "name": "Warriors",
+      "short": "SAN"
+    },
+    "gl.rgv": {
+      "city": "Rio Grande Valley",
+      "name": "Vipers",
+      "short": "RGV"
+    },
+    "gl.noblesville": {
+      "city": "Noblesville",
+      "name": "Boom",
+      "short": "NOB"
+    },
+    "gl.san-diego": {
+      "city": "San Diego",
+      "name": "Clippers",
+      "short": "SAN"
+    },
+    "gl.south-bay": {
+      "city": "South Bay",
+      "name": "Lakers",
+      "short": "SOU"
+    },
+    "gl.memphis": {
+      "city": "Memphis",
+      "name": "Hustle",
+      "short": "MEM"
+    },
+    "gl.sioux-falls": {
+      "city": "Sioux Falls",
+      "name": "Skyforce",
+      "short": "SIO"
+    },
+    "gl.wisconsin": {
+      "city": "Wisconsin",
+      "name": "Herd",
+      "short": "WIS"
+    },
+    "gl.iowa": {
+      "city": "Iowa",
+      "name": "Wolves",
+      "short": "IOW"
+    },
+    "gl.birmingham": {
+      "city": "Birmingham",
+      "name": "Squadron",
+      "short": "BIR"
+    },
+    "gl.westchester": {
+      "city": "Westchester",
+      "name": "Knicks",
+      "short": "WES"
+    },
+    "gl.okc-blue": {
+      "city": "Oklahoma City",
+      "name": "Blue",
+      "short": "OKC"
+    },
+    "gl.osceola": {
+      "city": "Osceola",
+      "name": "Magic",
+      "short": "OSC"
+    },
+    "gl.delaware": {
+      "city": "Delaware",
+      "name": "Blue Coats",
+      "short": "DEL"
+    },
+    "gl.valley": {
+      "city": "Valley",
+      "name": "Suns",
+      "short": "VAL"
+    },
+    "gl.rip-city": {
+      "city": "Rip City",
+      "name": "Remix",
+      "short": "RIP"
+    },
+    "gl.stockton": {
+      "city": "Stockton",
+      "name": "Kings",
+      "short": "STO"
+    },
+    "gl.austin": {
+      "city": "Austin",
+      "name": "Spurs",
+      "short": "AUS"
+    },
+    "gl.raptors-905": {
+      "city": "",
+      "name": "Raptors 905",
+      "short": "RAP"
+    },
+    "gl.salt-lake-city": {
+      "city": "Salt Lake City",
+      "name": "Stars",
+      "short": "SAL"
+    },
+    "gl.capital-city": {
+      "city": "Capital City",
+      "name": "Go-Go",
+      "short": "CAP"
+    },
+    "gl.mexico-city": {
+      "city": "Mexico City",
+      "name": "Capitanes",
+      "short": "MEX"
     }
   },
   "people": {},

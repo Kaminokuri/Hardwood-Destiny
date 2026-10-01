@@ -85,6 +85,16 @@ et le montant est déduit quand il la choisit. Chaque tour, le moteur verse l'ar
 milieu, moins les frais de scolarité payés par la famille), le salaire du petit boulot, et prélève les
 services (résiliés automatiquement si le joueur ne peut plus payer).
 
+### Draft et G League
+
+Phases `draft` (étapes `combine`, `workouts`, `draft_night`, `summer_league`) et `g_league`. La soirée de
+draft est jouée par le moteur juste après le choix de l'étape `draft_night`.
+
+Drapeaux posés par le moteur : `drafted_r1`, `drafted_r2`, `drafted_early_r2` (choix ≤ 45), `undrafted`,
+`nba_interest` (fin de saison de G League réussie), `draft_eligible_gl` (jamais passé par la draft, 19 ans),
+`gleague_exhausted`. Drapeaux de choix lus en fin de phase : `contract_nba`, `contract_two_way`,
+`contract_exhibit10`, `contract_gleague`, `contract_overseas`, `declared_draft`, `retire`.
+
 ### Événements dynamiques
 
 `dynamic: school_choice` (choix du lycée), `dynamic: commitment` (engagement universitaire) et `dynamic: transfer_portal` (transfert universitaire) : les

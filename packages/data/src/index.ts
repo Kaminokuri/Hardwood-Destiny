@@ -1,5 +1,6 @@
 import type { z } from 'zod';
 import nbaFile from '../teams/nba.json';
+import gLeagueFile from '../teams/g_league.json';
 import realNames from '../packs/real/names.json';
 import nationsFile from '../nations/nations.json';
 import usNamesFile from '../nations/us/names.json';
@@ -39,7 +40,10 @@ function load<S extends z.ZodType>(schema: S, data: unknown, file: string): z.in
 
 const nba = load(TeamsFileSchema, nbaFile, 'teams/nba.json');
 
-export const teams: readonly Team[] = [...nba.teams];
+const gLeague = load(TeamsFileSchema, gLeagueFile, 'teams/g_league.json');
+
+/** Équipes professionnelles : NBA (30) et G League (31). */
+export const teams: readonly Team[] = [...nba.teams, ...gLeague.teams];
 
 /** Nations proposées à la création (les autres arriveront dans de futures versions). */
 export const nations: readonly NationEntry[] = load(
@@ -100,7 +104,7 @@ export function getTeam(id: string): Team {
 export function teamDisplayName(id: string): string {
   const entry = names.teams[id];
   if (!entry) throw new Error(`Nom manquant pour l'équipe ${id}`);
-  return `${entry.city} ${entry.name}`;
+  return entry.city ? `${entry.city} ${entry.name}` : entry.name;
 }
 
 /** Nom d'une ville à partir de son identifiant (ex. « in.gary » → « Gary »). */

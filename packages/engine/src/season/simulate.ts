@@ -33,12 +33,15 @@ export interface PlayerContext {
   role: Role;
   rosterRating: number;
   fatigue: number;
+  /** Durée d'un match : 32 min au lycée, 40 en NCAA, 48 chez les pros. */
+  gameMinutes?: number;
 }
 
 /** Feuille de stats du joueur pour un match, face à une défense de niveau `opponentRating`. */
 export function simulateLine(rng: Rng, p: PlayerContext, opponentRating: number): StatLine {
   const a = p.attributes;
-  const min = Math.round(clamp(rng.normal(MINUTES_BY_ROLE[p.role], 3), 0, 32));
+  const length = p.gameMinutes ?? 32;
+  const min = Math.round(clamp(rng.normal((MINUTES_BY_ROLE[p.role] * length) / 32, 3), 0, length));
   if (min === 0) return { ...EMPTY_LINE, games: 1 };
 
   const offense = mean(a.closeShot, a.midRange, a.finishing, a.threePoint, a.ballHandling);
@@ -91,9 +94,16 @@ export function simulateLine(rng: Rng, p: PlayerContext, opponentRating: number)
   };
 }
 
-/** Score d'une équipe de lycée : ~52 points, selon l'écart de niveau. */
-function teamScore(rng: Rng, own: number, other: number): number {
-  return Math.max(20, Math.round(rng.normal(52 + (own - other) * 0.7, 8)));
+/** Score moyen d'une équipe selon la durée du match (lycée ≈ 52, NCAA ≈ 70, pros ≈ 112). */
+const SCORE_BASE: Record<number, number> = { 32: 52, 40: 70, 48: 112 };
+
+function teamScore(rng: Rng, own: number, other: number, gameMinutes: number): number {
+  const base = SCORE_BASE[gameMinutes] ?? 52;
+  // Les écarts sont plus resserrés chez les pros (écart-type ≈ 9 points par équipe) qu'au lycée.
+  const pro = gameMinutes >= 48;
+  const spread = pro ? 9 : base / 6.5;
+  const impact = (pro ? 0.45 : 0.7) * (base / 52);
+  return Math.max(20, Math.round(rng.normal(base + (own - other) * impact, spread)));
 }
 
 /** Simule un match complet : feuille du joueur et score final. */
@@ -107,8 +117,9 @@ export function simulateGame(
 ): GameRecord {
   // Un joueur inéligible (moyenne trop basse) regarde le match depuis le banc.
   const line = sitOut ? { ...EMPTY_LINE } : simulateLine(rng, player, opponent.rating);
-  let teamPts = Math.max(teamScore(rng, teamRating, opponent.rating), line.pts + 8);
-  let oppPts = teamScore(rng, opponent.rating, teamRating);
+  const length = player.gameMinutes ?? 32;
+  let teamPts = Math.max(teamScore(rng, teamRating, opponent.rating, length), line.pts + 8);
+  let oppPts = teamScore(rng, opponent.rating, teamRating, length);
   // Pas de match nul : prolongation.
   while (teamPts === oppPts) {
     teamPts += rng.int(0, 8);

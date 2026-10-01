@@ -34,3 +34,15 @@ describe('équipes NBA', () => {
     expect(teamDisplayName('nba.por')).toBe('Portland Trail Blazers');
   });
 });
+
+describe('équipes G League', () => {
+  const gl = teams.filter((t) => t.level === 'g_league');
+  it('compte 31 équipes, toutes nommées, affiliées à des équipes NBA distinctes', () => {
+    expect(gl).toHaveLength(31);
+    for (const team of gl) expect(names.teams[team.id], team.id).toBeDefined();
+    const affiliates = gl.flatMap((t) => (t.affiliateId ? [t.affiliateId] : []));
+    expect(new Set(affiliates).size).toBe(affiliates.length);
+    expect(affiliates).toHaveLength(30);
+    for (const id of affiliates) expect(getTeam(id).level).toBe('nba');
+  });
+});

@@ -7,9 +7,10 @@ import { FinancesSchema, ServiceIdSchema } from '../player/finances';
 import { CommitChoiceSchema, RecruitingSchema, TierSchema } from '../player/recruiting';
 import { SchoolChoiceSchema, SchoolSchema } from '../player/school';
 import { CollegeStateSchema, NcaaStateSchema } from '../career/college';
+import { ContractSchema, DraftResultSchema, ProStateSchema } from '../career/pro';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
-export const SCHEMA_VERSION = 8;
+export const SCHEMA_VERSION = 9;
 
 /** Phases de carrière. « draft » et « pro_pending » : en attente du contenu pro (0.9). */
 export const CareerPhaseSchema = z.enum([
@@ -19,6 +20,8 @@ export const CareerPhaseSchema = z.enum([
   'pro_pending',
   'g_league',
   'nba',
+  /** Carrière à l'étranger (contenu prévu en 2.0). */
+  'overseas',
   'retired',
 ]);
 export type CareerPhase = z.infer<typeof CareerPhaseSchema>;
@@ -52,6 +55,10 @@ export const OutcomeSchema = z.object({
   school: SchoolSchema.optional(),
   /** Université rejointe pendant le tour (transfert). */
   college: CollegeStateSchema.optional(),
+  /** Résultat de la soirée de draft (absent : pas de draft ce tour ; undrafted : non drafté). */
+  draft: z.union([DraftResultSchema, z.object({ undrafted: z.literal(true) })]).optional(),
+  /** Contrat signé pendant le tour (10 jours…). */
+  contract: ContractSchema.optional(),
   /** Engagement universitaire pris pendant le tour. */
   commitment: z.string().optional(),
   /** Nouvelles offres universitaires reçues pendant le tour. */
@@ -108,6 +115,7 @@ export const GameStateSchema = z.object({
   /** Université actuelle. */
   college: CollegeStateSchema.optional(),
   ncaa: NcaaStateSchema,
+  pro: ProStateSchema,
   recruiting: RecruitingSchema,
   /** Événement en attente de choix. Absent : à préparer ; null : plus de contenu disponible. */
   pending: z

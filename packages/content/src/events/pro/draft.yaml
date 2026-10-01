@@ -1,0 +1,112 @@
+# Draft : combine, entretiens, soirée de draft, contrats.
+
+- id: p.combine
+  phase: draft
+  when: { stage: [combine] }
+  weight: 100000
+  cooldown: 8
+  scene: { location: hs_gym, with: trainer, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { vertical: 1, speed: 1, acceleration: 1 }, difficulty: 62 }
+      onSuccess: [{ draftStock: 3 }, { status: reputation, delta: 4 }]
+      onFailure: [{ draftStock: -2 }]
+    - id: b
+      check: { attributes: { threePoint: 1, midRange: 1, freeThrow: 0.5 }, difficulty: 62 }
+      onSuccess: [{ draftStock: 3 }, { status: reputation, delta: 3 }]
+      onFailure: [{ draftStock: -2 }]
+    - id: c
+      check: { attributes: { basketballIQ: 1, finishing: 0.5, passing: 0.5 }, difficulty: 62 }
+      onSuccess: [{ draftStock: 4 }, { status: reputation, delta: 4 }]
+      onFailure: [{ draftStock: -3 }]
+    - id: d
+      effects: [{ attribute: composure, delta: 1 }]
+
+- id: p.interviews
+  phase: draft
+  when: { stage: [workouts] }
+  weight: 100000
+  cooldown: 8
+  scene: { location: coach_office, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { composure: 1, basketballIQ: 1 }, difficulty: 55 }
+      onSuccess: [{ draftStock: 2 }]
+      onFailure: [{ draftStock: -1 }]
+    - id: b
+      check: { attributes: { leadership: 1 }, difficulty: 58 }
+      onSuccess: [{ draftStock: 3 }, { status: reputation, delta: 2 }]
+      onFailure: [{ draftStock: -3 }]
+    - id: c
+      requires: { draft: [lottery, first_round] }
+      effects: [{ draftStock: 1 }, { status: morale, delta: 4 }]
+    - id: d
+      effects: [{ draftStock: -1 }, { status: reputation, delta: 2 }]
+
+- id: p.draft_night
+  phase: draft
+  when: { stage: [draft_night] }
+  weight: 100000
+  cooldown: 8
+  scene: { location: home, with: parent, mood: tense }
+  options:
+    - id: a
+      requires: { draft: [lottery, first_round] }
+      effects: [{ status: reputation, delta: 3 }, { status: morale, delta: 3 }]
+    - id: b
+      effects: [{ relation: family, delta: 8 }]
+    - id: c
+      effects: [{ status: morale, delta: 5 }]
+    - id: d
+      effects: [{ attribute: composure, delta: 1 }]
+
+- id: p.rookie_contract
+  phase: draft
+  when: { stage: [summer_league], flags: [drafted_r1] }
+  weight: 100000
+  cooldown: 8
+  scene: { location: coach_office, with: coach, mood: celebration }
+  options:
+    - id: a
+      effects: [{ setFlag: contract_nba }, { status: morale, delta: 8 }]
+    - id: b
+      effects: [{ setFlag: contract_nba }, { attribute: workEthic, delta: 2 }]
+    - id: c
+      effects: [{ setFlag: contract_nba }, { relation: family, delta: 12 }]
+    - id: d
+      effects: [{ setFlag: contract_nba }, { status: reputation, delta: 5 }]
+
+- id: p.r2_contract
+  phase: draft
+  when: { stage: [summer_league], flags: [drafted_r2] }
+  weight: 100000
+  cooldown: 8
+  scene: { location: coach_office, with: coach, mood: tense }
+  options:
+    - id: a
+      requires: { flags: [drafted_early_r2] }
+      effects: [{ setFlag: contract_nba }, { status: morale, delta: 6 }]
+    - id: b
+      effects: [{ setFlag: contract_two_way }]
+    - id: c
+      effects: [{ setFlag: contract_gleague }, { attribute: workEthic, delta: 1 }]
+    - id: d
+      effects: [{ setFlag: contract_overseas }, { money: 150000 }]
+
+- id: p.undrafted
+  phase: draft
+  when: { stage: [summer_league], flags: [undrafted] }
+  weight: 100000
+  cooldown: 8
+  scene: { location: home, with: parent, mood: sad }
+  options:
+    - id: a
+      requires: { status: { reputation: { min: 40 } } }
+      effects: [{ setFlag: contract_exhibit10 }]
+    - id: b
+      requires: { draft: [first_round, second_round] }
+      effects: [{ setFlag: contract_two_way }]
+    - id: c
+      effects: [{ setFlag: contract_gleague }, { attribute: workEthic, delta: 2 }]
+    - id: d
+      effects: [{ setFlag: contract_overseas }, { money: 80000 }]

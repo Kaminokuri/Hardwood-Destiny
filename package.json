@@ -1,11 +1,11 @@
 {
   "name": "hardwood-destiny",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "description": "Simulateur de carrière de basketteur par choix successifs.",
   "hardwood": {
-    "codename": "Chi-Chi"
+    "codename": "Gyumao"
   },
   "packageManager": "pnpm@12.8.1",
   "engines": {

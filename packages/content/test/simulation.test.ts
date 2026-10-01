@@ -44,7 +44,7 @@ function simulate(seed: string): GameState {
     content,
   );
   startOveralls.push(playerOverall(state));
-  for (let guard = 0; guard < 400; guard++) {
+  for (let guard = 0; guard < 600; guard++) {
     const view = getTurnView(state, content);
     if (view.kind === 'end_of_content') return state;
     const option = rng.pick(view.options.filter((o) => o.available));
@@ -63,10 +63,30 @@ const ppgOf = (s: GameState['career']['seasons'][number]) =>
   s.totals.pts / Math.max(1, s.totals.games);
 
 describe('simulation de carrières, du lycée à la draft', () => {
-  it('va jusqu’au bout du contenu sans blocage (draft ou voie pro)', () => {
+  it('va jusqu’au bout du contenu sans blocage (NBA, étranger ou retraite)', () => {
     for (const c of careers) {
       expect(c.pending).toBeNull();
-      expect(['draft', 'pro_pending']).toContain(c.phase);
+      expect(['nba', 'overseas', 'retired']).toContain(c.phase);
+    }
+  });
+
+  it('fait vivre la draft à tous ceux qui s’y présentent, avec des issues variées', () => {
+    const drafted = careers.filter((c) => c.pro.draft);
+    const round1 = drafted.filter((c) => c.pro.draft!.round === 1).length / N;
+    expect(round1).toBeGreaterThan(0.01);
+    expect(round1).toBeLessThan(0.2);
+    expect(careers.filter((c) => c.pro.undrafted).length / N).toBeGreaterThan(0.3);
+    for (const c of drafted) {
+      expect(c.pro.draft!.pick).toBeGreaterThanOrEqual(1);
+      expect(c.pro.draft!.pick).toBeLessThanOrEqual(60);
+      expect(c.pro.draft!.teamId).toMatch(/^nba\./);
+    }
+  });
+
+  it('donne un contrat cohérent à ceux qui atteignent la NBA', () => {
+    for (const c of careers.filter((c) => c.phase === 'nba')) {
+      expect(c.pro.contract).toBeDefined();
+      if (c.pro.draft?.round === 1) expect(c.pro.contract!.kind).toBe('rookie_scale');
     }
   });
 
@@ -90,6 +110,12 @@ describe('simulation de carrières, du lycée à la draft', () => {
       'c.agent',
       'c.juco_transfer',
       'y.postgrad_arrival',
+      'g.callup',
+      'g.playoffs',
+      'g.missed',
+      'g.last_shot',
+      'g.summer',
+      'p.rookie_contract',
     ]);
     for (const event of content.events) {
       if (!rare.has(event.id)) expect(seen.has(event.id), event.id).toBe(true);

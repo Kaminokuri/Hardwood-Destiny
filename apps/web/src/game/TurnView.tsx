@@ -13,7 +13,7 @@ import { ChoiceList, type ChoiceOption } from '../components/ChoiceList';
 import { ProfileBars } from '../components/ProfileBars';
 import { formatMoney } from '../money';
 import { useSchoolName } from './useSchoolName';
-import { names } from '@hd/data';
+import { names, teamDisplayName } from '@hd/data';
 import { useCollegeName } from './useCollegeName';
 import { Scene } from './Scene';
 import { useEventText } from './useEventText';
@@ -28,6 +28,15 @@ export function contextLine(state: GameState, schoolYear: string | undefined, t:
   const date = state.clock.date ?? seasonStartDate(state.clock.season);
   const age = ageOn(state.player.identity.birthDate, date);
   const year = schoolYear ? t(`schoolYears.${schoolYear}`) : '';
+  if (state.phase === 'draft') {
+    return t('pro.draftContext', { year: state.clock.date?.slice(0, 4) ?? '', age });
+  }
+  if (state.phase === 'g_league' && state.pro.gLeagueTeamId) {
+    const team = teamDisplayName(state.pro.gLeagueTeamId);
+    return state.season
+      ? t('pro.gLeagueContext', { team, role: t(`roles.${state.season.role}`), age })
+      : t('pro.gLeagueContextPreseason', { team, season: state.clock.season, age });
+  }
   if (state.phase === 'ncaa' && state.college) {
     const id = state.college.teamId;
     const college = id.startsWith('generic.')

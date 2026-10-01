@@ -2,7 +2,8 @@ import { successChance } from '../events/check';
 import { matches } from '../events/conditions';
 import { currentStep, phaseCalendar } from '../events/context';
 import { transferChoices, type CollegeState } from '../career/college';
-import { endOfYear } from '../career/transitions';
+import { afterStep, endOfYear, enterGLeague } from '../career/transitions';
+import { runDraft } from '../career/draftNight';
 import { applyEffects } from '../events/effects';
 import type { CalendarStep, ContentPack, Effect, EventOption, GameEvent } from '../events/schema';
 import { selectEvent } from '../events/select';
@@ -122,6 +123,8 @@ function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
 
 /** Passe les fins d'année en attente (sauvegarde migrée, fin de phase). */
 function settleClock(state: GameState, content: ContentPack, rng: Rng): void {
+  // Ancienne voie pro (0.8) : elle passe désormais par la G League.
+  if (state.phase === 'pro_pending') enterGLeague(state, rng, 'g_league');
   for (let guard = 0; guard < 4; guard++) {
     const calendar = phaseCalendar(state, content);
     if (!calendar || state.clock.stepIndex < calendar.season.length) return;
@@ -256,6 +259,7 @@ function playSeason(
         : playPlayoffs(state, rng, effects);
     const summary = finishSeason(state, step.schoolYear);
     state.career.seasons.push(summary);
+    if (state.phase === 'g_league') markProInterest(state, summary);
     // Moyenne de l'année ; à la fin du lycée, vérification de l'éligibilité NCAA.
     state.academics.yearGpas.push(state.academics.gpa);
     if (
@@ -270,6 +274,22 @@ function playSeason(
   return { games: [] };
 }
 
+/**
+ * Fin de saison de G League : les équipes NBA s'intéressent aux joueurs qui ont dominé ;
+ * un joueur jamais drafté peut tenter la draft dès 19 ans.
+ */
+function markProInterest(state: GameState, summary: SeasonRecord): void {
+  const ppg = summary.totals.games > 0 ? summary.totals.pts / summary.totals.games : 0;
+  if (playerOverall(state) >= 70 || ppg >= 20 || state.pro.callUps > 0)
+    state.flags.push('nba_interest');
+  const age = exactAgeOn(
+    state.player.identity.birthDate,
+    state.clock.date ?? `${state.clock.season.slice(0, 4)}-04-01`,
+  );
+  // Un seul passage par la draft : un non-drafté devient ensuite agent libre.
+  if (!state.pro.draft && !state.pro.undrafted && age >= 19) state.flags.push('draft_eligible_gl');
+}
+
 /** Avance le calendrier d'un tour ; change de saison si besoin. */
 function advanceClock(state: GameState, content: ContentPack, rng: Rng): void {
   const calendar = phaseCalendar(state, content);
@@ -279,6 +299,7 @@ function advanceClock(state: GameState, content: ContentPack, rng: Rng): void {
   if (step && state.clock.turnInStep >= step.turns) {
     state.clock.stepIndex += 1;
     state.clock.turnInStep = 0;
+    afterStep(state, step.stage);
   }
   settleClock(state, content, rng);
 }
@@ -361,6 +382,22 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   }
 
   const { games, summary } = playSeason(next, view.step, rng, matchEffectsOf(effects));
+
+  // Soirée de draft : la cote du joueur (après ce choix) décide de son rang et de son équipe.
+  let draft: Outcome['draft'];
+  if (view.step.stage === 'draft_night' && !next.pro.draft && !next.pro.undrafted) {
+    const result = runDraft(next, rng);
+    if (result) {
+      next.pro.draft = result;
+      next.flags.push(result.round === 1 ? 'drafted_r1' : 'drafted_r2');
+      if (result.pick <= 45) next.flags.push('drafted_early_r2');
+      draft = result;
+    } else {
+      next.pro.undrafted = true;
+      next.flags.push('undrafted');
+      draft = { undrafted: true };
+    }
+  }
   for (const change of applyEffects(next, weekAftermath(next, games))) {
     const existing = changes.find((c) => c.kind === change.kind && c.id === change.id);
     if (existing) existing.delta += change.delta;
@@ -385,7 +422,7 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   const age = Math.floor(
     exactAgeOn(next.player.identity.birthDate, next.clock.date ?? '2026-09-01'),
   );
-  const minutesShare = next.season ? MINUTES_BY_ROLE[next.season.role] / 32 : 0.3;
+  const minutesShare = next.season ? MINUTES_BY_ROLE[next.season.role] / 32 : 0.3; // part du temps de jeu
   const program = next.phase === 'ncaa' ? next.college : next.school;
   const coaching = 0.8 + (program?.profile.coaching ?? 46) / 250;
   const progression = develop(next.player, rng, {
@@ -434,6 +471,7 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     overall: { before: overallBefore, after: playerOverall(next) },
     ...(school ? { school } : {}),
     ...(college ? { college } : {}),
+    ...(draft ? { draft } : {}),
     ...(commitment ? { commitment } : {}),
     ...(newOffers.length > 0 ? { newOffers } : {}),
     ...(stars ? { stars } : {}),

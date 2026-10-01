@@ -52,6 +52,12 @@ export function applyEffects(state: GameState, effects: readonly Effect[]): Chan
     } else if ('setJob' in effect) {
       if (effect.setJob === 'none') delete state.finances.job;
       else state.finances.job = effect.setJob;
+    } else if ('callUp' in effect) {
+      // Contrat de 10 jours : environ 1/17e du salaire minimum, net d'impôts.
+      state.pro.callUps += 1;
+      recordMoney(state.finances, state.clock.turnNumber + 1, 'ten_day', 45_000);
+    } else if ('draftStock' in effect) {
+      state.pro.draftStock += effect.draftStock;
     } else if ('setFocus' in effect) {
       state.academics.focus = effect.setFocus;
     } else if ('gpa' in effect) {

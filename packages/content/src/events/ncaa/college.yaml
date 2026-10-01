@@ -230,7 +230,7 @@
 
 - id: c.nil_collective
   phase: ncaa
-  when: { status: { reputation: { min: 30 } } }
+  when: { status: { reputation: { min: 30 } }, collegeTier: [power, mid_major] }
   cooldown: 8
   weight: 20
   scene: { location: coach_office, with: parent, mood: celebration }

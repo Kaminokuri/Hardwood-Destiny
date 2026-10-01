@@ -110,11 +110,13 @@ describe('du lycée à l’université', () => {
     expect(s.recruiting.committed).toBeUndefined();
   });
 
-  it('part chez les pros sans université', () => {
+  it('part en G League sans université', () => {
     const s = graduate((st) => {
       st.recruiting.committed = 'no_college';
     });
-    expect(s.phase).toBe('pro_pending');
+    expect(s.phase).toBe('g_league');
+    expect(s.pro.contract?.kind).toBe('g_league');
+    expect(s.pro.gLeagueTeamId).toMatch(/^gl\./);
     expect(getTurnView(s, content).kind).toBe('end_of_content');
   });
 });

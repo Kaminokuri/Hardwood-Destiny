@@ -5,6 +5,29 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [0.9.0] « Gyumao » — 2026-10-02
+
+La draft et la G League : toutes les portes d'entrée de la NBA.
+
+### Ajouté
+
+- Phase de draft en 4 tours : combine (tests athlétiques, tir, matchs), entretiens et séances d'essai, soirée de draft, Summer League.
+- Soirée de draft : cote du joueur (projection, combine, entretiens) sur un « big board », 60 choix en 2 tours, sélection par une vraie équipe NBA ; non drafté au-delà.
+- Contrats : rookie du 1er tour (échelle salariale, 4 ans dont 2 garantis), second tour, two-way, Exhibit 10, G League, contrat de 10 jours, NBA standard.
+- G League jouable : les 31 vraies équipes et leurs affiliations NBA, saisons de 34 matchs, playoffs, appels en NBA, intersaison (contrat NBA, nouvelle saison, draft pour les joueurs jamais draftés, départ à l'étranger) ; 5 saisons au plus sans contrat NBA.
+- Salaires versés chaque mois, nets d'impôts et de commission d'agent.
+- La voie pro sans université passe par la G League, avec une seule tentative à la draft dès 19 ans.
+- 15 nouveaux événements (draft et G League) : 105 au total.
+- Panneau Carrière pro dans le profil (draft, contrat, salaire, équipe), résultat de la soirée de draft, équipes NBA et G League dans les récapitulatifs, écrans de fin selon l'issue (NBA, étranger, retraite).
+
+### Modifié
+
+- Durée réelle des matchs : 32 minutes au lycée, 40 en NCAA, 48 chez les pros (minutes, statistiques et scores).
+- Un joueur qui se présente à la draft (ou épuise son éligibilité) quitte l'université dès la fin de l'intersaison.
+- Projection et « big board » de la draft recalés par simulation : ~3 % de loterie, ~6,5 % de 1er tour, ~14 % de joueurs draftés.
+- L'argent de poche s'arrête à la sortie du lycée ; le petit boulot est quitté en devenant pro.
+- Migration des sauvegardes 0.8 : un joueur qui attendait la draft la vit en juin de l'année de sa dernière saison.
+
 ## [0.8.0] « Chi-Chi » — 2026-10-01
 
 L'université : du lycée jusqu'à la décision de se présenter à la draft NBA.

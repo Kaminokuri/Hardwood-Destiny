@@ -97,8 +97,8 @@ export const SeasonRecordSchema = z.object({
   season: z.string(),
   schoolYear: z.string(),
   /** Phase de carrière (lycée par défaut, pour les saisons enregistrées avant la 0.8). */
-  phase: z.enum(['high_school', 'ncaa']).optional(),
-  /** Université (« ncaa.duke », « generic.juco »…) pour une saison NCAA. */
+  phase: z.enum(['high_school', 'ncaa', 'g_league', 'nba']).optional(),
+  /** Équipe : université (« ncaa.duke »…), équipe de G League (« gl.… ») ou NBA. */
   teamId: z.string().optional(),
   /** Saison passée sans jouer (redshirt). */
   redshirt: z.boolean().optional(),

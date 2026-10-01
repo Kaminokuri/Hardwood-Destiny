@@ -1,4 +1,4 @@
-import { getNationData } from '@hd/data';
+import { getNationData, teams } from '@hd/data';
 import type { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
 import { NO_PASS_NO_PLAY_GPA } from '../player/academics';
@@ -30,6 +30,11 @@ const DEFAULT_LEVEL = 46;
  * un lycée public moyen (46) ≈ 47, une prep school nationale (94) ≈ 66. La JV est 10 points en dessous.
  */
 function levelsFor(state: GameState, level: 'varsity' | 'jv'): { team: number; roster: number } {
+  if (state.phase === 'g_league') {
+    // G League : un niveau entre la NCAA d'élite et la NBA.
+    const offset = level === 'jv' ? 10 : 0;
+    return { team: 60 - offset, roster: 58 - offset };
+  }
   const college = state.phase === 'ncaa';
   const profile = college ? state.college?.profile : state.school?.profile;
   const programLevel = profile?.level ?? DEFAULT_LEVEL;
@@ -55,6 +60,11 @@ export function playerOverall(state: GameState): number {
  */
 function opponents(state: GameState): string[] {
   if (state.phase === 'ncaa') return collegeOpponents(state);
+  if (state.phase === 'g_league') {
+    return teams
+      .filter((t) => t.level === 'g_league' && t.id !== state.pro.gLeagueTeamId)
+      .map((t) => t.id);
+  }
   if (state.school?.type === 'national_prep') {
     const { highSchools } = getNationData(state.player.identity.nationality);
     return highSchools
@@ -112,7 +122,7 @@ function opponentCities(state: GameState): string[] {
  * et un joueur de JV monte s'il a le niveau de l'effectif varsity.
  */
 function decideLevel(state: GameState, yearIndex: number): 'varsity' | 'jv' {
-  if (state.phase === 'ncaa') return 'varsity';
+  if (state.phase === 'ncaa' || state.phase === 'g_league') return 'varsity';
   if (yearIndex === 0) return state.flags.includes('varsity') ? 'varsity' : 'jv';
   const last = state.career.seasons[state.career.seasons.length - 1];
   if (last?.level === 'varsity') return 'varsity';
@@ -142,12 +152,20 @@ export function startSeason(state: GameState, rng: Rng, games: number, yearIndex
   };
 }
 
+/** Durée d'un match selon la phase de carrière. */
+export function gameMinutes(state: GameState): number {
+  if (state.phase === 'ncaa') return 40;
+  if (state.phase === 'g_league' || state.phase === 'nba') return 48;
+  return 32;
+}
+
 function playerContext(state: GameState, season: SeasonState): PlayerContext {
   return {
     attributes: state.player.attributes,
     role: season.role,
     rosterRating: season.rosterRating,
     fatigue: state.status.fatigue,
+    gameMinutes: gameMinutes(state),
   };
 }
 
@@ -276,12 +294,21 @@ export function totals(games: readonly GameRecord[]): StatLine {
 export function finishSeason(state: GameState, schoolYear: string): SeasonRecord {
   const season = state.season!;
   const { wins, losses } = record(season);
-  const college = state.phase === 'ncaa';
+  const phase =
+    state.phase === 'ncaa' || state.phase === 'g_league' || state.phase === 'nba'
+      ? state.phase
+      : 'high_school';
+  const teamId =
+    phase === 'ncaa'
+      ? state.college?.teamId
+      : phase === 'g_league'
+        ? state.pro.gLeagueTeamId
+        : undefined;
   return {
     season: state.clock.season,
     schoolYear,
-    phase: college ? 'ncaa' : 'high_school',
-    ...(college && state.college ? { teamId: state.college.teamId } : {}),
+    phase,
+    ...(teamId ? { teamId } : {}),
     ...(state.flags.includes('redshirt_year') ? { redshirt: true } : {}),
     ...(state.flags.includes('conference_champion') ? { conferenceChampion: true } : {}),
     level: season.level,

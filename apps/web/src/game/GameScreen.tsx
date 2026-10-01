@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { AcademicsPanel } from '../components/AcademicsPanel';
 import { CareerStats } from '../components/CareerStats';
 import { CollegePanel } from '../components/CollegePanel';
+import { ProPanel } from '../components/ProPanel';
 import { FinancesPanel } from '../components/FinancesPanel';
 import { GrowthPreview } from '../components/GrowthPreview';
 import { ProfileCard } from '../components/ProfileCard';
@@ -71,6 +72,7 @@ export function GameScreen({ state, commit, onAbandon }: GameScreenProps) {
       {tab === 'profile' ? (
         <>
           <ProfileCard state={state} />
+          <ProPanel state={state} />
           {state.college && <CollegePanel state={state} />}
           <AcademicsPanel state={state} />
           <FinancesPanel state={state} />
@@ -106,13 +108,16 @@ export function GameScreen({ state, commit, onAbandon }: GameScreenProps) {
           <h2 className="screen-title">{t('game.endTitle')}</h2>
           <p className="caption">
             {t(
-              state.phase === 'draft'
-                ? 'ncaa.endDraft'
-                : state.phase === 'pro_pending'
-                  ? 'ncaa.endPro'
-                  : 'game.endText',
+              state.phase === 'nba'
+                ? 'pro.endNba'
+                : state.phase === 'overseas'
+                  ? 'pro.endOverseas'
+                  : state.phase === 'retired'
+                    ? 'pro.endRetired'
+                    : 'game.endText',
             )}
           </p>
+          <ProPanel state={state} />
           {state.college && <CollegePanel state={state} />}
           <AcademicsPanel state={state} />
           <CareerStats state={state} />

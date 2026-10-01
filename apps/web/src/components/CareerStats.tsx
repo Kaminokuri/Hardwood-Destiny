@@ -2,6 +2,7 @@ import { sumLines, type GameState, type SeasonRecord } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { pct, perGame } from '../game/format';
 import { useCollegeName } from '../game/useCollegeName';
+import { teamDisplayName } from '@hd/data';
 
 /** Tableau des saisons (terminées + en cours) dans le profil. */
 export function CareerStats({ state }: { state: GameState }) {
@@ -11,7 +12,12 @@ export function CareerStats({ state }: { state: GameState }) {
     state.career.seasons.map((s, i) => ({
       key: `${s.season}-${i}`,
       label: `${s.season} · ${t(`schoolYears.${s.schoolYear}`)}`,
-      team: s.phase === 'ncaa' ? collegeName(s.teamId) : t(`levels.${s.level}`),
+      team:
+        s.phase === 'ncaa'
+          ? collegeName(s.teamId)
+          : s.phase === 'g_league' && s.teamId
+            ? teamDisplayName(s.teamId)
+            : t(`levels.${s.level}`),
       record: s,
     }));
   // Une saison terminée (playoffs joués) figure déjà dans les saisons passées.
