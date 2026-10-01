@@ -134,3 +134,16 @@ export {
 } from './career/pro';
 export { boardRank } from './career/draft';
 export { gameMinutes } from './season/season';
+export {
+  AWARDS,
+  NBA_TEAM_MEAN,
+  careerAwards,
+  contractYearsLeft,
+  marketValue,
+  maxSalary,
+  nbaSeasonsPlayed,
+  salaryCap,
+  type Award,
+  type FreeAgencyOffer,
+} from './career/nba';
+export { careerEpilogue, type Epilogue } from './career/epilogue';

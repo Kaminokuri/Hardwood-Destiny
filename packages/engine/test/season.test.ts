@@ -101,3 +101,16 @@ describe('saison', () => {
     expect(s.career.seasons).toHaveLength(2);
   });
 });
+
+describe('dates des saisons', () => {
+  it('place l’été à la fin de la saison, et la présaison à son début', async () => {
+    const { turnDate } = await import('../src');
+    const step = (from: string, to: string) => ({
+      stage: 'summer' as const, turns: 2, from, to, phase: 'nba' as const, schoolYear: 'pro' as const, yearIndex: 0,
+    });
+    expect(turnDate('2030-31', step('07-20', '08-15'), 0)).toBe('2031-07-20');
+    expect(turnDate('2030-31', step('07-20', '08-15'), 1)).toBe('2031-08-02');
+    expect(turnDate('2030-31', step('08-20', '11-25'), 0)).toBe('2030-08-20');
+    expect(turnDate('2030-31', step('10-01', '10-20'), 0)).toBe('2030-10-01');
+  });
+});

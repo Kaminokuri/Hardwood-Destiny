@@ -71,6 +71,8 @@ export type GameRecord = z.infer<typeof GameRecordSchema>;
 export const PLAYOFF_ROUNDS = 4;
 /** Tours du tournoi NCAA (64 équipes → titre). */
 export const NCAA_ROUNDS = 6;
+/** Tours des playoffs NBA (séries au meilleur des 7 matchs). */
+export const NBA_ROUNDS = 4;
 
 /** Saison en cours. */
 export const SeasonStateSchema = z.object({
@@ -89,6 +91,8 @@ export const SeasonStateSchema = z.object({
       champion: z.boolean(),
     })
     .optional(),
+  /** Distinctions obtenues en cours de saison (All-Star). */
+  awards: z.array(z.string()).optional(),
 });
 export type SeasonState = z.infer<typeof SeasonStateSchema>;
 
@@ -108,7 +112,11 @@ export const SeasonRecordSchema = z.object({
   role: RoleSchema,
   wins: Count,
   losses: Count,
+  /** Cumul des matchs (en NBA : saison régulière seule, les playoffs à part). */
   totals: StatLineSchema,
+  playoffTotals: StatLineSchema.optional(),
+  /** Distinctions de la saison (All-Star, MVP, titre…). */
+  awards: z.array(z.string()).optional(),
   playoffs: z.object({
     qualified: z.boolean(),
     roundReached: z.number().int().min(0),

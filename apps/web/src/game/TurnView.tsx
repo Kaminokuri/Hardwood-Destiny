@@ -1,6 +1,8 @@
 import {
+  NBA_TEAM_MEAN,
   ageOn,
   seasonStartDate,
+  type FreeAgencyOffer,
   type GameState,
   type OptionView,
   type TurnView as EngineTurnView,
@@ -31,6 +33,12 @@ export function contextLine(state: GameState, schoolYear: string | undefined, t:
   if (state.phase === 'draft') {
     return t('pro.draftContext', { year: state.clock.date?.slice(0, 4) ?? '', age });
   }
+  if (state.phase === 'nba' && state.pro.contract) {
+    const team = teamDisplayName(state.pro.contract.teamId);
+    return state.season
+      ? t('pro.nbaContext', { team, role: t(`roles.${state.season.role}`), age })
+      : t('pro.nbaContextPreseason', { team, season: state.clock.season, age });
+  }
   if (state.phase === 'g_league' && state.pro.gLeagueTeamId) {
     const team = teamDisplayName(state.pro.gLeagueTeamId);
     return state.season
@@ -53,6 +61,42 @@ export function contextLine(state: GameState, schoolYear: string | undefined, t:
     role: t(`roles.${state.season.role}`),
     age,
   });
+}
+
+/** Ambition d'une équipe d'après sa force prévue. */
+function ambition(strength: number | undefined): 'contender' | 'playoff' | 'rebuilding' {
+  if (strength === undefined) return 'playoff';
+  if (strength >= NBA_TEAM_MEAN + 4) return 'contender';
+  return strength >= NBA_TEAM_MEAN - 1 ? 'playoff' : 'rebuilding';
+}
+
+/** Offre de free agency : équipe, salaire, durée, ambition — ou sortie de la NBA. */
+function offerOption(
+  id: OptionView['id'],
+  offer: FreeAgencyOffer,
+  t: TFunction,
+): ChoiceOption<OptionView['id']> {
+  if (!offer.contract) {
+    const exit = offer.exit ?? 'overseas';
+    return {
+      id,
+      prefix: id.toUpperCase(),
+      title: t(`pro.exits.${exit}`),
+      description: t(`pro.exitDetail.${exit}`),
+    };
+  }
+  const { contract } = offer;
+  return {
+    id,
+    prefix: id.toUpperCase(),
+    title: teamDisplayName(contract.teamId),
+    description: `${t(`pro.kinds.${contract.kind}`)} · ${t('pro.offerDetail', {
+      amount: formatMoney(contract.salary),
+      count: contract.years,
+    })}`,
+    badge: t(`pro.ambition.${ambition(offer.teamStrength)}`),
+    badgeTone: ambition(offer.teamStrength) === 'contender' ? 'favorable' : undefined,
+  };
 }
 
 /** Écran « CHOIX n » : bandeau, contexte, scène, narration et options A–D. */
@@ -91,6 +135,9 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
         with={event.scene.with}
       />
       <p className="caption">{text(`${event.id}.text`)}</p>
+      {event.dynamic === 'free_agency' && !view.options.some((o) => o.offer?.contract) && (
+        <p className="notice notice-error">{t('pro.noOffer')}</p>
+      )}
       <ChoiceList
         value={selected}
         onChange={setSelected}
@@ -128,6 +175,7 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
               description: college ? `${college.mascot} · ${t(`tiers.${o.commit}`)}` : undefined,
             };
           }
+          if (o.offer) return offerOption(o.id, o.offer, t);
           if (view.event.dynamic === 'transfer_portal') {
             return o.transfer
               ? {

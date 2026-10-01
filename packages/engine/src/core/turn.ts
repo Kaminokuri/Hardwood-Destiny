@@ -4,6 +4,20 @@ import { currentStep, phaseCalendar } from '../events/context';
 import { transferChoices, type CollegeState } from '../career/college';
 import { afterStep, endOfYear, enterGLeague } from '../career/transitions';
 import { runDraft } from '../career/draftNight';
+import { healInjury, inflictInjury, rollInjury } from '../career/injury';
+import {
+  ageNow,
+  allStarSelection,
+  extensionContract,
+  freeAgencyOffers,
+  NBA_ROSTER_OFFSET,
+  nbaSeasonsPlayed,
+  seasonAwards,
+  teamStrength,
+  tradeDestination,
+  type FreeAgencyOffer,
+} from '../career/nba';
+import type { Contract } from '../career/pro';
 import { applyEffects } from '../events/effects';
 import type { CalendarStep, ContentPack, Effect, EventOption, GameEvent } from '../events/schema';
 import { selectEvent } from '../events/select';
@@ -25,6 +39,7 @@ import {
   atLargeBid,
   finishSeason,
   playCollegePostseason,
+  playNbaPlayoffs,
   playPlayoffs,
   playRegularGames,
   playerOverall,
@@ -60,6 +75,8 @@ export interface OptionView {
   commitTeam?: string;
   /** Option générée : transfert universitaire (absent : rester). */
   transfer?: CollegeState;
+  /** Option générée : offre de free agency (contrat, ou départ à l'étranger / retraite). */
+  offer?: FreeAgencyOffer;
 }
 
 export type Odds = 'favorable' | 'uncertain' | 'risky';
@@ -118,6 +135,8 @@ function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
     const last = state.career.seasons[state.career.seasons.length - 1]?.totals;
     const ppg = last && last.games > 0 ? last.pts / last.games : 0;
     state.pending.transfers = transferChoices(state, rng, ppg);
+  } else if (event.dynamic === 'free_agency') {
+    state.pending.offers = freeAgencyOffers(state, rng, ageNow(state));
   }
 }
 
@@ -183,6 +202,10 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
             ]
           : [];
       }
+      if (event.dynamic === 'free_agency') {
+        const offer = state.pending?.offers?.find((c) => c.id === o.id);
+        return offer ? [{ id: o.id, available: true, offer }] : [];
+      }
       if (event.dynamic === 'transfer_portal') {
         const choice = state.pending?.transfers?.find((c) => c.id === o.id);
         return choice
@@ -233,16 +256,76 @@ function weekAftermath(state: GameState, games: readonly GameRecord[]): Effect[]
   ];
 }
 
+interface SeasonTurn {
+  games: GameRecord[];
+  summary?: SeasonRecord;
+  awards?: string[];
+  injury?: Outcome['injury'];
+  injuryChanges?: Outcome['changes'];
+}
+
+/** NBA : All-Star à mi-saison, blessures pendant la saison régulière. */
+function nbaWeek(state: GameState, rng: Rng, turn: SeasonTurn): void {
+  const season = state.season!;
+  if (state.clock.turnInStep === 2) {
+    const line = sumLines(season.games.filter((g) => !g.playoffRound));
+    if (allStarSelection(state, line, rng)) {
+      season.awards = [...(season.awards ?? []), 'all_star'];
+      state.flags.push('all_star');
+      turn.awards = ['all_star'];
+    }
+  }
+  const injury = rollInjury(state, rng, ageNow(state));
+  if (injury) {
+    turn.injury = { severity: injury.severity, games: injury.games };
+    turn.injuryChanges = injury.changes;
+  }
+}
+
+/** Playoffs NBA : deux tours par semaine ; bilan et récompenses à la fin des Finales. */
+function nbaPostseason(
+  state: GameState,
+  step: CalendarStep,
+  rng: Rng,
+  effects: MatchEffects,
+): SeasonTurn {
+  const first = state.clock.turnInStep === 0;
+  const games = first
+    ? playNbaPlayoffs(state, rng, effects, 1, 2)
+    : playNbaPlayoffs(state, rng, effects, 3, 4);
+  const out = !state.season?.playoffs?.qualified || state.flags.includes('playoffs_out');
+  if (first && !out) state.flags.push('playoffs_deep');
+  if (out && !state.flags.includes('playoffs_over')) state.flags.push('playoffs_over');
+  if (state.clock.turnInStep < step.turns - 1) return { games };
+  const rookie = nbaSeasonsPlayed(state) === 0;
+  const summary = finishSeason(state, step.schoolYear);
+  const awards = seasonAwards(state, summary, rng, rookie);
+  if (awards.length > 0) summary.awards = [...(summary.awards ?? []), ...awards];
+  if (awards.includes('champion') && !state.flags.includes('champion_ring')) {
+    state.flags.push('champion_ring');
+  }
+  for (const award of awards) {
+    if (!state.flags.includes(`award_${award}`)) state.flags.push(`award_${award}`);
+  }
+  state.career.seasons.push(summary);
+  return { games, summary, ...(awards.length > 0 ? { awards } : {}) };
+}
+
 /** Matchs du tour selon la phase de la saison. */
 function playSeason(
   state: GameState,
   step: CalendarStep,
   rng: Rng,
   effects: MatchEffects,
-): { games: GameRecord[]; summary?: SeasonRecord } {
+): SeasonTurn {
+  if (step.stage === 'postseason' && state.phase === 'nba' && state.season) {
+    return nbaPostseason(state, step, rng, effects);
+  }
   if (step.stage === 'regular_season') {
     state.season ??= startSeason(state, rng, step.games ?? 0, step.yearIndex);
     const games = playRegularGames(state, rng, gamesForTurn(step, state.clock.turnInStep), effects);
+    const turn: SeasonTurn = { games };
+    if (state.phase === 'nba') nbaWeek(state, rng, turn);
     if (state.clock.turnInStep === step.turns - 1) {
       const end = ['playoffs_qualified', 'playoffs_missed', 'march_madness', 'no_tournament'];
       state.flags = state.flags.filter((f) => !end.includes(f));
@@ -250,7 +333,7 @@ function playSeason(
         state.flags.push(atLargeBid(state) ? 'march_madness' : 'no_tournament');
       else state.flags.push(qualifies(state.season) ? 'playoffs_qualified' : 'playoffs_missed');
     }
-    return { games };
+    return turn;
   }
   if (step.stage === 'postseason' && state.season && !state.season.playoffs) {
     const games =
@@ -360,6 +443,59 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
       next.flags.push('transferred_college');
     }
   }
+  // Free agency : contrat signé, ou sortie (étranger, retraite).
+  let contract: Contract | undefined;
+  let trade: string | undefined;
+  let injury: Outcome['injury'];
+  if (view.event.dynamic === 'free_agency') {
+    const offer = next.pending?.offers?.find((c) => c.id === optionId);
+    next.flags = next.flags.filter((f) => f !== 'free_agent');
+    if (offer?.contract) {
+      if (offer.contract.teamId !== next.pro.contract?.teamId) {
+        next.flags.push('changed_team');
+        next.relations.coach = 0;
+        next.relations.teammates = 0;
+      }
+      contract = offer.contract;
+      next.pro.contract = contract;
+      next.flags.push('new_contract');
+      if (offer.teamStrength !== undefined) next.pro.teamRating = offer.teamStrength;
+    } else if (offer?.exit) {
+      next.flags.push(offer.exit === 'overseas' ? 'contract_overseas' : 'retire');
+      // Aucune équipe NBA n'a fait d'offre : la sortie est subie.
+      if (!next.pending?.offers?.some((o) => o.contract)) next.flags.push('no_offers');
+    }
+  }
+  for (const effect of effects) {
+    if ('extension' in effect) {
+      const extension = extensionContract(next, effect.extension, ageNow(next));
+      if (extension) {
+        contract = extension;
+        next.pro.contract = extension;
+        next.flags.push('new_contract');
+      }
+      next.flags = next.flags.filter((f) => f !== 'extension_eligible');
+    } else if ('trade' in effect && next.pro.contract) {
+      // Transfert : nouvelle équipe, nouveau vestiaire, nouvelle ambition.
+      trade = tradeDestination(next, rng);
+      next.pro.contract.teamId = trade;
+      const strength = teamStrength(rng);
+      if (next.season) {
+        next.season.teamRating = strength;
+        next.season.rosterRating = strength + NBA_ROSTER_OFFSET;
+      } else next.pro.teamRating = strength;
+      next.relations.coach = 0;
+      next.relations.teammates = 0;
+      next.flags.push('traded');
+    } else if ('injure' in effect) {
+      const hurt = inflictInjury(next, rng, effect.injure);
+      injury = { severity: hurt.severity, games: hurt.games };
+      changes.push(...hurt.changes);
+    } else if ('heal' in effect && next.pro.injury) {
+      next.pro.injury.gamesLeft = Math.max(0, next.pro.injury.gamesLeft - effect.heal);
+      if (next.pro.injury.gamesLeft === 0) healInjury(next);
+    }
+  }
   for (const effect of effects) {
     if ('transferSchool' in effect) {
       // Un programme qui fait venir le joueur prend en charge ses frais.
@@ -381,7 +517,12 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     }
   }
 
-  const { games, summary } = playSeason(next, view.step, rng, matchEffectsOf(effects));
+  const seasonTurn = playSeason(next, view.step, rng, matchEffectsOf(effects));
+  const { games, summary } = seasonTurn;
+  if (seasonTurn.injury) {
+    injury = seasonTurn.injury;
+    changes.push(...(seasonTurn.injuryChanges ?? []));
+  }
 
   // Soirée de draft : la cote du joueur (après ce choix) décide de son rang et de son équipe.
   let draft: Outcome['draft'];
@@ -413,18 +554,25 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
 
   // Scolarité : la moyenne évolue pendant l'année scolaire (pas l'été).
   const gpaBefore = next.academics.gpa;
-  if (view.step.stage !== 'summer') {
+  if (view.step.stage !== 'summer' && (next.phase === 'high_school' || next.phase === 'ncaa')) {
     const tutor = next.finances.services.includes('tutor') ? TUTOR_GPA : 0;
     applyGpa(next.academics, gpaDrift(next, rng) + tutor);
   }
-  const ineligible = games.length > 0 && gpaBefore < 2 && games.every((g) => g.line.min === 0);
+  const ineligible =
+    (next.phase === 'high_school' || next.phase === 'ncaa') &&
+    games.length > 0 &&
+    gpaBefore < 2 &&
+    games.every((g) => g.line.min === 0);
 
   const age = Math.floor(
     exactAgeOn(next.player.identity.birthDate, next.clock.date ?? '2026-09-01'),
   );
   const minutesShare = next.season ? MINUTES_BY_ROLE[next.season.role] / 32 : 0.3; // part du temps de jeu
   const program = next.phase === 'ncaa' ? next.college : next.school;
-  const coaching = 0.8 + (program?.profile.coaching ?? 46) / 250;
+  // Chez les pros, l'encadrement est celui d'une équipe professionnelle.
+  const coachingLevel =
+    next.phase === 'nba' ? 75 : next.phase === 'g_league' ? 62 : (program?.profile.coaching ?? 46);
+  const coaching = 0.8 + coachingLevel / 250;
   const progression = develop(next.player, rng, {
     age,
     minutesShare,
@@ -472,6 +620,10 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     ...(school ? { school } : {}),
     ...(college ? { college } : {}),
     ...(draft ? { draft } : {}),
+    ...(contract ? { contract } : {}),
+    ...(trade ? { trade } : {}),
+    ...(injury ? { injury } : {}),
+    ...(seasonTurn.awards ? { awards: seasonTurn.awards } : {}),
     ...(commitment ? { commitment } : {}),
     ...(newOffers.length > 0 ? { newOffers } : {}),
     ...(stars ? { stars } : {}),

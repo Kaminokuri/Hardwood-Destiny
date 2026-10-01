@@ -2,7 +2,8 @@ import type { Change, GameEvent, GameState, Outcome } from '@hd/engine';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Badge';
-import { formatMoneyDelta } from '../money';
+import { teamDisplayName } from '@hd/data';
+import { formatMoney, formatMoneyDelta } from '../money';
 import { Scene } from './Scene';
 import { DraftResultLine } from './DraftResultLine';
 import { useSchoolName } from './useSchoolName';
@@ -46,14 +47,20 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         ? collegeName(outcome.college.teamId)
         : t('colleges.stay', { college: collegeName(state.college?.teamId) })
       : '';
+  const freeAgencyLabel =
+    event.dynamic === 'free_agency'
+      ? outcome.contract
+        ? teamDisplayName(outcome.contract.teamId)
+        : t(`pro.exits.${state.flags.includes('retire') ? 'retire' : 'overseas'}`)
+      : '';
   const resultParams = {
     school: outcome.school ? schoolName(outcome.school) : '',
-    target: commitmentLabel || transferLabel,
+    target: commitmentLabel || transferLabel || freeAgencyLabel,
   };
   const chosenLabel = event.dynamic
     ? outcome.school
       ? schoolName(outcome.school)
-      : commitmentLabel || transferLabel
+      : commitmentLabel || transferLabel || freeAgencyLabel
     : text(`${base}.label`);
 
   useEffect(() => {
@@ -100,6 +107,38 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
             <DraftResultLine draft={outcome.draft} />
           </p>
         </section>
+      )}
+      {outcome.awards?.map((award) => (
+        <p key={award} className="notice notice-highlight">
+          🏆 {t('awards.earned', { award: t(`awards.${award}`) })}
+        </p>
+      ))}
+      {outcome.contract && (
+        <section className="panel draft-result">
+          <h3 className="season-summary-title">
+            {t('pro.contractSigned', {
+              kind: t(`pro.kinds.${outcome.contract.kind}`),
+              team: teamDisplayName(outcome.contract.teamId),
+            })}
+          </h3>
+          <p className="draft-result-line">
+            {t('pro.contractDetail', {
+              amount: formatMoney(outcome.contract.salary),
+              count: outcome.contract.years,
+              season: outcome.contract.startSeason,
+            })}
+          </p>
+        </section>
+      )}
+      {outcome.trade && (
+        <p className="notice notice-highlight">
+          {t('pro.traded', { team: teamDisplayName(outcome.trade) })}
+        </p>
+      )}
+      {outcome.injury && (
+        <p className="notice notice-error">
+          🩹 {t(`pro.injury.${outcome.injury.severity}`, { count: outcome.injury.games })}
+        </p>
       )}
       {outcome.school && !event.dynamic && (
         <p className="notice notice-highlight">{schoolName(outcome.school)}</p>

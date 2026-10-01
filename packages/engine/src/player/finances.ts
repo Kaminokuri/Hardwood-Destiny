@@ -29,6 +29,8 @@ export const FinancesSchema = z.object({
   scholarship: z.boolean(),
   /** Dernières opérations (les plus récentes en dernier). */
   ledger: z.array(LedgerEntrySchema),
+  /** Gains cumulés de la carrière (salaires, NIL, sponsors), nets. */
+  earned: z.number().int().min(0).default(0),
 });
 export type Finances = z.infer<typeof FinancesSchema>;
 
@@ -58,12 +60,13 @@ const TURNS_PER_YEAR = 10;
 const LEDGER_SIZE = 40;
 
 export function initialFinances(background: FamilyBackground): Finances {
-  return { cash: START_CASH[background], services: [], scholarship: false, ledger: [] };
+  return { cash: START_CASH[background], services: [], scholarship: false, ledger: [], earned: 0 };
 }
 
 export function record(finances: Finances, turn: number, label: string, amount: number): void {
   if (amount === 0) return;
   finances.cash += amount;
+  if (amount > 0 && EARNINGS.has(label)) finances.earned += amount;
   finances.ledger.push({ turn, label, amount });
   if (finances.ledger.length > LEDGER_SIZE)
     finances.ledger.splice(0, finances.ledger.length - LEDGER_SIZE);
@@ -107,6 +110,15 @@ export function cashFlow(
       Math.round((contract.salary * NET_RATE[contract.kind]) / TURNS_PER_YEAR),
     );
   }
+  if (state.phase === 'nba') {
+    // Sponsors : une star bankable gagne autant hors du terrain que sur le terrain.
+    const role = state.season?.role ?? state.career.seasons.at(-1)?.role ?? 'bench';
+    record(f, turn, 'endorsements', endorsements(state.status.reputation, role));
+    // Train de vie : maison, voitures, entourage… selon le style de vie du joueur.
+    const net = contract ? (contract.salary * NET_RATE[contract.kind]) / TURNS_PER_YEAR : 0;
+    const spending = Math.min(f.cash, Math.round(net * LIFESTYLE_SPENDING[state.player.identity.lifestyle]));
+    record(f, turn, 'lifestyle', -spending);
+  }
   const cancelled: ServiceId[] = [];
   for (const service of [...f.services]) {
     if (f.cash >= SERVICE_COST[service]) {
@@ -117,6 +129,32 @@ export function cashFlow(
     }
   }
   return { delta: f.cash - before, cancelled };
+}
+
+/** Revenus comptés dans les gains de carrière. */
+const EARNINGS = new Set(['salary', 'ten_day', 'nil', 'revenue_share', 'endorsements']);
+
+/** Part du salaire net dépensée en train de vie, selon le style de vie. */
+export const LIFESTYLE_SPENDING: Record<GameState['player']['identity']['lifestyle'], number> = {
+  gym_rat: 0.3,
+  student: 0.25,
+  streetballer: 0.45,
+  carefree: 0.6,
+  showman: 0.75,
+};
+
+/** Les marques misent sur les joueurs qu'on voit jouer : part selon le rôle. */
+const ENDORSEMENT_ROLE: Record<string, number> = {
+  star: 1,
+  starter: 0.4,
+  rotation: 0.12,
+  bench: 0.03,
+};
+
+/** Contrats de sponsoring NBA, par tour, selon la réputation et le rôle (net). */
+export function endorsements(reputation: number, role: string): number {
+  if (reputation < 35) return 0;
+  return Math.round((1500 * 1.06 ** reputation * (ENDORSEMENT_ROLE[role] ?? 0)) / 1000) * 1000;
 }
 
 /**

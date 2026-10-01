@@ -2,11 +2,15 @@ import type { CalendarStep } from '../events/schema';
 import { addDays } from './date';
 import { seasonStartYear } from './season';
 
-/** Une date « MM-JJ » dans une saison : de juillet à décembre = première année, sinon la suivante. */
+/**
+ * Une date « MM-JJ » dans une saison : une saison court du 16 août au 15 août suivant.
+ * (L'été — juin à mi-août — appartient donc bien à la fin de la saison, pas à son début.)
+ */
+export const SEASON_BOUNDARY = '08-16';
+
 function resolve(season: string, monthDay: string): string {
   const start = seasonStartYear(season);
-  const month = Number(monthDay.slice(0, 2));
-  return `${month >= 7 ? start : start + 1}-${monthDay}`;
+  return `${monthDay >= SEASON_BOUNDARY ? start : start + 1}-${monthDay}`;
 }
 
 function daysBetween(from: string, to: string): number {

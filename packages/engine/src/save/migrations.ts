@@ -167,6 +167,17 @@ const MIGRATIONS: Record<number, Migration | null> = {
       pending: state.pending === null ? undefined : state.pending,
     };
   },
+  // 0.9 → 0.10 : la carrière NBA a son contenu ; un joueur arrivé en NBA reprend sa partie.
+  9: (state) => {
+    const clock = state.clock as { yearIndex: number };
+    const inNba = state.phase === 'nba';
+    return {
+      ...state,
+      meta: { ...(state.meta as object), schemaVersion: 10 },
+      ...(inNba ? { clock: { ...clock, yearIndex: 0 } } : {}),
+      pending: inNba && state.pending === null ? undefined : state.pending,
+    };
+  },
 };
 
 export function migrate(raw: RawState): RawState {

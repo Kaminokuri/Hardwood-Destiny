@@ -11,6 +11,7 @@ export const ContractKindSchema = z.enum([
   'exhibit_10',
   'g_league',
   'standard',
+  'max',
   'ten_day',
 ]);
 export type ContractKind = z.infer<typeof ContractKindSchema>;
@@ -49,6 +50,21 @@ export const ProStateSchema = z.object({
   callUps: z.number().int().min(0),
   /** Saisons de G League jouées (au-delà de 5 sans contrat NBA : départ à l'étranger). */
   gLeagueSeasons: z.number().int().min(0).default(0),
+  /** Force prévue de l'équipe NBA pour la prochaine saison (choisie en free agency). */
+  teamRating: z.number().optional(),
+  /** Fin de carrière : retraite ou départ à l'étranger. */
+  exit: z
+    .object({
+      season: z.string(),
+      age: z.number().int(),
+      kind: z.enum(['retired', 'overseas']),
+      reason: z.enum(['choice', 'age', 'no_offers', 'g_league']),
+    })
+    .optional(),
+  /** Blessure en cours : matchs restants à manquer. */
+  injury: z
+    .object({ severity: z.enum(['minor', 'moderate', 'severe']), gamesLeft: z.number().int().min(0) })
+    .optional(),
 });
 export type ProState = z.infer<typeof ProStateSchema>;
 
@@ -97,6 +113,7 @@ export const NET_RATE: Record<ContractKind, number> = {
   rookie_scale: 0.56,
   second_round: 0.58,
   standard: 0.56,
+  max: 0.54,
   ten_day: 0.6,
   two_way: 0.62,
   exhibit_10: 0.7,
@@ -132,6 +149,7 @@ export function signContract(state: GameState, rng: Rng, kind: ContractKind): Co
       };
     case 'second_round':
     case 'standard':
+    case 'max':
       return {
         ...base,
         teamId: nbaTeam,

@@ -53,5 +53,25 @@ export function develop(player: Player, rng: Rng, ctx: DevelopmentContext): Chan
       changes.push({ kind: 'attribute', id, delta: player.attributes[id] - value });
     }
   }
-  return changes;
+  // Déclin après 30 ans : le physique d'abord, la technique ensuite ; le mental résiste.
+  // Un gros travailleur vieillit mieux.
+  if (ctx.age >= 30) {
+    const years = ctx.age - 29;
+    const care = 1.25 - player.attributes.workEthic / 200;
+    for (const id of ATTRIBUTE_IDS) {
+      if (MENTAL.has(id)) continue;
+      const rate = (PHYSICAL.has(id) ? 0.06 : 0.015) * years * care;
+      const loss = Math.floor(rate) + (rng.chance(rate - Math.floor(rate)) ? 1 : 0);
+      if (loss > 0) {
+        const before = player.attributes[id];
+        player.attributes[id] = clampRating(before - loss);
+        const existing = changes.find((c) => c.id === id);
+        if (existing) existing.delta += player.attributes[id] - before;
+        else changes.push({ kind: 'attribute', id, delta: player.attributes[id] - before });
+      }
+    }
+  }
+  return changes.filter((c) => c.delta !== 0);
 }
+
+const PHYSICAL = new Set<AttributeId>(['speed', 'acceleration', 'vertical', 'stamina', 'dunk']);

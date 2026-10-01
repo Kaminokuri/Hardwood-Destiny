@@ -260,10 +260,100 @@ pro:
     exhibit_10: Contrat Exhibit 10
     g_league: Contrat G League
     standard: Contrat NBA standard
+    max: Contrat max
     ten_day: Contrat de 10 jours
-  endNba: 'Tu signes en NBA. Ta carrière NBA (saisons, playoffs, récompenses, free agency) arrive dans la version 0.10 « Pilaf ».'
+  yearsLeft: '{{count}} saison(s) restante(s)'
+  nbaContext: 'NBA · {{team}} · {{role}} · {{age}} ans'
+  nbaContextPreseason: 'NBA · {{team}} · {{season}} · {{age}} ans'
+  injured: "Blessé : encore {{count}} match(s) d'absence"
+  injury:
+    minor: "Blessure légère : {{count}} match(s) d'absence"
+    moderate: "Blessure sérieuse : {{count}} matchs d'absence"
+    severe: "Blessure grave : {{count}} matchs d'absence. Ton physique en garde des séquelles."
+  traded: 'Transféré chez les {{team}}'
+  contractSigned: 'Contrat signé : {{kind}} · {{team}}'
+  contractDetail: '{{amount}} par an · {{count}} an(s) à partir de {{season}}'
+  offerDetail: '{{amount}} par an · {{count}} an(s)'
+  ambition:
+    contender: Prétendant au titre
+    playoff: Équipe de playoffs
+    rebuilding: En reconstruction
+  exits:
+    overseas: Partir jouer à l'étranger
+    retire: Prendre ta retraite
+  exitDetail:
+    overseas: Un gros contrat en Europe ou en Asie, loin de la NBA.
+    retire: Raccrocher les baskets et passer à la suite.
+  noOffer: "Aucune équipe NBA ne t'a fait d'offre."
+  awardsTitle: Palmarès
   endOverseas: "Tu pars jouer à l'étranger. Les championnats étrangers arriveront avec la version 2.0 « Kaio »."
-  endRetired: Tu raccroches les baskets. L'écran de fin de carrière et la legacy arrivent dans une prochaine version.
+  endRetired: Tu raccroches les baskets.
+
+awards:
+  all_star: All-Star
+  mvp: MVP
+  all_nba: All-NBA
+  roy: Rookie de l'année
+  dpoy: Défenseur de l'année
+  sixth_man: Meilleur 6e homme
+  champion: Champion NBA
+  finals_mvp: MVP des Finales
+  earned: 'Distinction : {{award}} !'
+
+nba:
+  champion: Champion NBA !
+  eliminated: 'Éliminé en {{round}}'
+  missed: Pas qualifié pour les playoffs
+  playoffLine: 'Playoffs : {{pts}} pts, {{reb}} reb, {{ast}} passes en {{games}} matchs'
+  rounds:
+    '1': premier tour
+    '2': demi-finale de conférence
+    '3': finale de conférence
+    '4': Finales NBA
+
+end:
+  title: Fin de carrière
+  retiredAt: 'Retraite à {{age}} ans · saison {{season}}'
+  overseasAt: "Départ à l'étranger à {{age}} ans · saison {{season}}"
+  reasons:
+    choice: Ta décision.
+    age: À 42 ans, le corps dit stop.
+    no_offers: "Plus aucune équipe NBA n'a voulu de toi."
+    g_league: "Cinq saisons de G League sans contrat NBA : l'étranger t'ouvre ses portes."
+  nbaSeasons: '{{count}} saison(s) en NBA'
+  noNba: "Tu n'as jamais joué en NBA."
+  careerLine: '{{pts}} points, {{reb}} rebonds et {{ast}} passes en {{games}} matchs NBA'
+  averages: '{{pts}} pts · {{reb}} reb · {{ast}} pd par match'
+  earned: 'Gains en carrière : {{amount}}'
+  cash: 'Patrimoine : {{amount}}'
+  degree: Diplômé de l'université
+  legacyTitle: Héritage
+  planB: Et après ?
+  newCareer: Nouvelle carrière
+  legacy:
+    hall_of_fame: Hall of Fame
+    all_star: All-Star
+    starter: Titulaire respecté
+    journeyman: Globe-trotter de la ligue
+    cup_of_coffee: Passage éclair
+    never_made_it: Le rêve inachevé
+  legacyText:
+    hall_of_fame: "Ton maillot est retiré, ton nom entre au Hall of Fame de Springfield. Tu fais partie de l'histoire du jeu."
+    all_star: "Les fans se souviendront de tes sélections au All-Star Game. Une très belle carrière."
+    starter: 'Une longue carrière, respectée par tous les vestiaires où tu es passé.'
+    journeyman: 'Plusieurs saisons en NBA, plusieurs maillots. Tu as fait ta place dans la meilleure ligue du monde.'
+    cup_of_coffee: "Un passage rapide en NBA. Peu de joueurs peuvent dire qu'ils l'ont fait."
+    never_made_it: "La NBA ne t'a jamais ouvert ses portes. Mais ton parcours t'a construit."
+  reconversion:
+    overseas: "Tu deviens une star à l'étranger : contrats confortables, salles pleines, et une autre vie de basketteur."
+    coach: "Ton QI basket et ton leadership te mènent sur un banc. D'assistant à coach principal, tu transmets."
+    broadcaster: 'Les chaînes se battent pour toi. Consultant vedette, ta voix accompagne les grands matchs.'
+    business: 'Franchises de restaurants, immobilier, parts dans une équipe : tu fais fructifier ta fortune.'
+    foundation: 'Ta fondation change des vies dans ta ville natale : terrains, bourses scolaires, centres pour les jeunes.'
+    trainer: "Tu ouvres ta salle et entraînes les jeunes de ta ville. Ton éthique de travail devient ta méthode."
+    teacher: 'Ton diplôme en poche, tu deviens professeur et coach de lycée. Tu inspires une nouvelle génération.'
+    regular_job: "Le basket s'éloigne. Tu trouves un emploi stable et tu racontes tes souvenirs aux plus jeunes."
+    broke: "L'argent est parti aussi vite qu'il est venu : train de vie, entourage, mauvais placements. Il faut tout reconstruire."
 
 draft:
   lottery: à la loterie (top 14)
@@ -408,6 +498,7 @@ season:
   playoffsMissed: Pas qualifié pour les playoffs
   playoffsRound: 'Éliminé au tour {{round}} des playoffs'
   champion: Champion d'État !
+  gLeagueChampion: Champion de G League !
   careerTitle: Statistiques en carrière
   noSeason: Aucune saison terminée pour l'instant.
   current: Saison en cours
@@ -433,6 +524,8 @@ cast:
   teacher: Ta professeure
   friend: Ton meilleur pote
   trainer: Le préparateur
+  agent: Ton agent
+  reporter: Une journaliste
 
 status:
   morale: Moral

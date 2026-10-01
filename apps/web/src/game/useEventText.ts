@@ -1,4 +1,4 @@
-import { cityName, names } from '@hd/data';
+import { cityName, names, teamDisplayName } from '@hd/data';
 import type { GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { frenchTypography } from '../typography';
@@ -20,6 +20,9 @@ export function useEventText(state: GameState) {
         : (names.colleges[teamId]?.name ?? '')
       : '',
     projection: t(`draft.${projection}`),
+    team: state.pro.contract?.teamId.startsWith('nba.')
+      ? teamDisplayName(state.pro.contract.teamId)
+      : '',
   };
   return (key: string, extra: Record<string, string> = {}) =>
     frenchTypography(t(`events:${key}`, { ...params, ...extra }));

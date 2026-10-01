@@ -2,11 +2,14 @@ import { getNationData, teams } from '@hd/data';
 import type { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
 import { NO_PASS_NO_PLAY_GPA } from '../player/academics';
+import { isInjured, passInjuryGame } from '../career/injury';
+import { NBA_ROSTER_OFFSET, NBA_TEAM_MEAN } from '../career/nba';
 import { overallRating } from '../player/overall';
 import { MINUTES_BY_ROLE, computeRole } from './role';
 import { forceResult, simulateGame, type PlayerContext } from './simulate';
 import {
   EMPTY_LINE,
+  NBA_ROUNDS,
   NCAA_ROUNDS,
   PLAYOFF_ROUNDS,
   addLines,
@@ -30,6 +33,11 @@ const DEFAULT_LEVEL = 46;
  * un lycée public moyen (46) ≈ 47, une prep school nationale (94) ≈ 66. La JV est 10 points en dessous.
  */
 function levelsFor(state: GameState, level: 'varsity' | 'jv'): { team: number; roster: number } {
+  if (state.phase === 'nba') {
+    // Force choisie en free agency (prétendant au titre…), sinon une équipe moyenne.
+    const team = state.pro.teamRating ?? NBA_TEAM_MEAN;
+    return { team, roster: team + NBA_ROSTER_OFFSET };
+  }
   if (state.phase === 'g_league') {
     // G League : un niveau entre la NCAA d'élite et la NBA.
     const offset = level === 'jv' ? 10 : 0;
@@ -47,6 +55,8 @@ function levelsFor(state: GameState, level: 'varsity' | 'jv'): { team: number; r
 
 /** Le joueur regarde les matchs : moyenne sous 2,0 ou année de redshirt. */
 export function sitsOut(state: GameState): boolean {
+  // Chez les pros, les notes ne comptent plus.
+  if (state.phase !== 'high_school' && state.phase !== 'ncaa') return false;
   return state.academics.gpa < NO_PASS_NO_PLAY_GPA || state.flags.includes('redshirt_year');
 }
 
@@ -63,6 +73,11 @@ function opponents(state: GameState): string[] {
   if (state.phase === 'g_league') {
     return teams
       .filter((t) => t.level === 'g_league' && t.id !== state.pro.gLeagueTeamId)
+      .map((t) => t.id);
+  }
+  if (state.phase === 'nba') {
+    return teams
+      .filter((t) => t.level === 'nba' && t.id !== state.pro.contract?.teamId)
       .map((t) => t.id);
   }
   if (state.school?.type === 'national_prep') {
@@ -122,7 +137,9 @@ function opponentCities(state: GameState): string[] {
  * et un joueur de JV monte s'il a le niveau de l'effectif varsity.
  */
 function decideLevel(state: GameState, yearIndex: number): 'varsity' | 'jv' {
-  if (state.phase === 'ncaa' || state.phase === 'g_league') return 'varsity';
+  if (state.phase === 'ncaa' || state.phase === 'g_league' || state.phase === 'nba') {
+    return 'varsity';
+  }
   if (yearIndex === 0) return state.flags.includes('varsity') ? 'varsity' : 'jv';
   const last = state.career.seasons[state.career.seasons.length - 1];
   if (last?.level === 'varsity') return 'varsity';
@@ -135,12 +152,19 @@ export function startSeason(state: GameState, rng: Rng, games: number, yearIndex
   state.flags = state.flags.filter((f) => f !== 'varsity' && f !== 'jv');
   state.flags.push(level);
   const base = levelsFor(state, level);
-  const teamRating = Math.round(rng.normal(base.team, 5));
-  const rosterRating = Math.round(rng.normal(base.roster, 2));
+  // En NBA, la force de l'équipe est connue (free agency) ou tirée parmi les équipes de la ligue.
+  const teamRating =
+    state.phase === 'nba'
+      ? Math.round(state.pro.teamRating ?? rng.normal(NBA_TEAM_MEAN, 4))
+      : Math.round(rng.normal(base.team, 5));
+  if (state.phase === 'nba') delete state.pro.teamRating;
+  const opponentMean = state.phase === 'nba' ? NBA_TEAM_MEAN : base.team;
+  const rosterRating =
+    state.phase === 'nba' ? teamRating + NBA_ROSTER_OFFSET : Math.round(rng.normal(base.roster, 2));
   const pool = opponents(state);
   const schedule = Array.from({ length: games }, () => ({
     opponentId: rng.pick(pool),
-    opponentRating: Math.round(rng.normal(base.team, 6)),
+    opponentRating: Math.round(rng.normal(opponentMean, state.phase === 'nba' ? 4 : 6)),
   }));
   return {
     level,
@@ -222,17 +246,23 @@ export function playRegularGames(
   const ineligible = sitsOut(state);
   season.role = computeRole(playerOverall(state), season.rosterRating, state.relations.coach);
   const upcoming = season.schedule.slice(season.games.length, season.games.length + count);
-  const games = upcoming.map((g) =>
-    simulateGame(
+  // Un joueur blessé manque les matchs à venir jusqu'à sa guérison.
+  let sittingLast = ineligible;
+  const games = upcoming.map((g) => {
+    const sitting = ineligible || isInjured(state);
+    sittingLast = sitting;
+    const game = simulateGame(
       rng,
       playerContext(state, season),
-      ineligible ? season.teamRating : effectiveTeamRating(state, season),
+      sitting ? season.teamRating : effectiveTeamRating(state, season),
       { id: g.opponentId, rating: g.opponentRating },
       undefined,
-      ineligible,
-    ),
-  );
-  const played = ineligible ? games : applyFeatured(games, effects);
+      sitting,
+    );
+    passInjuryGame(state);
+    return game;
+  });
+  const played = sittingLast ? games : applyFeatured(games, effects);
   season.games.push(...played);
   return played;
 }
@@ -286,6 +316,62 @@ export function playPlayoffs(state: GameState, rng: Rng, effects: MatchEffects):
   return kept;
 }
 
+/**
+ * Playoffs NBA : séries au meilleur des 7 matchs, du tour `from` au tour `to` (deux tours par
+ * semaine de jeu). Le moment décisif s'applique au premier match où une série peut basculer.
+ */
+export function playNbaPlayoffs(
+  state: GameState,
+  rng: Rng,
+  effects: MatchEffects,
+  from: number,
+  to: number,
+): GameRecord[] {
+  const season = state.season!;
+  season.playoffs ??= { qualified: qualifies(season), roundReached: 0, champion: false };
+  const playoffs = season.playoffs;
+  if (!playoffs.qualified || state.flags.includes('playoffs_out') || playoffs.champion) return [];
+  const pool = opponents(state);
+  const games: GameRecord[] = [];
+  let pendingEffects = effects.result !== undefined || Object.keys(effects.stats).length > 0;
+  for (let round = from; round <= Math.min(to, NBA_ROUNDS); round++) {
+    playoffs.roundReached = round;
+    const opponent = {
+      id: rng.pick(pool),
+      // Les équipes qualifiées sont au-dessus de la moyenne, de plus en plus au fil des tours.
+      rating: NBA_TEAM_MEAN + 1 + round * 1.2 + rng.normal(0, 2.5),
+    };
+    let wins = 0;
+    let losses = 0;
+    while (wins < 4 && losses < 4) {
+      const sitting = isInjured(state);
+      let game = simulateGame(
+        rng,
+        playerContext(state, season),
+        sitting ? season.teamRating : effectiveTeamRating(state, season),
+        opponent,
+        round,
+        sitting,
+      );
+      if (pendingEffects && !sitting && (wins === 3 || losses === 3)) {
+        game = applyFeatured([game], effects)[0]!;
+        pendingEffects = false;
+      }
+      passInjuryGame(state);
+      games.push(game);
+      if (game.win) wins++;
+      else losses++;
+    }
+    if (losses === 4) {
+      state.flags.push('playoffs_out');
+      break;
+    }
+    if (round === NBA_ROUNDS) playoffs.champion = true;
+  }
+  season.games.push(...games);
+  return games;
+}
+
 export function totals(games: readonly GameRecord[]): StatLine {
   return games.reduce((sum, g) => addLines(sum, g.line), { ...EMPTY_LINE });
 }
@@ -303,7 +389,12 @@ export function finishSeason(state: GameState, schoolYear: string): SeasonRecord
       ? state.college?.teamId
       : phase === 'g_league'
         ? state.pro.gLeagueTeamId
-        : undefined;
+        : phase === 'nba'
+          ? state.pro.contract?.teamId
+          : undefined;
+  // En NBA, les statistiques de carrière sont celles de la saison régulière ; les playoffs à part.
+  const nba = phase === 'nba';
+  const playoffGames = season.games.filter((g) => g.playoffRound);
   return {
     season: state.clock.season,
     schoolYear,
@@ -315,7 +406,9 @@ export function finishSeason(state: GameState, schoolYear: string): SeasonRecord
     role: season.role,
     wins,
     losses,
-    totals: totals(season.games),
+    totals: totals(nba ? season.games.filter((g) => !g.playoffRound) : season.games),
+    ...(nba && playoffGames.length > 0 ? { playoffTotals: totals(playoffGames) } : {}),
+    ...(season.awards?.length ? { awards: [...season.awards] } : {}),
     playoffs: season.playoffs ?? { qualified: false, roundReached: 0, champion: false },
   };
 }

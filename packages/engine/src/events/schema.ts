@@ -60,6 +60,10 @@ export const ConditionSchema = z
     attributes: z.partialRecord(AttributeIdSchema, Range).optional(),
     /** Note générale du joueur à son poste. */
     overall: Range.optional(),
+    /** Âge du joueur (années révolues). */
+    age: Range.optional(),
+    /** Saisons NBA terminées. */
+    nbaSeasons: Range.optional(),
     /** Rôle dans l'équipe pendant la saison. */
     role: z.array(z.enum(['bench', 'rotation', 'starter', 'star'])).optional(),
     /** Niveau de l'université actuelle. */
@@ -111,6 +115,14 @@ export const EffectSchema = z.union([
   z.object({ draftStock: z.number() }).strict(),
   /** Appel en NBA : contrat de 10 jours (salaire versé, compteur d'appels). */
   z.object({ callUp: z.literal(true) }).strict(),
+  /** Prolongation de contrat NBA, en part de la valeur sur le marché (ex. 0.9). */
+  z.object({ extension: z.number().min(0.5).max(1.2) }).strict(),
+  /** Transfert vers une autre équipe NBA (choisie par le moteur). */
+  z.object({ trade: z.literal(true) }).strict(),
+  /** Blessure (durée tirée par le moteur selon la gravité). */
+  z.object({ injure: z.enum(['minor', 'moderate', 'severe']) }).strict(),
+  /** Retour de blessure anticipé (matchs d'absence réduits). */
+  z.object({ heal: z.number().int().min(1) }).strict(),
   /** Moment décisif : impose le résultat du match phare de la semaine. */
   z.object({ gameResult: z.enum(['win', 'loss']) }).strict(),
   /** Moment décisif : ajoute des statistiques au match phare. */
@@ -160,6 +172,8 @@ export const LocationSchema = z.enum([
   'locker_room',
   'coach_office',
   'hospital',
+  'arena',
+  'press_room',
 ]);
 
 export const CastRoleSchema = z.enum([
@@ -173,6 +187,8 @@ export const CastRoleSchema = z.enum([
   'teacher',
   'friend',
   'trainer',
+  'agent',
+  'reporter',
 ]);
 export type CastRole = z.infer<typeof CastRoleSchema>;
 
@@ -193,7 +209,9 @@ export const EventSchema = z
      * Options générées par le moteur (lycées proposés, offres universitaires) : les options du
      * contenu servent alors de gabarit (identifiants a-d, textes génériques).
      */
-    dynamic: z.enum(['school_choice', 'commitment', 'transfer_portal']).optional(),
+    dynamic: z
+      .enum(['school_choice', 'commitment', 'transfer_portal', 'free_agency'])
+      .optional(),
     scene: z
       .object({
         location: LocationSchema,

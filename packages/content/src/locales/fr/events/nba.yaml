@@ -1,0 +1,631 @@
+# Carrière NBA. Variables : {{team}} (équipe NBA), {{firstName}}.
+n:
+  arrival:
+    title: Premier jour en NBA
+    text: "Ton nom sur un maillot des {{team}}. Le vestiaire est immense, les joueurs aussi. Tu y es : la NBA."
+    options:
+      a:
+        label: Arriver le premier, repartir le dernier
+        result: Le coach remarque tout. Ton sérieux impressionne.
+      b:
+        label: Aller vers les vétérans
+        result: Ils t'adoptent vite. Le vestiaire t'ouvre ses portes.
+      c:
+        label: Annoncer sur les réseaux que tu viens pour tout gagner
+        result: Les médias adorent. Les vétérans un peu moins.
+      d:
+        label: Appeler ta famille depuis le parquet vide
+        result: Tout le chemin parcouru défile dans ta tête.
+
+  new_team:
+    title: Nouvelle équipe
+    text: 'Nouvelle ville, nouveau vestiaire, nouveau système. Chez les {{team}}, tout est à prouver.'
+    options:
+      a:
+        label: Inviter tes nouveaux coéquipiers à dîner
+        result: La glace est brisée. Le groupe t'adopte.
+      b:
+        label: Apprendre le système du coach par cœur
+        result: Le coach apprécie ton implication.
+      c:
+        label: "Promettre aux fans qu'ils ne regretteront rien"
+        result: La ville t'adopte. La pression monte d'un cran.
+      d:
+        label: Travailler seul, sans bruit
+        result: Tu t'adaptes à ton rythme.
+
+  camp:
+    title: Le training camp
+    text: "Le training camp des {{team}} commence. Les places dans la rotation se jouent maintenant."
+    options:
+      a:
+        label: Te tuer à la tâche à chaque séance
+        success: Tu termines en tête de chaque exercice. Le coach te fait confiance.
+        failure: Tu en fais trop. Tu arrives épuisé à la saison.
+      b:
+        label: Montrer que tu as compris le système
+        success: Tu lis le jeu comme un vétéran. Le staff est séduit.
+        failure: Tu te perds dans les systèmes. Le coach soupire.
+      c:
+        label: Gérer ton corps pour la longue saison
+        result: Tu arrives frais, mais le coach aurait voulu plus d'intensité.
+      d:
+        label: Payer un coach de tir personnel
+        result: Des milliers de tirs en plus. Ta mécanique s'affine.
+
+  media_day:
+    title: Le media day
+    text: 'Photos, interviews, caméras partout. Une question revient : quels sont tes objectifs cette saison ?'
+    options:
+      a:
+        label: Viser le All-Star Game
+        result: Le titre fait le tour des réseaux. Tes coéquipiers le prennent mal.
+      b:
+        label: "Parler uniquement de l'équipe"
+        result: Langue de bois, mais le vestiaire apprécie.
+      c:
+        label: Saluer le travail du coach
+        result: Le coach apprécie le message.
+      d:
+        label: Faire le clown devant les caméras
+        result: Tu t'amuses, mais personne ne te prend au sérieux.
+
+  rookie_wall:
+    title: Le mur du rookie
+    text: "Février. Plus de matchs que dans toute une saison universitaire, et ce n'est pas fini. Tes jambes sont lourdes, ton tir est court."
+    options:
+      a:
+        label: Serrer les dents et bosser encore plus
+        result: Tu passes le mur à la force du mental.
+      b:
+        label: Couper deux jours, loin du basket
+        result: Tu reviens frais et souriant.
+      c:
+        label: Demander conseil à un vétéran
+        result: '« Tout le monde passe par là. » Ses conseils changent tout.'
+      d:
+        label: Engager un kiné personnel
+        result: Récupération, cryothérapie, sommeil. Ton corps revit.
+
+  clutch:
+    title: Money time
+    text: "Égalité, 12 secondes à jouer. Le coach dessine l'action pour toi. Toute la salle est debout."
+    options:
+      a:
+        label: Prendre le tir à mi-distance
+        success: Ficelle. La salle explose. Ton premier vrai « game winner ».
+        failure: Ça ressort. Défaite sur le fil.
+      b:
+        label: Attaquer le cercle
+        success: Tu termines dans le contact. Victoire.
+        failure: Contré. Défaite.
+      c:
+        label: "Attirer la défense et servir l'homme ouvert"
+        success: Passe parfaite, panier facile. Victoire.
+        failure: La passe est interceptée. Défaite.
+      d:
+        label: Prendre le tir à 3 points
+        success: Dedans au buzzer ! Ton action tourne en boucle sur les réseaux.
+        failure: Trop long. Défaite, et les critiques.
+
+  star_duel:
+    title: Le duel
+    text: 'Ce soir, tu affrontes une superstar de la ligue. Tout le monde attend le duel.'
+    options:
+      a:
+        label: Lui rendre coup pour coup en attaque
+        success: Tu marques plus que lui. Victoire, et une nouvelle réputation.
+        failure: Tu forces. Pertes de balle, défaite.
+      b:
+        label: Demander à le défendre toute la soirée
+        success: Tu l'éteins. Victoire, et le respect du coach.
+        failure: Il te fait souffrir. Défaite.
+      c:
+        label: Jouer pour tes coéquipiers
+        result: Tu fais briller les autres. Le collectif apprécie.
+      d:
+        label: Échanger ton maillot avec lui après le match
+        result: Un moment rare. Le cliché fait le tour du monde.
+
+  lockdown:
+    title: Défense de fer
+    text: "Dernière minute, un point d'avance. Il faut un dernier stop défensif."
+    options:
+      a:
+        label: Coller au meneur adverse
+        success: Interception ! Victoire.
+        failure: Il te passe. Défaite.
+      b:
+        label: Protéger le cercle
+        success: Contre monumental. Victoire.
+        failure: Faute, lancers francs, défaite.
+      c:
+        label: Prendre le rebond à tout prix
+        success: Tu arraches le ballon. Victoire.
+        failure: Rebond offensif adverse. Défaite.
+      d:
+        label: Laisser faire les défenseurs titulaires
+        result: Tu regardes depuis le banc. Tu récupères.
+
+  minutes:
+    title: Le temps de jeu
+    text: "Tu cires le banc des {{team}}. Quelques minutes par match, parfois aucune."
+    options:
+      a:
+        label: Bosser en silence et attendre ta chance
+        success: Ton travail paie. Le coach te donne plus de minutes.
+        failure: Rien ne bouge. La patience a ses limites.
+      b:
+        label: Dire au coach que tu mérites mieux
+        result: Le coach n'apprécie pas. Tu te sens mieux quand même.
+      c:
+        label: Demander à ton agent un transfert
+        result: Ton agent trouve une équipe. Tu fais tes valises.
+      d:
+        label: Payer un préparateur pour progresser plus vite
+        result: Tu travailles chaque faiblesse. Les progrès sont visibles.
+
+  trade_rumors:
+    title: Rumeurs de transfert
+    text: 'Ton nom circule dans les rumeurs de transfert. Ton agent t''appelle : « Il faut qu''on parle. »'
+    options:
+      a:
+        label: Affirmer ton attachement à la franchise
+        result: Le coach apprécie. Les rumeurs te pèsent quand même.
+      b:
+        label: Demander à partir
+        result: Le transfert est bouclé en 48 heures.
+      c:
+        label: Prendre la parole dans le vestiaire
+        success: Le vestiaire se range derrière toi. Les rumeurs s'éteignent.
+        failure: Le message passe mal. La franchise te transfère.
+      d:
+        label: Te taire et laisser faire
+        result: Le doute s'installe. Tu joues moins bien.
+
+  traded:
+    title: Transféré
+    text: "Ton téléphone sonne à 6 h du matin. Ton agent : « Tu as été transféré. » Tu dois prendre un avion ce soir."
+    options:
+      a:
+        label: "Voir ça comme une nouvelle chance"
+        result: Nouveau départ. Tu arrives avec la rage.
+      b:
+        label: Le vivre comme une trahison
+        result: Tu fais tes valises en silence, blessé.
+      c:
+        label: Organiser le déménagement avec ta famille
+        result: Ta famille te soutient dans ce nouveau chapitre.
+      d:
+        label: Remercier les fans dans un long message
+        result: Ton message émeut toute la ville.
+
+  all_star_weekend:
+    title: All-Star Weekend
+    text: 'Te voilà parmi les meilleurs joueurs de la planète. Le week-end des étoiles commence.'
+    options:
+      a:
+        label: Participer au concours de dunks
+        success: Un dunk jamais vu. Note parfaite, trophée en poche.
+        failure: Raté au dernier essai. Le public t'applaudit quand même.
+      b:
+        label: Participer au concours de tirs à 3 points
+        success: Rack final parfait. Tu remportes le concours.
+        failure: Éliminé au premier tour.
+      c:
+        label: Te reposer et profiter de ta famille
+        result: Un week-end de repos bien mérité.
+      d:
+        label: "Faire le show pendant le match"
+        result: Alley-oops et sourires. Le public adore.
+
+  injury_return:
+    title: Le retour de blessure
+    text: "Tu es blessé. Le staff médical des {{team}} te donne un calendrier. Tu as envie de griller les étapes."
+    options:
+      a:
+        label: Revenir plus tôt que prévu
+        success: Ton corps tient le coup. Tu rejoues avant la date prévue.
+        failure: Rechute. Tu repars pour plusieurs semaines.
+      b:
+        label: Respecter le protocole et étudier la vidéo
+        result: Tu reviendras à temps, mais avec un meilleur QI basket.
+      c:
+        label: Payer les meilleurs spécialistes
+        result: Soins de pointe. Ton retour s'accélère.
+      d:
+        label: "Prendre du recul avec tes proches"
+        result: Tu restes serein dans l'épreuve.
+
+  playing_hurt:
+    title: La douleur
+    text: 'Ton genou te fait souffrir depuis quelques jours. Ce soir, le match est important.'
+    options:
+      a:
+        label: Jouer avec la douleur
+        success: Tu tiens bon. Le vestiaire salue ton courage.
+        failure: Le genou lâche. Blessure.
+      b:
+        label: Te mettre au repos quelques matchs
+        result: Tu manques quelques matchs, mais tu reviendras sain.
+      c:
+        label: Prendre un kiné personnel
+        result: Les soins font effet. La douleur disparaît.
+      d:
+        label: Ignorer complètement la douleur
+        success: La douleur passe toute seule.
+        failure: Rupture. Une blessure grave.
+
+  load_management:
+    title: Gestion de la charge
+    text: "Le staff médical s'inquiète : ta fatigue est trop élevée. Il propose de te laisser au repos ce soir."
+    options:
+      a:
+        label: Accepter le repos
+        result: Tu récupères. Les fans venus te voir sont déçus.
+      b:
+        label: Refuser et jouer
+        result: Le coach apprécie. Ton corps, un peu moins.
+      c:
+        label: Payer une cure de récupération
+        result: Cryothérapie et massages. Ton corps revit.
+      d:
+        label: Regarder le match en analysant le jeu
+        result: Tu te reposes et tu apprends.
+
+  press:
+    title: Face aux journalistes
+    text: "Après une défaite, un journaliste te demande si le coach est le problème."
+    options:
+      a:
+        label: Défendre le coach et l'équipe
+        result: Une réponse classe. Le vestiaire apprécie.
+      b:
+        label: Critiquer les choix tactiques
+        result: Le clash fait les gros titres. Le coach est furieux.
+      c:
+        label: Prendre la défaite sur toi
+        result: Tes coéquipiers apprécient ton leadership.
+      d:
+        label: Répondre par une blague et partir
+        result: La séquence devient virale. Pas forcément pour les bonnes raisons.
+
+  film:
+    title: La séance vidéo
+    text: "Séance vidéo avec le staff. Sur quoi travailler en priorité ?"
+    options:
+      a:
+        label: La lecture du jeu et les passes
+        result: Tu vois le terrain autrement.
+      b:
+        label: Le placement défensif
+        result: Tu comprends mieux les rotations.
+      c:
+        label: Le choix de tir
+        result: Tu sais mieux quels tirs prendre.
+      d:
+        label: Sécher la séance pour te reposer
+        result: Tu te reposes. Le staff n'en saura rien.
+
+  road_trip:
+    title: La tournée à l'extérieur
+    text: "Cinq matchs en sept jours, cinq villes. L'avion devient ta deuxième maison."
+    options:
+      a:
+        label: Sortir avec tes coéquipiers dans chaque ville
+        result: Des souvenirs, des liens, et des nuits courtes.
+      b:
+        label: Dormir dès que possible
+        result: Tu tiens physiquement.
+      c:
+        label: Faire du rab de musculation à l'hôtel
+        result: Ta discipline ne prend pas de vacances.
+      d:
+        label: Appeler ta famille chaque soir
+        result: Ils te gardent les pieds sur terre.
+
+  mentor_rookie:
+    title: Le rookie
+    text: "Un rookie talentueux arrive dans l'équipe. Il te regarde comme tu regardais les vétérans à tes débuts."
+    options:
+      a:
+        label: Le prendre sous ton aile
+        result: Tu deviens un vrai leader de vestiaire.
+      b:
+        label: Laisser le coach s'en occuper
+        result: Le coach apprécie que tu restes à ta place.
+      c:
+        label: Le voir comme une menace pour ta place
+        result: Tu te méfies. L'ambiance s'en ressent.
+      d:
+        label: Apprendre de sa fraîcheur
+        result: Ce gamin te rappelle pourquoi tu joues.
+
+  sneaker_deal:
+    title: Contrat de chaussures
+    text: "Ton agent a une proposition d'un grand équipementier : ta propre ligne de chaussures."
+    options:
+      a:
+        label: Signer un gros contrat de plusieurs années
+        result: Ta chaussure sort l'an prochain. Le chèque est énorme.
+      b:
+        label: Choisir la marque qui équipait ton lycée
+        result: Un contrat plus modeste, mais une belle histoire.
+      c:
+        label: Faire monter les enchères
+        success: Deux marques s'affrontent. Contrat record.
+        failure: Les marques se retirent. Il reste une petite offre.
+      d:
+        label: Refuser pour rester concentré sur le terrain
+        result: Tu laisses passer l'argent. Ta tête reste au basket.
+
+  family_money:
+    title: La famille
+    text: "Un proche te demande de l'aider financièrement. Puis un autre. Ton argent attire du monde."
+    options:
+      a:
+        label: Acheter une maison à tes parents
+        result: Le rêve de ta famille se réalise.
+      b:
+        label: Aider avec mesure
+        result: Tu aides sans te mettre en danger.
+      c:
+        label: Refuser poliment
+        result: Certains le prennent mal.
+      d:
+        label: Mettre toute ta famille à l'abri
+        result: Plus personne ne manquera de rien. Ton compte en banque, lui, a fondu.
+
+  spending:
+    title: Le train de vie
+    text: "Tes amis te poussent à profiter de ton argent. Une villa, des voitures, ou un placement « sûr » ?"
+    options:
+      a:
+        label: Acheter une villa avec piscine
+        result: La maison de tes rêves. Ton banquier grimace.
+      b:
+        label: Te faire plaisir avec une voiture de sport
+        result: Belle voiture, beaux souvenirs.
+      c:
+        label: Investir dans une start-up
+        success: La start-up décolle. Ton placement double.
+        failure: La start-up fait faillite. Argent perdu.
+      d:
+        label: Tout placer avec un conseiller prudent
+        result: Pas de folie. Ton avenir est protégé.
+
+  night_out:
+    title: Soirée en ville
+    text: "Jour de repos. Une soirée en ville se prépare avec des célébrités."
+    options:
+      a:
+        label: Y aller et profiter à fond
+        result: Une nuit inoubliable. Ton corps s'en souvient aussi.
+      b:
+        label: Rester te reposer
+        result: Tu dors comme un bébé.
+      c:
+        label: "Y aller, mais rester sage"
+        success: Tu soignes ton image. Les photos sont flatteuses.
+        failure: Une vidéo embarrassante fuite. Le coach est furieux.
+      d:
+        label: Organiser un dîner avec l'équipe
+        result: Une bonne soirée entre coéquipiers.
+
+  playoffs:
+    title: Les playoffs
+    text: "Les playoffs NBA. Chaque possession compte, chaque série est une guerre. Le match qui peut faire basculer la série arrive."
+    options:
+      a:
+        label: Attaquer le cercle sans relâche
+        success: Tu domines la raquette. La série bascule.
+        failure: La défense se resserre. Défaite.
+      b:
+        label: Faire jouer tout le monde
+        success: Tes passes trouvent toujours le bon joueur. Victoire.
+        failure: Trop de passes, pas assez de tirs. Défaite.
+      c:
+        label: Défendre comme un forcené
+        success: Tu étouffes leur meilleur joueur. Victoire.
+        failure: Tu ne peux pas tout faire. Défaite.
+      d:
+        label: Rester calme et suivre le plan
+        result: Tu joues ton rôle, sans plus.
+
+  conference_finals:
+    title: Plus que deux séries
+    text: "Finales de conférence, puis peut-être les Finales NBA. Le rêve de toute une carrière est à portée de main."
+    options:
+      a:
+        label: Prendre les tirs décisifs
+        success: Tu n'as peur de rien. Les tirs rentrent. Victoire.
+        failure: Le cercle se ferme. Défaite.
+      b:
+        label: Dominer physiquement
+        success: Tu imposes ta loi. Victoire.
+        failure: Tu t'épuises. Défaite.
+      c:
+        label: Galvaniser le vestiaire
+        success: Ton équipe joue comme un seul homme. Victoire.
+        failure: Le message ne passe pas. Défaite.
+      d:
+        label: Verrouiller la raquette
+        success: Rien ne passe. Victoire.
+        failure: Ils trouvent la faille. Défaite.
+
+  eliminated:
+    title: Éliminés
+    text: "La saison s'arrête. Dans le vestiaire, personne ne parle."
+    options:
+      a:
+        label: Retourner à la salle dès demain
+        result: Tu te jures que ça n'arrivera plus.
+      b:
+        label: Partir en vacances avec ta famille
+        result: Tu recharges les batteries.
+      c:
+        label: Réunir le groupe une dernière fois
+        result: Tu poses les bases de la saison prochaine.
+      d:
+        label: Critiquer publiquement la direction
+        result: Tu soulages ta colère. La direction note.
+
+  missed:
+    title: Pas de playoffs
+    text: "Pas de playoffs cette année. Tu regardes les autres jouer depuis ton canapé."
+    options:
+      a:
+        label: Te remettre au travail immédiatement
+        result: Tu transformes la frustration en énergie.
+      b:
+        label: Couper complètement
+        result: Ton corps te remercie.
+      c:
+        label: Te payer un stage de musculation
+        result: Tu reviendras plus fort.
+      d:
+        label: Passer du temps en famille
+        result: Ta famille te retrouve enfin.
+
+  vacation:
+    title: Pause
+    text: "La saison est finie pour toi. Comment occuper ces semaines ?"
+    options:
+      a:
+        label: Partir au soleil
+        result: Plages et repos. Tu reviens bronzé.
+      b:
+        label: Regarder les playoffs en prenant des notes
+        result: Tu apprends des meilleurs.
+      c:
+        label: Rentrer dans ta ville natale
+        result: Tout le quartier vient te saluer.
+      d:
+        label: Commenter les playoffs à la télé
+        result: Tu es à l'aise devant la caméra. Les chaînes te remarquent.
+
+  free_agency:
+    title: Free agency
+    text: "Ton contrat se termine. Ton agent fait le tour des 30 équipes : ta carrière se joue maintenant."
+    result: "C'est décidé : {{target}}."
+
+  rookie_extension:
+    title: Prolongation
+    text: "Les {{team}} veulent te prolonger avant la fin de ton contrat rookie. Ton agent attend ta décision."
+    options:
+      a:
+        label: Accepter une prolongation au prix du marché
+        result: Tu signes. Ton avenir est assuré pour longtemps.
+      b:
+        label: Accepter un rabais pour renforcer l'équipe
+        result: Tu laisses de l'argent sur la table. Le vestiaire t'adore.
+      c:
+        label: Exiger plus
+        success: La franchise cède. Contrat énorme.
+        failure: Les négociations échouent. Tu iras en free agency.
+      d:
+        label: Parier sur toi et attendre la free agency
+        result: Pas de signature. Tu veux prouver ta valeur.
+
+  retirement:
+    title: La fin approche ?
+    text: "Ton corps te le rappelle chaque matin. Ta famille te pose la question : combien de temps encore ?"
+    options:
+      a:
+        label: "Continuer : il te reste du basket"
+        result: Tu repars pour une saison de plus.
+      b:
+        label: Annoncer ta retraite à la fin de la saison
+        result: "C'est décidé. Ta dernière saison sera une tournée d'adieux."
+      c:
+        label: Devenir un mentor pour les jeunes
+        result: Ton rôle change. Ton influence grandit.
+      d:
+        label: Investir dans ton corps pour durer
+        result: Préparateur, kiné, nutrition. Tu repousses l'échéance.
+
+  offseason:
+    title: Le travail d'été
+    text: "L'intersaison NBA. Les meilleurs se font pendant l'été."
+    options:
+      a:
+        label: Engager un préparateur physique d'élite
+        result: Tu reviendras plus fort et plus endurant.
+      b:
+        label: Faire un stage de tir intensif
+        result: Ta mécanique de tir progresse.
+      c:
+        label: Te reposer en famille
+        result: Tu récupères de la longue saison.
+      d:
+        label: Travailler en solo au playground
+        result: Du travail sans artifice.
+
+  foundation:
+    title: Ta fondation
+    text: "Tu as gagné beaucoup d'argent. Pourquoi ne pas rendre à ta ville natale ce qu'elle t'a donné ?"
+    options:
+      a:
+        label: Créer une grande fondation
+        result: Terrains rénovés, bourses scolaires. Ta ville est fière de toi.
+      b:
+        label: Financer un terrain de basket
+        result: Un nouveau terrain porte ton nom.
+      c:
+        label: Faire une visite surprise dans ton ancien lycée
+        result: Les élèves n'en reviennent pas.
+      d:
+        label: Plus tard, peut-être
+        result: Tu remets ça à plus tard.
+
+  summer:
+    title: L'été
+    text: "L'été avant la nouvelle saison. Comment le préparer ?"
+    options:
+      a:
+        label: Stage athlétique avec un spécialiste
+        result: Tu gagnes en explosivité.
+      b:
+        label: Travailler avec un ancien de la ligue
+        result: Ses conseils affûtent ta lecture du jeu.
+      c:
+        label: Te reposer
+        result: Tu arriveras frais au training camp.
+      d:
+        label: Faire des matchs exhibition rémunérés
+        result: Le public adore. Ton compte en banque aussi.
+
+  team_usa:
+    title: Team USA
+    text: "La fédération américaine te sélectionne pour représenter ton pays cet été."
+    options:
+      a:
+        label: Accepter et viser la médaille d'or
+        success: Médaille d'or autour du cou. Ton pays est fier.
+        failure: Une médaille, mais pas l'or. Une belle expérience quand même.
+      b:
+        label: Décliner pour te reposer
+        result: Ton corps te remercie. Certains fans un peu moins.
+      c:
+        label: Y aller pour le collectif
+        result: Tu tisses des liens avec les meilleurs joueurs du pays.
+      d:
+        label: Décliner pour ta famille
+        result: Un été en famille.
+
+  youth_camp:
+    title: Ton camp d'été
+    text: 'On te propose d''organiser un camp de basket pour les jeunes de ta ville.'
+    options:
+      a:
+        label: Organiser un camp gratuit
+        result: Des centaines de jeunes heureux. Ta réputation grandit.
+      b:
+        label: Organiser un camp payant
+        result: Le camp est rentable.
+      c:
+        label: Y emmener ta famille
+        result: Une semaine magnifique.
+      d:
+        label: Décliner
+        result: Tu préfères te reposer.

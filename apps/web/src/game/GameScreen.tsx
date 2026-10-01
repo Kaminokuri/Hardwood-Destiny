@@ -15,6 +15,7 @@ import { FinancesPanel } from '../components/FinancesPanel';
 import { GrowthPreview } from '../components/GrowthPreview';
 import { ProfileCard } from '../components/ProfileCard';
 import { content } from '../content';
+import { EndScreen } from './EndScreen';
 import { OutcomeView } from './OutcomeView';
 import { StatusBar } from './StatusBar';
 import { TurnView } from './TurnView';
@@ -103,20 +104,12 @@ export function GameScreen({ state, commit, onAbandon }: GameScreenProps) {
           view={view}
           onChoose={(optionId) => void run(() => choose(state, content, optionId))}
         />
+      ) : state.phase === 'retired' || state.phase === 'overseas' ? (
+        <EndScreen state={state} onNewCareer={onAbandon} />
       ) : (
         <section className="turn">
           <h2 className="screen-title">{t('game.endTitle')}</h2>
-          <p className="caption">
-            {t(
-              state.phase === 'nba'
-                ? 'pro.endNba'
-                : state.phase === 'overseas'
-                  ? 'pro.endOverseas'
-                  : state.phase === 'retired'
-                    ? 'pro.endRetired'
-                    : 'game.endText',
-            )}
-          </p>
+          <p className="caption">{t('game.endText')}</p>
           <ProPanel state={state} />
           {state.college && <CollegePanel state={state} />}
           <AcademicsPanel state={state} />

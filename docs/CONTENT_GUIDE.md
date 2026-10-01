@@ -46,6 +46,7 @@ Un événement = **une structure** (YAML, dans `packages/content/src/events/`) +
 | `collegeTier` (niveau de l’université)                        | `collegeTier: [power, mid_major]` (`low_major`, `d2`, `juco`) |
 | `draft` (projection à la draft)                               | `draft: [lottery, first_round]` (`second_round`, `undrafted`) |
 | `job` (petit boulot) / `services` (abonnements)               | `job: [none]`, `services: [trainer]`                          |
+| `age` (âge du joueur) / `nbaSeasons` (saisons NBA terminées)  | `age: { min: 34 }`, `nbaSeasons: { max: 0 }`                  |
 
 ### Effets
 
@@ -64,6 +65,9 @@ Un événement = **une structure** (YAML, dans `packages/content/src/events/`) +
 | Gain ou dépense d’argent                                                     | `{ money: 1500 }` / `{ money: -500 }`                                             |
 | Abonnement à un service mensuel                                              | `{ subscribe: trainer }` (`tutor`, `physio`) / `{ unsubscribe: all }`             |
 | Petit boulot                                                                 | `{ setJob: fast_food }` (`gym`, `none`)                                           |
+| Prolongation de contrat NBA (part de la valeur sur le marché)                | `{ extension: 0.9 }`                                                              |
+| Transfert vers une autre équipe NBA                                          | `{ trade: true }`                                                                 |
+| Blessure / retour anticipé (matchs d'absence en moins)                       | `{ injure: moderate }` (`minor`, `severe`) / `{ heal: 10 }`                       |
 
 ### Test de réussite
 
@@ -74,8 +78,8 @@ Le joueur voit « Favorable / Incertain / Risqué », jamais le pourcentage.
 
 ### Scène
 
-- `location` : `hs_gym`, `school`, `home`, `street_court`, `locker_room`, `coach_office`, `hospital`
-- `with` : `coach`, `parent`, `mother`, `brother`, `mentor`, `teammate`, `rival`, `teacher`, `friend`, `trainer`
+- `location` : `hs_gym`, `school`, `home`, `street_court`, `locker_room`, `coach_office`, `hospital`, `arena`, `press_room`
+- `with` : `coach`, `parent`, `mother`, `brother`, `mentor`, `teammate`, `rival`, `teacher`, `friend`, `trainer`, `agent`, `reporter`
 - `mood` : `calm`, `tense`, `fun`, `sad`, `celebration`
 
 ### Options payantes
@@ -95,9 +99,23 @@ Drapeaux posés par le moteur : `drafted_r1`, `drafted_r2`, `drafted_early_r2` (
 `gleague_exhausted`. Drapeaux de choix lus en fin de phase : `contract_nba`, `contract_two_way`,
 `contract_exhibit10`, `contract_gleague`, `contract_overseas`, `declared_draft`, `retire`.
 
+### Carrière NBA
+
+Phase `nba` : présaison, saison régulière (82 matchs), playoffs sur 2 tours (deux séries au meilleur des
+7 matchs par tour), intersaison, été. Repères de difficulté pour un joueur NBA (attributs ~70-85) :
+**66** facile, **72** moyen, **76** dur, **82** exploit.
+
+Drapeaux posés par le moteur : `all_star` (sélection de mi-saison), `injured`, `playoffs_qualified` /
+`playoffs_missed`, `playoffs_deep` (qualifié pour les deux dernières séries), `playoffs_out` (éliminé),
+`playoffs_over` (saison terminée), `free_agent` (contrat terminé à l'intersaison), `extension_eligible`
+(rookie après sa 3e saison), `traded`, `changed_team`, `new_contract_season` (vient de signer : pas de
+transfert subi), `champion_ring`, `award_<récompense>`. Drapeaux de choix lus en fin de saison :
+`retire`, `contract_overseas`. `dynamic: free_agency` génère les offres (équipe actuelle, offre la plus
+chère, prétendant au titre, ou étranger / retraite). Variable de texte : `{{team}}`.
+
 ### Événements dynamiques
 
-`dynamic: school_choice` (choix du lycée), `dynamic: commitment` (engagement universitaire) et `dynamic: transfer_portal` (transfert universitaire) : les
+`dynamic: school_choice` (choix du lycée), `dynamic: commitment` (engagement universitaire), `dynamic: transfer_portal` (transfert universitaire) et `dynamic: free_agency` (offres NBA) : les
 options sont générées par le moteur (lycées de la région, offres reçues). Le contenu déclare 4 options
 vides (a à d) et, dans les textes, un seul `result` avec les variables `{{school}}` ou `{{target}}`.
 

@@ -1,6 +1,6 @@
 import type { Rng } from '../core/rng';
 import type { Attributes } from '../player/attributes';
-import { MINUTES_BY_ROLE } from './role';
+import { MINUTES_BY_ROLE, PRO_MINUTES_BY_ROLE } from './role';
 import { EMPTY_LINE, type GameRecord, type Role, type StatLine } from './types';
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
@@ -41,7 +41,9 @@ export interface PlayerContext {
 export function simulateLine(rng: Rng, p: PlayerContext, opponentRating: number): StatLine {
   const a = p.attributes;
   const length = p.gameMinutes ?? 32;
-  const min = Math.round(clamp(rng.normal((MINUTES_BY_ROLE[p.role] * length) / 32, 3), 0, length));
+  const expected =
+    length >= 48 ? PRO_MINUTES_BY_ROLE[p.role] : (MINUTES_BY_ROLE[p.role] * length) / 32;
+  const min = Math.round(clamp(rng.normal(expected, 3), 0, length));
   if (min === 0) return { ...EMPTY_LINE, games: 1 };
 
   const offense = mean(a.closeShot, a.midRange, a.finishing, a.threePoint, a.ballHandling);
@@ -59,22 +61,44 @@ export function simulateLine(rng: Rng, p: PlayerContext, opponentRating: number)
   const tpa = binomial(rng, fga, threeShare);
   const twoPa = fga - tpa;
 
+  // Université et pros : des défenses fortes, mais des tireurs bien plus adroits qu'au lycée.
+  const elite = length >= 40;
   const p2 = clamp(
-    0.44 + (mean(a.closeShot, a.finishing, a.midRange) - opponentRating) / 120 - tired,
+    (elite ? 0.5 : 0.44) +
+      (mean(a.closeShot, a.finishing, a.midRange) - opponentRating) / 120 -
+      tired,
     0.25,
     0.7,
   );
-  const p3 = clamp(0.3 + (a.threePoint - opponentRating) / 160 - tired, 0.12, 0.47);
+  const p3 = clamp(
+    (elite ? 0.34 : 0.3) + (a.threePoint - opponentRating) / 160 - tired,
+    0.12,
+    0.47,
+  );
   const pft = clamp(0.48 + (a.freeThrow - 40) / 120, 0.3, 0.92);
   const twoPm = binomial(rng, twoPa, p2);
   const tpm = binomial(rng, tpa, p3);
   const ftm = binomial(rng, fta, pft);
 
-  const rebounding = mean(a.offReb, a.defReb) / 100;
-  const reb = poisson(rng, min * rebounding * rebounding * 1.2);
-  const ast = poisson(rng, min * (a.passing / 100) ** 2 * 0.5 * clamp(usage / 0.2, 0.6, 1.5));
-  const stl = poisson(rng, min * (a.steal / 100) ** 2 * 0.1);
-  const blk = poisson(rng, min * (a.block / 100) ** 2 * 0.1);
+  let reb: number;
+  let ast: number;
+  let stl: number;
+  let blk: number;
+  if (elite) {
+    // À l'université et chez les pros, tout le monde est fort : la production dépend de l'écart
+    // avec l'adversaire (un rebondeur moyen ≈ 5 rebonds en 33 minutes, un dominant ≈ 12).
+    const edge = (value: number, scale = 35) => clamp(1 + (value - opponentRating) / scale, 0.3, 1.8) ** 2;
+    reb = poisson(rng, min * 0.15 * edge(mean(a.offReb, a.defReb)));
+    ast = poisson(rng, min * 0.11 * edge(a.passing) * clamp(usage / 0.2, 0.6, 1.2));
+    stl = poisson(rng, min * 0.028 * edge(a.steal));
+    blk = poisson(rng, min * 0.025 * edge(a.block));
+  } else {
+    const rebounding = mean(a.offReb, a.defReb) / 100;
+    reb = poisson(rng, min * rebounding * rebounding * 1.2);
+    ast = poisson(rng, min * (a.passing / 100) ** 2 * 0.5 * clamp(usage / 0.2, 0.6, 1.5));
+    stl = poisson(rng, min * (a.steal / 100) ** 2 * 0.1);
+    blk = poisson(rng, min * (a.block / 100) ** 2 * 0.1);
+  }
 
   return {
     games: 1,

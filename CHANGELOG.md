@@ -5,6 +5,39 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [0.10.0] « Pilaf » — 2026-10-02
+
+La carrière NBA : une carrière complète, de 14 ans à la retraite.
+
+### Ajouté
+
+- Saisons NBA : présaison, 82 matchs face aux 29 autres équipes, rôle dans une rotation profonde, playoffs en séries au meilleur des 7 matchs (deux tours par semaine de jeu) jusqu'au titre.
+- Récompenses : All-Star (mi-saison), MVP, All-NBA, Rookie de l'année, Défenseur de l'année, 6e homme, champion et MVP des Finales, calibrées par simulation (MVP très rare).
+- Contrats après le contrat rookie : plafond salarial projeté, contrat max (25 / 30 / 35 % selon l'ancienneté, supermax après un MVP ou un All-NBA), valeur sur le marché selon le niveau et l'âge.
+- Free agency : offres générées (équipe actuelle, offre la plus chère, prétendant au titre) avec ambition de chaque équipe, ou étranger et retraite quand plus personne n'appelle.
+- Prolongation du contrat rookie après la 3e saison (prix du marché, rabais, coup de poker, ou pari sur soi).
+- Transferts : rumeurs, demande de départ, transfert subi (jamais juste après une signature).
+- Blessures : risque selon la prédisposition, la fatigue, l'âge et le kiné ; matchs manqués, séquelles physiques en cas de blessure grave, retour anticipé risqué.
+- Vieillissement : déclin après 30 ans, d'abord physique, plus lent pour les gros travailleurs.
+- Fin de carrière : retraite choisie, imposée à 42 ans, ou faute d'offres ; départ à l'étranger.
+- Écran de fin de carrière : héritage (du rêve inachevé au Hall of Fame), totaux et moyennes NBA, palmarès, gains et patrimoine, diplôme, plan B (étranger, coach, consultant, business, fondation, préparateur, professeur, emploi stable… ou ruine).
+- Argent en NBA : sponsors selon la réputation et le rôle, train de vie selon le style de vie, gains cumulés de la carrière.
+- 36 événements NBA (training camp, money time, duel de stars, All-Star Weekend, blessures, gestion de la charge, presse, train de vie, famille, contrat de chaussures, playoffs, free agency, prolongation, retraite, fondation, Team USA…) : 141 au total.
+- Nouveaux décors (salle NBA, salle de presse) et personnages (agent, journaliste).
+- Interface : offres de free agency, contrat signé, transfert, blessure et distinctions dans les résultats ; palmarès, saisons de contrat restantes et blessure dans le profil ; récompenses et statistiques de playoffs dans les bilans.
+
+### Modifié
+
+- Statistiques NCAA et pros (rebonds, passes, interceptions, contres) calculées selon l'écart avec l'adversaire : fini les 18 rebonds de moyenne en NCAA ; adresse au tir relevée (≈ 42 % aux tirs en NBA) ; minutes réalistes chez les pros (35 pour une star).
+- Les règles scolaires (moyenne, inéligibilité) ne s'appliquent plus chez les pros ; la moyenne n'évolue plus après l'université.
+- Encadrement d'une équipe professionnelle pour la progression en G League et en NBA.
+
+### Corrigé
+
+- Dates des saisons : une phase commençant avant la mi-août est rattachée à la bonne année civile.
+- Bilan de G League : « Champion de G League » au lieu de « Champion d'État ».
+- Migration des sauvegardes 0.9 : un joueur arrivé en NBA reprend sa partie.
+
 ## [0.9.0] « Gyumao » — 2026-10-02
 
 La draft et la G League : toutes les portes d'entrée de la NBA.

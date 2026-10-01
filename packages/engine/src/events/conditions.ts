@@ -32,6 +32,16 @@ export function matches(condition: Condition, state: GameState, step: CalendarSt
   ) {
     return false;
   }
+  if (condition.age) {
+    const date = state.clock.date ?? `${state.clock.season.slice(0, 4)}-09-01`;
+    if (!inRange(Math.floor(exactAgeOn(identity.birthDate, date)), condition.age)) return false;
+  }
+  if (
+    condition.nbaSeasons &&
+    !inRange(state.career.seasons.filter((s) => s.phase === 'nba').length, condition.nbaSeasons)
+  ) {
+    return false;
+  }
   if (condition.role && !oneOf(condition.role, state.season?.role)) return false;
   if (condition.gpa && !inRange(state.academics.gpa, condition.gpa)) return false;
   if (condition.stars && !inRange(state.recruiting.stars, condition.stars)) return false;

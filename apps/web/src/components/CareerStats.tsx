@@ -8,16 +8,23 @@ import { teamDisplayName } from '@hd/data';
 export function CareerStats({ state }: { state: GameState }) {
   const { t } = useTranslation();
   const collegeName = useCollegeName();
-  const rows: { key: string; label: string; team: string; record: Pick<SeasonRecord, 'totals'> }[] =
+  const rows: {
+    key: string;
+    label: string;
+    team: string;
+    awards?: string[];
+    record: Pick<SeasonRecord, 'totals'>;
+  }[] =
     state.career.seasons.map((s, i) => ({
       key: `${s.season}-${i}`,
       label: `${s.season} · ${t(`schoolYears.${s.schoolYear}`)}`,
       team:
         s.phase === 'ncaa'
           ? collegeName(s.teamId)
-          : s.phase === 'g_league' && s.teamId
+          : (s.phase === 'g_league' || s.phase === 'nba') && s.teamId
             ? teamDisplayName(s.teamId)
             : t(`levels.${s.level}`),
+      awards: s.awards ?? [],
       record: s,
     }));
   // Une saison terminée (playoffs joués) figure déjà dans les saisons passées.
@@ -28,7 +35,9 @@ export function CareerStats({ state }: { state: GameState }) {
       team:
         state.phase === 'ncaa'
           ? collegeName(state.college?.teamId)
-          : t(`levels.${state.season.level}`),
+          : state.phase === 'nba' && state.pro.contract
+            ? teamDisplayName(state.pro.contract.teamId)
+            : t(`levels.${state.season.level}`),
       record: { totals: sumLines(state.season.games) },
     });
   }
@@ -52,10 +61,15 @@ export function CareerStats({ state }: { state: GameState }) {
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ key, label, team, record: { totals: l } }) => (
+              {rows.map(({ key, label, team, awards, record: { totals: l } }) => (
                 <tr key={key}>
                   <th>
                     {label} <small>{team}</small>
+                    {awards && awards.length > 0 && (
+                      <small className="season-awards">
+                        {awards.map((a) => t(`awards.${a}`)).join(' · ')}
+                      </small>
+                    )}
                   </th>
                   <td>{l.games}</td>
                   <td>{perGame(l, 'pts')}</td>

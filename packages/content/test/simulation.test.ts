@@ -4,7 +4,9 @@ import {
   LifestyleSchema,
   POSITIONS,
   Rng,
+  MAX_CAREER_AGE,
   acknowledgeOutcome,
+  careerEpilogue,
   choose,
   draftProjection,
   draftScore,
@@ -44,10 +46,13 @@ function simulate(seed: string): GameState {
     content,
   );
   startOveralls.push(playerOverall(state));
-  for (let guard = 0; guard < 600; guard++) {
+  for (let guard = 0; guard < 900; guard++) {
     const view = getTurnView(state, content);
     if (view.kind === 'end_of_content') return state;
-    const option = rng.pick(view.options.filter((o) => o.available));
+    const available = view.options.filter((o) => o.available);
+    // En free agency, un joueur signe le plus souvent un contrat quand il en a un.
+    const signed = available.filter((o) => o.offer?.contract);
+    const option = signed.length > 0 && rng.chance(0.85) ? rng.pick(signed) : rng.pick(available);
     state = acknowledgeOutcome(choose(state, content, option.id));
   }
   throw new Error('La carrière ne se termine pas');
@@ -62,12 +67,49 @@ const ncaaSeasons = (c: GameState) => c.career.seasons.filter((s) => s.phase ===
 const ppgOf = (s: GameState['career']['seasons'][number]) =>
   s.totals.pts / Math.max(1, s.totals.games);
 
-describe('simulation de carrières, du lycée à la draft', () => {
-  it('va jusqu’au bout du contenu sans blocage (NBA, étranger ou retraite)', () => {
+const nbaSeasons = (c: GameState) => c.career.seasons.filter((s) => s.phase === 'nba');
+const nbaCareers = careers.filter((c) => nbaSeasons(c).length > 0);
+
+describe('simulation de carrières, du lycée à la retraite', () => {
+  it('va jusqu’au bout de la carrière sans blocage (étranger ou retraite)', () => {
     for (const c of careers) {
       expect(c.pending).toBeNull();
-      expect(['nba', 'overseas', 'retired']).toContain(c.phase);
+      expect(['overseas', 'retired']).toContain(c.phase);
+      expect(c.pro.exit).toBeDefined();
+      expect(c.pro.exit!.age).toBeLessThanOrEqual(MAX_CAREER_AGE);
     }
+  });
+
+  it('joue des saisons NBA complètes, avec playoffs en séries', () => {
+    expect(nbaCareers.length / N).toBeGreaterThan(0.08);
+    for (const c of nbaCareers) {
+      for (const s of nbaSeasons(c)) {
+        expect(s.wins + s.losses).toBe(82);
+        expect(s.teamId).toMatch(/^nba\./);
+        expect(s.playoffs.roundReached).toBeLessThanOrEqual(4);
+      }
+    }
+    const seasons = nbaCareers.flatMap(nbaSeasons);
+    const titles = seasons.filter((s) => s.playoffs.champion).length / seasons.length;
+    expect(titles).toBeGreaterThan(0.01);
+    expect(titles).toBeLessThan(0.12);
+  });
+
+  it('rend les grandes récompenses rares et les carrières de longueur variée', () => {
+    const epilogues = nbaCareers.map(careerEpilogue);
+    const mvp = epilogues.filter((e) => e.awards.mvp > 0).length / epilogues.length;
+    expect(mvp).toBeLessThan(0.1);
+    expect(epilogues.filter((e) => e.legacy === 'hall_of_fame').length / epilogues.length).toBeLessThan(0.15);
+    const lengths = epilogues.map((e) => e.nbaSeasons);
+    expect(Math.min(...lengths)).toBeLessThanOrEqual(2);
+    expect(Math.max(...lengths)).toBeGreaterThanOrEqual(12);
+    // Certaines carrières s'arrêtent faute d'offres NBA.
+    expect(nbaCareers.some((c) => c.pro.exit?.reason === 'no_offers')).toBe(true);
+  });
+
+  it('propose des plans B variés', () => {
+    const paths = new Set(careers.map((c) => careerEpilogue(c).reconversion));
+    expect(paths.size).toBeGreaterThanOrEqual(4);
   });
 
   it('fait vivre la draft à tous ceux qui s’y présentent, avec des issues variées', () => {
@@ -84,9 +126,9 @@ describe('simulation de carrières, du lycée à la draft', () => {
   });
 
   it('donne un contrat cohérent à ceux qui atteignent la NBA', () => {
-    for (const c of careers.filter((c) => c.phase === 'nba')) {
+    for (const c of nbaCareers) {
       expect(c.pro.contract).toBeDefined();
-      if (c.pro.draft?.round === 1) expect(c.pro.contract!.kind).toBe('rookie_scale');
+      expect(c.finances.earned).toBeGreaterThan(1_000_000);
     }
   });
 
@@ -116,6 +158,16 @@ describe('simulation de carrières, du lycée à la draft', () => {
       'g.last_shot',
       'g.summer',
       'p.rookie_contract',
+      'n.team_usa',
+      'n.traded',
+      'n.sneaker_deal',
+      'n.all_star_weekend',
+      'n.conference_finals',
+      'n.rookie_extension',
+      'n.foundation',
+      'n.mentor_rookie',
+      'n.retirement',
+      'n.load_management',
     ]);
     for (const event of content.events) {
       if (!rare.has(event.id)) expect(seen.has(event.id), event.id).toBe(true);

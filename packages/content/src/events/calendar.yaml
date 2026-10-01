@@ -37,3 +37,14 @@
     - { stage: postseason, turns: 1, from: '03-28', to: '04-12' }
     - { stage: offseason, turns: 1, from: '04-20', to: '06-10' }
     - { stage: summer, turns: 1, from: '07-05', to: '08-15' }
+
+- phase: nba
+  # Une saison NBA type ; la carrière s'arrête à 42 ans au plus tard.
+  years: [pro]
+  season:
+    - { stage: preseason, turns: 1, from: '10-01', to: '10-20' }
+    - { stage: regular_season, turns: 5, from: '10-22', to: '04-12', games: 82 }
+    # Deux tours de playoffs par semaine de jeu (séries au meilleur des 7 matchs).
+    - { stage: postseason, turns: 2, from: '04-18', to: '06-18' }
+    - { stage: offseason, turns: 1, from: '06-25', to: '07-15' }
+    - { stage: summer, turns: 1, from: '07-20', to: '08-15' }

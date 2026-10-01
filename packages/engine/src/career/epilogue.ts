@@ -1,0 +1,106 @@
+import type { GameState } from '../core/state';
+import { addLines, EMPTY_LINE, type StatLine } from '../season/types';
+import { careerAwards, type Award } from './nba';
+
+/** Héritage sportif, du Hall of Fame au rêve inachevé. */
+export type Legacy =
+  | 'hall_of_fame'
+  | 'all_star'
+  | 'starter'
+  | 'journeyman'
+  | 'cup_of_coffee'
+  | 'never_made_it';
+
+/** Plan B : ce que devient le joueur après sa carrière américaine. */
+export type Reconversion =
+  | 'overseas'
+  | 'coach'
+  | 'broadcaster'
+  | 'business'
+  | 'foundation'
+  | 'trainer'
+  | 'teacher'
+  | 'regular_job'
+  | 'broke';
+
+export interface Epilogue {
+  legacy: Legacy;
+  reconversion: Reconversion;
+  /** Diplôme universitaire obtenu (quatre ans d'études). */
+  degree: boolean;
+  nbaSeasons: number;
+  nbaTotals: StatLine;
+  awards: Record<Award, number>;
+  /** Score d'héritage (somme pondérée des distinctions et de la longévité). */
+  legacyScore: number;
+  earned: number;
+  cash: number;
+}
+
+const WEIGHTS: Record<Award, number> = {
+  mvp: 10,
+  finals_mvp: 6,
+  champion: 4,
+  all_nba: 3,
+  dpoy: 3,
+  all_star: 2,
+  roy: 1,
+  sixth_man: 1,
+};
+
+/** Bilan de fin de carrière : héritage, plan B, argent, diplôme. */
+export function careerEpilogue(state: GameState): Epilogue {
+  const nba = state.career.seasons.filter((s) => s.phase === 'nba');
+  const nbaTotals = nba.reduce((sum, s) => addLines(sum, s.totals), { ...EMPTY_LINE });
+  const awards = careerAwards(nba);
+  const legacyScore =
+    Object.entries(awards).reduce((sum, [a, n]) => sum + WEIGHTS[a as Award] * n, 0) +
+    nba.length * 0.6 +
+    nbaTotals.pts / 2500;
+  const legacy: Legacy =
+    nba.length === 0
+      ? 'never_made_it'
+      : legacyScore >= 45
+        ? 'hall_of_fame'
+        : awards.all_star > 0
+          ? 'all_star'
+          : nba.length >= 8
+            ? 'starter'
+            : nba.length >= 3
+              ? 'journeyman'
+              : 'cup_of_coffee';
+  const degree = state.ncaa.yearsEnrolled >= 4 && state.academics.gpa >= 2;
+  const { cash, earned } = state.finances;
+  const a = state.player.attributes;
+  const reputation = state.status.reputation;
+
+  let reconversion: Reconversion;
+  if (state.pro.exit?.kind === 'overseas' && state.pro.exit.age < 33) reconversion = 'overseas';
+  else if (earned > 3_000_000 && cash < earned * 0.15) reconversion = 'broke';
+  else {
+    const scores: [Reconversion, number][] = [
+      [
+        'coach',
+        (a.basketballIQ + a.leadership) / 2 + state.relations.coach / 5 + Math.min(20, nba.length * 1.5),
+      ],
+      ['broadcaster', reputation * 0.6 + a.composure * 0.4 + (legacy === 'hall_of_fame' ? 20 : 0)],
+      ['business', cash > 5_000_000 ? 70 + Math.min(40, cash / 5_000_000) : 0],
+      ['foundation', cash > 20_000_000 && state.relations.family > 40 ? 60 + reputation * 0.4 : 0],
+      ['trainer', nba.length === 0 ? a.workEthic + 20 : 0],
+      ['teacher', degree && nba.length < 3 ? 70 + state.academics.gpa * 10 : 0],
+      ['regular_job', 70],
+    ];
+    reconversion = scores.reduce((best, s) => (s[1] > best[1] ? s : best))[0];
+  }
+  return {
+    legacy,
+    reconversion,
+    degree,
+    nbaSeasons: nba.length,
+    nbaTotals,
+    awards,
+    legacyScore: Math.round(legacyScore * 10) / 10,
+    earned,
+    cash,
+  };
+}

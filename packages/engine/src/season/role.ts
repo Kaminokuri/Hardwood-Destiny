@@ -8,6 +8,14 @@ export const MINUTES_BY_ROLE: Record<Role, number> = {
   star: 28,
 };
 
+/** Minutes par match chez les pros (48 minutes) : les stars jouent autour de 35 minutes. */
+export const PRO_MINUTES_BY_ROLE: Record<Role, number> = {
+  bench: 8,
+  rotation: 18,
+  starter: 30,
+  star: 35,
+};
+
 /**
  * Rôle selon l'écart entre le joueur et l'effectif, corrigé par la confiance du coach
  * (une relation de +50 vaut 5 points de note).

@@ -1,7 +1,9 @@
 import type { Rng } from '../core/rng';
 import { nextSeason } from '../core/season';
 import type { GameState } from '../core/state';
-import { exactAgeOn } from '../core/date';
+import { ageOn, exactAgeOn } from '../core/date';
+import { MAX_CAREER_AGE, seasonStartYear } from '../core/season';
+import { contractYearsLeft } from './nba';
 import { coreGpa, eligibilityOf } from '../player/academics';
 import { overallRating } from '../player/overall';
 import { prospectScore, starsFor } from '../player/recruiting';
@@ -105,6 +107,10 @@ function toDraft(state: GameState): void {
  * éligibilité) quitte l'université dès la fin de l'intersaison, sans attendre l'été.
  */
 export function afterStep(state: GameState, stage: string): void {
+  if (stage === 'postseason' && state.phase === 'nba') {
+    markContractStatus(state);
+    return;
+  }
   if (stage !== 'offseason') return;
   if (state.phase === 'ncaa') {
     const playing = !state.flags.includes('redshirt_year');
@@ -123,6 +129,40 @@ export function afterStep(state: GameState, stage: string): void {
   }
 }
 
+/** Âge au moment d'une transition de fin d'année (début de saison). */
+function ageAtSeasonStart(state: GameState): number {
+  return ageOn(state.player.identity.birthDate, `${seasonStartYear(state.clock.season)}-09-01`);
+}
+
+type ExitReason = NonNullable<GameState['pro']['exit']>['reason'];
+
+/** Fin de carrière américaine : retraite ou départ à l'étranger. */
+function exitCareer(state: GameState, kind: 'retired' | 'overseas', reason: ExitReason): void {
+  state.phase = kind;
+  state.pro.exit = { season: state.clock.season, age: ageAtSeasonStart(state), kind, reason };
+  delete state.pro.injury;
+  delete state.season;
+}
+
+/** Entrée en NBA : nouvelle équipe, nouveau départ. */
+function enterNba(state: GameState): void {
+  state.phase = 'nba';
+  state.clock.yearIndex = 0;
+  freshStart(state);
+}
+
+/**
+ * Après les playoffs NBA : un contrat qui se termine ouvre la free agency ; un rookie du premier
+ * tour peut prolonger après sa troisième saison.
+ */
+function markContractStatus(state: GameState): void {
+  const contract = state.pro.contract;
+  if (!contract) return;
+  const left = contractYearsLeft(contract, state.clock.season);
+  if (left <= 1) addFlag(state, 'free_agent');
+  else if (contract.kind === 'rookie_scale' && left === 2) addFlag(state, 'extension_eligible');
+}
+
 /** Entrée en G League (contrat G League, two-way ou Exhibit 10). */
 export function enterGLeague(state: GameState, rng: Rng, kind: ContractKind): void {
   delete state.finances.job;
@@ -139,10 +179,10 @@ export function enterGLeague(state: GameState, rng: Rng, kind: ContractKind): vo
 function leaveDraft(state: GameState, rng: Rng): void {
   const has = (flag: string) => state.flags.includes(flag);
   const drafted = state.pro.draft;
-  if (has('contract_overseas')) state.phase = 'overseas';
-  else if (has('retire')) state.phase = 'retired';
+  if (has('contract_overseas')) exitCareer(state, 'overseas', 'choice');
+  else if (has('retire')) exitCareer(state, 'retired', 'choice');
   else if (has('contract_nba') || (drafted?.round === 1 && !has('contract_two_way'))) {
-    state.phase = 'nba';
+    enterNba(state);
     state.pro.contract = signContract(
       state,
       rng,
@@ -171,19 +211,62 @@ function endGLeagueYear(state: GameState, rng: Rng): void {
   state.pro.callUps = 0;
   state.pro.gLeagueSeasons += 1;
   if (has('contract_nba')) {
-    state.phase = 'nba';
+    enterNba(state);
     state.pro.contract = signContract(state, rng, 'standard');
-  } else if (has('contract_overseas')) state.phase = 'overseas';
-  else if (has('retire')) state.phase = 'retired';
+  } else if (has('contract_overseas')) exitCareer(state, 'overseas', 'choice');
+  else if (has('retire')) exitCareer(state, 'retired', 'choice');
   else if (state.pro.gLeagueSeasons >= MAX_G_LEAGUE_SEASONS) {
     addFlag(state, 'gleague_exhausted');
-    state.phase = 'overseas';
+    exitCareer(state, 'overseas', 'g_league');
   } else {
     state.clock.yearIndex = Math.min(state.clock.yearIndex + 1, 4);
     const kind = state.pro.contract?.kind === 'two_way' ? 'two_way' : 'g_league';
     state.pro.contract = signContract(state, rng, kind);
   }
   removeFlags(state, 'contract_nba', 'contract_overseas', 'nba_interest', 'draft_eligible_gl');
+}
+
+/**
+ * Fin d'une saison NBA : retraite (choisie, ou à 42 ans), départ à l'étranger, ou fin de contrat
+ * sans nouvelle équipe ; sinon la carrière continue. Une blessure guérit en partie pendant l'été.
+ */
+function endNbaYear(state: GameState): void {
+  const has = (flag: string) => state.flags.includes(flag);
+  const contract = state.pro.contract;
+  const signed = contract !== undefined && contractYearsLeft(contract, state.clock.season) > 0;
+  const reason = has('no_offers') ? 'no_offers' : 'choice';
+  if (ageAtSeasonStart(state) >= MAX_CAREER_AGE) exitCareer(state, 'retired', 'age');
+  else if (has('retire')) exitCareer(state, 'retired', reason);
+  else if (has('contract_overseas')) exitCareer(state, 'overseas', reason);
+  else if (!signed) {
+    exitCareer(state, ageAtSeasonStart(state) >= 33 ? 'retired' : 'overseas', 'no_offers');
+  } else {
+    state.clock.yearIndex = 0;
+    const injury = state.pro.injury;
+    if (injury) {
+      injury.gamesLeft = Math.max(0, injury.gamesLeft - 30);
+      if (injury.gamesLeft === 0) {
+        delete state.pro.injury;
+        removeFlags(state, 'injured');
+      }
+    }
+  }
+  removeFlags(
+    state,
+    'retire',
+    'contract_overseas',
+    'no_offers',
+    'free_agent',
+    'extension_eligible',
+    'all_star',
+    'traded',
+    'new_contract_season',
+  );
+  // Un joueur qui vient de signer n'est pas transféré pendant la saison qui suit.
+  if (has('new_contract')) {
+    removeFlags(state, 'new_contract');
+    addFlag(state, 'new_contract_season');
+  }
 }
 
 /** Fin d'une année universitaire : sortie de JUCO, ou année suivante. */
@@ -228,5 +311,7 @@ export function endOfYear(state: GameState, rng: Rng): void {
     leaveDraft(state, rng);
   } else if (state.phase === 'g_league') {
     endGLeagueYear(state, rng);
+  } else if (state.phase === 'nba') {
+    endNbaYear(state);
   }
 }

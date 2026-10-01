@@ -8,9 +8,10 @@ import { CommitChoiceSchema, RecruitingSchema, TierSchema } from '../player/recr
 import { SchoolChoiceSchema, SchoolSchema } from '../player/school';
 import { CollegeStateSchema, NcaaStateSchema } from '../career/college';
 import { ContractSchema, DraftResultSchema, ProStateSchema } from '../career/pro';
+import { FreeAgencyOfferSchema } from '../career/nba';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
-export const SCHEMA_VERSION = 9;
+export const SCHEMA_VERSION = 10;
 
 /** Phases de carrière. « draft » et « pro_pending » : en attente du contenu pro (0.9). */
 export const CareerPhaseSchema = z.enum([
@@ -59,6 +60,14 @@ export const OutcomeSchema = z.object({
   draft: z.union([DraftResultSchema, z.object({ undrafted: z.literal(true) })]).optional(),
   /** Contrat signé pendant le tour (10 jours…). */
   contract: ContractSchema.optional(),
+  /** Distinctions obtenues pendant le tour (All-Star, récompenses de fin de saison). */
+  awards: z.array(z.string()).optional(),
+  /** Blessure survenue pendant le tour. */
+  injury: z
+    .object({ severity: z.enum(['minor', 'moderate', 'severe']), games: z.number().int() })
+    .optional(),
+  /** Transféré vers une autre équipe NBA pendant le tour. */
+  trade: z.string().optional(),
   /** Engagement universitaire pris pendant le tour. */
   commitment: z.string().optional(),
   /** Nouvelles offres universitaires reçues pendant le tour. */
@@ -131,6 +140,8 @@ export const GameStateSchema = z.object({
           z.object({ id: z.enum(['a', 'b', 'c', 'd']), college: CollegeStateSchema.optional() }),
         )
         .optional(),
+      /** Options générées : offres de free agency. */
+      offers: z.array(FreeAgencyOfferSchema).optional(),
     })
     .nullable()
     .optional(),

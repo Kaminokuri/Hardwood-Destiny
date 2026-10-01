@@ -24,6 +24,8 @@ const CAST_LOOK: Record<
   teacher: { jersey: '#4e7d4b', trim: '#e7f0e6', heightCm: 170, weightKg: 66 },
   friend: { jersey: '#2e6fd8', trim: '#dbe7fb', heightCm: 175, weightKg: 64 },
   trainer: { jersey: '#6b7280', trim: '#f4f4f5', heightCm: 180, weightKg: 82 },
+  agent: { jersey: '#1c1c1c', trim: '#d4af37', heightCm: 178, weightKg: 80 },
+  reporter: { jersey: '#b23a48', trim: '#fde2e4', heightCm: 168, weightKg: 60 },
 };
 
 /**
