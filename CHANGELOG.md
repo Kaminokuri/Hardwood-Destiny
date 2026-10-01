@@ -5,6 +5,27 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [0.7.0] « Puar » — 2026-10-01
+
+L'argent : il ouvre ou ferme des options, et pèse sur la progression.
+
+### Ajouté
+
+- Finances du joueur : argent disponible, épargne de départ et argent de poche selon le milieu familial, historique des dernières opérations.
+- Options payantes dans les événements : prix affiché, option grisée si le joueur ne peut pas payer.
+- Services mensuels : préparateur physique (progression plus rapide), soutien scolaire (moyenne), kiné (récupération) ; résiliés automatiquement faute d'argent.
+- Petits boulots (fast-food, salle de sport) : un salaire chaque mois, mais plus de fatigue et une progression ralentie.
+- Frais de scolarité : la famille paie selon ses moyens, un lycée trop cher est verrouillé, une bourse est accordée aux talents que le programme veut vraiment.
+- Contrats NIL locaux et travail de moniteur de camp l'été.
+- Arc du « booster » : de l'argent liquide interdit par la NCAA, et un scandale qui peut éclater des mois plus tard (offres des grandes universités perdues).
+- 10 nouveaux événements (services, camp élite, chaussures, petits boulots, factures familiales, NIL, booster) : 65 au total.
+- Argent dans la barre d'état, variation affichée après chaque tour, panneau Finances dans le profil.
+
+### Modifié
+
+- Le petit boulot de l'entourage « Mère seule » devient un vrai job rémunéré.
+- Migration des sauvegardes 0.6 : épargne de départ selon le milieu, lycée déjà rejoint considéré comme financé.
+
 ## [0.6.0] « Yamcha » — 2026-09-30
 
 Le lycée complet : quatre années, de 14 à 18 ans. Premier grand jalon jouable.

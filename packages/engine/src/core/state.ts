@@ -3,11 +3,12 @@ import { RelationIdSchema, StatusIdSchema } from '../events/schema';
 import { PlayerSchema } from '../player/player';
 import { GameRecordSchema, SeasonRecordSchema, SeasonStateSchema } from '../season/types';
 import { AcademicsSchema } from '../player/academics';
+import { FinancesSchema, ServiceIdSchema } from '../player/finances';
 import { CommitChoiceSchema, RecruitingSchema, TierSchema } from '../player/recruiting';
 import { SchoolChoiceSchema, SchoolSchema } from '../player/school';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 
 export const CareerPhaseSchema = z.enum(['high_school', 'ncaa', 'g_league', 'nba', 'retired']);
 export type CareerPhase = z.infer<typeof CareerPhaseSchema>;
@@ -47,6 +48,8 @@ export const OutcomeSchema = z.object({
   /** Le joueur n'a pas pu jouer (moyenne sous 2,0). */
   ineligible: z.boolean().optional(),
   gpa: z.object({ before: z.number(), after: z.number() }).optional(),
+  /** Variation d'argent du tour, et services résiliés faute de moyens. */
+  money: z.object({ delta: z.number().int(), cancelled: z.array(ServiceIdSchema) }).optional(),
 });
 export type Outcome = z.infer<typeof OutcomeSchema>;
 
@@ -87,6 +90,7 @@ export const GameStateSchema = z.object({
   /** Lycée actuel (choisi au premier tour). */
   school: SchoolSchema.optional(),
   academics: AcademicsSchema,
+  finances: FinancesSchema,
   recruiting: RecruitingSchema,
   /** Événement en attente de choix. Absent : à préparer ; null : plus de contenu disponible. */
   pending: z

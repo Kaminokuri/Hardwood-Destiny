@@ -1,0 +1,198 @@
+# Argent : services payants, petits boulots, dépenses, NIL et tentations.
+
+- id: f.services
+  phase: high_school
+  when: { flags: [hs_started], stage: [preseason, summer] }
+  cooldown: 9
+  weight: 30
+  scene: { location: hs_gym, with: trainer, mood: calm }
+  options:
+    - id: a
+      requires: { cash: { min: 500 } }
+      effects: [{ subscribe: trainer }]
+    - id: b
+      requires: { cash: { min: 240 } }
+      effects: [{ subscribe: tutor }]
+    - id: c
+      requires: { cash: { min: 300 } }
+      effects: [{ subscribe: physio }]
+    - id: d
+      effects: [{ unsubscribe: all }, { status: morale, delta: 1 }]
+
+- id: f.elite_camp
+  phase: high_school
+  when: { stage: [summer] }
+  weight: 1000
+  cooldown: 9
+  scene: { location: hs_gym, with: coach, mood: tense }
+  options:
+    - id: a
+      cost: 1500
+      effects: [{ status: reputation, delta: 8 }, { attribute: basketballIQ, delta: 2 }]
+    - id: b
+      effects: [{ status: reputation, delta: 3 }]
+    - id: c
+      effects: [{ money: 900 }, { attribute: workEthic, delta: 1 }]
+    - id: d
+      effects: [{ status: fatigue, delta: -20 }, { status: morale, delta: 4 }]
+
+- id: f.sneakers
+  phase: high_school
+  when: { flags: [hs_started], stage: [preseason, regular_season] }
+  cooldown: 12
+  weight: 15
+  scene: { location: street_court, with: friend, mood: fun }
+  options:
+    - id: a
+      cost: 220
+      effects: [{ status: morale, delta: 5 }, { attribute: speed, delta: 1 }]
+    - id: b
+      cost: 40
+      effects: [{ status: morale, delta: -1 }]
+    - id: c
+      effects: [{ status: fatigue, delta: 4 }, { attribute: composure, delta: 1 }]
+    - id: d
+      cost: 440
+      effects: [{ relation: teammates, delta: 6 }, { status: morale, delta: 3 }]
+
+- id: f.job_offer
+  phase: high_school
+  when:
+    {
+      flags: [hs_started],
+      job: [none],
+      background: [modest, middle],
+      stage: [preseason, regular_season, summer],
+    }
+  cooldown: 12
+  weight: 20
+  scene: { location: street_court, with: friend, mood: calm }
+  options:
+    - id: a
+      effects: [{ setJob: fast_food }, { relation: family, delta: 3 }]
+    - id: b
+      effects: [{ setJob: gym }]
+    - id: c
+      effects: [{ attribute: workEthic, delta: 1 }]
+    - id: d
+      effects: [{ relation: family, delta: -3 }, { money: 200 }]
+
+- id: f.quit_job
+  phase: high_school
+  when: { job: [fast_food, gym] }
+  cooldown: 6
+  weight: 15
+  scene: { location: home, with: parent, mood: tense }
+  options:
+    - id: a
+      effects: [{ setJob: none }, { status: morale, delta: 3 }]
+    - id: b
+      effects: [{ attribute: workEthic, delta: 1 }]
+    - id: c
+      requires: { job: [fast_food] }
+      effects: [{ setJob: gym }]
+    - id: d
+      effects: [{ money: 400 }, { status: fatigue, delta: 10 }]
+
+- id: f.family_bills
+  phase: high_school
+  when: { flags: [hs_started], background: [modest, middle] }
+  cooldown: 12
+  weight: 12
+  scene: { location: home, with: parent, mood: sad }
+  options:
+    - id: a
+      cost: 500
+      effects: [{ relation: family, delta: 12 }, { status: morale, delta: 2 }]
+    - id: b
+      requires: { job: [none] }
+      effects: [{ setJob: fast_food }, { relation: family, delta: 6 }]
+    - id: c
+      effects: [{ relation: family, delta: -6 }]
+    - id: d
+      requires: { services: [trainer] }
+      effects: [{ unsubscribe: trainer }, { relation: family, delta: 5 }]
+
+- id: n.local_deal
+  phase: high_school
+  when: { status: { reputation: { min: 25 } }, schoolYear: [sophomore, junior, senior] }
+  cooldown: 10
+  weight: 25
+  scene: { location: coach_office, with: parent, mood: celebration }
+  options:
+    - id: a
+      effects: [{ money: 1500 }, { status: reputation, delta: 4 }, { status: fatigue, delta: 5 }]
+    - id: b
+      check: { attributes: { composure: 1, leadership: 0.5 }, difficulty: 48 }
+      onSuccess: [{ money: 3000 }, { status: reputation, delta: 4 }]
+      onFailure: [{ money: 800 }]
+    - id: c
+      effects: [{ attribute: workEthic, delta: 1 }]
+    - id: d
+      effects: [{ relation: family, delta: 10 }, { status: morale, delta: 4 }]
+
+- id: n.camp_counselor
+  phase: high_school
+  when: { stage: [summer], schoolYear: [sophomore, junior] }
+  weight: 1000
+  cooldown: 9
+  scene: { location: hs_gym, with: friend, mood: fun }
+  options:
+    - id: a
+      effects: [{ money: 600 }, { attribute: leadership, delta: 2 }]
+    - id: b
+      effects: [{ money: 300 }, { attribute: passing, delta: 1 }]
+    - id: c
+      effects: [{ status: fatigue, delta: -15 }]
+    - id: d
+      effects: [{ relation: family, delta: 4 }, { money: 200 }]
+
+# Arc « booster » : de l'argent interdit, et un scandale qui peut éclater plus tard.
+- id: n.booster
+  phase: high_school
+  when: { stars: { min: 3 }, schoolYear: [junior, senior], notFlags: [committed] }
+  once: true
+  weight: 40
+  scene: { location: street_court, mood: tense }
+  options:
+    - id: a
+      effects:
+        [{ money: 5000 }, { setFlag: booster_cash }, { followUp: n.booster_scandal, inTurns: 5 }]
+    - id: b
+      effects: [{ attribute: composure, delta: 1 }, { relation: coach, delta: 2 }]
+    - id: c
+      effects: [{ relation: coach, delta: 8 }, { status: reputation, delta: 2 }]
+    - id: d
+      effects: [{ relation: family, delta: 4 }]
+
+- id: n.booster_scandal
+  phase: high_school
+  followUpOnly: true
+  once: true
+  scene: { location: coach_office, with: coach, mood: sad }
+  options:
+    - id: a
+      check: { attributes: { composure: 1 }, difficulty: 52 }
+      onSuccess: [{ attribute: composure, delta: 1 }]
+      onFailure:
+        [
+          { setFlag: cheating_scandal },
+          { status: reputation, delta: -15 },
+          { relation: coach, delta: -10 },
+        ]
+    - id: b
+      effects:
+        [
+          { setFlag: cheating_scandal },
+          { status: reputation, delta: -8 },
+          { attribute: composure, delta: 2 },
+          { money: -3000 },
+        ]
+    - id: c
+      cost: 5000
+      effects: [{ status: reputation, delta: -2 }]
+    - id: d
+      requires: { relations: { coach: { min: 30 } } }
+      check: { attributes: { composure: 1 }, difficulty: 44 }
+      onSuccess: [{ relation: coach, delta: -5 }]
+      onFailure: [{ setFlag: cheating_scandal }, { status: reputation, delta: -10 }]

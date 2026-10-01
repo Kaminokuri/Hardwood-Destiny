@@ -1,6 +1,7 @@
 import { isPlayableNation } from '@hd/data';
 import { initialAcademics } from '../player/academics';
 import { createPlayer } from '../player/create';
+import { initialFinances } from '../player/finances';
 import { INITIAL_RECRUITING } from '../player/recruiting';
 import { isValidBirthPlace } from '../player/identity';
 import { PlayerSetupSchema, type PlayerSetup } from '../player/player';
@@ -43,6 +44,7 @@ export function newGame({ setup, seed, gameVersion, now }: NewGameOptions): Game
     story: { seen: {}, queue: [] },
     career: { seasons: [] },
     academics,
+    finances: initialFinances(validSetup.background),
     recruiting: { ...INITIAL_RECRUITING, offers: [] },
     log: [],
   };

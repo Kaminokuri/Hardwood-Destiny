@@ -1,5 +1,7 @@
 import { INITIAL_STATUS, initialRelations } from '../core/initial';
 import { nextSeason } from '../core/season';
+import { initialFinances } from '../player/finances';
+import type { FamilyBackground } from '../player/player';
 import { SCHEMA_VERSION } from '../core/state';
 import type { Entourage } from '../player/player';
 import { SaveError } from './errors';
@@ -108,6 +110,16 @@ const MIGRATIONS: Record<number, Migration | null> = {
         : {}),
       pending: state.pending === null ? undefined : state.pending,
     };
+  },
+  // 0.6 → 0.7 : l'argent. Le joueur démarre avec l'épargne de départ de son milieu ;
+  // un petit boulot pris en 0.6 (drapeau) devient un vrai job.
+  6: (state) => {
+    const player = state.player as { identity: { background: FamilyBackground } };
+    const finances = initialFinances(player.identity.background);
+    if ((state.flags as string[]).includes('part_time_job')) finances.job = 'fast_food';
+    // Les programmes rejoints avant l'arrivée de l'argent sont considérés comme financés.
+    finances.scholarship = true;
+    return { ...state, meta: { ...(state.meta as object), schemaVersion: 7 }, finances };
   },
 };
 

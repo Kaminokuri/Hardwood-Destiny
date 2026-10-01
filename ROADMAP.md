@@ -7,22 +7,22 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 
 ## Version 1 — Carrière USA (0.x → 1.0 « Shenron »)
 
-| Statut | Élément                                                                                                                                                                             |
-| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ✅     | Création du joueur (14 ans, saison 2026-27, poste choisi) — 0.2                                                                                                                     |
-| ✅     | Croissance physique réaliste (modèle) — 0.2                                                                                                                                         |
-| ✅     | Création v2 : nationalité, poste, origine, style de vie, entourage ; nom et lieu de naissance générés — 0.3                                                                         |
-| 📋     | Scolarité et choix des programmes : profils de programmes, moyenne (GPA), arbitrage basket / études, éligibilité NCAA, plan B — 0.6 à 0.10 ([détails](docs/research/US_PATHWAY.md)) |
-| 📋     | Moteur d'événements à 4 choix, interface calquée sur la vidéo de référence                                                                                                          |
-| ✅     | Matchs simulés avec statistiques et moments décisifs jouables — 0.5                                                                                                                 |
-| ✅     | Lycée (4 saisons, vrais lycées, choix du lycée, recrutement) — 0.6                                                                                                                  |
-| 📋     | Argent : budget, dépenses, investissements, NIL                                                                                                                                     |
-| 📋     | NCAA                                                                                                                                                                                |
-| 📋     | Draft et G League                                                                                                                                                                   |
-| 📋     | Carrière NBA jusqu'à 42 ans maximum, fin prématurée possible                                                                                                                        |
-| 📋     | Sponsors (marques de chaussures et de vêtements)                                                                                                                                    |
-| 📋     | Objectifs, défis, succès, legacy et Hall of Fame                                                                                                                                    |
-| ✅     | Sauvegarde unique en mode Ironman — 0.4                                                                                                                                             |
+| Statut | Élément                                                                                                                                                                                                           |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ✅     | Création du joueur (14 ans, saison 2026-27, poste choisi) — 0.2                                                                                                                                                   |
+| ✅     | Croissance physique réaliste (modèle) — 0.2                                                                                                                                                                       |
+| ✅     | Création v2 : nationalité, poste, origine, style de vie, entourage ; nom et lieu de naissance générés — 0.3                                                                                                       |
+| 🚧     | Scolarité et choix des programmes : profils de programmes, moyenne (GPA), arbitrage basket / études, éligibilité NCAA, plan B — lycée livré en 0.6, suite en 0.8 et 0.10 ([détails](docs/research/US_PATHWAY.md)) |
+| ✅     | Moteur d'événements à 4 choix, interface calquée sur la vidéo de référence — 0.4                                                                                                                                  |
+| ✅     | Matchs simulés avec statistiques et moments décisifs jouables — 0.5                                                                                                                                               |
+| ✅     | Lycée (4 saisons, vrais lycées, choix du lycée, recrutement) — 0.6                                                                                                                                                |
+| ✅     | Argent : budget, dépenses, services, petit boulot, frais de scolarité, NIL au lycée — 0.7                                                                                                                         |
+| 📋     | NCAA                                                                                                                                                                                                              |
+| 📋     | Draft et G League                                                                                                                                                                                                 |
+| 📋     | Carrière NBA jusqu'à 42 ans maximum, fin prématurée possible                                                                                                                                                      |
+| 📋     | Sponsors (marques de chaussures et de vêtements)                                                                                                                                                                  |
+| 📋     | Objectifs, défis, succès, legacy et Hall of Fame                                                                                                                                                                  |
+| ✅     | Sauvegarde unique en mode Ironman — 0.4                                                                                                                                                                           |
 
 ## Futures mises à jour
 
@@ -42,5 +42,6 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 | 💡     | Autres joueurs nommés                 | Avec leurs vrais noms, via les packs de noms                                                            |
 | 💡     | Apparence du joueur (teint, coiffure) | Personnalisation de la silhouette à la création                                                         |
 | 📋     | Coachs réels des lycées               | Recherche documentaire, puis ajout dans `data/people/` (correctif 0.6.x)                                |
+| 💡     | NIL au lycée selon l'État             | Certains États interdisent encore la rémunération des lycéens : à vérifier et à modéliser par État      |
 | 💡     | Écran des nations complet             | Nations aujourd'hui grisées : noms, villes et parcours de formation propres à chaque pays               |
 | 💡     | Rendu 3D                              | Style low-poly de la vidéo de référence (React Three Fiber)                                             |

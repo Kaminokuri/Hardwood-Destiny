@@ -42,6 +42,15 @@ Beaucoup finissent pros à l'étranger ou en G League, ou arrêtent après la fa
 - **Argent** : NIL (droit à l'image) depuis 2021 ; partage de revenus entre universités et joueurs et
   limites d'effectif (15 en basket masculin) à la place des limites de bourses depuis 2025 _(à vérifier)_.
 
+### L'argent et le NIL au lycée
+
+- Depuis 2021, de nombreux États autorisent les lycéens à être rémunérés pour leur image (NIL), sous
+  conditions (pas de logo du lycée, pas de lien avec le recrutement). D'autres l'interdisent encore
+  _(liste à vérifier et à tenir à jour)_. En 0.7, le jeu propose des contrats NIL locaux partout.
+- Les paiements de « boosters » pour influencer un recrutement restent interdits par la NCAA.
+- Les frais d'une prep school nationale dépassent souvent 50 000 $ par an, mais les meilleurs
+  espoirs y sont généralement aidés financièrement.
+
 ### Les résultats scolaires comptent vraiment
 
 **Au lycée**, la plupart des États imposent un minimum scolaire pour jouer. Au Texas, par exemple,

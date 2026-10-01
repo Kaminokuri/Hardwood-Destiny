@@ -1,6 +1,7 @@
 import type { Change, GameState } from '../core/state';
 import { applyGpa } from '../player/academics';
 import { clampRating } from '../player/attributes';
+import { record as recordMoney } from '../player/finances';
 import type { Effect } from './schema';
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
@@ -38,6 +39,19 @@ export function applyEffects(state: GameState, effects: readonly Effect[]): Chan
       if (!state.flags.includes(effect.setFlag)) state.flags.push(effect.setFlag);
     } else if ('clearFlag' in effect) {
       state.flags = state.flags.filter((f) => f !== effect.clearFlag);
+    } else if ('money' in effect) {
+      recordMoney(state.finances, state.clock.turnNumber + 1, 'event', effect.money);
+    } else if ('subscribe' in effect) {
+      if (!state.finances.services.includes(effect.subscribe))
+        state.finances.services.push(effect.subscribe);
+    } else if ('unsubscribe' in effect) {
+      state.finances.services =
+        effect.unsubscribe === 'all'
+          ? []
+          : state.finances.services.filter((s) => s !== effect.unsubscribe);
+    } else if ('setJob' in effect) {
+      if (effect.setJob === 'none') delete state.finances.job;
+      else state.finances.job = effect.setJob;
     } else if ('setFocus' in effect) {
       state.academics.focus = effect.setFocus;
     } else if ('gpa' in effect) {

@@ -102,3 +102,13 @@ export {
 } from './player/academics';
 export { TIERS, starsFor, type Tier, type Recruiting } from './player/recruiting';
 export { requiredOverall, type School, type SchoolChoice } from './player/school';
+export {
+  SERVICE_IDS,
+  SERVICE_COST,
+  JOB_INCOME,
+  TUITION_CAPACITY,
+  tuitionShare,
+  type Finances,
+  type ServiceId,
+  type Job,
+} from './player/finances';

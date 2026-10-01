@@ -2,6 +2,7 @@ import { getNationData, type HighSchool } from '@hd/data';
 import { z } from 'zod';
 import type { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
+import { TUITION_CAPACITY } from './finances';
 
 export const ProgramProfileSchema = z.object({
   coaching: z.number(),
@@ -26,8 +27,10 @@ export type School = z.infer<typeof SchoolSchema>;
 export const SchoolChoiceSchema = z.object({
   id: z.enum(['a', 'b', 'c', 'd']),
   school: SchoolSchema,
-  /** Raison du verrou : le programme ne recrute pas (encore) ce joueur. */
-  locked: z.enum(['level']).optional(),
+  /** Raison du verrou : niveau insuffisant, ou frais trop élevés pour la famille. */
+  locked: z.enum(['level', 'tuition']).optional(),
+  /** Le programme offre une bourse (frais pris en charge). */
+  scholarship: z.boolean().optional(),
 });
 export type SchoolChoice = z.infer<typeof SchoolChoiceSchema>;
 
@@ -118,9 +121,16 @@ export function schoolChoices(state: GameState, rng: Rng, overall: number): Scho
     { id: 'c', school: fromData(powerhouse) },
     { id: 'd', school: fromData(prep) },
   ];
+  // Bourse : un programme qui veut vraiment le joueur prend en charge ses frais.
+  const scholarship = (school: School) =>
+    school.tuition > 0 &&
+    (school.kind === 'real' ? overall >= requiredOverall(school) + 3 : overall >= 44);
+  const capacity = TUITION_CAPACITY[identity.background];
   return choices.map((c) => {
-    const locked = lock(c.school);
-    return locked ? { ...c, locked } : c;
+    const granted = scholarship(c.school);
+    const locked =
+      lock(c.school) ?? (!granted && c.school.tuition > capacity ? 'tuition' : undefined);
+    return { ...c, ...(granted ? { scholarship: true } : {}), ...(locked ? { locked } : {}) };
   });
 }
 

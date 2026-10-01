@@ -42,6 +42,8 @@ Un événement = **une structure** (YAML, dans `packages/content/src/events/`) +
 | `gpa` (moyenne scolaire, 0 à 4)                               | `gpa: { max: 1.99 }`                              |
 | `stars` (étoiles du recrutement) / `offers` (nombre d’offres) | `stars: { min: 3 }`                               |
 | `schoolType`                                                  | `schoolType: [public, private]` (`national_prep`) |
+| `cash` (argent disponible)                                    | `cash: { min: 500 }`                              |
+| `job` (petit boulot) / `services` (abonnements)               | `job: [none]`, `services: [trainer]`              |
 
 ### Effets
 
@@ -57,6 +59,9 @@ Un événement = **une structure** (YAML, dans `packages/content/src/events/`) +
 | Priorité de la saison                                                        | `{ setFocus: academics }` (`basketball`, `balanced`, `academics`)                 |
 | Variation de la moyenne                                                      | `{ gpa: 0.2 }`                                                                    |
 | Transfert de lycée                                                           | `{ transferSchool: national_prep }` (`powerhouse`)                                |
+| Gain ou dépense d’argent                                                     | `{ money: 1500 }` / `{ money: -500 }`                                             |
+| Abonnement à un service mensuel                                              | `{ subscribe: trainer }` (`tutor`, `physio`) / `{ unsubscribe: all }`             |
+| Petit boulot                                                                 | `{ setJob: fast_food }` (`gym`, `none`)                                           |
 
 ### Test de réussite
 
@@ -70,6 +75,13 @@ Le joueur voit « Favorable / Incertain / Risqué », jamais le pourcentage.
 - `location` : `hs_gym`, `school`, `home`, `street_court`, `locker_room`, `coach_office`, `hospital`
 - `with` : `coach`, `parent`, `mother`, `brother`, `mentor`, `teammate`, `rival`, `teacher`, `friend`, `trainer`
 - `mood` : `calm`, `tense`, `fun`, `sad`, `celebration`
+
+### Options payantes
+
+`cost: 220` sur une option : elle affiche son prix, reste grisée si le joueur n'a pas assez d'argent,
+et le montant est déduit quand il la choisit. Chaque tour, le moteur verse l'argent de poche (selon le
+milieu, moins les frais de scolarité payés par la famille), le salaire du petit boulot, et prélève les
+services (résiliés automatiquement si le joueur ne peut plus payer).
 
 ### Événements dynamiques
 

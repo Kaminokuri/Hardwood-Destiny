@@ -9,6 +9,7 @@ import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AcademicsPanel } from '../components/AcademicsPanel';
 import { CareerStats } from '../components/CareerStats';
+import { FinancesPanel } from '../components/FinancesPanel';
 import { GrowthPreview } from '../components/GrowthPreview';
 import { ProfileCard } from '../components/ProfileCard';
 import { content } from '../content';
@@ -70,6 +71,7 @@ export function GameScreen({ state, commit, onAbandon }: GameScreenProps) {
         <>
           <ProfileCard state={state} />
           <AcademicsPanel state={state} />
+          <FinancesPanel state={state} />
           <CareerStats state={state} />
           {import.meta.env.DEV && (
             <GrowthPreview

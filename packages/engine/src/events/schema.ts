@@ -47,6 +47,12 @@ export const ConditionSchema = z
     /** Nombre d'offres universitaires reçues. */
     offers: Range.optional(),
     schoolType: z.array(z.enum(['national_prep', 'private', 'public'])).optional(),
+    /** Argent disponible (USD). */
+    cash: Range.optional(),
+    /** Petit boulot actuel (« none » : aucun). */
+    job: z.array(z.enum(['fast_food', 'gym', 'none'])).optional(),
+    /** Services auxquels le joueur est abonné. */
+    services: z.array(z.enum(['trainer', 'tutor', 'physio'])).optional(),
     status: z.partialRecord(StatusIdSchema, Range).optional(),
     relations: z.partialRecord(RelationIdSchema, Range).optional(),
   })
@@ -66,6 +72,13 @@ export const EffectSchema = z.union([
   z.object({ setFocus: z.enum(['basketball', 'balanced', 'academics']) }).strict(),
   /** Variation de la moyenne scolaire (ex. 0.2). */
   z.object({ gpa: z.number().min(-4).max(4) }).strict(),
+  /** Gain ou dépense d'argent (USD). */
+  z.object({ money: z.number().int() }).strict(),
+  /** Abonnement à un service payé chaque tour, ou résiliation (« all » : tous). */
+  z.object({ subscribe: z.enum(['trainer', 'tutor', 'physio']) }).strict(),
+  z.object({ unsubscribe: z.enum(['trainer', 'tutor', 'physio', 'all']) }).strict(),
+  /** Prendre ou quitter un petit boulot. */
+  z.object({ setJob: z.enum(['fast_food', 'gym', 'none']) }).strict(),
   /** Transfert vers un autre lycée (choisi par le moteur dans la catégorie demandée). */
   z.object({ transferSchool: z.enum(['national_prep', 'powerhouse']) }).strict(),
   /** Moment décisif : impose le résultat du match phare de la semaine. */
@@ -96,6 +109,8 @@ export const OptionSchema = z
     id: z.enum(['a', 'b', 'c', 'd']),
     /** Si la condition n'est pas remplie, l'option est affichée grisée. */
     requires: ConditionSchema.optional(),
+    /** Prix de l'option (USD) : grisée si le joueur n'a pas assez d'argent, déduit au choix. */
+    cost: z.number().int().positive().optional(),
     effects: z.array(EffectSchema).default([]),
     check: CheckSchema.optional(),
     onSuccess: z.array(EffectSchema).default([]),

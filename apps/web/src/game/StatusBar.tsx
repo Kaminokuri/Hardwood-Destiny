@@ -1,5 +1,6 @@
 import { STATUS_IDS, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
+import { formatMoney } from '../money';
 
 /** Jauges d'état toujours visibles pendant la partie. */
 export function StatusBar({ state }: { state: GameState }) {
@@ -15,6 +16,9 @@ export function StatusBar({ state }: { state: GameState }) {
           <span className="gauge-value">{Math.round(state.status[id])}</span>
         </div>
       ))}
+      <div className="gauge gauge-cash">
+        <span className="gauge-value">💰 {formatMoney(state.finances.cash)}</span>
+      </div>
       <div className="gauge gauge-gpa">
         <span className="gauge-label">GPA</span>
         <span className={`gauge-value ${state.academics.gpa < 2 ? 'is-danger' : ''}`}>

@@ -2,6 +2,7 @@ import type { Change, GameEvent, GameState, Outcome } from '@hd/engine';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Badge';
+import { formatMoneyDelta } from '../money';
 import { Scene } from './Scene';
 import { useSchoolName } from './useSchoolName';
 import { SeasonSummary } from './SeasonSummary';
@@ -85,8 +86,18 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
       {outcome.ineligible && (
         <p className="notice notice-error">{t('academicsPanel.ineligible')}</p>
       )}
-      {(outcome.newOffers?.length || outcome.stars || outcome.gpa) && (
+      {outcome.money?.cancelled.map((s) => (
+        <p key={s} className="notice notice-error">
+          {t('finances.cancelled', { service: t(`services.${s}`) })}
+        </p>
+      ))}
+      {(outcome.newOffers?.length || outcome.stars || outcome.gpa || outcome.money?.delta) && (
         <ul className="changes changes-secondary">
+          {outcome.money && outcome.money.delta !== 0 && (
+            <li className={outcome.money.delta > 0 ? 'change-good' : 'change-bad'}>
+              💰 {formatMoneyDelta(outcome.money.delta)}
+            </li>
+          )}
           {outcome.stars && (
             <li
               className={outcome.stars.after > outcome.stars.before ? 'change-good' : 'change-bad'}

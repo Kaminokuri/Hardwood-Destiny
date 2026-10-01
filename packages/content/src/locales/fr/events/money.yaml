@@ -1,0 +1,175 @@
+# Argent : services, petits boulots, dépenses, NIL, tentations.
+f:
+  services:
+    title: Les services
+    text: "Préparateur physique, professeur particulier, kinésithérapeute : des professionnels proposent de t'accompagner. Chaque service se paie tous les mois."
+    options:
+      a:
+        label: 'Un préparateur physique (250 $ par mois)'
+        result: Programme sur mesure, suivi chaque semaine. Tu progresseras plus vite.
+      b:
+        label: 'Un soutien scolaire (120 $ par mois)'
+        result: Deux heures par semaine avec un tuteur. Tes notes vont remonter.
+      c:
+        label: 'Un kiné (150 $ par mois)'
+        result: Massages, étirements, soins. Ton corps récupère mieux.
+      d:
+        label: Ne rien prendre, ou tout arrêter
+        result: Tu gardes ton argent pour autre chose.
+
+  elite_camp:
+    title: Le camp élite
+    text: 'Un camp élite national ouvre ses inscriptions : 1 500 $ la semaine, avec des dizaines de recruteurs dans les tribunes.'
+    options:
+      a:
+        label: S'inscrire au camp élite
+        result: Une semaine intense face aux meilleurs. Les recruteurs repartent avec ton nom.
+      b:
+        label: Aller au camp gratuit de la région
+        result: Moins prestigieux, mais tu te montres quand même.
+      c:
+        label: Travailler tout l'été
+        result: Des semaines de travail. Ton compte en banque te dit merci.
+      d:
+        label: Te reposer
+        result: Repos complet. Tu repars plein d'énergie.
+
+  sneakers:
+    title: Nouvelles chaussures
+    text: 'Tes chaussures sont trouées. Le nouveau modèle signature vient de sortir, et tout le monde en parle au lycée.'
+    options:
+      a:
+        label: 'Le modèle signature (220 $)'
+        result: Tu te sens plus rapide. Peut-être que c'est dans ta tête… peut-être pas.
+      b:
+        label: "Une paire d'occasion (40 $)"
+        result: Elles font le travail, sans briller.
+      c:
+        label: Garder tes vieilles chaussures
+        result: Elles te font mal aux pieds, mais tu gardes ton argent.
+      d:
+        label: 'Offrir aussi une paire à un coéquipier (440 $)'
+        result: Ton coéquipier n'avait pas les moyens. Il ne l'oubliera jamais.
+
+  job_offer:
+    title: Un petit boulot
+    text: "Pour gagner un peu d'argent, deux offres se présentent : le fast-food du quartier ou l'accueil de la salle de sport."
+    options:
+      a:
+        label: 'Le fast-food (220 $ par mois, épuisant)'
+        result: Des soirées à la friteuse. De l'argent, mais moins d'énergie pour le basket.
+      b:
+        label: "L'accueil de la salle de sport (130 $ par mois)"
+        result: Moins payé, mais tu peux t'entraîner pendant les pauses.
+      c:
+        label: Refuser et tout miser sur le basket
+        result: Ton temps vaut de l'or. Tu le gardes pour le terrain.
+      d:
+        label: Demander plus d'argent de poche à ta famille
+        result: Ils acceptent, un peu à contrecœur.
+
+  quit_job:
+    title: Le boulot pèse
+    text: "Entre les cours, les entraînements et ton boulot, tes journées n'en finissent plus. Il faut faire un choix."
+    options:
+      a:
+        label: Quitter ton boulot
+        result: Tu retrouves du temps et de l'énergie. Ton portefeuille, lui, s'allège.
+      b:
+        label: Tenir bon
+        result: Tu serres les dents. Ça forge le caractère.
+      c:
+        label: Passer à la salle de sport
+        result: Moins payé, mais bien moins épuisant.
+      d:
+        label: Faire des heures supplémentaires
+        result: Un bon complément, au prix de quelques nuits courtes.
+
+  family_bills:
+    title: Les factures
+    text: 'Tu surprends tes parents à la cuisine, les factures étalées sur la table. Le mois va être difficile.'
+    options:
+      a:
+        label: 'Donner tes économies (500 $)'
+        result: Ils refusent d'abord, puis acceptent, les larmes aux yeux.
+      b:
+        label: Prendre un petit boulot
+        result: Tu ramènes un peu d'argent chaque mois. La famille respire.
+      c:
+        label: Faire comme si de rien n'était
+        result: Le silence pèse à la maison.
+      d:
+        label: Renoncer à ton préparateur physique
+        result: Tu fais une croix sur ton préparateur. Tes parents sont touchés.
+
+n:
+  local_deal:
+    title: Ton premier contrat NIL
+    text: 'Un concessionnaire de {{city}} veut ton visage sur ses affiches et sur les réseaux. Depuis 2021, les lycéens de nombreux États peuvent être rémunérés pour leur image.'
+    options:
+      a:
+        label: 'Signer (1 500 $)'
+        result: Ton visage s'affiche dans toute la ville. Le chèque aussi fait plaisir.
+      b:
+        label: Négocier un meilleur contrat
+        success: Il double la mise. Tu as le sens des affaires.
+        failure: Il baisse son offre. Tu signes quand même.
+      c:
+        label: Refuser et rester concentré
+        result: Pas de distraction cette année.
+      d:
+        label: Signer et tout donner à ta famille
+        result: Tes parents n'en reviennent pas. Ce contrat, c'est pour eux.
+
+  camp_counselor:
+    title: Moniteur de camp
+    text: "Le camp de basket du quartier cherche des moniteurs pour l'été : encadrer des enfants de 8 à 12 ans."
+    options:
+      a:
+        label: 'Moniteur à plein temps (600 $)'
+        result: Les gamins t'adorent. Tu apprends à mener un groupe.
+      b:
+        label: 'Mi-temps, le reste pour toi (300 $)'
+        result: Un bon équilibre. Expliquer le jeu t'aide aussi à mieux le comprendre.
+      c:
+        label: Refuser et te reposer
+        result: L'été est fait pour récupérer.
+      d:
+        label: Proposer le poste à ta petite sœur et l'aider
+        result: Vous encadrez le camp ensemble. Moments précieux en famille.
+
+  booster:
+    title: Le généreux supporter
+    text: "Un homme en costume t'aborde à la sortie du gymnase. Il représente « des amis » d'une grande université. Il te tend une enveloppe : 5 000 $ en liquide. C'est strictement interdit par la NCAA."
+    options:
+      a:
+        label: Prendre l'enveloppe
+        result: Tu glisses l'enveloppe dans ton sac. Personne n'a rien vu… pour l'instant.
+      b:
+        label: Refuser net
+        result: Tu tournes les talons. Tu dormiras tranquille.
+      c:
+        label: Prévenir ton coach
+        result: Ton coach signale l'affaire. Il est fier de toi.
+      d:
+        label: En parler à ta famille
+        result: Ta famille te soutient. L'homme ne reviendra pas.
+
+  booster_scandal:
+    title: L'enquête
+    text: 'Un journaliste enquête sur des paiements illégaux à des lycéens. Ton nom revient dans ses notes. Le coach te convoque.'
+    options:
+      a:
+        label: Tout nier en bloc
+        success: Faute de preuves, l'affaire retombe. Tu as eu chaud.
+        failure: Des photos sortent. Le scandale éclate, et les universités prennent leurs distances.
+      b:
+        label: Tout avouer et rendre une partie
+        result: Ta franchise surprend. Le scandale est réel, mais tu gardes ta dignité.
+      c:
+        label: 'Rembourser discrètement (5 000 $)'
+        result: Tu rends tout avant que l'affaire n'éclate. Il reste juste quelques rumeurs.
+      d:
+        label: Laisser ton coach gérer
+        success: Ton coach calme le jeu. Il te le fera payer, mais l'affaire est close.
+        failure: Même ton coach ne peut rien faire. Le scandale éclate.

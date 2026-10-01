@@ -254,3 +254,34 @@ describe('migration 0.5 → 0.6', () => {
     expect(migrated.season?.games[0]?.opponentId).toBe('in.fort-wayne');
   });
 });
+
+describe('frais de scolarité', () => {
+  it('verrouille un lycée trop cher sans bourse, et accorde une bourse aux talents', () => {
+    const modest = prepareTurn(
+      newGame({
+        ...gameOptions,
+        seed: 'TUITION',
+        setup: { ...gameOptions.setup, background: 'modest' },
+      }),
+      content,
+    );
+    const view = getTurnView(modest, content);
+    if (view.kind !== 'event') throw new Error();
+    const catholic = view.options[1]!;
+    // Lycée catholique local : 12 000 $/an, au-delà des moyens d'une famille modeste.
+    if (catholic.scholarship) expect(catholic.available).toBe(true);
+    else expect(catholic.locked).toBe('tuition');
+
+    const talented = { ...modest, pending: undefined };
+    talented.player = {
+      ...talented.player,
+      attributes: Object.fromEntries(
+        Object.keys(modest.player.attributes).map((k) => [k, 60]),
+      ) as GameState['player']['attributes'],
+    };
+    const view2 = getTurnView(prepareTurn(talented, content), content);
+    if (view2.kind !== 'event') throw new Error();
+    expect(view2.options[1]!.scholarship).toBe(true);
+    expect(view2.options[1]!.available).toBe(true);
+  });
+});

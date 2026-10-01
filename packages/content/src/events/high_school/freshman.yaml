@@ -449,7 +449,7 @@
           { attribute: workEthic, delta: 3 },
           { status: fatigue, delta: 15 },
           { relation: family, delta: 8 },
-          { setFlag: part_time_job },
+          { setJob: fast_food },
         ]
     - id: b
       effects: [{ status: morale, delta: 5 }, { relation: family, delta: 5 }]

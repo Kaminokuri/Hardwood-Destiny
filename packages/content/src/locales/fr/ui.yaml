@@ -187,7 +187,7 @@ game:
   featured: Match décisif
   progression: Progression
   overall: 'Note {{before}} → {{after}}'
-  endText: "Tes quatre années de lycée sont terminées. L'université arrive dans la version 0.8 « Chi-Chi » ; la 0.7 « Puar » apportera d'abord l'argent."
+  endText: "Tes quatre années de lycée sont terminées. L'université arrive dans la version 0.8 « Chi-Chi »."
   record: 'Bilan {{wins}}-{{losses}}'
 
 teams:
@@ -206,8 +206,45 @@ schools:
     level: Niveau
     depth: Concurrence
   locked: Ne te recrute pas (encore)
+  lockedTuition: Trop cher pour ta famille
+  scholarship: Bourse
   tuition: 'Frais : {{amount}} $/an'
   free: Gratuit
+
+finances:
+  title: Finances
+  cash: Argent
+  perTurn: Par mois
+  services: Services
+  noService: Aucun service
+  job: Petit boulot
+  noJob: Aucun
+  tuition: Frais de scolarité
+  scholarshipPaid: Pris en charge par une bourse
+  familyPaid: 'Payés par ta famille : {{amount}} $ par mois'
+  ledger: Dernières opérations
+  cost: '{{amount}} $'
+  cancelled: 'Service résilié faute d’argent : {{service}}'
+  labels:
+    allowance: Argent de poche
+    job:
+      fast_food: Fast-food
+      gym: Salle de sport
+    service:
+      trainer: Préparateur physique
+      tutor: Soutien scolaire
+      physio: Kiné
+    event: Choix
+    cost: Achat
+
+services:
+  trainer: Préparateur physique
+  tutor: Soutien scolaire
+  physio: Kiné
+
+jobs:
+  fast_food: Fast-food
+  gym: Accueil de salle de sport
 
 focus:
   basketball: Basket avant tout

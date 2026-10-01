@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Badge';
 import { ChoiceList, type ChoiceOption } from '../components/ChoiceList';
 import { ProfileBars } from '../components/ProfileBars';
+import { formatMoney } from '../money';
 import { useSchoolName } from './useSchoolName';
 import { Scene } from './Scene';
 import { useEventText } from './useEventText';
@@ -80,13 +81,20 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
               title: schoolName(o.school),
               description: [
                 t(`schools.types.${o.school.type}`),
-                o.school.tuition > 0
-                  ? t('schools.tuition', { amount: o.school.tuition.toLocaleString('fr-FR') })
-                  : t('schools.free'),
+                o.school.tuition === 0
+                  ? t('schools.free')
+                  : o.scholarship
+                    ? `${t('schools.scholarship')} (${t('schools.tuition', { amount: o.school.tuition.toLocaleString('fr-FR') })})`
+                    : t('schools.tuition', { amount: o.school.tuition.toLocaleString('fr-FR') }),
               ].join(' · '),
               extra: <ProfileBars profile={o.school.profile} />,
               disabled: !o.available,
-              badge: o.locked ? t('schools.locked') : undefined,
+              badge:
+                o.locked === 'tuition'
+                  ? t('schools.lockedTuition')
+                  : o.locked
+                    ? t('schools.locked')
+                    : undefined,
               badgeTone: o.locked ? 'risky' : undefined,
             };
           }
@@ -104,6 +112,12 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
                 ? `🎲 ${t(`game.odds.${o.odds}`)}`
                 : undefined,
             badgeTone: o.available ? o.odds : undefined,
+            ...(o.cost
+              ? {
+                  badge: `💰 ${formatMoney(o.cost)}${o.odds ? ` · 🎲 ${t(`game.odds.${o.odds}`)}` : ''}`,
+                  badgeTone: state.finances.cash >= o.cost ? undefined : ('risky' as const),
+                }
+              : {}),
           };
         })}
       />

@@ -35,6 +35,9 @@ export function matches(condition: Condition, state: GameState, step: CalendarSt
   if (condition.stars && !inRange(state.recruiting.stars, condition.stars)) return false;
   if (condition.offers && !inRange(state.recruiting.offers.length, condition.offers)) return false;
   if (condition.schoolType && !oneOf(condition.schoolType, state.school?.type)) return false;
+  if (condition.cash && !inRange(state.finances.cash, condition.cash)) return false;
+  if (condition.job && !oneOf(condition.job, state.finances.job ?? 'none')) return false;
+  if (condition.services?.some((s) => !state.finances.services.includes(s))) return false;
   for (const [id, range] of Object.entries(condition.status ?? {})) {
     if (range && !inRange(state.status[id as keyof typeof state.status], range)) return false;
   }

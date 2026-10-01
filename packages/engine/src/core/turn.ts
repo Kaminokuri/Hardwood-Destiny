@@ -6,6 +6,14 @@ import type { CalendarStep, ContentPack, Effect, EventOption, GameEvent } from '
 import { selectEvent } from '../events/select';
 import { bodyAt } from '../player/growth';
 import { FOCUS_PROGRESS, applyGpa, coreGpa, eligibilityOf, gpaDrift } from '../player/academics';
+import {
+  JOB_FATIGUE,
+  PHYSIO_RECOVERY,
+  TUTOR_GPA,
+  cashFlow,
+  moneyProgressMultiplier,
+  record as recordMoney,
+} from '../player/finances';
 import { develop } from '../player/progression';
 import { commitChoices, prospectScore, updateRecruiting, type Tier } from '../player/recruiting';
 import { schoolChoices, transferTarget, type School } from '../player/school';
@@ -38,7 +46,11 @@ export interface OptionView {
   odds?: Odds;
   /** Option générée : lycée proposé (et son verrou éventuel). */
   school?: School;
-  locked?: 'level';
+  locked?: 'level' | 'tuition';
+  /** Le lycée proposé offre une bourse. */
+  scholarship?: boolean;
+  /** Prix de l'option (USD). */
+  cost?: number;
   /** Option générée : engagement universitaire. */
   commit?: string;
 }
@@ -133,6 +145,7 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
             available: !choice.locked,
             school: choice.school,
             ...(choice.locked ? { locked: choice.locked } : {}),
+            ...(choice.scholarship ? { scholarship: true } : {}),
           },
         ];
       }
@@ -143,8 +156,11 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
       return [
         {
           id: o.id,
-          available: !o.requires || matches(o.requires, state, step),
+          available:
+            (!o.requires || matches(o.requires, state, step)) &&
+            (o.cost === undefined || state.finances.cash >= o.cost),
           odds: o.check ? oddsOf(successChance(state, o.check)) : undefined,
+          ...(o.cost ? { cost: o.cost } : {}),
         },
       ];
     }),
@@ -246,6 +262,8 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   const next = clone(state);
   const rng = Rng.restore(next.rng.state);
   const overallBefore = playerOverall(next);
+  const cashBefore = next.finances.cash;
+  if (option.cost) recordMoney(next.finances, next.clock.turnNumber + 1, 'cost', -option.cost);
 
   let success: boolean | null = null;
   const effects = [...option.effects];
@@ -258,8 +276,11 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   // Options générées : lycée choisi, engagement universitaire.
   let school: School | undefined;
   let commitment: string | undefined;
+  let scholarship = false;
   if (view.event.dynamic === 'school_choice') {
-    school = next.pending?.schools?.find((c) => c.id === optionId)?.school;
+    const choice = next.pending?.schools?.find((c) => c.id === optionId);
+    school = choice?.school;
+    scholarship = choice?.scholarship ?? false;
   } else if (view.event.dynamic === 'commitment') {
     const target = next.pending?.commits?.find((c) => c.id === optionId)?.target;
     if (target) {
@@ -269,12 +290,16 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     }
   }
   for (const effect of effects) {
-    if ('transferSchool' in effect)
+    if ('transferSchool' in effect) {
+      // Un programme qui fait venir le joueur prend en charge ses frais.
       school = transferTarget(next, rng, effect.transferSchool) ?? school;
+      scholarship = true;
+    }
   }
   if (school) {
     const isTransfer = next.school !== undefined;
     next.school = school;
+    next.finances.scholarship = scholarship;
     next.player.identity.homeRegion = school.region;
     if (!next.flags.includes('school_chosen')) next.flags.push('school_chosen');
     if (isTransfer) {
@@ -291,11 +316,20 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     if (existing) existing.delta += change.delta;
     else changes.push(change);
   }
-  next.status.fatigue = Math.max(0, next.status.fatigue - FATIGUE_RECOVERY);
+  // Argent du tour : argent de poche, petit boulot, services ; effets du job et du kiné.
+  const flow = cashFlow(next, next.clock.turnNumber + 1);
+  if (next.finances.job)
+    next.status.fatigue = Math.min(100, next.status.fatigue + JOB_FATIGUE[next.finances.job]);
+  const recovery =
+    FATIGUE_RECOVERY + (next.finances.services.includes('physio') ? PHYSIO_RECOVERY : 0);
+  next.status.fatigue = Math.max(0, next.status.fatigue - recovery);
 
   // Scolarité : la moyenne évolue pendant l'année scolaire (pas l'été).
   const gpaBefore = next.academics.gpa;
-  if (view.step.stage !== 'summer') applyGpa(next.academics, gpaDrift(next, rng));
+  if (view.step.stage !== 'summer') {
+    const tutor = next.finances.services.includes('tutor') ? TUTOR_GPA : 0;
+    applyGpa(next.academics, gpaDrift(next, rng) + tutor);
+  }
   const ineligible = games.length > 0 && gpaBefore < 2 && games.every((g) => g.line.min === 0);
 
   const age = Math.floor(
@@ -307,7 +341,8 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     age,
     minutesShare,
     fatigue: next.status.fatigue,
-    multiplier: coaching * FOCUS_PROGRESS[next.academics.focus],
+    multiplier:
+      coaching * FOCUS_PROGRESS[next.academics.focus] * moneyProgressMultiplier(next.finances),
   });
 
   // Recrutement : à partir de l'été qui suit la saison freshman.
@@ -351,6 +386,9 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     ...(newOffers.length > 0 ? { newOffers } : {}),
     ...(stars ? { stars } : {}),
     ...(ineligible ? { ineligible } : {}),
+    ...(next.finances.cash !== cashBefore || flow.cancelled.length > 0
+      ? { money: { delta: next.finances.cash - cashBefore, cancelled: flow.cancelled } }
+      : {}),
     ...(Math.abs(next.academics.gpa - gpaBefore) >= 0.01
       ? { gpa: { before: gpaBefore, after: next.academics.gpa } }
       : {}),
