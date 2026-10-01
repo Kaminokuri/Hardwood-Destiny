@@ -125,7 +125,13 @@
 
 - id: r.official_visit
   phase: high_school
-  when: { schoolYear: [senior], stage: [preseason], offers: { min: 1 }, notFlags: [committed] }
+  when:
+    {
+      schoolYear: [senior, postgrad],
+      stage: [preseason],
+      offers: { min: 1 },
+      notFlags: [committed],
+    }
   once: true
   weight: 3000
   scene: { location: coach_office, with: parent, mood: fun }
@@ -141,8 +147,8 @@
 
 - id: r.commitment
   phase: high_school
-  when: { schoolYear: [senior], stage: [regular_season], notFlags: [committed] }
-  once: true
+  when: { schoolYear: [senior, postgrad], stage: [regular_season], notFlags: [committed] }
+  cooldown: 8
   weight: 5000
   dynamic: commitment
   scene: { location: home, with: parent, mood: celebration }
@@ -314,7 +320,7 @@
 
 - id: y.graduation
   phase: high_school
-  when: { schoolYear: [senior], stage: [summer] }
+  when: { schoolYear: [senior, postgrad], stage: [summer] }
   once: true
   weight: 5000
   scene: { location: school, with: parent, mood: celebration }
@@ -328,3 +334,20 @@
       effects: [{ status: reputation, delta: 3 }, { relation: teachers, delta: 10 }]
     - id: d
       effects: [{ relation: coach, delta: 10 }, { attribute: composure, delta: 1 }]
+
+# Année post-bac en prep school.
+- id: y.postgrad_arrival
+  phase: high_school
+  when: { schoolYear: [postgrad], stage: [preseason] }
+  once: true
+  weight: 100000
+  scene: { location: locker_room, with: coach, mood: tense }
+  options:
+    - id: a
+      effects: [{ attribute: workEthic, delta: 2 }, { relation: coach, delta: 5 }]
+    - id: b
+      effects: [{ attribute: strength, delta: 2 }, { status: fatigue, delta: 8 }]
+    - id: c
+      effects: [{ setFocus: academics }, { gpa: 0.2 }]
+    - id: d
+      effects: [{ relation: teammates, delta: 6 }, { attribute: leadership, delta: 1 }]

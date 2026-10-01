@@ -2,11 +2,19 @@ import { cityName, names } from '@hd/data';
 import type { GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 
-/** Nom d'un adversaire : vrai lycée (« hs.… ») ou lycée désigné par sa ville. */
+/**
+ * Nom d'un adversaire : vrai lycée (« hs.… »), vraie université (« ncaa.… »),
+ * fac d'une ville (« cc.<ville> ») ou lycée désigné par sa ville.
+ */
 export function useTeamName(state: GameState) {
   const { t } = useTranslation();
-  return (opponentId: string) =>
-    opponentId.startsWith('hs.')
-      ? (names.schools[opponentId] ?? opponentId)
-      : t('teams.highSchool', { city: cityName(state.player.identity.nationality, opponentId) });
+  const nation = state.player.identity.nationality;
+  return (opponentId: string) => {
+    if (opponentId.startsWith('hs.')) return names.schools[opponentId] ?? opponentId;
+    if (opponentId.startsWith('ncaa.')) return names.colleges[opponentId]?.name ?? opponentId;
+    if (opponentId.startsWith('cc.')) {
+      return t('teams.communityCollege', { city: cityName(nation, opponentId.slice(3)) });
+    }
+    return t('teams.highSchool', { city: cityName(nation, opponentId) });
+  };
 }

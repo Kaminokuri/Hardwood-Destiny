@@ -1,6 +1,7 @@
 import { INITIAL_STATUS, initialRelations } from '../core/initial';
 import { nextSeason } from '../core/season';
 import { initialFinances } from '../player/finances';
+import { INITIAL_NCAA } from '../career/college';
 import type { FamilyBackground } from '../player/player';
 import { SCHEMA_VERSION } from '../core/state';
 import type { Entourage } from '../player/player';
@@ -120,6 +121,23 @@ const MIGRATIONS: Record<number, Migration | null> = {
     // Les programmes rejoints avant l'arrivée de l'argent sont considérés comme financés.
     finances.scholarship = true;
     return { ...state, meta: { ...(state.meta as object), schemaVersion: 7 }, finances };
+  },
+  // 0.7 → 0.8 : calendrier par phases (année + phase de la saison) et université.
+  // Le lycée avait 4 phases par an ; une carrière qui avait fini le lycée part à l'université.
+  7: (state) => {
+    const { calendarIndex, ...clock } = state.clock as { calendarIndex: number } & Record<
+      string,
+      unknown
+    >;
+    const yearIndex = Math.min(3, Math.floor(calendarIndex / 4));
+    const stepIndex = calendarIndex >= 16 ? 4 : calendarIndex % 4;
+    return {
+      ...state,
+      meta: { ...(state.meta as object), schemaVersion: 8 },
+      clock: { ...clock, yearIndex, stepIndex },
+      ncaa: { ...INITIAL_NCAA },
+      pending: state.pending === null ? undefined : state.pending,
+    };
   },
 };
 

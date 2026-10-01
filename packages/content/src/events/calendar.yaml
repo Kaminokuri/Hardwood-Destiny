@@ -1,9 +1,21 @@
-# Saison type d'un lycée américain, sur les quatre années de lycée.
-# L'université arrive en 0.8 « Chi-Chi ».
-phase: high_school
-years: [freshman, sophomore, junior, senior]
-season:
-  - { stage: preseason, turns: 3, from: '08-20', to: '11-25' }
-  - { stage: regular_season, turns: 5, from: '12-01', to: '02-20', games: 25 }
-  - { stage: postseason, turns: 1, from: '02-25', to: '03-20' }
-  - { stage: summer, turns: 1, from: '06-15', to: '08-15' }
+# Calendriers par phase de carrière. Le moteur décide des transitions d'une année à l'autre
+# (lycée → année post-bac → université → draft).
+
+- phase: high_school
+  # « postgrad » : année de prep school après le lycée, si le joueur la choisit.
+  years: [freshman, sophomore, junior, senior, postgrad]
+  season:
+    - { stage: preseason, turns: 3, from: '08-20', to: '11-25' }
+    - { stage: regular_season, turns: 5, from: '12-01', to: '02-20', games: 25 }
+    - { stage: postseason, turns: 1, from: '02-25', to: '03-20' }
+    - { stage: summer, turns: 1, from: '06-15', to: '08-15' }
+
+- phase: ncaa
+  # Quatre saisons jouées au maximum, en cinq ans (« graduate » : cinquième année).
+  years: [freshman, sophomore, junior, senior, graduate]
+  season:
+    - { stage: preseason, turns: 1, from: '09-20', to: '10-30' }
+    - { stage: regular_season, turns: 5, from: '11-05', to: '03-05', games: 30 }
+    - { stage: postseason, turns: 1, from: '03-10', to: '04-08' }
+    - { stage: offseason, turns: 2, from: '04-15', to: '05-30' }
+    - { stage: summer, turns: 1, from: '06-15', to: '08-15' }

@@ -8,6 +8,7 @@ import {
   newGame,
   prepareTurn,
   requiredOverall,
+  commitChoices,
   serialize,
   starsFor,
   type GameState,
@@ -201,6 +202,13 @@ describe('migration 0.5 → 0.6', () => {
     const v5 = {
       ...current,
       meta: { ...current.meta, schemaVersion: 5 },
+      clock: {
+        season: '2026-27',
+        turnNumber: 3,
+        calendarIndex: 1,
+        turnInStep: 0,
+        date: '2026-12-01',
+      },
       season: {
         level: 'jv',
         teamRating: 40,
@@ -283,5 +291,19 @@ describe('frais de scolarité', () => {
     if (view2.kind !== 'event') throw new Error();
     expect(view2.options[1]!.scholarship).toBe(true);
     expect(view2.options[1]!.available).toBe(true);
+  });
+});
+
+describe('engagement', () => {
+  it('ne propose qu’une option par niveau sans université précise', () => {
+    const state = start('COMMIT');
+    state.recruiting.offers = [
+      { tier: 'juco', turn: 1 },
+      { tier: 'juco', turn: 2 },
+      { tier: 'd2', turn: 3 },
+      { tier: 'power', turn: 4, teamId: 'ncaa.duke' },
+    ];
+    const targets = commitChoices(state).map((c) => c.teamId ?? c.target);
+    expect(targets).toEqual(['ncaa.duke', 'd2', 'juco', 'prep_year']);
   });
 });

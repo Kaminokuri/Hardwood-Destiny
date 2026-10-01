@@ -13,6 +13,8 @@ import { ChoiceList, type ChoiceOption } from '../components/ChoiceList';
 import { ProfileBars } from '../components/ProfileBars';
 import { formatMoney } from '../money';
 import { useSchoolName } from './useSchoolName';
+import { names } from '@hd/data';
+import { useCollegeName } from './useCollegeName';
 import { Scene } from './Scene';
 import { useEventText } from './useEventText';
 
@@ -26,6 +28,15 @@ export function contextLine(state: GameState, schoolYear: string | undefined, t:
   const date = state.clock.date ?? seasonStartDate(state.clock.season);
   const age = ageOn(state.player.identity.birthDate, date);
   const year = schoolYear ? t(`schoolYears.${schoolYear}`) : '';
+  if (state.phase === 'ncaa' && state.college) {
+    const id = state.college.teamId;
+    const college = id.startsWith('generic.')
+      ? t(`colleges.generic.${id.slice('generic.'.length)}`)
+      : (names.colleges[id]?.name ?? id);
+    return state.season
+      ? t('ncaa.context', { year, college, role: t(`roles.${state.season.role}`), age })
+      : t('ncaa.contextPreseason', { year, college, season: state.clock.season, age });
+  }
   if (!state.season) return t('game.contextPreseason', { year, season: state.clock.season, age });
   return t('game.context', {
     year,
@@ -40,6 +51,7 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
   const { t } = useTranslation();
   const text = useEventText(state);
   const schoolName = useSchoolName(state);
+  const collegeName = useCollegeName();
   const [selected, setSelected] = useState<OptionView['id'] | undefined>();
   const { event } = view;
 
@@ -99,7 +111,28 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
             };
           }
           if (o.commit) {
-            return { id: o.id, prefix: o.id.toUpperCase(), title: t(`tiers.${o.commit}`) };
+            const college = o.commitTeam ? (names.colleges[o.commitTeam] ?? undefined) : undefined;
+            return {
+              id: o.id,
+              prefix: o.id.toUpperCase(),
+              title: college ? collegeName(o.commitTeam) : t(`tiers.${o.commit}`),
+              description: college ? `${college.mascot} · ${t(`tiers.${o.commit}`)}` : undefined,
+            };
+          }
+          if (view.event.dynamic === 'transfer_portal') {
+            return o.transfer
+              ? {
+                  id: o.id,
+                  prefix: o.id.toUpperCase(),
+                  title: collegeName(o.transfer.teamId),
+                  description: t(`colleges.tiers.${o.transfer.tier}`),
+                  extra: <ProfileBars profile={o.transfer.profile} />,
+                }
+              : {
+                  id: o.id,
+                  prefix: o.id.toUpperCase(),
+                  title: t('colleges.stay', { college: collegeName(state.college?.teamId) }),
+                };
           }
           return {
             id: o.id,

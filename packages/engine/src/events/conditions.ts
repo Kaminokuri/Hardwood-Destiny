@@ -1,4 +1,6 @@
 import type { GameState } from '../core/state';
+import { draftProjection, draftScore } from '../career/draft';
+import { exactAgeOn } from '../core/date';
 import { overallRating } from '../player/overall';
 import type { CalendarStep, Condition } from './schema';
 
@@ -36,6 +38,12 @@ export function matches(condition: Condition, state: GameState, step: CalendarSt
   if (condition.offers && !inRange(state.recruiting.offers.length, condition.offers)) return false;
   if (condition.schoolType && !oneOf(condition.schoolType, state.school?.type)) return false;
   if (condition.cash && !inRange(state.finances.cash, condition.cash)) return false;
+  if (condition.collegeTier && !oneOf(condition.collegeTier, state.college?.tier)) return false;
+  if (condition.draft) {
+    const date = state.clock.date ?? `${state.clock.season.slice(0, 4)}-09-01`;
+    const age = exactAgeOn(identity.birthDate, date);
+    if (!condition.draft.includes(draftProjection(draftScore(state, age)))) return false;
+  }
   if (condition.job && !oneOf(condition.job, state.finances.job ?? 'none')) return false;
   if (condition.services?.some((s) => !state.finances.services.includes(s))) return false;
   for (const [id, range] of Object.entries(condition.status ?? {})) {

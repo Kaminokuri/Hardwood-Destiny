@@ -1,14 +1,17 @@
 import { sumLines, type GameState, type SeasonRecord } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { pct, perGame } from '../game/format';
+import { useCollegeName } from '../game/useCollegeName';
 
 /** Tableau des saisons (terminées + en cours) dans le profil. */
 export function CareerStats({ state }: { state: GameState }) {
   const { t } = useTranslation();
-  const rows: { key: string; label: string; record: Pick<SeasonRecord, 'totals' | 'level'> }[] =
-    state.career.seasons.map((s) => ({
-      key: s.season,
+  const collegeName = useCollegeName();
+  const rows: { key: string; label: string; team: string; record: Pick<SeasonRecord, 'totals'> }[] =
+    state.career.seasons.map((s, i) => ({
+      key: `${s.season}-${i}`,
       label: `${s.season} · ${t(`schoolYears.${s.schoolYear}`)}`,
+      team: s.phase === 'ncaa' ? collegeName(s.teamId) : t(`levels.${s.level}`),
       record: s,
     }));
   // Une saison terminée (playoffs joués) figure déjà dans les saisons passées.
@@ -16,7 +19,11 @@ export function CareerStats({ state }: { state: GameState }) {
     rows.push({
       key: 'current',
       label: t('season.current'),
-      record: { totals: sumLines(state.season.games), level: state.season.level },
+      team:
+        state.phase === 'ncaa'
+          ? collegeName(state.college?.teamId)
+          : t(`levels.${state.season.level}`),
+      record: { totals: sumLines(state.season.games) },
     });
   }
 
@@ -39,10 +46,10 @@ export function CareerStats({ state }: { state: GameState }) {
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ key, label, record: { totals: l, level } }) => (
+              {rows.map(({ key, label, team, record: { totals: l } }) => (
                 <tr key={key}>
                   <th>
-                    {label} <small>{t(`levels.${level}`)}</small>
+                    {label} <small>{team}</small>
                   </th>
                   <td>{l.games}</td>
                   <td>{perGame(l, 'pts')}</td>

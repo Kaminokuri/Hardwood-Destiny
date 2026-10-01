@@ -1,0 +1,438 @@
+# Université. Variables : {{college}} (ton université), {{projection}} (projection à la draft).
+c:
+  arrival:
+    title: Bienvenue à {{college}}
+    text: 'Nouveau campus, nouvelle salle, ton nom brodé sur un maillot. Ta première journée à {{college}} commence.'
+    options:
+      a:
+        label: Filer à la salle de musculation dès 6 h
+        result: Le préparateur te remarque. Le coach aussi.
+      b:
+        label: Faire connaissance avec l'équipe
+        result: Soirée au foyer avec les anciens. Tu trouves ta place.
+      c:
+        label: Rencontrer ton conseiller pédagogique
+        result: Ton emploi du temps est calé, ton dossier en ordre.
+      d:
+        label: Poster ta première photo en tenue
+        result: Les fans s'emballent. Les attentes aussi.
+
+  juco_arrival:
+    title: La fac communautaire
+    text: 'Pas de grande université pour toi cette année : direction une fac communautaire (JUCO). Petite salle, gros enjeux. Deux ans pour te relancer.'
+    options:
+      a:
+        label: Travailler deux fois plus que les autres
+        result: Tu fais de cette petite salle ton laboratoire.
+      b:
+        label: Tout miser sur les études pour te requalifier
+        result: Tes notes grimpent. Les grandes facs regardent aussi ça.
+      c:
+        label: Ruminer ta déception
+        result: Les premières semaines sont dures. Il faudra rebondir.
+      d:
+        label: Écouter le coach, un ancien de la NBA
+        result: Il a vu passer des dizaines de joueurs comme toi. Il sait comment s'en sortir.
+
+  juco_transfer:
+    title: Le grand saut
+    text: 'Après deux ans en JUCO, tu rejoins {{college}}. Ton travail a payé : te voilà de retour sur la grande scène.'
+    options:
+      a:
+        label: Montrer au coach qu'il a eu raison
+        result: Dès le premier entraînement, tu donnes le ton.
+      b:
+        label: T'intégrer à l'équipe
+        result: Ton parcours inspire le vestiaire.
+      c:
+        label: Raconter ton histoire aux médias
+        result: L'histoire du revenant fait la une du journal du campus.
+      d:
+        label: Appeler ta famille pour la remercier
+        result: Ils n'ont jamais douté. Ils te le rappellent en riant.
+
+  academic_redshirt:
+    title: L'année sans match
+    text: "Redshirt académique : à cause de tes notes de lycée, tu peux t'entraîner avec {{college}}, mais pas jouer cette année."
+    options:
+      a:
+        label: Transformer ton corps
+        result: Une année de musculation intensive. Tu reviendras plus fort.
+      b:
+        label: Remettre ton dossier scolaire à flot
+        result: Tes notes remontent. Plus jamais ça.
+      c:
+        label: Vivre l'année comme une punition
+        result: Le banc, chaque soir. C'est long.
+      d:
+        label: Étudier le jeu depuis le banc
+        result: 'Tu vois tout : les systèmes, les erreurs, les solutions.'
+
+  redshirt_offer:
+    title: Le redshirt
+    text: "Le coach te propose de faire ton année de « redshirt » : t'entraîner sans jouer cette saison, pour garder tes quatre années d'éligibilité et mûrir physiquement."
+    options:
+      a:
+        label: Accepter le redshirt
+        result: Tu ne joueras plus cette saison. Tu as tout ton temps pour progresser.
+      b:
+        label: Refuser et te battre pour tes minutes
+        result: Tu veux jouer maintenant. À toi de le mériter.
+      c:
+        label: Demander à réfléchir
+        result: Le coach te laisse le temps. La saison continue.
+      d:
+        label: Le prendre comme un affront
+        result: Tu boudes à l'entraînement. Le coach n'apprécie pas.
+
+  focus:
+    title: Ton semestre
+    text: 'Nouveau semestre. Entre les entraînements, les déplacements et les cours, il faut choisir ta priorité.'
+    options:
+      a:
+        label: Le basket avant tout
+        result: Tu vis à la salle. Tes résultats scolaires risquent de glisser.
+      b:
+        label: L'équilibre
+        result: Un rythme tenable, ni tout basket ni tout cours.
+      c:
+        label: Les études d'abord
+        result: Tes profs apprécient. Ton plan B prend forme.
+      d:
+        label: 'Payer un tuteur (800 $)'
+        result: Un tuteur particulier pour tenir les deux de front.
+
+  last_shot:
+    title: Le buzzer
+    text: "Une possession, quatre secondes, égalité. 15 000 personnes debout. Le coach dessine l'action pour toi."
+    options:
+      a:
+        label: Le pull-up à mi-distance
+        success: Ficelle au buzzer. La salle explose, tu es porté en triomphe.
+        failure: Le cercle recrache. Prolongation perdue.
+      b:
+        label: Attaquer le cercle
+        success: Tu finis en double pas au milieu de deux défenseurs. Victoire.
+        failure: Contré. Le match bascule.
+      c:
+        label: Servir le shooteur démarqué
+        success: Passe parfaite, panier à trois points. Victoire !
+        failure: La passe est lue et interceptée.
+      d:
+        label: Tenter le tir à trois points de la gagne
+        success: Du logo. Dedans. Ton nom tourne en boucle sur toutes les chaînes.
+        failure: Trop long. Défaite.
+
+  rivalry:
+    title: Le derby
+    text: "Match contre le rival historique. Les places se revendent à prix d'or, et le campus ne parle que de ça depuis une semaine."
+    options:
+      a:
+        label: Prendre le match à ton compte
+        success: Ton meilleur match de la saison. Les fans scandent ton nom.
+        failure: Rien ne rentre ce soir. Le rival jubile.
+      b:
+        label: Éteindre leur meilleur joueur
+        success: Tu le tiens à six points. Le coach est aux anges.
+        failure: Il te fait passer une soirée cauchemardesque.
+      c:
+        label: Garder l'équipe soudée dans le vacarme
+        success: Vous ne craquez jamais. Victoire.
+        failure: L'ambiance vous dépasse. Défaite.
+      d:
+        label: Jouer juste, sans te laisser emporter
+        result: Un match sérieux, sans éclat. Le coach apprécie ta maturité.
+
+  defensive_stop:
+    title: Le dernier stop
+    text: "Trois points d'avance, huit secondes. Ils cherchent l'égalisation à trois points."
+    options:
+      a:
+        label: Coller ton joueur sans faute
+        success: Il ne peut même pas tirer. Victoire.
+        failure: Il trouve un angle et égalise. Défaite en prolongation.
+      b:
+        label: Jouer l'interception
+        success: Tu lis la passe et files marquer. Match plié.
+        failure: Tu te jettes dans le vide. Tir ouvert, prolongation perdue.
+      c:
+        label: Contrer le tir
+        success: Contre spectaculaire. La salle hurle.
+        failure: Faute sur le tir à trois points. Défaite.
+      d:
+        label: Faire faute volontairement
+        success: Deux lancers, un seul réussi. Vous gagnez.
+        failure: Ils réussissent les deux et gagnent la prolongation.
+
+  march:
+    title: March Madness
+    text: "Le tournoi NCAA. Un match à élimination directe, un pays entier devant sa télé. C'est pour ces moments-là que tu joues."
+    options:
+      a:
+        label: Prendre la responsabilité du dernier tir
+        success: "Buzzer-beater : un moment que l'Amérique va revoir pendant des années."
+        failure: Le tir ne tombe pas. Ta saison s'arrête dans les larmes.
+      b:
+        label: Faire jouer toute l'équipe
+        success: Quatre passes décisives dans les dernières minutes. On parle d'un leader.
+        failure: L'adversaire était plus fort. Élimination.
+      c:
+        label: Défendre sur leur star
+        success: Tu l'éteins. Le scout NBA dans les tribunes prend note.
+        failure: Tu n'as plus de jambes. L'adversaire passe.
+      d:
+        label: Rester glacial sur la ligne des lancers
+        success: Lancers parfaits dans le money time. Qualification.
+        failure: Un raté de trop. Éliminés.
+
+  conf_tourney:
+    title: Le tournoi de conférence
+    text: "Pas d'invitation garantie pour le tournoi NCAA : il faut gagner le tournoi de conférence pour décrocher sa place."
+    options:
+      a:
+        label: Porter l'équipe sur tes épaules
+        success: Tu signes un match énorme. L'espoir est permis.
+        failure: Ton équipe tombe malgré tes efforts.
+      b:
+        label: Mobiliser le vestiaire
+        success: Vous jouez comme un seul homme. Victoire.
+        failure: L'adversaire est plus frais. Élimination.
+      c:
+        label: Gérer ton énergie
+        result: Tu restes lucide. L'important, c'est de durer.
+      d:
+        label: Suivre le plan du coach à la lettre
+        result: Le coach apprécie ta discipline.
+
+  nil_collective:
+    title: Le collectif NIL
+    text: "Un collectif de supporters de {{college}} te propose un contrat NIL : apparitions, réseaux sociaux, autographes. Depuis 2021, c'est parfaitement légal."
+    options:
+      a:
+        label: 'Signer (15 000 $)'
+        result: Contrat signé. Ton compte en banque n'a jamais été aussi rempli.
+      b:
+        label: Négocier comme un pro
+        success: Tu doubles la mise. Ton futur agent sera fier de toi.
+        failure: Ils baissent leur offre. Tu signes quand même.
+      c:
+        label: Refuser pour rester concentré
+        result: Pas de distraction. Le coach te remercie.
+      d:
+        label: 'Signer et aider ta famille (10 000 $)'
+        result: Tu soulages ta famille. Le plus beau des contrats.
+
+  agent:
+    title: L'agent
+    text: "Un agent certifié t'aborde à la sortie de la salle. Tu es projeté {{projection}}, et il veut te représenter si tu te présentes à la draft."
+    options:
+      a:
+        label: L'écouter et prendre sa carte
+        result: Il te parle de millions. Ça fait rêver.
+      b:
+        label: Le renvoyer vers ton coach
+        result: Ton coach apprécie ta loyauté et ta prudence.
+      c:
+        label: En parler à ta famille
+        result: Vous prendrez la décision ensemble.
+      d:
+        label: 'Consulter un avocat (1 500 $)'
+        result: Tu comprends enfin ce que tu signerais. Tu es armé pour la suite.
+
+  draft_decision:
+    title: La draft NBA
+    text: 'La saison est finie. Les recruteurs NBA te projettent {{projection}}. Te présentes-tu à la draft, ou restes-tu à {{college}} une saison de plus ?'
+    options:
+      a:
+        label: Rester une saison de plus
+        result: Tu reviens pour progresser encore. Le coach est ravi.
+      b:
+        label: Te présenter à la draft
+        result: C'est décidé. Tu fais le grand saut vers la NBA.
+      c:
+        label: Te présenter, fort de ta projection au premier tour
+        result: Avec une telle projection, l'occasion est trop belle. Direction la NBA.
+      d:
+        label: Prendre conseil auprès de ta famille
+        result: Vous pesez le pour et le contre. Tu restes, pour l'instant.
+
+  transfer_portal:
+    title: Le transfer portal
+    text: 'La fenêtre des transferts est ouverte. Rester à {{college}}, ou entrer dans le portal et tout recommencer ailleurs ?'
+    result: "C'est décidé : {{target}}."
+
+  coach_leaves:
+    title: Le coach s'en va
+    text: 'Coup de tonnerre : ton coach quitte {{college}} pour un autre poste. Un nouveau coach arrive avec ses propres idées.'
+    options:
+      a:
+        label: Faire tes preuves auprès du nouveau coach
+        result: Tout est à refaire. Tu repars de zéro, sans te plaindre.
+      b:
+        label: Devenir le relais du vestiaire
+        result: Tu tiens l'équipe pendant la transition. Les jeunes te suivent.
+      c:
+        label: Accuser le coup
+        result: Tu te sens trahi. Il faudra du temps.
+      d:
+        label: Appeler ta famille pour en parler
+        result: Ils te rappellent pourquoi tu es là.
+
+  injury:
+    title: Blessure
+    text: "Entorse sévère de la cheville en plein match. Le médecin de l'équipe te laisse le choix."
+    options:
+      a:
+        label: Repos complet
+        result: Plusieurs semaines sur le banc. Ton corps te remercie.
+      b:
+        label: Revenir au plus vite
+        success: Retour express. Ta cheville tient le choc.
+        failure: La cheville cède à nouveau. Tu perds de ton explosivité.
+      c:
+        label: Soins intensifs avec ton kiné
+        result: Ton kiné fait des miracles. Retour rapide et sans séquelle.
+      d:
+        label: Étudier les vidéos pendant la convalescence
+        result: Tu reviens avec une meilleure lecture du jeu.
+
+  campus_life:
+    title: La vie de campus
+    text: 'Soirée étudiante, révisions à la bibliothèque, ou canapé ? Le campus offre mille tentations.'
+    options:
+      a:
+        label: La grosse soirée de la confrérie
+        success: Soirée mémorable, sans débordement.
+        failure: Des vidéos circulent. Le coach te suspend un match.
+      b:
+        label: Réviser à la bibliothèque
+        result: Tes notes s'en ressentent, en bien.
+      c:
+        label: Récupérer
+        result: Une soirée tranquille. Tes jambes te remercient.
+      d:
+        label: Faire un live avec tes fans
+        result: Les abonnés affluent. Ta soirée, elle, a filé.
+
+  film_room:
+    title: Séance vidéo
+    text: 'Séance vidéo individuelle avec un assistant. Quel aspect de ton jeu veux-tu travailler ?'
+    options:
+      a:
+        label: Le tir extérieur
+        result: Ta mécanique est décortiquée image par image.
+      b:
+        label: La création balle en main
+        result: Tu lis mieux les écrans. Les défenses ne savent plus quoi faire.
+      c:
+        label: La défense
+        result: Placement, rotations, communication. Tu deviens un poison défensif.
+      d:
+        label: La lecture du jeu
+        result: Tu anticipes désormais deux passes à l'avance.
+
+  summer:
+    title: L'été universitaire
+    text: "L'été sur le campus : cours d'été, préparation physique ou invitations prestigieuses."
+    options:
+      a:
+        label: Suivre des cours d'été
+        result: Tu avances vers ton diplôme. Ton plan B se construit.
+      b:
+        label: 'Stage de préparation avec un coach privé (2 000 $)'
+        result: Plus fort, plus rapide, plus explosif.
+      c:
+        label: Rejoindre le camp de l'équipe nationale des jeunes
+        result: Tu côtoies l'élite de ta génération. Les recruteurs NBA aussi.
+      d:
+        label: Rentrer chez toi te reposer
+        result: Un été en famille. Tu reviens frais et motivé.
+
+  senior_day:
+    title: Senior day
+    text: 'Dernier match à domicile de ta carrière universitaire. Ta famille est sur le parquet avec toi pour la cérémonie.'
+    options:
+      a:
+        label: Offrir un dernier récital
+        success: Ton meilleur match. Une ovation interminable.
+        failure: L'émotion te paralyse. Mais personne ne t'en veut.
+      b:
+        label: Remercier le coach et l'équipe
+        result: Un discours qui fait pleurer tout le vestiaire.
+      c:
+        label: Saluer les fans un par un
+        result: Une heure de photos et d'autographes. Tu es une légende du campus.
+      d:
+        label: Partager le moment avec ta famille
+        result: Vous savourez ensemble. Ils ont tout donné pour ça.
+
+  academic_trouble:
+    title: Inéligible
+    text: "Ta moyenne est passée sous 2,0. Le règlement NCAA est clair : tu ne joues plus tant qu'elle ne remonte pas."
+    options:
+      a:
+        label: Cours de rattrapage intensifs
+        result: Des nuits à la bibliothèque. Ta moyenne remonte.
+      b:
+        label: Changer de priorité pour de bon
+        result: Les études passent devant, au moins pour un temps.
+      c:
+        label: 'Payer un tuteur (1 000 $)'
+        result: Un tuteur personnel. Résultats rapides.
+      d:
+        label: Accuser les profs
+        result: Personne n'est dupe. Le problème reste entier.
+
+  offseason_work:
+    title: Le printemps
+    text: 'La saison est finie. Les semaines qui viennent sont à toi : salle, cours ou repos.'
+    options:
+      a:
+        label: Musculation intensive
+        result: Tu prends du muscle. Tes adversaires le sentiront.
+      b:
+        label: Des milliers de tirs
+        result: Ta mécanique devient automatique.
+      c:
+        label: Rattraper tes cours
+        result: Ton dossier scolaire s'améliore.
+      d:
+        label: Rentrer voir ta famille
+        result: Un vrai repos, loin du campus.
+
+  pro_workouts:
+    title: Les essais NBA
+    text: "Des équipes NBA t'invitent à des séances d'essai pour t'évaluer avant la draft."
+    options:
+      a:
+        label: Impressionner aux tests athlétiques
+        success: 'Détente, vitesse, force : tu affoles les compteurs.'
+        failure: Tu manques d'explosivité ce jour-là. Les recruteurs notent.
+      b:
+        label: Briller au tir
+        success: 22 tirs sur 25. Les dirigeants se regardent.
+        failure: Ton tir te lâche au pire moment.
+      c:
+        label: Étudier ce que les équipes attendent
+        result: Tu sais désormais sur quoi travailler.
+      d:
+        label: Passer ton tour
+        result: Tu récupères. Il y aura d'autres occasions.
+
+y:
+  postgrad_arrival:
+    title: L'année de prep school
+    text: "Une année de plus avant l'université : te voilà en prep school, au milieu d'autres espoirs qui veulent, comme toi, se relancer."
+    options:
+      a:
+        label: Travailler plus que tout le monde
+        result: Le coach a vite compris pourquoi tu étais là.
+      b:
+        label: Transformer ton physique
+        result: Une année pour te forger un corps d'universitaire.
+      c:
+        label: Remettre tes notes à niveau
+        result: Ton dossier scolaire repart sur de bonnes bases.
+      d:
+        label: Souder ce groupe de revanchards
+        result: Une équipe d'orgueil se forme autour de toi.

@@ -7,6 +7,7 @@ import { MINUTES_BY_ROLE, computeRole } from './role';
 import { forceResult, simulateGame, type PlayerContext } from './simulate';
 import {
   EMPTY_LINE,
+  NCAA_ROUNDS,
   PLAYOFF_ROUNDS,
   addLines,
   type GameRecord,
@@ -29,12 +30,19 @@ const DEFAULT_LEVEL = 46;
  * un lycée public moyen (46) ≈ 47, une prep school nationale (94) ≈ 66. La JV est 10 points en dessous.
  */
 function levelsFor(state: GameState, level: 'varsity' | 'jv'): { team: number; roster: number } {
-  const profile = state.school?.profile;
+  const college = state.phase === 'ncaa';
+  const profile = college ? state.college?.profile : state.school?.profile;
   const programLevel = profile?.level ?? DEFAULT_LEVEL;
-  const team = 30 + programLevel * 0.38;
+  // Université : des joueurs plus âgés et plus forts (un grand programme ≈ 70).
+  const team = college ? 35 + programLevel * 0.37 : 30 + programLevel * 0.38;
   const roster = team - 3 + ((profile?.depth ?? programLevel) - programLevel) * 0.1;
   const offset = level === 'jv' ? 10 : 0;
   return { team: team - offset, roster: roster - offset };
+}
+
+/** Le joueur regarde les matchs : moyenne sous 2,0 ou année de redshirt. */
+export function sitsOut(state: GameState): boolean {
+  return state.academics.gpa < NO_PASS_NO_PLAY_GPA || state.flags.includes('redshirt_year');
 }
 
 export function playerOverall(state: GameState): number {
@@ -46,6 +54,7 @@ export function playerOverall(state: GameState): number {
  * les autres lycées jouent contre les lycées des villes de leur région.
  */
 function opponents(state: GameState): string[] {
+  if (state.phase === 'ncaa') return collegeOpponents(state);
   if (state.school?.type === 'national_prep') {
     const { highSchools } = getNationData(state.player.identity.nationality);
     return highSchools
@@ -55,13 +64,39 @@ function opponents(state: GameState): string[] {
   return opponentCities(state);
 }
 
+/**
+ * Adversaires universitaires : les équipes de la conférence, puis d'autres programmes du même niveau ;
+ * une fac générique (D2, JUCO) affronte des facs des villes de sa région (« cc.<ville> »).
+ */
+function collegeOpponents(state: GameState): string[] {
+  const college = state.college;
+  const { colleges } = getNationData(state.player.identity.nationality);
+  if (!college || college.teamId.startsWith('generic.')) {
+    return opponentCities(state).map((id) => `cc.${id}`);
+  }
+  const conference = colleges.filter(
+    (c) => c.conferenceId === college.conferenceId && c.id !== college.teamId,
+  );
+  const others = colleges.filter(
+    (c) => c.tier === college.tier && c.conferenceId !== college.conferenceId,
+  );
+  // Deux tiers de matchs de conférence (les rencontres se répètent, comme en vrai).
+  return [
+    ...conference.map((c) => c.id),
+    ...conference.map((c) => c.id),
+    ...others.map((c) => c.id),
+  ];
+}
+
 /** Villes de la région du lycée (ou de la grande région si elle est trop petite). */
 function opponentCities(state: GameState): string[] {
   const { places } = getNationData(state.player.identity.nationality);
   const homeCity = state.school?.cityId ?? state.player.identity.birthPlace.cityId;
-  const region = places.regions.find(
-    (r) => r.code === (state.school?.region ?? state.player.identity.homeRegion),
-  );
+  const regionCode =
+    state.phase === 'ncaa'
+      ? state.player.identity.homeRegion
+      : (state.school?.region ?? state.player.identity.homeRegion);
+  const region = places.regions.find((r) => r.code === regionCode);
   let cities = (region?.cities ?? []).map((c) => c.id).filter((id) => id !== homeCity);
   if (cities.length < 3) {
     cities = places.regions
@@ -77,6 +112,7 @@ function opponentCities(state: GameState): string[] {
  * et un joueur de JV monte s'il a le niveau de l'effectif varsity.
  */
 function decideLevel(state: GameState, yearIndex: number): 'varsity' | 'jv' {
+  if (state.phase === 'ncaa') return 'varsity';
   if (yearIndex === 0) return state.flags.includes('varsity') ? 'varsity' : 'jv';
   const last = state.career.seasons[state.career.seasons.length - 1];
   if (last?.level === 'varsity') return 'varsity';
@@ -165,7 +201,7 @@ export function playRegularGames(
 ): GameRecord[] {
   const season = state.season!;
   if (season.level === 'jv' && state.flags.includes('varsity')) promote(state, season, rng);
-  const ineligible = state.academics.gpa < NO_PASS_NO_PLAY_GPA;
+  const ineligible = sitsOut(state);
   season.role = computeRole(playerOverall(state), season.rosterRating, state.relations.coach);
   const upcoming = season.schedule.slice(season.games.length, season.games.length + count);
   const games = upcoming.map((g) =>
@@ -184,7 +220,7 @@ export function playRegularGames(
 }
 
 export function record(season: SeasonState): { wins: number; losses: number } {
-  const regular = season.games.filter((g) => !g.playoffRound);
+  const regular = season.games.filter((g) => !g.playoffRound && !g.conferenceTournament);
   const wins = regular.filter((g) => g.win).length;
   return { wins, losses: regular.length - wins };
 }
@@ -203,7 +239,7 @@ export function playPlayoffs(state: GameState, rng: Rng, effects: MatchEffects):
   if (!qualified) return [];
 
   const pool = opponents(state);
-  const ineligible = state.academics.gpa < NO_PASS_NO_PLAY_GPA;
+  const ineligible = sitsOut(state);
   const games: GameRecord[] = [];
   for (let round = 1; round <= PLAYOFF_ROUNDS; round++) {
     const opponent = {
@@ -240,9 +276,14 @@ export function totals(games: readonly GameRecord[]): StatLine {
 export function finishSeason(state: GameState, schoolYear: string): SeasonRecord {
   const season = state.season!;
   const { wins, losses } = record(season);
+  const college = state.phase === 'ncaa';
   return {
     season: state.clock.season,
     schoolYear,
+    phase: college ? 'ncaa' : 'high_school',
+    ...(college && state.college ? { teamId: state.college.teamId } : {}),
+    ...(state.flags.includes('redshirt_year') ? { redshirt: true } : {}),
+    ...(state.flags.includes('conference_champion') ? { conferenceChampion: true } : {}),
     level: season.level,
     role: season.role,
     wins,
@@ -250,4 +291,85 @@ export function finishSeason(state: GameState, schoolYear: string): SeasonRecord
     totals: totals(season.games),
     playoffs: season.playoffs ?? { qualified: false, roundReached: 0, champion: false },
   };
+}
+
+/** Bilan nécessaire pour une invitation au tournoi NCAA sans gagner le tournoi de conférence. */
+const AT_LARGE_WIN_PCT: Record<string, number> = { power: 0.58, mid_major: 0.72, low_major: 0.85 };
+
+/** Invitation « at-large » au tournoi NCAA, décidée à la fin de la saison régulière. */
+export function atLargeBid(state: GameState): boolean {
+  const season = state.season;
+  const tier = state.college?.tier;
+  if (!season || !tier || !(tier in AT_LARGE_WIN_PCT)) return false;
+  const { wins, losses } = record(season);
+  return wins + losses > 0 && wins / (wins + losses) >= AT_LARGE_WIN_PCT[tier]!;
+}
+
+/**
+ * Postseason universitaire : tournoi de conférence (3 matchs au plus), puis March Madness pour le
+ * vainqueur ou une invitation « at-large » (6 tours jusqu'au titre). Le dernier match joué est le match phare.
+ */
+export function playCollegePostseason(
+  state: GameState,
+  rng: Rng,
+  effects: MatchEffects,
+): GameRecord[] {
+  const season = state.season!;
+  const pool = opponents(state);
+  const ineligible = sitsOut(state);
+  const team = () => (ineligible ? season.teamRating : effectiveTeamRating(state, season));
+  const games: GameRecord[] = [];
+
+  let conferenceChampion = true;
+  for (let round = 1; round <= 3; round++) {
+    const opponent = { id: rng.pick(pool), rating: season.teamRating + rng.normal(0, 4) };
+    const game = {
+      ...simulateGame(rng, playerContext(state, season), team(), opponent, undefined, ineligible),
+      conferenceTournament: true,
+    };
+    games.push(game);
+    if (!game.win) {
+      conferenceChampion = false;
+      break;
+    }
+  }
+  if (conferenceChampion) state.flags.push('conference_champion');
+
+  const isD1 = !!state.college && !state.college.teamId.startsWith('generic.');
+  const qualified = isD1 && (conferenceChampion || state.flags.includes('march_madness'));
+  season.playoffs = { qualified, roundReached: 0, champion: false };
+  if (qualified) {
+    const { colleges } = getNationData(state.player.identity.nationality);
+    const field = colleges
+      .filter((c) => c.id !== state.college?.teamId && c.tier !== 'low_major')
+      .map((c) => c.id);
+    for (let round = 1; round <= NCAA_ROUNDS; round++) {
+      // Plus on avance, plus les adversaires sont forts (les grands programmes du pays).
+      const opponent = { id: rng.pick(field), rating: 62 + round * 1.5 + rng.normal(0, 3) };
+      const game = simulateGame(
+        rng,
+        playerContext(state, season),
+        team(),
+        opponent,
+        round,
+        ineligible,
+      );
+      games.push(game);
+      season.playoffs.roundReached = round;
+      if (!game.win) break;
+    }
+  }
+  const played = ineligible ? games : applyFeatured(games, effects);
+  const conference = played.filter((g) => !g.playoffRound);
+  if (qualified) {
+    const ncaaGames = played.filter((g) => g.playoffRound);
+    const firstLoss = ncaaGames.findIndex((g) => !g.win);
+    const kept = firstLoss === -1 ? ncaaGames : ncaaGames.slice(0, firstLoss + 1);
+    season.playoffs.roundReached = kept.length;
+    season.playoffs.champion = kept.length === NCAA_ROUNDS && kept.every((g) => g.win);
+    season.games.push(...conference, ...kept);
+    return [...conference, ...kept];
+  }
+  season.games.push(...played);
+  return played;
 }

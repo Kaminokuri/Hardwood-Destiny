@@ -5,6 +5,7 @@ import { Badge } from '../components/Badge';
 import { formatMoneyDelta } from '../money';
 import { Scene } from './Scene';
 import { useSchoolName } from './useSchoolName';
+import { useCollegeName } from './useCollegeName';
 import { SeasonSummary } from './SeasonSummary';
 import { WeekRecap } from './WeekRecap';
 import { useEventText } from './useEventText';
@@ -25,22 +26,33 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
   const { t } = useTranslation();
   const text = useEventText(state);
   const schoolName = useSchoolName(state);
+  const collegeName = useCollegeName();
   const base = `${event.id}.options.${outcome.optionId}`;
   const resultKey = event.dynamic
     ? `${event.id}.result`
     : outcome.success === null
       ? `${base}.result`
       : `${base}.${outcome.success ? 'success' : 'failure'}`;
+  // Engagement : une université précise (« ncaa.… ») ou un niveau / une voie de repli.
+  const commitmentLabel = outcome.commitment
+    ? outcome.commitment.startsWith('ncaa.')
+      ? collegeName(outcome.commitment)
+      : t(`tiers.${outcome.commitment}`)
+    : '';
+  const transferLabel =
+    event.dynamic === 'transfer_portal'
+      ? outcome.college
+        ? collegeName(outcome.college.teamId)
+        : t('colleges.stay', { college: collegeName(state.college?.teamId) })
+      : '';
   const resultParams = {
     school: outcome.school ? schoolName(outcome.school) : '',
-    target: outcome.commitment ? t(`tiers.${outcome.commitment}`) : '',
+    target: commitmentLabel || transferLabel,
   };
   const chosenLabel = event.dynamic
     ? outcome.school
       ? schoolName(outcome.school)
-      : outcome.commitment
-        ? t(`tiers.${outcome.commitment}`)
-        : ''
+      : commitmentLabel || transferLabel
     : text(`${base}.label`);
 
   useEffect(() => {

@@ -79,3 +79,39 @@ describe('lycées US', () => {
     expect(avg('private')).toBeGreaterThan(avg('public'));
   });
 });
+
+describe('universités US', () => {
+  const { colleges, conferences, places } = getNationData('US');
+
+  it('a des universités uniques, dans des États et conférences existants', () => {
+    expect(colleges.length).toBeGreaterThan(150);
+    expect(new Set(colleges.map((c) => c.id)).size).toBe(colleges.length);
+    const regions = new Set(places.regions.map((r) => r.code));
+    const confs = new Set(conferences.map((c) => c.id));
+    for (const c of colleges) {
+      expect(regions.has(c.region), c.id).toBe(true);
+      expect(confs.has(c.conferenceId), c.id).toBe(true);
+      expect(conferences.find((k) => k.id === c.conferenceId)?.tier, c.id).toBe(c.tier);
+    }
+  });
+
+  it('a un nom et un surnom pour chaque université, et un nom pour chaque conférence', () => {
+    for (const c of colleges) expect(names.colleges[c.id], c.id).toBeDefined();
+    for (const c of conferences) expect(names.conferences[c.id], c.id).toBeDefined();
+  });
+
+  it('compte au moins 8 équipes par conférence et des grandes conférences plus prestigieuses', () => {
+    for (const conf of conferences) {
+      expect(
+        colleges.filter((c) => c.conferenceId === conf.id).length,
+        conf.id,
+      ).toBeGreaterThanOrEqual(8);
+    }
+    const avg = (tier: string) => {
+      const list = colleges.filter((c) => c.tier === tier);
+      return list.reduce((s, c) => s + c.prestige, 0) / list.length;
+    };
+    expect(avg('power')).toBeGreaterThan(avg('mid_major'));
+    expect(avg('mid_major')).toBeGreaterThan(avg('low_major'));
+  });
+});

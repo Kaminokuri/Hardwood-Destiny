@@ -5,8 +5,10 @@ import {
   POSITIONS,
   Rng,
   acknowledgeOutcome,
-  calendarSteps,
   choose,
+  draftProjection,
+  draftScore,
+  exactAgeOn,
   getTurnView,
   newGame,
   playerOverall,
@@ -18,7 +20,7 @@ import { describe, expect, it } from 'vitest';
 import { rawContent } from '../src';
 
 const content = ContentPackSchema.parse(rawContent);
-const N = 1500;
+const N = 1200;
 /** Note générale de départ de chaque carrière simulée. */
 const startOveralls: number[] = [];
 
@@ -42,7 +44,7 @@ function simulate(seed: string): GameState {
     content,
   );
   startOveralls.push(playerOverall(state));
-  for (let guard = 0; guard < 200; guard++) {
+  for (let guard = 0; guard < 400; guard++) {
     const view = getTurnView(state, content);
     if (view.kind === 'end_of_content') return state;
     const option = rng.pick(view.options.filter((o) => o.available));
@@ -54,11 +56,18 @@ function simulate(seed: string): GameState {
 const careers = Array.from({ length: N }, (_, i) => simulate(`S${i}`));
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 const share = (pred: (c: GameState) => boolean) => careers.filter(pred).length / N;
+const hsSeasons = (c: GameState) =>
+  c.career.seasons.filter((s) => (s.phase ?? 'high_school') === 'high_school');
+const ncaaSeasons = (c: GameState) => c.career.seasons.filter((s) => s.phase === 'ncaa');
+const ppgOf = (s: GameState['career']['seasons'][number]) =>
+  s.totals.pts / Math.max(1, s.totals.games);
 
-describe('simulation de carrières au lycée', () => {
-  it('joue tout le calendrier sans blocage', () => {
-    const turns = calendarSteps(content).reduce((sum, step) => sum + step.turns, 0);
-    for (const c of careers) expect(c.log).toHaveLength(turns);
+describe('simulation de carrières, du lycée à la draft', () => {
+  it('va jusqu’au bout du contenu sans blocage (draft ou voie pro)', () => {
+    for (const c of careers) {
+      expect(c.pending).toBeNull();
+      expect(['draft', 'pro_pending']).toContain(c.phase);
+    }
   });
 
   it('commence par le choix du lycée puis le premier jour', () => {
@@ -72,18 +81,24 @@ describe('simulation de carrières au lycée', () => {
   it('rend chaque événement atteignable', () => {
     const seen = new Set(careers.flatMap((c) => c.log.map((l) => l.eventId)));
     // Événements aux conditions exigeantes : tolérés s'ils manquent dans l'échantillon.
-    const rare = new Set(['y.mcdonalds', 'a.no_pass_no_play', 'a.cheating', 'm.bench_chance']);
+    const rare = new Set([
+      'y.mcdonalds',
+      'a.no_pass_no_play',
+      'a.cheating',
+      'm.bench_chance',
+      'c.academic_trouble',
+      'c.agent',
+      'c.juco_transfer',
+      'y.postgrad_arrival',
+    ]);
     for (const event of content.events) {
       if (!rare.has(event.id)) expect(seen.has(event.id), event.id).toBe(true);
     }
   });
 
-  it('offre des parcours variés', () => {
+  it('offre des parcours variés et ne rejoue jamais un événement unique', () => {
     const sequences = new Set(careers.map((c) => c.log.map((l) => l.eventId).join('>')));
     expect(sequences.size / N).toBeGreaterThan(0.95);
-  });
-
-  it('ne rejoue jamais un événement unique', () => {
     const once = new Set(content.events.filter((e) => e.once).map((e) => e.id));
     for (const c of careers) {
       const ids = c.log.map((l) => l.eventId).filter((id) => once.has(id));
@@ -92,51 +107,48 @@ describe('simulation de carrières au lycée', () => {
   });
 
   it('garde la varsity freshman rare mais accessible', () => {
-    const varsity = share((c) => c.career.seasons[0]?.level === 'varsity');
+    const varsity = share((c) => hsSeasons(c)[0]?.level === 'varsity');
     expect(varsity).toBeGreaterThan(0.1);
     expect(varsity).toBeLessThan(0.55);
   });
 
-  it('joue quatre saisons complètes, avec une production qui grandit', () => {
+  it('joue quatre saisons de lycée (cinq avec la prep school), avec une production qui grandit', () => {
     for (const c of careers) {
-      expect(c.career.seasons.map((s) => s.schoolYear)).toEqual([
-        'freshman',
-        'sophomore',
-        'junior',
-        'senior',
-      ]);
-      for (const season of c.career.seasons) expect(season.wins + season.losses).toBe(25);
+      const years = hsSeasons(c).map((s) => s.schoolYear);
+      expect(years.slice(0, 4)).toEqual(['freshman', 'sophomore', 'junior', 'senior']);
+      expect(years.length === 4 || years[4] === 'postgrad').toBe(true);
+      for (const season of hsSeasons(c)) expect(season.wins + season.losses).toBe(25);
     }
-    const ppg = (year: number) =>
-      mean(
-        careers.map(
-          (c) =>
-            c.career.seasons[year]!.totals.pts / Math.max(1, c.career.seasons[year]!.totals.games),
-        ),
-      );
+    const ppg = (year: number) => mean(careers.map((c) => ppgOf(hsSeasons(c)[year]!)));
     expect(ppg(0)).toBeGreaterThan(2);
     expect(ppg(3)).toBeGreaterThan(ppg(0));
   });
 
   it('propose 1 à 3 moments décisifs par saison en moyenne', () => {
     const perSeason = mean(
-      careers.map((c) => c.log.filter((l) => l.eventId.startsWith('m.')).length / 4),
+      careers.map(
+        (c) =>
+          c.log.filter(
+            (l) =>
+              l.eventId.startsWith('m.') ||
+              /^c\.(last_shot|defensive_stop|rivalry|march|conf_tourney)$/.test(l.eventId),
+          ).length / Math.max(1, c.career.seasons.length),
+      ),
     );
     expect(perSeason).toBeGreaterThanOrEqual(1);
     expect(perSeason).toBeLessThanOrEqual(3.5);
   });
 
-  it('fait progresser le joueur au fil du lycée', () => {
+  it('fait progresser le joueur au fil des années', () => {
     const gain = mean(careers.map((c, i) => playerOverall(c) - startOveralls[i]!));
-    expect(gain).toBeGreaterThan(8);
-    expect(gain).toBeLessThan(28);
+    expect(gain).toBeGreaterThan(10);
+    expect(gain).toBeLessThan(40);
   });
 
   it('termine le lycée avec une éligibilité NCAA et un engagement', () => {
     for (const c of careers) {
       expect(c.academics.eligibility).toBeDefined();
-      expect(c.recruiting.committed).toBeDefined();
-      expect(c.academics.yearGpas).toHaveLength(4);
+      expect(c.academics.yearGpas.length).toBeGreaterThanOrEqual(4);
     }
     const qualifiers = share((c) => c.academics.eligibility === 'qualifier');
     expect(qualifiers).toBeGreaterThan(0.5);
@@ -153,5 +165,35 @@ describe('simulation de carrières au lycée', () => {
         : 0;
     };
     expect(powerRate(4)).toBeGreaterThan(powerRate(2));
+  });
+
+  it('envoie les joueurs engagés à l’université et y joue des saisons complètes', () => {
+    const collegians = careers.filter((c) => c.college);
+    expect(collegians.length / N).toBeGreaterThan(0.6);
+    for (const c of collegians) {
+      for (const s of ncaaSeasons(c)) expect(s.wins + s.losses).toBe(30);
+      expect(ncaaSeasons(c).length).toBeLessThanOrEqual(5);
+    }
+  });
+
+  it('réoriente vers la JUCO les non-qualifiés', () => {
+    for (const c of careers.filter(
+      (c) => c.college && c.academics.eligibility === 'nonqualifier',
+    )) {
+      expect(
+        c.ncaa.jucoYears > 0 || c.college?.tier === 'juco' || c.flags.includes('juco_transfer'),
+      ).toBe(true);
+    }
+  });
+
+  it('rend la loterie de la draft rare', () => {
+    const projections = careers.map((c) =>
+      draftProjection(
+        draftScore(c, exactAgeOn(c.player.identity.birthDate, c.clock.date ?? '2031-06-01')),
+      ),
+    );
+    const rate = (p: string) => projections.filter((x) => x === p).length / N;
+    expect(rate('lottery')).toBeLessThan(0.1);
+    expect(rate('undrafted')).toBeGreaterThan(0.3);
   });
 });

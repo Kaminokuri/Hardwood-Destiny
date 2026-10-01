@@ -1,0 +1,2403 @@
+{
+  "meta": {
+    "season": "2026-27",
+    "sources": [
+      "NCAA.com",
+      "Sports-Reference (College Basketball)",
+      "Sites officiels des conférences"
+    ],
+    "updatedAt": "2026-10-01",
+    "notes": "Environ 180 programmes de Division I (les 360 complets viendront en correctif). Alignement des conférences 2026-27 à vérifier (réalignements récents : Pac-12 reconstruite, Mountain West, WCC). Le prestige et les profils sont des estimations de jeu."
+  },
+  "conferences": [
+    {
+      "id": "ncaa.acc",
+      "tier": "power"
+    },
+    {
+      "id": "ncaa.big_ten",
+      "tier": "power"
+    },
+    {
+      "id": "ncaa.big_12",
+      "tier": "power"
+    },
+    {
+      "id": "ncaa.sec",
+      "tier": "power"
+    },
+    {
+      "id": "ncaa.big_east",
+      "tier": "power"
+    },
+    {
+      "id": "ncaa.pac_12",
+      "tier": "mid_major"
+    },
+    {
+      "id": "ncaa.mountain_west",
+      "tier": "mid_major"
+    },
+    {
+      "id": "ncaa.wcc",
+      "tier": "mid_major"
+    },
+    {
+      "id": "ncaa.a10",
+      "tier": "mid_major"
+    },
+    {
+      "id": "ncaa.american",
+      "tier": "mid_major"
+    },
+    {
+      "id": "ncaa.mvc",
+      "tier": "mid_major"
+    },
+    {
+      "id": "ncaa.ivy",
+      "tier": "low_major"
+    },
+    {
+      "id": "ncaa.big_sky",
+      "tier": "low_major"
+    },
+    {
+      "id": "ncaa.meac",
+      "tier": "low_major"
+    },
+    {
+      "id": "ncaa.horizon",
+      "tier": "low_major"
+    }
+  ],
+  "colleges": [
+    {
+      "id": "ncaa.boston-college",
+      "region": "MA",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 62,
+      "profile": {
+        "coaching": 64,
+        "exposure": 68,
+        "level": 62,
+        "depth": 64
+      }
+    },
+    {
+      "id": "ncaa.california",
+      "region": "CA",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 62,
+      "profile": {
+        "coaching": 64,
+        "exposure": 68,
+        "level": 62,
+        "depth": 64
+      }
+    },
+    {
+      "id": "ncaa.clemson",
+      "region": "SC",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 72,
+      "profile": {
+        "coaching": 74,
+        "exposure": 78,
+        "level": 72,
+        "depth": 74
+      }
+    },
+    {
+      "id": "ncaa.duke",
+      "region": "NC",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 97,
+      "profile": {
+        "coaching": 99,
+        "exposure": 99,
+        "level": 97,
+        "depth": 99
+      }
+    },
+    {
+      "id": "ncaa.florida-state",
+      "region": "FL",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 72,
+      "profile": {
+        "coaching": 74,
+        "exposure": 78,
+        "level": 72,
+        "depth": 74
+      }
+    },
+    {
+      "id": "ncaa.georgia-tech",
+      "region": "GA",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 64,
+      "profile": {
+        "coaching": 66,
+        "exposure": 70,
+        "level": 64,
+        "depth": 66
+      }
+    },
+    {
+      "id": "ncaa.louisville",
+      "region": "KY",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 80,
+      "profile": {
+        "coaching": 82,
+        "exposure": 86,
+        "level": 80,
+        "depth": 82
+      }
+    },
+    {
+      "id": "ncaa.miami",
+      "region": "FL",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 72,
+      "profile": {
+        "coaching": 74,
+        "exposure": 78,
+        "level": 72,
+        "depth": 74
+      }
+    },
+    {
+      "id": "ncaa.nc-state",
+      "region": "NC",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 74,
+      "profile": {
+        "coaching": 76,
+        "exposure": 80,
+        "level": 74,
+        "depth": 76
+      }
+    },
+    {
+      "id": "ncaa.north-carolina",
+      "region": "NC",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 95,
+      "profile": {
+        "coaching": 97,
+        "exposure": 99,
+        "level": 95,
+        "depth": 97
+      }
+    },
+    {
+      "id": "ncaa.notre-dame",
+      "region": "IN",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 68,
+      "profile": {
+        "coaching": 70,
+        "exposure": 74,
+        "level": 68,
+        "depth": 70
+      }
+    },
+    {
+      "id": "ncaa.pittsburgh",
+      "region": "PA",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 68,
+      "profile": {
+        "coaching": 70,
+        "exposure": 74,
+        "level": 68,
+        "depth": 70
+      }
+    },
+    {
+      "id": "ncaa.smu",
+      "region": "TX",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 66,
+      "profile": {
+        "coaching": 68,
+        "exposure": 72,
+        "level": 66,
+        "depth": 68
+      }
+    },
+    {
+      "id": "ncaa.stanford",
+      "region": "CA",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 66,
+      "profile": {
+        "coaching": 68,
+        "exposure": 72,
+        "level": 66,
+        "depth": 68
+      }
+    },
+    {
+      "id": "ncaa.syracuse",
+      "region": "NY",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 80,
+      "profile": {
+        "coaching": 82,
+        "exposure": 86,
+        "level": 80,
+        "depth": 82
+      }
+    },
+    {
+      "id": "ncaa.virginia",
+      "region": "VA",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 80,
+      "profile": {
+        "coaching": 82,
+        "exposure": 86,
+        "level": 80,
+        "depth": 82
+      }
+    },
+    {
+      "id": "ncaa.virginia-tech",
+      "region": "VA",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 66,
+      "profile": {
+        "coaching": 68,
+        "exposure": 72,
+        "level": 66,
+        "depth": 68
+      }
+    },
+    {
+      "id": "ncaa.wake-forest",
+      "region": "NC",
+      "conferenceId": "ncaa.acc",
+      "tier": "power",
+      "prestige": 68,
+      "profile": {
+        "coaching": 70,
+        "exposure": 74,
+        "level": 68,
+        "depth": 70
+      }
+    },
+    {
+      "id": "ncaa.illinois",
+      "region": "IL",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 82,
+      "profile": {
+        "coaching": 84,
+        "exposure": 88,
+        "level": 82,
+        "depth": 84
+      }
+    },
+    {
+      "id": "ncaa.indiana",
+      "region": "IN",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 84,
+      "profile": {
+        "coaching": 86,
+        "exposure": 90,
+        "level": 84,
+        "depth": 86
+      }
+    },
+    {
+      "id": "ncaa.iowa",
+      "region": "IA",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 72,
+      "profile": {
+        "coaching": 74,
+        "exposure": 78,
+        "level": 72,
+        "depth": 74
+      }
+    },
+    {
+      "id": "ncaa.maryland",
+      "region": "MD",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 78,
+      "profile": {
+        "coaching": 80,
+        "exposure": 84,
+        "level": 78,
+        "depth": 80
+      }
+    },
+    {
+      "id": "ncaa.michigan",
+      "region": "MI",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 84,
+      "profile": {
+        "coaching": 86,
+        "exposure": 90,
+        "level": 84,
+        "depth": 86
+      }
+    },
+    {
+      "id": "ncaa.michigan-state",
+      "region": "MI",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 90,
+      "profile": {
+        "coaching": 92,
+        "exposure": 96,
+        "level": 90,
+        "depth": 92
+      }
+    },
+    {
+      "id": "ncaa.minnesota",
+      "region": "MN",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 64,
+      "profile": {
+        "coaching": 66,
+        "exposure": 70,
+        "level": 64,
+        "depth": 66
+      }
+    },
+    {
+      "id": "ncaa.nebraska",
+      "region": "NE",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 64,
+      "profile": {
+        "coaching": 66,
+        "exposure": 70,
+        "level": 64,
+        "depth": 66
+      }
+    },
+    {
+      "id": "ncaa.northwestern",
+      "region": "IL",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 66,
+      "profile": {
+        "coaching": 68,
+        "exposure": 72,
+        "level": 66,
+        "depth": 68
+      }
+    },
+    {
+      "id": "ncaa.ohio-state",
+      "region": "OH",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 80,
+      "profile": {
+        "coaching": 82,
+        "exposure": 86,
+        "level": 80,
+        "depth": 82
+      }
+    },
+    {
+      "id": "ncaa.oregon",
+      "region": "OR",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 78,
+      "profile": {
+        "coaching": 80,
+        "exposure": 84,
+        "level": 78,
+        "depth": 80
+      }
+    },
+    {
+      "id": "ncaa.penn-state",
+      "region": "PA",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 64,
+      "profile": {
+        "coaching": 66,
+        "exposure": 70,
+        "level": 64,
+        "depth": 66
+      }
+    },
+    {
+      "id": "ncaa.purdue",
+      "region": "IN",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 88,
+      "profile": {
+        "coaching": 90,
+        "exposure": 94,
+        "level": 88,
+        "depth": 90
+      }
+    },
+    {
+      "id": "ncaa.rutgers",
+      "region": "NJ",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 66,
+      "profile": {
+        "coaching": 68,
+        "exposure": 72,
+        "level": 66,
+        "depth": 68
+      }
+    },
+    {
+      "id": "ncaa.ucla",
+      "region": "CA",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 92,
+      "profile": {
+        "coaching": 94,
+        "exposure": 98,
+        "level": 92,
+        "depth": 94
+      }
+    },
+    {
+      "id": "ncaa.usc",
+      "region": "CA",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 76,
+      "profile": {
+        "coaching": 78,
+        "exposure": 82,
+        "level": 76,
+        "depth": 78
+      }
+    },
+    {
+      "id": "ncaa.washington",
+      "region": "WA",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 68,
+      "profile": {
+        "coaching": 70,
+        "exposure": 74,
+        "level": 68,
+        "depth": 70
+      }
+    },
+    {
+      "id": "ncaa.wisconsin",
+      "region": "WI",
+      "conferenceId": "ncaa.big_ten",
+      "tier": "power",
+      "prestige": 80,
+      "profile": {
+        "coaching": 82,
+        "exposure": 86,
+        "level": 80,
+        "depth": 82
+      }
+    },
+    {
+      "id": "ncaa.arizona",
+      "region": "AZ",
+      "conferenceId": "ncaa.big_12",
+      "tier": "power",
+      "prestige": 90,
+      "profile": {
+        "coaching": 92,
+        "exposure": 96,
+        "level": 90,
+        "depth": 92
+      }
+    },
+    {
+      "id": "ncaa.arizona-state",
+      "region": "AZ",
+      "conferenceId": "ncaa.big_12",
+      "tier": "power",
+      "prestige": 68,
+      "profile": {
+        "coaching": 70,
+        "exposure": 74,
+        "level": 68,
+        "depth": 70
+      }
+    },
+    {
+      "id": "ncaa.baylor",
+      "region": "TX",
+      "conferenceId": "ncaa.big_12",
+      "tier": "power",
+      "prestige": 84,
+      "profile": {
+        "coaching": 86,
+        "exposure": 90,
+        "level": 84,
+        "depth": 86
+      }
+    },
+    {
+      "id": "ncaa.byu",
+      "region": "UT",
+      "conferenceId": "ncaa.big_12",
+      "tier": "power",
+      "prestige": 74,
+      "profile": {
+        "coaching": 76,
+        "exposure": 80,
+        "level": 74,
+        "depth": 76
+      }
+    },
+    {
+      "id": "ncaa.cincinnati",
+      "region": "OH",
+      "conferenceId": "ncaa.big_12",
+      "tier": "power",
+      "prestige": 72,
+      "profile": {
+        "coaching": 74,
+        "exposure": 78,
+        "level": 72,
+        "depth": 74
+      }
+    },
+    {
+      "id": "ncaa.colorado",
+      "region": "CO",
+      "conferenceId": "ncaa.big_12",
+      "tier": "power",
+      "prestige": 66,
+      "profile": {
+        "coaching": 68,
+        "exposure": 72,
+        "level": 66,
+        "depth": 68
+      }
+    },
+    {
+      "id": "ncaa.houston",
+      "region": "TX",
+      "conferenceId": "ncaa.big_12",
+      "tier": "power",
+      "prestige": 90,
+      "profile": {
+        "coaching": 92,
+        "exposure": 96,
+        "level": 90,
+        "depth": 92
+      }
+    },
+    {
+      "id": "ncaa.iowa-state",
+      "region": "IA",
+      "conferenceId": "ncaa.big_12",
+      "tier": "power",
+      "prestige": 80,
+      "profile": {
+        "coaching": 82,
+        "exposure": 86,
+        "level": 80,
+        "depth": 82
+      }
+    },
+    {
+      "id": "ncaa.kansas",
+      "region": "KS",
+      "conferenceId": "ncaa.big_12",
+      "tier": "power",
+      "prestige": 96,
+      "profile": {
+        "coaching": 98,
+        "exposure": 99,
+        "level": 96,
+        "depth": 98
+      }
+    },
+    {
+      "id": "ncaa.kansas-state",
+      "region": "KS",
+      "conferenceId": "ncaa.big_12",
+      "tier": "power",
+      "prestige": 70,
+      "profile": {
+        "coaching": 72,
+        "exposure": 76,
+        "level": 70,
+        "depth": 72
+      }
+    },
+    {
+      "id": "ncaa.oklahoma-state",
+      "region": "OK",
+      "conferenceId": "ncaa.big_12",
+      "tier": "power",
+      "prestige": 66,
+      "profile": {
+        "coaching": 68,
+        "exposure": 72,
+        "level": 66,
+        "depth": 68
+      }
+    },
+    {
+      "id": "ncaa.tcu",
+      "region": "TX",
+      "conferenceId": "ncaa.big_12",
+      "tier": "power",
+      "prestige": 70,
+      "profile": {
+        "coaching": 72,
+        "exposure": 76,
+        "level": 70,
+        "depth": 72
+      }
+    },
+    {
+      "id": "ncaa.texas-tech",
+      "region": "TX",
+      "conferenceId": "ncaa.big_12",
+      "tier": "power",
+      "prestige": 82,
+      "profile": {
+        "coaching": 84,
+        "exposure": 88,
+        "level": 82,
+        "depth": 84
+      }
+    },
+    {
+      "id": "ncaa.ucf",
+      "region": "FL",
+      "conferenceId": "ncaa.big_12",
+      "tier": "power",
+      "prestige": 64,
+      "profile": {
+        "coaching": 66,
+        "exposure": 70,
+        "level": 64,
+        "depth": 66
+      }
+    },
+    {
+      "id": "ncaa.utah",
+      "region": "UT",
+      "conferenceId": "ncaa.big_12",
+      "tier": "power",
+      "prestige": 66,
+      "profile": {
+        "coaching": 68,
+        "exposure": 72,
+        "level": 66,
+        "depth": 68
+      }
+    },
+    {
+      "id": "ncaa.west-virginia",
+      "region": "WV",
+      "conferenceId": "ncaa.big_12",
+      "tier": "power",
+      "prestige": 72,
+      "profile": {
+        "coaching": 74,
+        "exposure": 78,
+        "level": 72,
+        "depth": 74
+      }
+    },
+    {
+      "id": "ncaa.alabama",
+      "region": "AL",
+      "conferenceId": "ncaa.sec",
+      "tier": "power",
+      "prestige": 88,
+      "profile": {
+        "coaching": 90,
+        "exposure": 94,
+        "level": 88,
+        "depth": 90
+      }
+    },
+    {
+      "id": "ncaa.arkansas",
+      "region": "AR",
+      "conferenceId": "ncaa.sec",
+      "tier": "power",
+      "prestige": 84,
+      "profile": {
+        "coaching": 86,
+        "exposure": 90,
+        "level": 84,
+        "depth": 86
+      }
+    },
+    {
+      "id": "ncaa.auburn",
+      "region": "AL",
+      "conferenceId": "ncaa.sec",
+      "tier": "power",
+      "prestige": 88,
+      "profile": {
+        "coaching": 90,
+        "exposure": 94,
+        "level": 88,
+        "depth": 90
+      }
+    },
+    {
+      "id": "ncaa.florida",
+      "region": "FL",
+      "conferenceId": "ncaa.sec",
+      "tier": "power",
+      "prestige": 88,
+      "profile": {
+        "coaching": 90,
+        "exposure": 94,
+        "level": 88,
+        "depth": 90
+      }
+    },
+    {
+      "id": "ncaa.georgia",
+      "region": "GA",
+      "conferenceId": "ncaa.sec",
+      "tier": "power",
+      "prestige": 68,
+      "profile": {
+        "coaching": 70,
+        "exposure": 74,
+        "level": 68,
+        "depth": 70
+      }
+    },
+    {
+      "id": "ncaa.kentucky",
+      "region": "KY",
+      "conferenceId": "ncaa.sec",
+      "tier": "power",
+      "prestige": 97,
+      "profile": {
+        "coaching": 99,
+        "exposure": 99,
+        "level": 97,
+        "depth": 99
+      }
+    },
+    {
+      "id": "ncaa.lsu",
+      "region": "LA",
+      "conferenceId": "ncaa.sec",
+      "tier": "power",
+      "prestige": 72,
+      "profile": {
+        "coaching": 74,
+        "exposure": 78,
+        "level": 72,
+        "depth": 74
+      }
+    },
+    {
+      "id": "ncaa.mississippi-state",
+      "region": "MS",
+      "conferenceId": "ncaa.sec",
+      "tier": "power",
+      "prestige": 72,
+      "profile": {
+        "coaching": 74,
+        "exposure": 78,
+        "level": 72,
+        "depth": 74
+      }
+    },
+    {
+      "id": "ncaa.missouri",
+      "region": "MO",
+      "conferenceId": "ncaa.sec",
+      "tier": "power",
+      "prestige": 70,
+      "profile": {
+        "coaching": 72,
+        "exposure": 76,
+        "level": 70,
+        "depth": 72
+      }
+    },
+    {
+      "id": "ncaa.oklahoma",
+      "region": "OK",
+      "conferenceId": "ncaa.sec",
+      "tier": "power",
+      "prestige": 72,
+      "profile": {
+        "coaching": 74,
+        "exposure": 78,
+        "level": 72,
+        "depth": 74
+      }
+    },
+    {
+      "id": "ncaa.ole-miss",
+      "region": "MS",
+      "conferenceId": "ncaa.sec",
+      "tier": "power",
+      "prestige": 70,
+      "profile": {
+        "coaching": 72,
+        "exposure": 76,
+        "level": 70,
+        "depth": 72
+      }
+    },
+    {
+      "id": "ncaa.south-carolina",
+      "region": "SC",
+      "conferenceId": "ncaa.sec",
+      "tier": "power",
+      "prestige": 66,
+      "profile": {
+        "coaching": 68,
+        "exposure": 72,
+        "level": 66,
+        "depth": 68
+      }
+    },
+    {
+      "id": "ncaa.tennessee",
+      "region": "TN",
+      "conferenceId": "ncaa.sec",
+      "tier": "power",
+      "prestige": 88,
+      "profile": {
+        "coaching": 90,
+        "exposure": 94,
+        "level": 88,
+        "depth": 90
+      }
+    },
+    {
+      "id": "ncaa.texas",
+      "region": "TX",
+      "conferenceId": "ncaa.sec",
+      "tier": "power",
+      "prestige": 82,
+      "profile": {
+        "coaching": 84,
+        "exposure": 88,
+        "level": 82,
+        "depth": 84
+      }
+    },
+    {
+      "id": "ncaa.texas-am",
+      "region": "TX",
+      "conferenceId": "ncaa.sec",
+      "tier": "power",
+      "prestige": 78,
+      "profile": {
+        "coaching": 80,
+        "exposure": 84,
+        "level": 78,
+        "depth": 80
+      }
+    },
+    {
+      "id": "ncaa.vanderbilt",
+      "region": "TN",
+      "conferenceId": "ncaa.sec",
+      "tier": "power",
+      "prestige": 66,
+      "profile": {
+        "coaching": 68,
+        "exposure": 72,
+        "level": 66,
+        "depth": 68
+      }
+    },
+    {
+      "id": "ncaa.butler",
+      "region": "IN",
+      "conferenceId": "ncaa.big_east",
+      "tier": "power",
+      "prestige": 70,
+      "profile": {
+        "coaching": 72,
+        "exposure": 76,
+        "level": 70,
+        "depth": 72
+      }
+    },
+    {
+      "id": "ncaa.uconn",
+      "region": "CT",
+      "conferenceId": "ncaa.big_east",
+      "tier": "power",
+      "prestige": 95,
+      "profile": {
+        "coaching": 97,
+        "exposure": 99,
+        "level": 95,
+        "depth": 97
+      }
+    },
+    {
+      "id": "ncaa.creighton",
+      "region": "NE",
+      "conferenceId": "ncaa.big_east",
+      "tier": "power",
+      "prestige": 80,
+      "profile": {
+        "coaching": 82,
+        "exposure": 86,
+        "level": 80,
+        "depth": 82
+      }
+    },
+    {
+      "id": "ncaa.depaul",
+      "region": "IL",
+      "conferenceId": "ncaa.big_east",
+      "tier": "power",
+      "prestige": 58,
+      "profile": {
+        "coaching": 60,
+        "exposure": 64,
+        "level": 58,
+        "depth": 60
+      }
+    },
+    {
+      "id": "ncaa.georgetown",
+      "region": "DC",
+      "conferenceId": "ncaa.big_east",
+      "tier": "power",
+      "prestige": 70,
+      "profile": {
+        "coaching": 72,
+        "exposure": 76,
+        "level": 70,
+        "depth": 72
+      }
+    },
+    {
+      "id": "ncaa.marquette",
+      "region": "WI",
+      "conferenceId": "ncaa.big_east",
+      "tier": "power",
+      "prestige": 80,
+      "profile": {
+        "coaching": 82,
+        "exposure": 86,
+        "level": 80,
+        "depth": 82
+      }
+    },
+    {
+      "id": "ncaa.providence",
+      "region": "RI",
+      "conferenceId": "ncaa.big_east",
+      "tier": "power",
+      "prestige": 72,
+      "profile": {
+        "coaching": 74,
+        "exposure": 78,
+        "level": 72,
+        "depth": 74
+      }
+    },
+    {
+      "id": "ncaa.st-johns",
+      "region": "NY",
+      "conferenceId": "ncaa.big_east",
+      "tier": "power",
+      "prestige": 82,
+      "profile": {
+        "coaching": 84,
+        "exposure": 88,
+        "level": 82,
+        "depth": 84
+      }
+    },
+    {
+      "id": "ncaa.seton-hall",
+      "region": "NJ",
+      "conferenceId": "ncaa.big_east",
+      "tier": "power",
+      "prestige": 68,
+      "profile": {
+        "coaching": 70,
+        "exposure": 74,
+        "level": 68,
+        "depth": 70
+      }
+    },
+    {
+      "id": "ncaa.villanova",
+      "region": "PA",
+      "conferenceId": "ncaa.big_east",
+      "tier": "power",
+      "prestige": 86,
+      "profile": {
+        "coaching": 88,
+        "exposure": 92,
+        "level": 86,
+        "depth": 88
+      }
+    },
+    {
+      "id": "ncaa.xavier",
+      "region": "OH",
+      "conferenceId": "ncaa.big_east",
+      "tier": "power",
+      "prestige": 76,
+      "profile": {
+        "coaching": 78,
+        "exposure": 82,
+        "level": 76,
+        "depth": 78
+      }
+    },
+    {
+      "id": "ncaa.gonzaga",
+      "region": "WA",
+      "conferenceId": "ncaa.pac_12",
+      "tier": "mid_major",
+      "prestige": 90,
+      "profile": {
+        "coaching": 92,
+        "exposure": 90,
+        "level": 90,
+        "depth": 92
+      }
+    },
+    {
+      "id": "ncaa.san-diego-state",
+      "region": "CA",
+      "conferenceId": "ncaa.pac_12",
+      "tier": "mid_major",
+      "prestige": 78,
+      "profile": {
+        "coaching": 80,
+        "exposure": 78,
+        "level": 78,
+        "depth": 80
+      }
+    },
+    {
+      "id": "ncaa.boise-state",
+      "region": "ID",
+      "conferenceId": "ncaa.pac_12",
+      "tier": "mid_major",
+      "prestige": 66,
+      "profile": {
+        "coaching": 68,
+        "exposure": 66,
+        "level": 66,
+        "depth": 68
+      }
+    },
+    {
+      "id": "ncaa.colorado-state",
+      "region": "CO",
+      "conferenceId": "ncaa.pac_12",
+      "tier": "mid_major",
+      "prestige": 66,
+      "profile": {
+        "coaching": 68,
+        "exposure": 66,
+        "level": 66,
+        "depth": 68
+      }
+    },
+    {
+      "id": "ncaa.utah-state",
+      "region": "UT",
+      "conferenceId": "ncaa.pac_12",
+      "tier": "mid_major",
+      "prestige": 68,
+      "profile": {
+        "coaching": 70,
+        "exposure": 68,
+        "level": 68,
+        "depth": 70
+      }
+    },
+    {
+      "id": "ncaa.washington-state",
+      "region": "WA",
+      "conferenceId": "ncaa.pac_12",
+      "tier": "mid_major",
+      "prestige": 62,
+      "profile": {
+        "coaching": 64,
+        "exposure": 62,
+        "level": 62,
+        "depth": 64
+      }
+    },
+    {
+      "id": "ncaa.oregon-state",
+      "region": "OR",
+      "conferenceId": "ncaa.pac_12",
+      "tier": "mid_major",
+      "prestige": 58,
+      "profile": {
+        "coaching": 60,
+        "exposure": 58,
+        "level": 58,
+        "depth": 60
+      }
+    },
+    {
+      "id": "ncaa.fresno-state",
+      "region": "CA",
+      "conferenceId": "ncaa.pac_12",
+      "tier": "mid_major",
+      "prestige": 56,
+      "profile": {
+        "coaching": 58,
+        "exposure": 56,
+        "level": 56,
+        "depth": 58
+      }
+    },
+    {
+      "id": "ncaa.texas-state",
+      "region": "TX",
+      "conferenceId": "ncaa.pac_12",
+      "tier": "mid_major",
+      "prestige": 54,
+      "profile": {
+        "coaching": 56,
+        "exposure": 54,
+        "level": 54,
+        "depth": 56
+      }
+    },
+    {
+      "id": "ncaa.unlv",
+      "region": "NV",
+      "conferenceId": "ncaa.mountain_west",
+      "tier": "mid_major",
+      "prestige": 66,
+      "profile": {
+        "coaching": 68,
+        "exposure": 66,
+        "level": 66,
+        "depth": 68
+      }
+    },
+    {
+      "id": "ncaa.new-mexico",
+      "region": "NM",
+      "conferenceId": "ncaa.mountain_west",
+      "tier": "mid_major",
+      "prestige": 68,
+      "profile": {
+        "coaching": 70,
+        "exposure": 68,
+        "level": 68,
+        "depth": 70
+      }
+    },
+    {
+      "id": "ncaa.nevada",
+      "region": "NV",
+      "conferenceId": "ncaa.mountain_west",
+      "tier": "mid_major",
+      "prestige": 64,
+      "profile": {
+        "coaching": 66,
+        "exposure": 64,
+        "level": 64,
+        "depth": 66
+      }
+    },
+    {
+      "id": "ncaa.wyoming",
+      "region": "WY",
+      "conferenceId": "ncaa.mountain_west",
+      "tier": "mid_major",
+      "prestige": 56,
+      "profile": {
+        "coaching": 58,
+        "exposure": 56,
+        "level": 56,
+        "depth": 58
+      }
+    },
+    {
+      "id": "ncaa.air-force",
+      "region": "CO",
+      "conferenceId": "ncaa.mountain_west",
+      "tier": "mid_major",
+      "prestige": 50,
+      "profile": {
+        "coaching": 52,
+        "exposure": 50,
+        "level": 50,
+        "depth": 52
+      }
+    },
+    {
+      "id": "ncaa.san-jose-state",
+      "region": "CA",
+      "conferenceId": "ncaa.mountain_west",
+      "tier": "mid_major",
+      "prestige": 50,
+      "profile": {
+        "coaching": 52,
+        "exposure": 50,
+        "level": 50,
+        "depth": 52
+      }
+    },
+    {
+      "id": "ncaa.grand-canyon",
+      "region": "AZ",
+      "conferenceId": "ncaa.mountain_west",
+      "tier": "mid_major",
+      "prestige": 64,
+      "profile": {
+        "coaching": 66,
+        "exposure": 64,
+        "level": 64,
+        "depth": 66
+      }
+    },
+    {
+      "id": "ncaa.utep",
+      "region": "TX",
+      "conferenceId": "ncaa.mountain_west",
+      "tier": "mid_major",
+      "prestige": 54,
+      "profile": {
+        "coaching": 56,
+        "exposure": 54,
+        "level": 54,
+        "depth": 56
+      }
+    },
+    {
+      "id": "ncaa.saint-marys",
+      "region": "CA",
+      "conferenceId": "ncaa.wcc",
+      "tier": "mid_major",
+      "prestige": 74,
+      "profile": {
+        "coaching": 76,
+        "exposure": 74,
+        "level": 74,
+        "depth": 76
+      }
+    },
+    {
+      "id": "ncaa.san-francisco",
+      "region": "CA",
+      "conferenceId": "ncaa.wcc",
+      "tier": "mid_major",
+      "prestige": 60,
+      "profile": {
+        "coaching": 62,
+        "exposure": 60,
+        "level": 60,
+        "depth": 62
+      }
+    },
+    {
+      "id": "ncaa.santa-clara",
+      "region": "CA",
+      "conferenceId": "ncaa.wcc",
+      "tier": "mid_major",
+      "prestige": 60,
+      "profile": {
+        "coaching": 62,
+        "exposure": 60,
+        "level": 60,
+        "depth": 62
+      }
+    },
+    {
+      "id": "ncaa.lmu",
+      "region": "CA",
+      "conferenceId": "ncaa.wcc",
+      "tier": "mid_major",
+      "prestige": 54,
+      "profile": {
+        "coaching": 56,
+        "exposure": 54,
+        "level": 54,
+        "depth": 56
+      }
+    },
+    {
+      "id": "ncaa.pepperdine",
+      "region": "CA",
+      "conferenceId": "ncaa.wcc",
+      "tier": "mid_major",
+      "prestige": 52,
+      "profile": {
+        "coaching": 54,
+        "exposure": 52,
+        "level": 52,
+        "depth": 54
+      }
+    },
+    {
+      "id": "ncaa.portland",
+      "region": "OR",
+      "conferenceId": "ncaa.wcc",
+      "tier": "mid_major",
+      "prestige": 48,
+      "profile": {
+        "coaching": 50,
+        "exposure": 48,
+        "level": 48,
+        "depth": 50
+      }
+    },
+    {
+      "id": "ncaa.pacific",
+      "region": "CA",
+      "conferenceId": "ncaa.wcc",
+      "tier": "mid_major",
+      "prestige": 48,
+      "profile": {
+        "coaching": 50,
+        "exposure": 48,
+        "level": 48,
+        "depth": 50
+      }
+    },
+    {
+      "id": "ncaa.san-diego",
+      "region": "CA",
+      "conferenceId": "ncaa.wcc",
+      "tier": "mid_major",
+      "prestige": 50,
+      "profile": {
+        "coaching": 52,
+        "exposure": 50,
+        "level": 50,
+        "depth": 52
+      }
+    },
+    {
+      "id": "ncaa.seattle",
+      "region": "WA",
+      "conferenceId": "ncaa.wcc",
+      "tier": "mid_major",
+      "prestige": 52,
+      "profile": {
+        "coaching": 54,
+        "exposure": 52,
+        "level": 52,
+        "depth": 54
+      }
+    },
+    {
+      "id": "ncaa.davidson",
+      "region": "NC",
+      "conferenceId": "ncaa.a10",
+      "tier": "mid_major",
+      "prestige": 60,
+      "profile": {
+        "coaching": 62,
+        "exposure": 60,
+        "level": 60,
+        "depth": 62
+      }
+    },
+    {
+      "id": "ncaa.dayton",
+      "region": "OH",
+      "conferenceId": "ncaa.a10",
+      "tier": "mid_major",
+      "prestige": 72,
+      "profile": {
+        "coaching": 74,
+        "exposure": 72,
+        "level": 72,
+        "depth": 74
+      }
+    },
+    {
+      "id": "ncaa.duquesne",
+      "region": "PA",
+      "conferenceId": "ncaa.a10",
+      "tier": "mid_major",
+      "prestige": 54,
+      "profile": {
+        "coaching": 56,
+        "exposure": 54,
+        "level": 54,
+        "depth": 56
+      }
+    },
+    {
+      "id": "ncaa.fordham",
+      "region": "NY",
+      "conferenceId": "ncaa.a10",
+      "tier": "mid_major",
+      "prestige": 50,
+      "profile": {
+        "coaching": 52,
+        "exposure": 50,
+        "level": 50,
+        "depth": 52
+      }
+    },
+    {
+      "id": "ncaa.george-mason",
+      "region": "VA",
+      "conferenceId": "ncaa.a10",
+      "tier": "mid_major",
+      "prestige": 60,
+      "profile": {
+        "coaching": 62,
+        "exposure": 60,
+        "level": 60,
+        "depth": 62
+      }
+    },
+    {
+      "id": "ncaa.george-washington",
+      "region": "DC",
+      "conferenceId": "ncaa.a10",
+      "tier": "mid_major",
+      "prestige": 54,
+      "profile": {
+        "coaching": 56,
+        "exposure": 54,
+        "level": 54,
+        "depth": 56
+      }
+    },
+    {
+      "id": "ncaa.la-salle",
+      "region": "PA",
+      "conferenceId": "ncaa.a10",
+      "tier": "mid_major",
+      "prestige": 50,
+      "profile": {
+        "coaching": 52,
+        "exposure": 50,
+        "level": 50,
+        "depth": 52
+      }
+    },
+    {
+      "id": "ncaa.loyola-chicago",
+      "region": "IL",
+      "conferenceId": "ncaa.a10",
+      "tier": "mid_major",
+      "prestige": 62,
+      "profile": {
+        "coaching": 64,
+        "exposure": 62,
+        "level": 62,
+        "depth": 64
+      }
+    },
+    {
+      "id": "ncaa.rhode-island",
+      "region": "RI",
+      "conferenceId": "ncaa.a10",
+      "tier": "mid_major",
+      "prestige": 56,
+      "profile": {
+        "coaching": 58,
+        "exposure": 56,
+        "level": 56,
+        "depth": 58
+      }
+    },
+    {
+      "id": "ncaa.richmond",
+      "region": "VA",
+      "conferenceId": "ncaa.a10",
+      "tier": "mid_major",
+      "prestige": 56,
+      "profile": {
+        "coaching": 58,
+        "exposure": 56,
+        "level": 56,
+        "depth": 58
+      }
+    },
+    {
+      "id": "ncaa.saint-josephs",
+      "region": "PA",
+      "conferenceId": "ncaa.a10",
+      "tier": "mid_major",
+      "prestige": 56,
+      "profile": {
+        "coaching": 58,
+        "exposure": 56,
+        "level": 56,
+        "depth": 58
+      }
+    },
+    {
+      "id": "ncaa.saint-louis",
+      "region": "MO",
+      "conferenceId": "ncaa.a10",
+      "tier": "mid_major",
+      "prestige": 62,
+      "profile": {
+        "coaching": 64,
+        "exposure": 62,
+        "level": 62,
+        "depth": 64
+      }
+    },
+    {
+      "id": "ncaa.st-bonaventure",
+      "region": "NY",
+      "conferenceId": "ncaa.a10",
+      "tier": "mid_major",
+      "prestige": 56,
+      "profile": {
+        "coaching": 58,
+        "exposure": 56,
+        "level": 56,
+        "depth": 58
+      }
+    },
+    {
+      "id": "ncaa.vcu",
+      "region": "VA",
+      "conferenceId": "ncaa.a10",
+      "tier": "mid_major",
+      "prestige": 70,
+      "profile": {
+        "coaching": 72,
+        "exposure": 70,
+        "level": 70,
+        "depth": 72
+      }
+    },
+    {
+      "id": "ncaa.memphis",
+      "region": "TN",
+      "conferenceId": "ncaa.american",
+      "tier": "mid_major",
+      "prestige": 78,
+      "profile": {
+        "coaching": 80,
+        "exposure": 78,
+        "level": 78,
+        "depth": 80
+      }
+    },
+    {
+      "id": "ncaa.wichita-state",
+      "region": "KS",
+      "conferenceId": "ncaa.american",
+      "tier": "mid_major",
+      "prestige": 66,
+      "profile": {
+        "coaching": 68,
+        "exposure": 66,
+        "level": 66,
+        "depth": 68
+      }
+    },
+    {
+      "id": "ncaa.florida-atlantic",
+      "region": "FL",
+      "conferenceId": "ncaa.american",
+      "tier": "mid_major",
+      "prestige": 66,
+      "profile": {
+        "coaching": 68,
+        "exposure": 66,
+        "level": 66,
+        "depth": 68
+      }
+    },
+    {
+      "id": "ncaa.north-texas",
+      "region": "TX",
+      "conferenceId": "ncaa.american",
+      "tier": "mid_major",
+      "prestige": 62,
+      "profile": {
+        "coaching": 64,
+        "exposure": 62,
+        "level": 62,
+        "depth": 64
+      }
+    },
+    {
+      "id": "ncaa.temple",
+      "region": "PA",
+      "conferenceId": "ncaa.american",
+      "tier": "mid_major",
+      "prestige": 58,
+      "profile": {
+        "coaching": 60,
+        "exposure": 58,
+        "level": 58,
+        "depth": 60
+      }
+    },
+    {
+      "id": "ncaa.tulane",
+      "region": "LA",
+      "conferenceId": "ncaa.american",
+      "tier": "mid_major",
+      "prestige": 54,
+      "profile": {
+        "coaching": 56,
+        "exposure": 54,
+        "level": 54,
+        "depth": 56
+      }
+    },
+    {
+      "id": "ncaa.tulsa",
+      "region": "OK",
+      "conferenceId": "ncaa.american",
+      "tier": "mid_major",
+      "prestige": 54,
+      "profile": {
+        "coaching": 56,
+        "exposure": 54,
+        "level": 54,
+        "depth": 56
+      }
+    },
+    {
+      "id": "ncaa.uab",
+      "region": "AL",
+      "conferenceId": "ncaa.american",
+      "tier": "mid_major",
+      "prestige": 62,
+      "profile": {
+        "coaching": 64,
+        "exposure": 62,
+        "level": 62,
+        "depth": 64
+      }
+    },
+    {
+      "id": "ncaa.charlotte",
+      "region": "NC",
+      "conferenceId": "ncaa.american",
+      "tier": "mid_major",
+      "prestige": 54,
+      "profile": {
+        "coaching": 56,
+        "exposure": 54,
+        "level": 54,
+        "depth": 56
+      }
+    },
+    {
+      "id": "ncaa.east-carolina",
+      "region": "NC",
+      "conferenceId": "ncaa.american",
+      "tier": "mid_major",
+      "prestige": 50,
+      "profile": {
+        "coaching": 52,
+        "exposure": 50,
+        "level": 50,
+        "depth": 52
+      }
+    },
+    {
+      "id": "ncaa.rice",
+      "region": "TX",
+      "conferenceId": "ncaa.american",
+      "tier": "mid_major",
+      "prestige": 50,
+      "profile": {
+        "coaching": 52,
+        "exposure": 50,
+        "level": 50,
+        "depth": 52
+      }
+    },
+    {
+      "id": "ncaa.south-florida",
+      "region": "FL",
+      "conferenceId": "ncaa.american",
+      "tier": "mid_major",
+      "prestige": 56,
+      "profile": {
+        "coaching": 58,
+        "exposure": 56,
+        "level": 56,
+        "depth": 58
+      }
+    },
+    {
+      "id": "ncaa.utsa",
+      "region": "TX",
+      "conferenceId": "ncaa.american",
+      "tier": "mid_major",
+      "prestige": 50,
+      "profile": {
+        "coaching": 52,
+        "exposure": 50,
+        "level": 50,
+        "depth": 52
+      }
+    },
+    {
+      "id": "ncaa.drake",
+      "region": "IA",
+      "conferenceId": "ncaa.mvc",
+      "tier": "mid_major",
+      "prestige": 64,
+      "profile": {
+        "coaching": 66,
+        "exposure": 64,
+        "level": 64,
+        "depth": 66
+      }
+    },
+    {
+      "id": "ncaa.bradley",
+      "region": "IL",
+      "conferenceId": "ncaa.mvc",
+      "tier": "mid_major",
+      "prestige": 60,
+      "profile": {
+        "coaching": 62,
+        "exposure": 60,
+        "level": 60,
+        "depth": 62
+      }
+    },
+    {
+      "id": "ncaa.belmont",
+      "region": "TN",
+      "conferenceId": "ncaa.mvc",
+      "tier": "mid_major",
+      "prestige": 58,
+      "profile": {
+        "coaching": 60,
+        "exposure": 58,
+        "level": 58,
+        "depth": 60
+      }
+    },
+    {
+      "id": "ncaa.northern-iowa",
+      "region": "IA",
+      "conferenceId": "ncaa.mvc",
+      "tier": "mid_major",
+      "prestige": 58,
+      "profile": {
+        "coaching": 60,
+        "exposure": 58,
+        "level": 58,
+        "depth": 60
+      }
+    },
+    {
+      "id": "ncaa.indiana-state",
+      "region": "IN",
+      "conferenceId": "ncaa.mvc",
+      "tier": "mid_major",
+      "prestige": 58,
+      "profile": {
+        "coaching": 60,
+        "exposure": 58,
+        "level": 58,
+        "depth": 60
+      }
+    },
+    {
+      "id": "ncaa.illinois-state",
+      "region": "IL",
+      "conferenceId": "ncaa.mvc",
+      "tier": "mid_major",
+      "prestige": 54,
+      "profile": {
+        "coaching": 56,
+        "exposure": 54,
+        "level": 54,
+        "depth": 56
+      }
+    },
+    {
+      "id": "ncaa.murray-state",
+      "region": "KY",
+      "conferenceId": "ncaa.mvc",
+      "tier": "mid_major",
+      "prestige": 56,
+      "profile": {
+        "coaching": 58,
+        "exposure": 56,
+        "level": 56,
+        "depth": 58
+      }
+    },
+    {
+      "id": "ncaa.southern-illinois",
+      "region": "IL",
+      "conferenceId": "ncaa.mvc",
+      "tier": "mid_major",
+      "prestige": 52,
+      "profile": {
+        "coaching": 54,
+        "exposure": 52,
+        "level": 52,
+        "depth": 54
+      }
+    },
+    {
+      "id": "ncaa.evansville",
+      "region": "IN",
+      "conferenceId": "ncaa.mvc",
+      "tier": "mid_major",
+      "prestige": 46,
+      "profile": {
+        "coaching": 48,
+        "exposure": 46,
+        "level": 46,
+        "depth": 48
+      }
+    },
+    {
+      "id": "ncaa.uic",
+      "region": "IL",
+      "conferenceId": "ncaa.mvc",
+      "tier": "mid_major",
+      "prestige": 48,
+      "profile": {
+        "coaching": 50,
+        "exposure": 48,
+        "level": 48,
+        "depth": 50
+      }
+    },
+    {
+      "id": "ncaa.valparaiso",
+      "region": "IN",
+      "conferenceId": "ncaa.mvc",
+      "tier": "mid_major",
+      "prestige": 46,
+      "profile": {
+        "coaching": 48,
+        "exposure": 46,
+        "level": 46,
+        "depth": 48
+      }
+    },
+    {
+      "id": "ncaa.harvard",
+      "region": "MA",
+      "conferenceId": "ncaa.ivy",
+      "tier": "low_major",
+      "prestige": 54,
+      "profile": {
+        "coaching": 56,
+        "exposure": 48,
+        "level": 54,
+        "depth": 56
+      }
+    },
+    {
+      "id": "ncaa.yale",
+      "region": "CT",
+      "conferenceId": "ncaa.ivy",
+      "tier": "low_major",
+      "prestige": 58,
+      "profile": {
+        "coaching": 60,
+        "exposure": 52,
+        "level": 58,
+        "depth": 60
+      }
+    },
+    {
+      "id": "ncaa.princeton",
+      "region": "NJ",
+      "conferenceId": "ncaa.ivy",
+      "tier": "low_major",
+      "prestige": 58,
+      "profile": {
+        "coaching": 60,
+        "exposure": 52,
+        "level": 58,
+        "depth": 60
+      }
+    },
+    {
+      "id": "ncaa.penn",
+      "region": "PA",
+      "conferenceId": "ncaa.ivy",
+      "tier": "low_major",
+      "prestige": 50,
+      "profile": {
+        "coaching": 52,
+        "exposure": 44,
+        "level": 50,
+        "depth": 52
+      }
+    },
+    {
+      "id": "ncaa.columbia",
+      "region": "NY",
+      "conferenceId": "ncaa.ivy",
+      "tier": "low_major",
+      "prestige": 44,
+      "profile": {
+        "coaching": 46,
+        "exposure": 38,
+        "level": 44,
+        "depth": 46
+      }
+    },
+    {
+      "id": "ncaa.cornell",
+      "region": "NY",
+      "conferenceId": "ncaa.ivy",
+      "tier": "low_major",
+      "prestige": 50,
+      "profile": {
+        "coaching": 52,
+        "exposure": 44,
+        "level": 50,
+        "depth": 52
+      }
+    },
+    {
+      "id": "ncaa.brown",
+      "region": "RI",
+      "conferenceId": "ncaa.ivy",
+      "tier": "low_major",
+      "prestige": 46,
+      "profile": {
+        "coaching": 48,
+        "exposure": 40,
+        "level": 46,
+        "depth": 48
+      }
+    },
+    {
+      "id": "ncaa.dartmouth",
+      "region": "NH",
+      "conferenceId": "ncaa.ivy",
+      "tier": "low_major",
+      "prestige": 44,
+      "profile": {
+        "coaching": 46,
+        "exposure": 38,
+        "level": 44,
+        "depth": 46
+      }
+    },
+    {
+      "id": "ncaa.montana",
+      "region": "MT",
+      "conferenceId": "ncaa.big_sky",
+      "tier": "low_major",
+      "prestige": 50,
+      "profile": {
+        "coaching": 52,
+        "exposure": 44,
+        "level": 50,
+        "depth": 52
+      }
+    },
+    {
+      "id": "ncaa.montana-state",
+      "region": "MT",
+      "conferenceId": "ncaa.big_sky",
+      "tier": "low_major",
+      "prestige": 48,
+      "profile": {
+        "coaching": 50,
+        "exposure": 42,
+        "level": 48,
+        "depth": 50
+      }
+    },
+    {
+      "id": "ncaa.weber-state",
+      "region": "UT",
+      "conferenceId": "ncaa.big_sky",
+      "tier": "low_major",
+      "prestige": 50,
+      "profile": {
+        "coaching": 52,
+        "exposure": 44,
+        "level": 50,
+        "depth": 52
+      }
+    },
+    {
+      "id": "ncaa.eastern-washington",
+      "region": "WA",
+      "conferenceId": "ncaa.big_sky",
+      "tier": "low_major",
+      "prestige": 48,
+      "profile": {
+        "coaching": 50,
+        "exposure": 42,
+        "level": 48,
+        "depth": 50
+      }
+    },
+    {
+      "id": "ncaa.idaho",
+      "region": "ID",
+      "conferenceId": "ncaa.big_sky",
+      "tier": "low_major",
+      "prestige": 42,
+      "profile": {
+        "coaching": 44,
+        "exposure": 36,
+        "level": 42,
+        "depth": 44
+      }
+    },
+    {
+      "id": "ncaa.idaho-state",
+      "region": "ID",
+      "conferenceId": "ncaa.big_sky",
+      "tier": "low_major",
+      "prestige": 40,
+      "profile": {
+        "coaching": 42,
+        "exposure": 34,
+        "level": 40,
+        "depth": 42
+      }
+    },
+    {
+      "id": "ncaa.northern-arizona",
+      "region": "AZ",
+      "conferenceId": "ncaa.big_sky",
+      "tier": "low_major",
+      "prestige": 42,
+      "profile": {
+        "coaching": 44,
+        "exposure": 36,
+        "level": 42,
+        "depth": 44
+      }
+    },
+    {
+      "id": "ncaa.northern-colorado",
+      "region": "CO",
+      "conferenceId": "ncaa.big_sky",
+      "tier": "low_major",
+      "prestige": 46,
+      "profile": {
+        "coaching": 48,
+        "exposure": 40,
+        "level": 46,
+        "depth": 48
+      }
+    },
+    {
+      "id": "ncaa.portland-state",
+      "region": "OR",
+      "conferenceId": "ncaa.big_sky",
+      "tier": "low_major",
+      "prestige": 44,
+      "profile": {
+        "coaching": 46,
+        "exposure": 38,
+        "level": 44,
+        "depth": 46
+      }
+    },
+    {
+      "id": "ncaa.howard",
+      "region": "DC",
+      "conferenceId": "ncaa.meac",
+      "tier": "low_major",
+      "prestige": 48,
+      "profile": {
+        "coaching": 50,
+        "exposure": 42,
+        "level": 48,
+        "depth": 50
+      }
+    },
+    {
+      "id": "ncaa.norfolk-state",
+      "region": "VA",
+      "conferenceId": "ncaa.meac",
+      "tier": "low_major",
+      "prestige": 48,
+      "profile": {
+        "coaching": 50,
+        "exposure": 42,
+        "level": 48,
+        "depth": 50
+      }
+    },
+    {
+      "id": "ncaa.morgan-state",
+      "region": "MD",
+      "conferenceId": "ncaa.meac",
+      "tier": "low_major",
+      "prestige": 42,
+      "profile": {
+        "coaching": 44,
+        "exposure": 36,
+        "level": 42,
+        "depth": 44
+      }
+    },
+    {
+      "id": "ncaa.coppin-state",
+      "region": "MD",
+      "conferenceId": "ncaa.meac",
+      "tier": "low_major",
+      "prestige": 38,
+      "profile": {
+        "coaching": 40,
+        "exposure": 32,
+        "level": 38,
+        "depth": 40
+      }
+    },
+    {
+      "id": "ncaa.delaware-state",
+      "region": "DE",
+      "conferenceId": "ncaa.meac",
+      "tier": "low_major",
+      "prestige": 36,
+      "profile": {
+        "coaching": 38,
+        "exposure": 30,
+        "level": 36,
+        "depth": 38
+      }
+    },
+    {
+      "id": "ncaa.nc-central",
+      "region": "NC",
+      "conferenceId": "ncaa.meac",
+      "tier": "low_major",
+      "prestige": 44,
+      "profile": {
+        "coaching": 46,
+        "exposure": 38,
+        "level": 44,
+        "depth": 46
+      }
+    },
+    {
+      "id": "ncaa.south-carolina-state",
+      "region": "SC",
+      "conferenceId": "ncaa.meac",
+      "tier": "low_major",
+      "prestige": 40,
+      "profile": {
+        "coaching": 42,
+        "exposure": 34,
+        "level": 40,
+        "depth": 42
+      }
+    },
+    {
+      "id": "ncaa.umes",
+      "region": "MD",
+      "conferenceId": "ncaa.meac",
+      "tier": "low_major",
+      "prestige": 36,
+      "profile": {
+        "coaching": 38,
+        "exposure": 30,
+        "level": 36,
+        "depth": 38
+      }
+    },
+    {
+      "id": "ncaa.oakland",
+      "region": "MI",
+      "conferenceId": "ncaa.horizon",
+      "tier": "low_major",
+      "prestige": 52,
+      "profile": {
+        "coaching": 54,
+        "exposure": 46,
+        "level": 52,
+        "depth": 54
+      }
+    },
+    {
+      "id": "ncaa.wright-state",
+      "region": "OH",
+      "conferenceId": "ncaa.horizon",
+      "tier": "low_major",
+      "prestige": 50,
+      "profile": {
+        "coaching": 52,
+        "exposure": 44,
+        "level": 50,
+        "depth": 52
+      }
+    },
+    {
+      "id": "ncaa.northern-kentucky",
+      "region": "KY",
+      "conferenceId": "ncaa.horizon",
+      "tier": "low_major",
+      "prestige": 48,
+      "profile": {
+        "coaching": 50,
+        "exposure": 42,
+        "level": 48,
+        "depth": 50
+      }
+    },
+    {
+      "id": "ncaa.milwaukee",
+      "region": "WI",
+      "conferenceId": "ncaa.horizon",
+      "tier": "low_major",
+      "prestige": 46,
+      "profile": {
+        "coaching": 48,
+        "exposure": 40,
+        "level": 46,
+        "depth": 48
+      }
+    },
+    {
+      "id": "ncaa.cleveland-state",
+      "region": "OH",
+      "conferenceId": "ncaa.horizon",
+      "tier": "low_major",
+      "prestige": 46,
+      "profile": {
+        "coaching": 48,
+        "exposure": 40,
+        "level": 46,
+        "depth": 48
+      }
+    },
+    {
+      "id": "ncaa.youngstown-state",
+      "region": "OH",
+      "conferenceId": "ncaa.horizon",
+      "tier": "low_major",
+      "prestige": 46,
+      "profile": {
+        "coaching": 48,
+        "exposure": 40,
+        "level": 46,
+        "depth": 48
+      }
+    },
+    {
+      "id": "ncaa.detroit-mercy",
+      "region": "MI",
+      "conferenceId": "ncaa.horizon",
+      "tier": "low_major",
+      "prestige": 40,
+      "profile": {
+        "coaching": 42,
+        "exposure": 34,
+        "level": 40,
+        "depth": 42
+      }
+    },
+    {
+      "id": "ncaa.green-bay",
+      "region": "WI",
+      "conferenceId": "ncaa.horizon",
+      "tier": "low_major",
+      "prestige": 40,
+      "profile": {
+        "coaching": 42,
+        "exposure": 34,
+        "level": 40,
+        "depth": 42
+      }
+    },
+    {
+      "id": "ncaa.iu-indy",
+      "region": "IN",
+      "conferenceId": "ncaa.horizon",
+      "tier": "low_major",
+      "prestige": 38,
+      "profile": {
+        "coaching": 40,
+        "exposure": 32,
+        "level": 38,
+        "depth": 40
+      }
+    },
+    {
+      "id": "ncaa.purdue-fort-wayne",
+      "region": "IN",
+      "conferenceId": "ncaa.horizon",
+      "tier": "low_major",
+      "prestige": 44,
+      "profile": {
+        "coaching": 46,
+        "exposure": 38,
+        "level": 44,
+        "depth": 46
+      }
+    },
+    {
+      "id": "ncaa.robert-morris",
+      "region": "PA",
+      "conferenceId": "ncaa.horizon",
+      "tier": "low_major",
+      "prestige": 44,
+      "profile": {
+        "coaching": 46,
+        "exposure": 38,
+        "level": 44,
+        "depth": 46
+      }
+    }
+  ]
+}

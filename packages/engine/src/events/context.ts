@@ -1,22 +1,17 @@
 import type { GameState } from '../core/state';
-import type { CalendarStep, ContentPack } from './schema';
+import type { CalendarStep, ContentPack, PhaseCalendar } from './schema';
 
-const cache = new WeakMap<ContentPack, CalendarStep[]>();
-
-/** Calendrier complet : chaque phase de la saison type, pour chaque année jouable. */
-export function calendarSteps(content: ContentPack): CalendarStep[] {
-  let steps = cache.get(content);
-  if (!steps) {
-    const { phase, years, season } = content.calendar;
-    steps = years.flatMap((schoolYear, yearIndex) =>
-      season.map((step) => ({ ...step, phase, schoolYear, yearIndex })),
-    );
-    cache.set(content, steps);
-  }
-  return steps;
+/** Calendrier de la phase de carrière en cours (undefined : pas encore de contenu pour cette phase). */
+export function phaseCalendar(state: GameState, content: ContentPack): PhaseCalendar | undefined {
+  return content.calendar.find((c) => c.phase === state.phase);
 }
 
-/** Étape du calendrier en cours, ou undefined si tout le contenu a été joué. */
+/** Étape du calendrier en cours, ou undefined si la phase n'a pas (encore) de contenu. */
 export function currentStep(state: GameState, content: ContentPack): CalendarStep | undefined {
-  return calendarSteps(content)[state.clock.calendarIndex];
+  const calendar = phaseCalendar(state, content);
+  if (!calendar) return undefined;
+  const step = calendar.season[state.clock.stepIndex];
+  const schoolYear = calendar.years[state.clock.yearIndex];
+  if (!step || !schoolYear) return undefined;
+  return { ...step, phase: calendar.phase, schoolYear, yearIndex: state.clock.yearIndex };
 }

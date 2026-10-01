@@ -30,20 +30,22 @@ Un événement = **une structure** (YAML, dans `packages/content/src/events/`) +
 
 ### Conditions (`when`, `requires`)
 
-| Clé                                                           | Exemple                                           |
-| ------------------------------------------------------------- | ------------------------------------------------- |
-| `stage`, `schoolYear`                                         | `stage: [preseason]`, `schoolYear: [freshman]`    |
-| `minTurn`                                                     | `minTurn: 3`                                      |
-| `flags` / `notFlags`                                          | `flags: [varsity]`, `notFlags: [ankle_injury]`    |
-| `position`, `background`, `lifestyle`, `entourage`            | `lifestyle: [gym_rat, student]`                   |
-| `attributes`, `status`, `relations`                           | `attributes: { threePoint: { min: 50 } }`         |
-| `overall` (note générale)                                     | `overall: { min: 44 }`                            |
-| `role` (rôle dans l'équipe)                                   | `role: [starter, star]`                           |
-| `gpa` (moyenne scolaire, 0 à 4)                               | `gpa: { max: 1.99 }`                              |
-| `stars` (étoiles du recrutement) / `offers` (nombre d’offres) | `stars: { min: 3 }`                               |
-| `schoolType`                                                  | `schoolType: [public, private]` (`national_prep`) |
-| `cash` (argent disponible)                                    | `cash: { min: 500 }`                              |
-| `job` (petit boulot) / `services` (abonnements)               | `job: [none]`, `services: [trainer]`              |
+| Clé                                                           | Exemple                                                       |
+| ------------------------------------------------------------- | ------------------------------------------------------------- |
+| `stage`, `schoolYear`                                         | `stage: [preseason]`, `schoolYear: [freshman]`                |
+| `minTurn`                                                     | `minTurn: 3`                                                  |
+| `flags` / `notFlags`                                          | `flags: [varsity]`, `notFlags: [ankle_injury]`                |
+| `position`, `background`, `lifestyle`, `entourage`            | `lifestyle: [gym_rat, student]`                               |
+| `attributes`, `status`, `relations`                           | `attributes: { threePoint: { min: 50 } }`                     |
+| `overall` (note générale)                                     | `overall: { min: 44 }`                                        |
+| `role` (rôle dans l'équipe)                                   | `role: [starter, star]`                                       |
+| `gpa` (moyenne scolaire, 0 à 4)                               | `gpa: { max: 1.99 }`                                          |
+| `stars` (étoiles du recrutement) / `offers` (nombre d’offres) | `stars: { min: 3 }`                                           |
+| `schoolType`                                                  | `schoolType: [public, private]` (`national_prep`)             |
+| `cash` (argent disponible)                                    | `cash: { min: 500 }`                                          |
+| `collegeTier` (niveau de l’université)                        | `collegeTier: [power, mid_major]` (`low_major`, `d2`, `juco`) |
+| `draft` (projection à la draft)                               | `draft: [lottery, first_round]` (`second_round`, `undrafted`) |
+| `job` (petit boulot) / `services` (abonnements)               | `job: [none]`, `services: [trainer]`                          |
 
 ### Effets
 
@@ -85,7 +87,7 @@ services (résiliés automatiquement si le joueur ne peut plus payer).
 
 ### Événements dynamiques
 
-`dynamic: school_choice` (choix du lycée) et `dynamic: commitment` (engagement universitaire) : les
+`dynamic: school_choice` (choix du lycée), `dynamic: commitment` (engagement universitaire) et `dynamic: transfer_portal` (transfert universitaire) : les
 options sont générées par le moteur (lycées de la région, offres reçues). Le contenu déclare 4 options
 vides (a à d) et, dans les textes, un seul `result` avec les variables `{{school}}` ou `{{target}}`.
 
@@ -102,8 +104,15 @@ Drapeaux posés automatiquement par le moteur : `varsity` / `jv` (essais), `play
 
 ### Calendrier
 
-`src/events/calendar.yaml` décrit la saison type (phases, nombre de tours, dates, matchs) et les années
-jouables. Chaque tour de `regular_season` joue sa part des matchs (25 matchs sur 5 tours = 5 par tour).
+`src/events/calendar.yaml` décrit un calendrier par phase de carrière (`high_school`, `ncaa`) : les libellés
+des années et la saison type (phases, nombre de tours, dates, matchs). Le moteur décide des transitions
+(année suivante, sortie du lycée, JUCO, draft). Chaque tour de `regular_season` joue sa part des matchs.
+Un événement ne s'affiche que dans la phase indiquée par son champ `phase`.
+
+Drapeaux de l'université posés par le moteur : `redshirt_year` (année sans match), `redshirt_used`,
+`rerouted_juco`, `juco_transfer`, `transferred_college`, `conference_champion`, `march_madness` /
+`no_tournament` (fin de saison régulière), `eligibility_exhausted`. Un événement pose `declared_draft`
+pour envoyer le joueur à la draft en fin d'année. Variables de texte : `{{college}}`, `{{projection}}`.
 
 ## 2. Les textes
 

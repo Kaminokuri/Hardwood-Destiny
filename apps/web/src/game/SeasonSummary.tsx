@@ -1,10 +1,12 @@
 import type { SeasonRecord } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { pct, perGame } from './format';
+import { useCollegeName } from './useCollegeName';
 
 /** Bilan de fin de saison, façon « FIN DE SAISON FRESHMAN » de la vidéo de référence. */
 export function SeasonSummary({ summary }: { summary: SeasonRecord }) {
   const { t } = useTranslation();
+  const collegeName = useCollegeName();
   const line = summary.totals;
   const { playoffs } = summary;
   const cells: [string, string][] = [
@@ -24,7 +26,8 @@ export function SeasonSummary({ summary }: { summary: SeasonRecord }) {
         {t('season.summaryTitle', { year: t(`schoolYears.${summary.schoolYear}`) })}
       </h3>
       <p className="notice">
-        {t(`levels.${summary.level}`)} · {t(`roles.${summary.role}`)} ·{' '}
+        {summary.phase === 'ncaa' ? collegeName(summary.teamId) : t(`levels.${summary.level}`)} ·{' '}
+        {summary.redshirt ? t('ncaa.redshirt') : t(`roles.${summary.role}`)} ·{' '}
         {t('season.record', { wins: summary.wins, losses: summary.losses })}
       </p>
       <dl className="stat-grid">
@@ -35,13 +38,24 @@ export function SeasonSummary({ summary }: { summary: SeasonRecord }) {
           </div>
         ))}
       </dl>
-      <p className={`playoffs ${playoffs.champion ? 'is-champion' : ''}`}>
-        {playoffs.champion
-          ? t('season.champion')
-          : playoffs.qualified
-            ? t('season.playoffsRound', { round: playoffs.roundReached })
-            : t('season.playoffsMissed')}
-      </p>
+      {summary.phase === 'ncaa' ? (
+        <p className={`playoffs ${playoffs.champion ? 'is-champion' : ''}`}>
+          {summary.conferenceChampion && `${t('ncaa.conferenceChampion')} · `}
+          {playoffs.champion
+            ? t('ncaa.champion')
+            : playoffs.qualified
+              ? t('ncaa.tournamentReached', { round: t(`ncaa.rounds.${playoffs.roundReached}`) })
+              : t('ncaa.tournamentMissed')}
+        </p>
+      ) : (
+        <p className={`playoffs ${playoffs.champion ? 'is-champion' : ''}`}>
+          {playoffs.champion
+            ? t('season.champion')
+            : playoffs.qualified
+              ? t('season.playoffsRound', { round: playoffs.roundReached })
+              : t('season.playoffsMissed')}
+        </p>
+      )}
     </section>
   );
 }

@@ -5,13 +5,16 @@ import nationsFile from '../nations/nations.json';
 import usNamesFile from '../nations/us/names.json';
 import usPlacesFile from '../nations/us/places.json';
 import usHighSchoolsFile from '../nations/us/high_schools.json';
+import usCollegesFile from '../nations/us/colleges.json';
 import {
   NamePackSchema,
   TeamsFileSchema,
+  CollegesFileSchema,
   HighSchoolsFileSchema,
   NamesFileSchema,
   NationsFileSchema,
   PlacesFileSchema,
+  type College,
   type HighSchool,
   type NamePack,
   type NationEntry,
@@ -50,18 +53,27 @@ export interface NationData {
   places: Places;
   /** Programmes de lycée reconnus (les lycées locaux sont générés par le moteur). */
   highSchools: HighSchool[];
+  /** Universités (NCAA Division I) et leurs conférences. */
+  colleges: College[];
+  conferences: { id: string; tier: College['tier'] }[];
 }
 
 /**
  * Données propres à chaque nation jouable. Ajouter une nation = créer son dossier
  * (names.json, places.json…) et l'enregistrer ici.
  */
+function usColleges(): Pick<NationData, 'colleges' | 'conferences'> {
+  const file = load(CollegesFileSchema, usCollegesFile, 'nations/us/colleges.json');
+  return { colleges: file.colleges, conferences: file.conferences };
+}
+
 const nationData: Record<string, NationData> = {
   US: {
     names: load(NamesFileSchema, usNamesFile, 'nations/us/names.json'),
     places: load(PlacesFileSchema, usPlacesFile, 'nations/us/places.json'),
     highSchools: load(HighSchoolsFileSchema, usHighSchoolsFile, 'nations/us/high_schools.json')
       .schools,
+    ...usColleges(),
   },
 };
 

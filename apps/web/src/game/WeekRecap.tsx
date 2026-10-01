@@ -8,7 +8,16 @@ export function WeekRecap({ state, games }: { state: GameState; games: GameRecor
   const { t } = useTranslation();
   const teamName = useTeamName(state);
   const total = sumLines(games);
-  const playoffs = games.some((g) => g.playoffRound);
+  const playoffs = games.some((g) => g.playoffRound || g.conferenceTournament);
+  const college = state.phase === 'ncaa';
+  const roundLabel = (g: GameRecord) =>
+    g.conferenceTournament
+      ? `${t('ncaa.conferenceTournament')} · `
+      : g.playoffRound
+        ? college
+          ? `${t(`ncaa.rounds.${g.playoffRound}`)} · `
+          : `#${g.playoffRound} · `
+        : '';
 
   return (
     <section className="panel week">
@@ -23,7 +32,7 @@ export function WeekRecap({ state, games }: { state: GameState; games: GameRecor
               {g.teamPts}-{g.oppPts}
             </span>
             <span className="opponent">
-              {g.playoffRound ? `#${g.playoffRound} · ` : ''}
+              {roundLabel(g)}
               {teamName(g.opponentId)}
               {g.featured && <em className="featured-tag">{t('game.featured')}</em>}
             </span>

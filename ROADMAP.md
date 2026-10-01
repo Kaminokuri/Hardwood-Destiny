@@ -17,7 +17,7 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 | ✅     | Matchs simulés avec statistiques et moments décisifs jouables — 0.5                                                                                                                                               |
 | ✅     | Lycée (4 saisons, vrais lycées, choix du lycée, recrutement) — 0.6                                                                                                                                                |
 | ✅     | Argent : budget, dépenses, services, petit boulot, frais de scolarité, NIL au lycée — 0.7                                                                                                                         |
-| 📋     | NCAA                                                                                                                                                                                                              |
+| ✅     | NCAA : ~180 universités, transition lycée-fac (redshirt, JUCO, prep school), saisons, March Madness, NIL, transfer portal, décision de draft — 0.8                                                                |
 | 📋     | Draft et G League                                                                                                                                                                                                 |
 | 📋     | Carrière NBA jusqu'à 42 ans maximum, fin prématurée possible                                                                                                                                                      |
 | 📋     | Sponsors (marques de chaussures et de vêtements)                                                                                                                                                                  |
@@ -43,5 +43,7 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 | 💡     | Apparence du joueur (teint, coiffure) | Personnalisation de la silhouette à la création                                                         |
 | 📋     | Coachs réels des lycées               | Recherche documentaire, puis ajout dans `data/people/` (correctif 0.6.x)                                |
 | 💡     | NIL au lycée selon l'État             | Certains États interdisent encore la rémunération des lycéens : à vérifier et à modéliser par État      |
+| 📋     | NCAA complète                         | Compléter les ~360 programmes de Division I et vérifier les conférences 2026-27 (correctif 0.8.x)       |
+| 💡     | Récompenses universitaires            | All-American, joueur de l'année de conférence, Wooden Award                                             |
 | 💡     | Écran des nations complet             | Nations aujourd'hui grisées : noms, villes et parcours de formation propres à chaque pays               |
 | 💡     | Rendu 3D                              | Style low-poly de la vidéo de référence (React Three Fiber)                                             |

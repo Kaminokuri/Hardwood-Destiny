@@ -5,6 +5,29 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [0.8.0] « Chi-Chi » — 2026-10-01
+
+L'université : du lycée jusqu'à la décision de se présenter à la draft NBA.
+
+### Ajouté
+
+- Base de 179 vraies universités de Division I dans 15 conférences (ACC, Big Ten, Big 12, SEC, Big East, Pac-12, Mountain West, WCC, A-10, American, MVC, Ivy, Big Sky, MEAC, Horizon), avec prestige et profil ; Division II et facs communautaires génériques.
+- Les offres de lycée viennent de vraies universités (selon les étoiles et la région) ; l'engagement porte sur une université précise.
+- Transition lycée → université : qualifié, redshirt académique (première année sans match), non qualifié réorienté en JUCO, année post-bac en prep school puis nouveau recrutement, ou voie pro sans université.
+- Saisons NCAA : 30 matchs (conférence et hors conférence), rôle, statistiques sur 40 minutes, tournoi de conférence, invitation « at-large » et March Madness en 6 tours jusqu'au titre.
+- Éligibilité NCAA : 4 saisons en 5 ans, redshirt volontaire, deux ans maximum en JUCO avant un transfert, départ à la draft après la dernière saison.
+- NIL universitaire (selon la réputation et l'exposition) et partage de revenus (selon le niveau et le rôle), versés chaque mois.
+- Intersaison : décision de draft avec projection (loterie, 1er tour, 2e tour, non drafté) et transfer portal (options générées selon les performances).
+- 23 événements universitaires (arrivée, JUCO, redshirt, buzzer-beater, derby, March Madness, collectif NIL, agent, draft, transfer portal, départ du coach, vie de campus, essais NBA…) : 90 au total.
+- Panneau Université dans le profil (éligibilité, redshirt, projection draft, revenus NIL), saisons universitaires dans les statistiques de carrière, tours de March Madness dans les récapitulatifs.
+
+### Modifié
+
+- Calendrier par phase de carrière : le moteur décide des transitions d'une année à l'autre.
+- Les matchs de tournoi de conférence ne comptent plus dans le bilan de saison régulière.
+- Les offres D2 et JUCO ne sont proposées qu'une fois chacune à l'engagement.
+- Migration des sauvegardes 0.7 : une carrière qui avait terminé le lycée part directement à l'université.
+
 ## [0.7.0] « Puar » — 2026-10-01
 
 L'argent : il ouvre ou ferme des options, et pèse sur la progression.

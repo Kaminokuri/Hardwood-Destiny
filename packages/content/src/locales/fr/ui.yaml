@@ -192,6 +192,61 @@ game:
 
 teams:
   highSchool: '{{city}} High'
+  communityCollege: '{{city}} College'
+
+colleges:
+  generic:
+    d2: Université de Division II
+    juco: Fac communautaire
+  # Dans une phrase : « Bienvenue à ta fac de Division II ».
+  inText:
+    d2: ta fac de Division II
+    juco: ta fac communautaire
+  tiers:
+    power: Grande conférence
+    mid_major: Mid-major
+    low_major: Petite conférence
+    d2: Division II
+    juco: JUCO
+  stay: 'Rester à {{college}}'
+
+ncaa:
+  panelTitle: Université
+  conference: Conférence
+  eligibility: Éligibilité
+  seasonsLeft: '{{count}} saison(s) restante(s)'
+  redshirt: Année de redshirt (sans match)
+  redshirtUsed: Redshirt utilisé
+  draft: Projection draft
+  nil: NIL et partage de revenus
+  perMonth: '{{amount}} par mois'
+  context: '{{year}} · {{college}} · {{role}} · {{age}} ans'
+  contextPreseason: '{{year}} · {{college}} · {{season}} · {{age}} ans'
+  rounds:
+    '1': 1er tour
+    '2': 2e tour
+    '3': Sweet Sixteen
+    '4': Elite Eight
+    '5': Final Four
+    '6': Finale
+  conferenceTournament: Tournoi de conférence
+  tournamentMissed: Pas de March Madness
+  tournamentReached: 'March Madness : {{round}}'
+  champion: Champion NCAA !
+  conferenceChampion: Champion de conférence
+  endDraft: 'Tu te présentes à la draft NBA. La draft, la G League et la NBA arrivent dans la version 0.9 « Gyumao ».'
+  endPro: "Tu tentes ta chance chez les pros sans passer par l'université. La G League et la NBA arrivent dans la version 0.9 « Gyumao »."
+
+draft:
+  lottery: à la loterie (top 14)
+  first_round: au premier tour
+  second_round: au second tour
+  undrafted: non drafté
+  short:
+    lottery: Loterie
+    first_round: 1er tour
+    second_round: 2e tour
+    undrafted: Non drafté
 
 schools:
   localPublic: '{{city}} High School'
@@ -236,6 +291,8 @@ finances:
       physio: Kiné
     event: Choix
     cost: Achat
+    nil: NIL
+    revenue_share: Partage de revenus
 
 services:
   trainer: Préparateur physique

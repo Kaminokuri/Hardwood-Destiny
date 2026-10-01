@@ -89,7 +89,7 @@ export { MINUTES_BY_ROLE, computeRole } from './season/role';
 export { simulateLine, simulateGame } from './season/simulate';
 export { record as seasonRecord, totals as sumLines, playerOverall } from './season/season';
 export { develop } from './player/progression';
-export { calendarSteps } from './events/context';
+export { currentStep, phaseCalendar } from './events/context';
 export { turnDate } from './core/calendar';
 export {
   QUALIFIER_GPA,
@@ -100,7 +100,7 @@ export {
   type Focus,
   type Eligibility,
 } from './player/academics';
-export { TIERS, starsFor, type Tier, type Recruiting } from './player/recruiting';
+export { TIERS, starsFor, commitChoices, type Tier, type Recruiting } from './player/recruiting';
 export { requiredOverall, type School, type SchoolChoice } from './player/school';
 export {
   SERVICE_IDS,
@@ -112,3 +112,14 @@ export {
   type ServiceId,
   type Job,
 } from './player/finances';
+export {
+  INITIAL_NCAA,
+  tierForStars,
+  type CollegeState,
+  type CollegeTier,
+  type NcaaState,
+  type TransferChoice,
+} from './career/college';
+export { draftScore, draftProjection, type DraftProjection } from './career/draft';
+export { nilIncome, revenueShare } from './player/finances';
+export { NCAA_ROUNDS } from './season/types';

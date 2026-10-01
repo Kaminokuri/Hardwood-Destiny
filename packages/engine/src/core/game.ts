@@ -3,6 +3,7 @@ import { initialAcademics } from '../player/academics';
 import { createPlayer } from '../player/create';
 import { initialFinances } from '../player/finances';
 import { INITIAL_RECRUITING } from '../player/recruiting';
+import { INITIAL_NCAA } from '../career/college';
 import { isValidBirthPlace } from '../player/identity';
 import { PlayerSetupSchema, type PlayerSetup } from '../player/player';
 import { INITIAL_STATUS, initialRelations } from './initial';
@@ -35,7 +36,7 @@ export function newGame({ setup, seed, gameVersion, now }: NewGameOptions): Game
   return {
     meta: { gameVersion, schemaVersion: SCHEMA_VERSION, createdAt: now, mode: 'ironman' },
     rng: { seed, state: rng.snapshot() },
-    clock: { season: FIRST_SEASON, turnNumber: 0, calendarIndex: 0, turnInStep: 0 },
+    clock: { season: FIRST_SEASON, turnNumber: 0, yearIndex: 0, stepIndex: 0, turnInStep: 0 },
     phase: 'high_school',
     player,
     status: { ...INITIAL_STATUS },
@@ -45,6 +46,7 @@ export function newGame({ setup, seed, gameVersion, now }: NewGameOptions): Game
     career: { seasons: [] },
     academics,
     finances: initialFinances(validSetup.background),
+    ncaa: { ...INITIAL_NCAA },
     recruiting: { ...INITIAL_RECRUITING, offers: [] },
     log: [],
   };

@@ -15,10 +15,24 @@ export const RELATION_IDS = ['coach', 'family', 'teammates', 'teachers', 'mentor
 export const RelationIdSchema = z.enum(RELATION_IDS);
 export type RelationId = z.infer<typeof RelationIdSchema>;
 
-export const SCHOOL_YEARS = ['freshman', 'sophomore', 'junior', 'senior'] as const;
+/** Années d'études : lycée (dont l'année post-bac en prep school) et université (dont l'année « graduate »). */
+export const SCHOOL_YEARS = [
+  'freshman',
+  'sophomore',
+  'junior',
+  'senior',
+  'postgrad',
+  'graduate',
+] as const;
 export const SchoolYearSchema = z.enum(SCHOOL_YEARS);
 
-export const StageSchema = z.enum(['summer', 'preseason', 'regular_season', 'postseason']);
+export const StageSchema = z.enum([
+  'summer',
+  'preseason',
+  'regular_season',
+  'postseason',
+  'offseason',
+]);
 export type Stage = z.infer<typeof StageSchema>;
 
 const Range = z.object({ min: z.number().optional(), max: z.number().optional() });
@@ -40,6 +54,10 @@ export const ConditionSchema = z
     overall: Range.optional(),
     /** Rôle dans l'équipe pendant la saison. */
     role: z.array(z.enum(['bench', 'rotation', 'starter', 'star'])).optional(),
+    /** Niveau de l'université actuelle. */
+    collegeTier: z.array(z.enum(['power', 'mid_major', 'low_major', 'd2', 'juco'])).optional(),
+    /** Projection à la draft NBA. */
+    draft: z.array(z.enum(['lottery', 'first_round', 'second_round', 'undrafted'])).optional(),
     /** Moyenne scolaire (0 à 4). */
     gpa: Range.optional(),
     /** Étoiles du recrutement (0 à 5). */
@@ -163,7 +181,7 @@ export const EventSchema = z
      * Options générées par le moteur (lycées proposés, offres universitaires) : les options du
      * contenu servent alors de gabarit (identifiants a-d, textes génériques).
      */
-    dynamic: z.enum(['school_choice', 'commitment']).optional(),
+    dynamic: z.enum(['school_choice', 'commitment', 'transfer_portal']).optional(),
     scene: z
       .object({
         location: LocationSchema,
@@ -193,24 +211,27 @@ export const SeasonStepSchema = z
   .strict();
 export type SeasonStep = z.infer<typeof SeasonStepSchema>;
 
-export const CalendarSchema = z
+/** Calendrier d'une phase de carrière : ses années et sa saison type. */
+export const PhaseCalendarSchema = z
   .object({
     phase: z.enum(['high_school', 'ncaa', 'g_league', 'nba']),
-    /** Années scolaires jouables dans cette version du contenu. */
+    /** Libellé de chaque année de la phase (la transition d'une année à l'autre est décidée par le moteur). */
     years: z.array(SchoolYearSchema).min(1),
     season: z.array(SeasonStepSchema).min(1),
   })
   .strict();
+export type PhaseCalendar = z.infer<typeof PhaseCalendarSchema>;
 
 export const ContentPackSchema = z.object({
-  calendar: CalendarSchema,
+  /** Un calendrier par phase (un objet seul est accepté pour une phase unique). */
+  calendar: z.preprocess((v) => (Array.isArray(v) ? v : [v]), z.array(PhaseCalendarSchema).min(1)),
   events: z.array(EventSchema),
 });
 export type ContentPack = z.infer<typeof ContentPackSchema>;
 
-/** Étape concrète du calendrier : une phase d'une année donnée. */
+/** Étape concrète du calendrier : une phase de la saison, pour une année donnée. */
 export interface CalendarStep extends SeasonStep {
-  phase: ContentPack['calendar']['phase'];
+  phase: PhaseCalendar['phase'];
   schoolYear: z.infer<typeof SchoolYearSchema>;
   /** Rang de l'année (0 = première saison). */
   yearIndex: number;

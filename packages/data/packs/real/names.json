@@ -19,7 +19,22 @@
   },
   "conferences": {
     "nba.east": "Eastern Conference",
-    "nba.west": "Western Conference"
+    "nba.west": "Western Conference",
+    "ncaa.acc": "ACC",
+    "ncaa.big_ten": "Big Ten",
+    "ncaa.big_12": "Big 12",
+    "ncaa.sec": "SEC",
+    "ncaa.big_east": "Big East",
+    "ncaa.pac_12": "Pac-12",
+    "ncaa.mountain_west": "Mountain West",
+    "ncaa.wcc": "West Coast Conference",
+    "ncaa.a10": "Atlantic 10",
+    "ncaa.american": "American Conference",
+    "ncaa.mvc": "Missouri Valley Conference",
+    "ncaa.ivy": "Ivy League",
+    "ncaa.big_sky": "Big Sky",
+    "ncaa.meac": "MEAC",
+    "ncaa.horizon": "Horizon League"
   },
   "divisions": {
     "nba.atlantic": "Atlantic",
@@ -251,5 +266,723 @@
     "hs.callaway": "Callaway High School",
     "hs.gray-collegiate": "Gray Collegiate Academy",
     "hs.jesuit-beaverton": "Jesuit High School"
+  },
+  "colleges": {
+    "ncaa.boston-college": {
+      "name": "Boston College",
+      "mascot": "Eagles"
+    },
+    "ncaa.california": {
+      "name": "California",
+      "mascot": "Golden Bears"
+    },
+    "ncaa.clemson": {
+      "name": "Clemson",
+      "mascot": "Tigers"
+    },
+    "ncaa.duke": {
+      "name": "Duke",
+      "mascot": "Blue Devils"
+    },
+    "ncaa.florida-state": {
+      "name": "Florida State",
+      "mascot": "Seminoles"
+    },
+    "ncaa.georgia-tech": {
+      "name": "Georgia Tech",
+      "mascot": "Yellow Jackets"
+    },
+    "ncaa.louisville": {
+      "name": "Louisville",
+      "mascot": "Cardinals"
+    },
+    "ncaa.miami": {
+      "name": "Miami",
+      "mascot": "Hurricanes"
+    },
+    "ncaa.nc-state": {
+      "name": "NC State",
+      "mascot": "Wolfpack"
+    },
+    "ncaa.north-carolina": {
+      "name": "North Carolina",
+      "mascot": "Tar Heels"
+    },
+    "ncaa.notre-dame": {
+      "name": "Notre Dame",
+      "mascot": "Fighting Irish"
+    },
+    "ncaa.pittsburgh": {
+      "name": "Pittsburgh",
+      "mascot": "Panthers"
+    },
+    "ncaa.smu": {
+      "name": "SMU",
+      "mascot": "Mustangs"
+    },
+    "ncaa.stanford": {
+      "name": "Stanford",
+      "mascot": "Cardinal"
+    },
+    "ncaa.syracuse": {
+      "name": "Syracuse",
+      "mascot": "Orange"
+    },
+    "ncaa.virginia": {
+      "name": "Virginia",
+      "mascot": "Cavaliers"
+    },
+    "ncaa.virginia-tech": {
+      "name": "Virginia Tech",
+      "mascot": "Hokies"
+    },
+    "ncaa.wake-forest": {
+      "name": "Wake Forest",
+      "mascot": "Demon Deacons"
+    },
+    "ncaa.illinois": {
+      "name": "Illinois",
+      "mascot": "Fighting Illini"
+    },
+    "ncaa.indiana": {
+      "name": "Indiana",
+      "mascot": "Hoosiers"
+    },
+    "ncaa.iowa": {
+      "name": "Iowa",
+      "mascot": "Hawkeyes"
+    },
+    "ncaa.maryland": {
+      "name": "Maryland",
+      "mascot": "Terrapins"
+    },
+    "ncaa.michigan": {
+      "name": "Michigan",
+      "mascot": "Wolverines"
+    },
+    "ncaa.michigan-state": {
+      "name": "Michigan State",
+      "mascot": "Spartans"
+    },
+    "ncaa.minnesota": {
+      "name": "Minnesota",
+      "mascot": "Golden Gophers"
+    },
+    "ncaa.nebraska": {
+      "name": "Nebraska",
+      "mascot": "Cornhuskers"
+    },
+    "ncaa.northwestern": {
+      "name": "Northwestern",
+      "mascot": "Wildcats"
+    },
+    "ncaa.ohio-state": {
+      "name": "Ohio State",
+      "mascot": "Buckeyes"
+    },
+    "ncaa.oregon": {
+      "name": "Oregon",
+      "mascot": "Ducks"
+    },
+    "ncaa.penn-state": {
+      "name": "Penn State",
+      "mascot": "Nittany Lions"
+    },
+    "ncaa.purdue": {
+      "name": "Purdue",
+      "mascot": "Boilermakers"
+    },
+    "ncaa.rutgers": {
+      "name": "Rutgers",
+      "mascot": "Scarlet Knights"
+    },
+    "ncaa.ucla": {
+      "name": "UCLA",
+      "mascot": "Bruins"
+    },
+    "ncaa.usc": {
+      "name": "USC",
+      "mascot": "Trojans"
+    },
+    "ncaa.washington": {
+      "name": "Washington",
+      "mascot": "Huskies"
+    },
+    "ncaa.wisconsin": {
+      "name": "Wisconsin",
+      "mascot": "Badgers"
+    },
+    "ncaa.arizona": {
+      "name": "Arizona",
+      "mascot": "Wildcats"
+    },
+    "ncaa.arizona-state": {
+      "name": "Arizona State",
+      "mascot": "Sun Devils"
+    },
+    "ncaa.baylor": {
+      "name": "Baylor",
+      "mascot": "Bears"
+    },
+    "ncaa.byu": {
+      "name": "BYU",
+      "mascot": "Cougars"
+    },
+    "ncaa.cincinnati": {
+      "name": "Cincinnati",
+      "mascot": "Bearcats"
+    },
+    "ncaa.colorado": {
+      "name": "Colorado",
+      "mascot": "Buffaloes"
+    },
+    "ncaa.houston": {
+      "name": "Houston",
+      "mascot": "Cougars"
+    },
+    "ncaa.iowa-state": {
+      "name": "Iowa State",
+      "mascot": "Cyclones"
+    },
+    "ncaa.kansas": {
+      "name": "Kansas",
+      "mascot": "Jayhawks"
+    },
+    "ncaa.kansas-state": {
+      "name": "Kansas State",
+      "mascot": "Wildcats"
+    },
+    "ncaa.oklahoma-state": {
+      "name": "Oklahoma State",
+      "mascot": "Cowboys"
+    },
+    "ncaa.tcu": {
+      "name": "TCU",
+      "mascot": "Horned Frogs"
+    },
+    "ncaa.texas-tech": {
+      "name": "Texas Tech",
+      "mascot": "Red Raiders"
+    },
+    "ncaa.ucf": {
+      "name": "UCF",
+      "mascot": "Knights"
+    },
+    "ncaa.utah": {
+      "name": "Utah",
+      "mascot": "Utes"
+    },
+    "ncaa.west-virginia": {
+      "name": "West Virginia",
+      "mascot": "Mountaineers"
+    },
+    "ncaa.alabama": {
+      "name": "Alabama",
+      "mascot": "Crimson Tide"
+    },
+    "ncaa.arkansas": {
+      "name": "Arkansas",
+      "mascot": "Razorbacks"
+    },
+    "ncaa.auburn": {
+      "name": "Auburn",
+      "mascot": "Tigers"
+    },
+    "ncaa.florida": {
+      "name": "Florida",
+      "mascot": "Gators"
+    },
+    "ncaa.georgia": {
+      "name": "Georgia",
+      "mascot": "Bulldogs"
+    },
+    "ncaa.kentucky": {
+      "name": "Kentucky",
+      "mascot": "Wildcats"
+    },
+    "ncaa.lsu": {
+      "name": "LSU",
+      "mascot": "Tigers"
+    },
+    "ncaa.mississippi-state": {
+      "name": "Mississippi State",
+      "mascot": "Bulldogs"
+    },
+    "ncaa.missouri": {
+      "name": "Missouri",
+      "mascot": "Tigers"
+    },
+    "ncaa.oklahoma": {
+      "name": "Oklahoma",
+      "mascot": "Sooners"
+    },
+    "ncaa.ole-miss": {
+      "name": "Ole Miss",
+      "mascot": "Rebels"
+    },
+    "ncaa.south-carolina": {
+      "name": "South Carolina",
+      "mascot": "Gamecocks"
+    },
+    "ncaa.tennessee": {
+      "name": "Tennessee",
+      "mascot": "Volunteers"
+    },
+    "ncaa.texas": {
+      "name": "Texas",
+      "mascot": "Longhorns"
+    },
+    "ncaa.texas-am": {
+      "name": "Texas A&M",
+      "mascot": "Aggies"
+    },
+    "ncaa.vanderbilt": {
+      "name": "Vanderbilt",
+      "mascot": "Commodores"
+    },
+    "ncaa.butler": {
+      "name": "Butler",
+      "mascot": "Bulldogs"
+    },
+    "ncaa.uconn": {
+      "name": "UConn",
+      "mascot": "Huskies"
+    },
+    "ncaa.creighton": {
+      "name": "Creighton",
+      "mascot": "Bluejays"
+    },
+    "ncaa.depaul": {
+      "name": "DePaul",
+      "mascot": "Blue Demons"
+    },
+    "ncaa.georgetown": {
+      "name": "Georgetown",
+      "mascot": "Hoyas"
+    },
+    "ncaa.marquette": {
+      "name": "Marquette",
+      "mascot": "Golden Eagles"
+    },
+    "ncaa.providence": {
+      "name": "Providence",
+      "mascot": "Friars"
+    },
+    "ncaa.st-johns": {
+      "name": "St. John's",
+      "mascot": "Red Storm"
+    },
+    "ncaa.seton-hall": {
+      "name": "Seton Hall",
+      "mascot": "Pirates"
+    },
+    "ncaa.villanova": {
+      "name": "Villanova",
+      "mascot": "Wildcats"
+    },
+    "ncaa.xavier": {
+      "name": "Xavier",
+      "mascot": "Musketeers"
+    },
+    "ncaa.gonzaga": {
+      "name": "Gonzaga",
+      "mascot": "Bulldogs"
+    },
+    "ncaa.san-diego-state": {
+      "name": "San Diego State",
+      "mascot": "Aztecs"
+    },
+    "ncaa.boise-state": {
+      "name": "Boise State",
+      "mascot": "Broncos"
+    },
+    "ncaa.colorado-state": {
+      "name": "Colorado State",
+      "mascot": "Rams"
+    },
+    "ncaa.utah-state": {
+      "name": "Utah State",
+      "mascot": "Aggies"
+    },
+    "ncaa.washington-state": {
+      "name": "Washington State",
+      "mascot": "Cougars"
+    },
+    "ncaa.oregon-state": {
+      "name": "Oregon State",
+      "mascot": "Beavers"
+    },
+    "ncaa.fresno-state": {
+      "name": "Fresno State",
+      "mascot": "Bulldogs"
+    },
+    "ncaa.texas-state": {
+      "name": "Texas State",
+      "mascot": "Bobcats"
+    },
+    "ncaa.unlv": {
+      "name": "UNLV",
+      "mascot": "Runnin' Rebels"
+    },
+    "ncaa.new-mexico": {
+      "name": "New Mexico",
+      "mascot": "Lobos"
+    },
+    "ncaa.nevada": {
+      "name": "Nevada",
+      "mascot": "Wolf Pack"
+    },
+    "ncaa.wyoming": {
+      "name": "Wyoming",
+      "mascot": "Cowboys"
+    },
+    "ncaa.air-force": {
+      "name": "Air Force",
+      "mascot": "Falcons"
+    },
+    "ncaa.san-jose-state": {
+      "name": "San José State",
+      "mascot": "Spartans"
+    },
+    "ncaa.grand-canyon": {
+      "name": "Grand Canyon",
+      "mascot": "Antelopes"
+    },
+    "ncaa.utep": {
+      "name": "UTEP",
+      "mascot": "Miners"
+    },
+    "ncaa.saint-marys": {
+      "name": "Saint Mary's",
+      "mascot": "Gaels"
+    },
+    "ncaa.san-francisco": {
+      "name": "San Francisco",
+      "mascot": "Dons"
+    },
+    "ncaa.santa-clara": {
+      "name": "Santa Clara",
+      "mascot": "Broncos"
+    },
+    "ncaa.lmu": {
+      "name": "Loyola Marymount",
+      "mascot": "Lions"
+    },
+    "ncaa.pepperdine": {
+      "name": "Pepperdine",
+      "mascot": "Waves"
+    },
+    "ncaa.portland": {
+      "name": "Portland",
+      "mascot": "Pilots"
+    },
+    "ncaa.pacific": {
+      "name": "Pacific",
+      "mascot": "Tigers"
+    },
+    "ncaa.san-diego": {
+      "name": "San Diego",
+      "mascot": "Toreros"
+    },
+    "ncaa.seattle": {
+      "name": "Seattle U",
+      "mascot": "Redhawks"
+    },
+    "ncaa.davidson": {
+      "name": "Davidson",
+      "mascot": "Wildcats"
+    },
+    "ncaa.dayton": {
+      "name": "Dayton",
+      "mascot": "Flyers"
+    },
+    "ncaa.duquesne": {
+      "name": "Duquesne",
+      "mascot": "Dukes"
+    },
+    "ncaa.fordham": {
+      "name": "Fordham",
+      "mascot": "Rams"
+    },
+    "ncaa.george-mason": {
+      "name": "George Mason",
+      "mascot": "Patriots"
+    },
+    "ncaa.george-washington": {
+      "name": "George Washington",
+      "mascot": "Revolutionaries"
+    },
+    "ncaa.la-salle": {
+      "name": "La Salle",
+      "mascot": "Explorers"
+    },
+    "ncaa.loyola-chicago": {
+      "name": "Loyola Chicago",
+      "mascot": "Ramblers"
+    },
+    "ncaa.rhode-island": {
+      "name": "Rhode Island",
+      "mascot": "Rams"
+    },
+    "ncaa.richmond": {
+      "name": "Richmond",
+      "mascot": "Spiders"
+    },
+    "ncaa.saint-josephs": {
+      "name": "Saint Joseph's",
+      "mascot": "Hawks"
+    },
+    "ncaa.saint-louis": {
+      "name": "Saint Louis",
+      "mascot": "Billikens"
+    },
+    "ncaa.st-bonaventure": {
+      "name": "St. Bonaventure",
+      "mascot": "Bonnies"
+    },
+    "ncaa.vcu": {
+      "name": "VCU",
+      "mascot": "Rams"
+    },
+    "ncaa.memphis": {
+      "name": "Memphis",
+      "mascot": "Tigers"
+    },
+    "ncaa.wichita-state": {
+      "name": "Wichita State",
+      "mascot": "Shockers"
+    },
+    "ncaa.florida-atlantic": {
+      "name": "Florida Atlantic",
+      "mascot": "Owls"
+    },
+    "ncaa.north-texas": {
+      "name": "North Texas",
+      "mascot": "Mean Green"
+    },
+    "ncaa.temple": {
+      "name": "Temple",
+      "mascot": "Owls"
+    },
+    "ncaa.tulane": {
+      "name": "Tulane",
+      "mascot": "Green Wave"
+    },
+    "ncaa.tulsa": {
+      "name": "Tulsa",
+      "mascot": "Golden Hurricane"
+    },
+    "ncaa.uab": {
+      "name": "UAB",
+      "mascot": "Blazers"
+    },
+    "ncaa.charlotte": {
+      "name": "Charlotte",
+      "mascot": "49ers"
+    },
+    "ncaa.east-carolina": {
+      "name": "East Carolina",
+      "mascot": "Pirates"
+    },
+    "ncaa.rice": {
+      "name": "Rice",
+      "mascot": "Owls"
+    },
+    "ncaa.south-florida": {
+      "name": "South Florida",
+      "mascot": "Bulls"
+    },
+    "ncaa.utsa": {
+      "name": "UTSA",
+      "mascot": "Roadrunners"
+    },
+    "ncaa.drake": {
+      "name": "Drake",
+      "mascot": "Bulldogs"
+    },
+    "ncaa.bradley": {
+      "name": "Bradley",
+      "mascot": "Braves"
+    },
+    "ncaa.belmont": {
+      "name": "Belmont",
+      "mascot": "Bruins"
+    },
+    "ncaa.northern-iowa": {
+      "name": "Northern Iowa",
+      "mascot": "Panthers"
+    },
+    "ncaa.indiana-state": {
+      "name": "Indiana State",
+      "mascot": "Sycamores"
+    },
+    "ncaa.illinois-state": {
+      "name": "Illinois State",
+      "mascot": "Redbirds"
+    },
+    "ncaa.murray-state": {
+      "name": "Murray State",
+      "mascot": "Racers"
+    },
+    "ncaa.southern-illinois": {
+      "name": "Southern Illinois",
+      "mascot": "Salukis"
+    },
+    "ncaa.evansville": {
+      "name": "Evansville",
+      "mascot": "Purple Aces"
+    },
+    "ncaa.uic": {
+      "name": "UIC",
+      "mascot": "Flames"
+    },
+    "ncaa.valparaiso": {
+      "name": "Valparaiso",
+      "mascot": "Beacons"
+    },
+    "ncaa.harvard": {
+      "name": "Harvard",
+      "mascot": "Crimson"
+    },
+    "ncaa.yale": {
+      "name": "Yale",
+      "mascot": "Bulldogs"
+    },
+    "ncaa.princeton": {
+      "name": "Princeton",
+      "mascot": "Tigers"
+    },
+    "ncaa.penn": {
+      "name": "Penn",
+      "mascot": "Quakers"
+    },
+    "ncaa.columbia": {
+      "name": "Columbia",
+      "mascot": "Lions"
+    },
+    "ncaa.cornell": {
+      "name": "Cornell",
+      "mascot": "Big Red"
+    },
+    "ncaa.brown": {
+      "name": "Brown",
+      "mascot": "Bears"
+    },
+    "ncaa.dartmouth": {
+      "name": "Dartmouth",
+      "mascot": "Big Green"
+    },
+    "ncaa.montana": {
+      "name": "Montana",
+      "mascot": "Grizzlies"
+    },
+    "ncaa.montana-state": {
+      "name": "Montana State",
+      "mascot": "Bobcats"
+    },
+    "ncaa.weber-state": {
+      "name": "Weber State",
+      "mascot": "Wildcats"
+    },
+    "ncaa.eastern-washington": {
+      "name": "Eastern Washington",
+      "mascot": "Eagles"
+    },
+    "ncaa.idaho": {
+      "name": "Idaho",
+      "mascot": "Vandals"
+    },
+    "ncaa.idaho-state": {
+      "name": "Idaho State",
+      "mascot": "Bengals"
+    },
+    "ncaa.northern-arizona": {
+      "name": "Northern Arizona",
+      "mascot": "Lumberjacks"
+    },
+    "ncaa.northern-colorado": {
+      "name": "Northern Colorado",
+      "mascot": "Bears"
+    },
+    "ncaa.portland-state": {
+      "name": "Portland State",
+      "mascot": "Vikings"
+    },
+    "ncaa.howard": {
+      "name": "Howard",
+      "mascot": "Bison"
+    },
+    "ncaa.norfolk-state": {
+      "name": "Norfolk State",
+      "mascot": "Spartans"
+    },
+    "ncaa.morgan-state": {
+      "name": "Morgan State",
+      "mascot": "Bears"
+    },
+    "ncaa.coppin-state": {
+      "name": "Coppin State",
+      "mascot": "Eagles"
+    },
+    "ncaa.delaware-state": {
+      "name": "Delaware State",
+      "mascot": "Hornets"
+    },
+    "ncaa.nc-central": {
+      "name": "NC Central",
+      "mascot": "Eagles"
+    },
+    "ncaa.south-carolina-state": {
+      "name": "South Carolina State",
+      "mascot": "Bulldogs"
+    },
+    "ncaa.umes": {
+      "name": "Maryland Eastern Shore",
+      "mascot": "Hawks"
+    },
+    "ncaa.oakland": {
+      "name": "Oakland",
+      "mascot": "Golden Grizzlies"
+    },
+    "ncaa.wright-state": {
+      "name": "Wright State",
+      "mascot": "Raiders"
+    },
+    "ncaa.northern-kentucky": {
+      "name": "Northern Kentucky",
+      "mascot": "Norse"
+    },
+    "ncaa.milwaukee": {
+      "name": "Milwaukee",
+      "mascot": "Panthers"
+    },
+    "ncaa.cleveland-state": {
+      "name": "Cleveland State",
+      "mascot": "Vikings"
+    },
+    "ncaa.youngstown-state": {
+      "name": "Youngstown State",
+      "mascot": "Penguins"
+    },
+    "ncaa.detroit-mercy": {
+      "name": "Detroit Mercy",
+      "mascot": "Titans"
+    },
+    "ncaa.green-bay": {
+      "name": "Green Bay",
+      "mascot": "Phoenix"
+    },
+    "ncaa.iu-indy": {
+      "name": "IU Indianapolis",
+      "mascot": "Jaguars"
+    },
+    "ncaa.purdue-fort-wayne": {
+      "name": "Purdue Fort Wayne",
+      "mascot": "Mastodons"
+    },
+    "ncaa.robert-morris": {
+      "name": "Robert Morris",
+      "mascot": "Colonials"
+    }
   }
 }

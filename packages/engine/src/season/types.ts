@@ -62,10 +62,15 @@ export const GameRecordSchema = z.object({
   featured: z.boolean().optional(),
   /** Tour de playoffs (1 = premier tour). */
   playoffRound: z.number().int().min(1).optional(),
+  /** Match de tournoi de conférence (hors bilan de saison régulière). */
+  conferenceTournament: z.boolean().optional(),
 });
 export type GameRecord = z.infer<typeof GameRecordSchema>;
 
+/** Tours de playoffs d'État au lycée. */
 export const PLAYOFF_ROUNDS = 4;
+/** Tours du tournoi NCAA (64 équipes → titre). */
+export const NCAA_ROUNDS = 6;
 
 /** Saison en cours. */
 export const SeasonStateSchema = z.object({
@@ -91,6 +96,14 @@ export type SeasonState = z.infer<typeof SeasonStateSchema>;
 export const SeasonRecordSchema = z.object({
   season: z.string(),
   schoolYear: z.string(),
+  /** Phase de carrière (lycée par défaut, pour les saisons enregistrées avant la 0.8). */
+  phase: z.enum(['high_school', 'ncaa']).optional(),
+  /** Université (« ncaa.duke », « generic.juco »…) pour une saison NCAA. */
+  teamId: z.string().optional(),
+  /** Saison passée sans jouer (redshirt). */
+  redshirt: z.boolean().optional(),
+  /** Champion du tournoi de conférence. */
+  conferenceChampion: z.boolean().optional(),
   level: TeamLevelSchema,
   role: RoleSchema,
   wins: Count,

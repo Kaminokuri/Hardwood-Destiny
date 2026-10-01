@@ -22,7 +22,7 @@ export function AcademicsPanel({ state }: { state: GameState }) {
   return (
     <section className="panel academics">
       <h3 className="panel-subtitle">{t('academicsPanel.title')}</h3>
-      {school && (
+      {school && state.phase === 'high_school' && (
         <div className="academics-school">
           <strong>{schoolName(school)}</strong>
           <span className="notice">{t(`schools.types.${school.type}`)}</span>

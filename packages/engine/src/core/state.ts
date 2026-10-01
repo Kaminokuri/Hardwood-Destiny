@@ -6,11 +6,21 @@ import { AcademicsSchema } from '../player/academics';
 import { FinancesSchema, ServiceIdSchema } from '../player/finances';
 import { CommitChoiceSchema, RecruitingSchema, TierSchema } from '../player/recruiting';
 import { SchoolChoiceSchema, SchoolSchema } from '../player/school';
+import { CollegeStateSchema, NcaaStateSchema } from '../career/college';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
-export const SCHEMA_VERSION = 7;
+export const SCHEMA_VERSION = 8;
 
-export const CareerPhaseSchema = z.enum(['high_school', 'ncaa', 'g_league', 'nba', 'retired']);
+/** Phases de carrière. « draft » et « pro_pending » : en attente du contenu pro (0.9). */
+export const CareerPhaseSchema = z.enum([
+  'high_school',
+  'ncaa',
+  'draft',
+  'pro_pending',
+  'g_league',
+  'nba',
+  'retired',
+]);
 export type CareerPhase = z.infer<typeof CareerPhaseSchema>;
 
 const Uint32 = z.number().int().min(0).max(0xffffffff);
@@ -40,6 +50,8 @@ export const OutcomeSchema = z.object({
   overall: z.object({ before: z.number(), after: z.number() }).optional(),
   /** Lycée choisi ou rejoint pendant le tour. */
   school: SchoolSchema.optional(),
+  /** Université rejointe pendant le tour (transfert). */
+  college: CollegeStateSchema.optional(),
   /** Engagement universitaire pris pendant le tour. */
   commitment: z.string().optional(),
   /** Nouvelles offres universitaires reçues pendant le tour. */
@@ -69,8 +81,10 @@ export const GameStateSchema = z.object({
     season: z.string().regex(/^\d{4}-\d{2}$/),
     /** Nombre de choix déjà faits. */
     turnNumber: z.number().int().min(0),
-    /** Position dans le calendrier du contenu. */
-    calendarIndex: z.number().int().min(0),
+    /** Année dans la phase de carrière (0 = freshman). */
+    yearIndex: z.number().int().min(0),
+    /** Phase de la saison type (présaison, saison régulière…). */
+    stepIndex: z.number().int().min(0),
     turnInStep: z.number().int().min(0),
     /** Date du tour en cours (AAAA-MM-JJ). */
     date: z.string().optional(),
@@ -91,6 +105,9 @@ export const GameStateSchema = z.object({
   school: SchoolSchema.optional(),
   academics: AcademicsSchema,
   finances: FinancesSchema,
+  /** Université actuelle. */
+  college: CollegeStateSchema.optional(),
+  ncaa: NcaaStateSchema,
   recruiting: RecruitingSchema,
   /** Événement en attente de choix. Absent : à préparer ; null : plus de contenu disponible. */
   pending: z
@@ -100,6 +117,12 @@ export const GameStateSchema = z.object({
       schools: z.array(SchoolChoiceSchema).optional(),
       /** Options générées : engagements universitaires possibles. */
       commits: z.array(CommitChoiceSchema).optional(),
+      /** Options générées : transferts universitaires (sans université = rester). */
+      transfers: z
+        .array(
+          z.object({ id: z.enum(['a', 'b', 'c', 'd']), college: CollegeStateSchema.optional() }),
+        )
+        .optional(),
     })
     .nullable()
     .optional(),

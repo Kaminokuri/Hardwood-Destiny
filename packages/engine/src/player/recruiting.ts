@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
 import { NO_PASS_NO_PLAY_GPA, QUALIFIER_GPA } from './academics';
+import { pickCollege } from '../career/college';
 
 /** Niveaux d'université (les vraies universités arrivent avec la NCAA, en 0.8). */
 export const TIERS = ['power', 'mid_major', 'low_major', 'd2', 'juco'] as const;
@@ -13,14 +14,20 @@ export const RecruitingSchema = z.object({
   stars: z.number().int().min(0).max(5),
   /** Note de prospect (projection du joueur vue par les recruteurs). */
   score: z.number(),
-  offers: z.array(z.object({ tier: TierSchema, turn: z.number().int() })),
+  /** Offres reçues ; une offre de Division I vient d'une vraie université (teamId). */
+  offers: z.array(
+    z.object({ tier: TierSchema, turn: z.number().int(), teamId: z.string().optional() }),
+  ),
   committed: z.union([TierSchema, z.enum(['prep_year', 'no_college'])]).optional(),
+  /** Université précise de l'engagement. */
+  committedTeam: z.string().optional(),
 });
 export type Recruiting = z.infer<typeof RecruitingSchema>;
 
 export const CommitChoiceSchema = z.object({
   id: z.enum(['a', 'b', 'c', 'd']),
   target: z.union([TierSchema, z.enum(['prep_year', 'no_college'])]),
+  teamId: z.string().optional(),
 });
 export type CommitChoice = z.infer<typeof CommitChoiceSchema>;
 
@@ -79,7 +86,21 @@ export function updateRecruiting(
     else if (gpa < QUALIFIER_GPA && (tier === 'power' || tier === 'mid_major')) p /= 2;
     if (state.flags.includes('cheating_scandal') && tier === 'power') p = 0;
     if (rng.chance(p)) {
-      rec.offers.push({ tier, turn: state.clock.turnNumber });
+      // Les offres de Division I viennent de vraies universités (une seule offre par université).
+      const college =
+        tier === 'power' || tier === 'mid_major' || tier === 'low_major'
+          ? pickCollege(
+              state,
+              rng,
+              tier,
+              rec.offers.flatMap((o) => (o.teamId ? [o.teamId] : [])),
+            )
+          : undefined;
+      rec.offers.push({
+        tier,
+        turn: state.clock.turnNumber,
+        ...(college ? { teamId: college.id } : {}),
+      });
       newOffers.push(tier);
     }
   }
@@ -88,10 +109,24 @@ export function updateRecruiting(
 
 /** Options d'engagement : les meilleures offres par niveau, complétées par les voies de repli. */
 export function commitChoices(state: GameState): CommitChoice[] {
-  const tiers = TIERS.filter((t) => state.recruiting.offers.some((o) => o.tier === t));
-  const targets: CommitChoice['target'][] = [...tiers.slice(0, 3)];
-  targets.push('prep_year');
-  if (targets.length < 4) targets.push('no_college');
+  // Les trois meilleures offres (par niveau, puis par ordre d'arrivée), puis les voies de repli.
+  // Une offre D2 ou JUCO n'a pas d'université précise : une seule option par niveau.
+  const seen = new Set<string>();
+  const best = [...state.recruiting.offers]
+    .sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || a.turn - b.turn)
+    .filter((o) => {
+      const key = o.teamId ?? o.tier;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, 3);
+  const choices: Omit<CommitChoice, 'id'>[] = best.map((o) => ({
+    target: o.tier,
+    ...(o.teamId ? { teamId: o.teamId } : {}),
+  }));
+  choices.push({ target: 'prep_year' });
+  if (choices.length < 4) choices.push({ target: 'no_college' });
   const ids = ['a', 'b', 'c', 'd'] as const;
-  return targets.slice(0, 4).map((target, i) => ({ id: ids[i]!, target }));
+  return choices.slice(0, 4).map((c, i) => ({ id: ids[i]!, ...c }));
 }

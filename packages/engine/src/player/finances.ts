@@ -87,6 +87,10 @@ export function cashFlow(
   const background = state.player.identity.background;
   record(f, turn, 'allowance', Math.max(0, ALLOWANCE[background] - tuitionShare(state)));
   if (f.job) record(f, turn, `job.${f.job}`, JOB_INCOME[f.job]);
+  if (state.phase === 'ncaa') {
+    record(f, turn, 'nil', nilIncome(state));
+    record(f, turn, 'revenue_share', revenueShare(state));
+  }
   const cancelled: ServiceId[] = [];
   for (const service of [...f.services]) {
     if (f.cash >= SERVICE_COST[service]) {
@@ -97,6 +101,27 @@ export function cashFlow(
     }
   }
   return { delta: f.cash - before, cancelled };
+}
+
+/**
+ * NIL universitaire, par mois : croît fortement avec la réputation, amplifié par l'exposition du
+ * programme (≈ 300 $ pour un inconnu, plusieurs milliers pour une star nationale).
+ */
+export function nilIncome(state: GameState): number {
+  const exposure = 0.6 + (state.college?.profile.exposure ?? 40) / 100;
+  return Math.round((20 * 1.055 ** state.status.reputation * exposure) / 10) * 10;
+}
+
+/** Partage de revenus versé par l'université (depuis 2025), selon son niveau et le rôle du joueur. */
+const REVENUE_SHARE: Record<string, Record<string, number>> = {
+  power: { star: 6000, starter: 3000, rotation: 1200, bench: 400 },
+  mid_major: { star: 2000, starter: 1000, rotation: 400, bench: 150 },
+};
+
+export function revenueShare(state: GameState): number {
+  const tier = state.college?.tier ?? '';
+  const role = state.season?.role ?? 'bench';
+  return REVENUE_SHARE[tier]?.[role] ?? 0;
 }
 
 /** Multiplicateur de progression lié à l'argent (préparateur, petit boulot). */

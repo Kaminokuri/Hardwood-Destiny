@@ -68,6 +68,7 @@ export const NamePackSchema = z.object({
   ),
   people: z.record(z.string(), z.object({ first: z.string(), last: z.string() })),
   schools: z.record(z.string(), z.string()).default({}),
+  colleges: z.record(z.string(), z.object({ name: z.string(), mascot: z.string() })).default({}),
 });
 export type NamePack = z.infer<typeof NamePackSchema>;
 
@@ -144,4 +145,24 @@ export type HighSchool = z.infer<typeof HighSchoolSchema>;
 export const HighSchoolsFileSchema = z.object({
   meta: DatasetMetaSchema,
   schools: z.array(HighSchoolSchema),
+});
+
+export const CollegeTierSchema = z.enum(['power', 'mid_major', 'low_major']);
+export type CollegeTier = z.infer<typeof CollegeTierSchema>;
+
+export const CollegeSchema = z.object({
+  id: z.string().regex(/^ncaa\.[a-z0-9-]+$/),
+  region: z.string(),
+  conferenceId: z.string(),
+  tier: CollegeTierSchema,
+  /** Prestige du programme (0-99) : attire les meilleurs recrues. */
+  prestige: z.number().int().min(0).max(99),
+  profile: ProgramProfileSchema,
+});
+export type College = z.infer<typeof CollegeSchema>;
+
+export const CollegesFileSchema = z.object({
+  meta: DatasetMetaSchema,
+  conferences: z.array(z.object({ id: z.string(), tier: CollegeTierSchema })),
+  colleges: z.array(CollegeSchema),
 });
