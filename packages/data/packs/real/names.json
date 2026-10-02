@@ -1139,5 +1139,22 @@
       "name": "Robert Morris",
       "mascot": "Colonials"
     }
+  },
+  "brands": {
+    "brand.nike": "Nike",
+    "brand.jordan": "Jordan Brand",
+    "brand.adidas": "Adidas",
+    "brand.new_balance": "New Balance",
+    "brand.under_armour": "Under Armour",
+    "brand.puma": "Puma",
+    "brand.anta": "Anta",
+    "brand.li_ning": "Li-Ning",
+    "brand.gatorade": "Gatorade",
+    "brand.bodyarmor": "BodyArmor",
+    "brand.beats": "Beats",
+    "brand.nba2k": "NBA 2K",
+    "brand.kia": "Kia",
+    "brand.state_farm": "State Farm",
+    "brand.tag_heuer": "TAG Heuer"
   }
 }

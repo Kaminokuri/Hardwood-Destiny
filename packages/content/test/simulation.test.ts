@@ -107,6 +107,17 @@ describe('simulation de carrières, du lycée à la retraite', () => {
     expect(nbaCareers.some((c) => c.pro.exit?.reason === 'no_offers')).toBe(true);
   });
 
+  it('fait signer des sponsors, et rend le modèle signature rare', () => {
+    const sponsored = nbaCareers.filter((c) => c.sponsors.contracts.length > 0).length;
+    expect(sponsored / nbaCareers.length).toBeGreaterThan(0.4);
+    const signature = nbaCareers.filter((c) => c.sponsors.signatureShoe).length;
+    expect(signature / nbaCareers.length).toBeLessThan(0.15);
+    for (const c of nbaCareers) {
+      const categories = c.sponsors.contracts.map((s) => `${s.category}-${s.startSeason}`);
+      expect(new Set(categories).size).toBe(categories.length);
+    }
+  });
+
   it('propose des plans B variés', () => {
     const paths = new Set(careers.map((c) => careerEpilogue(c).reconversion));
     expect(paths.size).toBeGreaterThanOrEqual(4);
@@ -160,7 +171,6 @@ describe('simulation de carrières, du lycée à la retraite', () => {
       'p.rookie_contract',
       'n.team_usa',
       'n.traded',
-      'n.sneaker_deal',
       'n.all_star_weekend',
       'n.conference_finals',
       'n.rookie_extension',
@@ -168,6 +178,10 @@ describe('simulation de carrières, du lycée à la retraite', () => {
       'n.mentor_rookie',
       'n.retirement',
       'n.load_management',
+      'sp.signature_launch',
+      'sp.poach',
+      'sp.tabloid',
+      'sp.gala',
     ]);
     for (const event of content.events) {
       if (!rare.has(event.id)) expect(seen.has(event.id), event.id).toBe(true);

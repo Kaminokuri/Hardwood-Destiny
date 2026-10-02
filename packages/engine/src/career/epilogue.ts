@@ -4,12 +4,7 @@ import { careerAwards, type Award } from './nba';
 
 /** Héritage sportif, du Hall of Fame au rêve inachevé. */
 export type Legacy =
-  | 'hall_of_fame'
-  | 'all_star'
-  | 'starter'
-  | 'journeyman'
-  | 'cup_of_coffee'
-  | 'never_made_it';
+  'hall_of_fame' | 'all_star' | 'starter' | 'journeyman' | 'cup_of_coffee' | 'never_made_it';
 
 /** Plan B : ce que devient le joueur après sa carrière américaine. */
 export type Reconversion =
@@ -35,6 +30,10 @@ export interface Epilogue {
   legacyScore: number;
   earned: number;
   cash: number;
+  /** Modèle signature (marque) : la chaussure à son nom. */
+  signatureShoe?: string;
+  /** Marques passées par la carrière. */
+  sponsors: string[];
 }
 
 const WEIGHTS: Record<Award, number> = {
@@ -81,10 +80,17 @@ export function careerEpilogue(state: GameState): Epilogue {
     const scores: [Reconversion, number][] = [
       [
         'coach',
-        (a.basketballIQ + a.leadership) / 2 + state.relations.coach / 5 + Math.min(20, nba.length * 1.5),
+        (a.basketballIQ + a.leadership) / 2 +
+          state.relations.coach / 5 +
+          Math.min(20, nba.length * 1.5),
       ],
       ['broadcaster', reputation * 0.6 + a.composure * 0.4 + (legacy === 'hall_of_fame' ? 20 : 0)],
-      ['business', cash > 5_000_000 ? 70 + Math.min(40, cash / 5_000_000) : 0],
+      [
+        'business',
+        cash > 5_000_000
+          ? 70 + Math.min(40, cash / 5_000_000) + (state.sponsors.signatureShoe ? 25 : 0)
+          : 0,
+      ],
       ['foundation', cash > 20_000_000 && state.relations.family > 40 ? 60 + reputation * 0.4 : 0],
       ['trainer', nba.length === 0 ? a.workEthic + 20 : 0],
       ['teacher', degree && nba.length < 3 ? 70 + state.academics.gpa * 10 : 0],
@@ -102,5 +108,9 @@ export function careerEpilogue(state: GameState): Epilogue {
     legacyScore: Math.round(legacyScore * 10) / 10,
     earned,
     cash,
+    ...(state.sponsors.signatureShoe
+      ? { signatureShoe: state.sponsors.signatureShoe.brandId }
+      : {}),
+    sponsors: [...new Set(state.sponsors.contracts.map((c) => c.brandId))],
   };
 }

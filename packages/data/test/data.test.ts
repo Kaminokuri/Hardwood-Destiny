@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getTeam, names, teamDisplayName, teams } from '../src';
+import { brands, getTeam, names, teamDisplayName, teams } from '../src';
 
 const nba = teams.filter((t) => t.level === 'nba');
 
@@ -44,5 +44,17 @@ describe('équipes G League', () => {
     expect(new Set(affiliates).size).toBe(affiliates.length);
     expect(affiliates).toHaveLength(30);
     for (const id of affiliates) expect(getTeam(id).level).toBe('nba');
+  });
+});
+
+describe('marques partenaires', () => {
+  it('ont des identifiants uniques, un nom dans le pack et des marques de chaussures signature', () => {
+    expect(new Set(brands.map((b) => b.id)).size).toBe(brands.length);
+    for (const b of brands) expect(names.brands[b.id], b.id).toBeDefined();
+    expect(brands.filter((b) => b.category === 'shoes' && b.signature).length).toBeGreaterThan(3);
+  });
+
+  it('donnent une taille de marché à chaque équipe NBA', () => {
+    for (const t of teams.filter((t) => t.level === 'nba')) expect(t.market, t.id).toBeDefined();
   });
 });

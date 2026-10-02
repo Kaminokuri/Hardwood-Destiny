@@ -63,7 +63,10 @@ export const ProStateSchema = z.object({
     .optional(),
   /** Blessure en cours : matchs restants à manquer. */
   injury: z
-    .object({ severity: z.enum(['minor', 'moderate', 'severe']), gamesLeft: z.number().int().min(0) })
+    .object({
+      severity: z.enum(['minor', 'moderate', 'severe']),
+      gamesLeft: z.number().int().min(0),
+    })
     .optional(),
 });
 export type ProState = z.infer<typeof ProStateSchema>;

@@ -7,7 +7,9 @@ import usNamesFile from '../nations/us/names.json';
 import usPlacesFile from '../nations/us/places.json';
 import usHighSchoolsFile from '../nations/us/high_schools.json';
 import usCollegesFile from '../nations/us/colleges.json';
+import brandsFile from '../brands/brands.json';
 import {
+  BrandsFileSchema,
   NamePackSchema,
   TeamsFileSchema,
   CollegesFileSchema,
@@ -15,6 +17,7 @@ import {
   NamesFileSchema,
   NationsFileSchema,
   PlacesFileSchema,
+  type Brand,
   type College,
   type HighSchool,
   type NamePack,
@@ -44,6 +47,18 @@ const gLeague = load(TeamsFileSchema, gLeagueFile, 'teams/g_league.json');
 
 /** Équipes professionnelles : NBA (30) et G League (31). */
 export const teams: readonly Team[] = [...nba.teams, ...gLeague.teams];
+
+/** Marques partenaires (sponsors). */
+export const brands: readonly Brand[] = load(
+  BrandsFileSchema,
+  brandsFile,
+  'brands/brands.json',
+).brands;
+
+/** Nom d'une marque : « Nike ». */
+export function brandName(id: string): string {
+  return names.brands[id] ?? id;
+}
 
 /** Nations proposées à la création (les autres arriveront dans de futures versions). */
 export const nations: readonly NationEntry[] = load(

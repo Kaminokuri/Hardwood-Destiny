@@ -32,8 +32,7 @@ export function SeasonSummary({ summary }: { summary: SeasonRecord }) {
           : (summary.phase === 'nba' || summary.phase === 'g_league') && summary.teamId
             ? teamDisplayName(summary.teamId)
             : t(`levels.${summary.level}`)}{' '}
-        ·{' '}
-        {summary.redshirt ? t('ncaa.redshirt') : t(`roles.${summary.role}`)} ·{' '}
+        · {summary.redshirt ? t('ncaa.redshirt') : t(`roles.${summary.role}`)} ·{' '}
         {t('season.record', { wins: summary.wins, losses: summary.losses })}
       </p>
       <dl className="stat-grid">

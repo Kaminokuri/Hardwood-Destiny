@@ -4,6 +4,7 @@ import type { GameState } from '../core/state';
 import { ageOn, exactAgeOn } from '../core/date';
 import { MAX_CAREER_AGE, seasonStartYear } from '../core/season';
 import { contractYearsLeft } from './nba';
+import { endSponsorships, markSponsorInterest, syncSponsorFlags } from './sponsors';
 import { coreGpa, eligibilityOf } from '../player/academics';
 import { overallRating } from '../player/overall';
 import { prospectScore, starsFor } from '../player/recruiting';
@@ -109,6 +110,7 @@ function toDraft(state: GameState): void {
 export function afterStep(state: GameState, stage: string): void {
   if (stage === 'postseason' && state.phase === 'nba') {
     markContractStatus(state);
+    markSponsorInterest(state);
     return;
   }
   if (stage !== 'offseason') return;
@@ -140,6 +142,7 @@ type ExitReason = NonNullable<GameState['pro']['exit']>['reason'];
 function exitCareer(state: GameState, kind: 'retired' | 'overseas', reason: ExitReason): void {
   state.phase = kind;
   state.pro.exit = { season: state.clock.season, age: ageAtSeasonStart(state), kind, reason };
+  endSponsorships(state);
   delete state.pro.injury;
   delete state.season;
 }
@@ -149,6 +152,8 @@ function enterNba(state: GameState): void {
   state.phase = 'nba';
   state.clock.yearIndex = 0;
   freshStart(state);
+  // Un premier choix de draft attire déjà les marques.
+  markSponsorInterest(state);
 }
 
 /**
@@ -262,6 +267,10 @@ function endNbaYear(state: GameState): void {
     'traded',
     'new_contract_season',
   );
+  if (state.phase === 'nba') {
+    syncSponsorFlags(state);
+    markSponsorInterest(state);
+  }
   // Un joueur qui vient de signer n'est pas transféré pendant la saison qui suit.
   if (has('new_contract')) {
     removeFlags(state, 'new_contract');

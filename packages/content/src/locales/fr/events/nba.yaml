@@ -2,7 +2,7 @@
 n:
   arrival:
     title: Premier jour en NBA
-    text: "Ton nom sur un maillot des {{team}}. Le vestiaire est immense, les joueurs aussi. Tu y es : la NBA."
+    text: 'Ton nom sur un maillot des {{team}}. Le vestiaire est immense, les joueurs aussi. Tu y es : la NBA.'
     options:
       a:
         label: Arriver le premier, repartir le dernier
@@ -36,7 +36,7 @@ n:
 
   camp:
     title: Le training camp
-    text: "Le training camp des {{team}} commence. Les places dans la rotation se jouent maintenant."
+    text: 'Le training camp des {{team}} commence. Les places dans la rotation se jouent maintenant.'
     options:
       a:
         label: Te tuer à la tâche à chaque séance
@@ -149,7 +149,7 @@ n:
 
   minutes:
     title: Le temps de jeu
-    text: "Tu cires le banc des {{team}}. Quelques minutes par match, parfois aucune."
+    text: 'Tu cires le banc des {{team}}. Quelques minutes par match, parfois aucune.'
     options:
       a:
         label: Bosser en silence et attendre ta chance
@@ -167,7 +167,7 @@ n:
 
   trade_rumors:
     title: Rumeurs de transfert
-    text: 'Ton nom circule dans les rumeurs de transfert. Ton agent t''appelle : « Il faut qu''on parle. »'
+    text: "Ton nom circule dans les rumeurs de transfert. Ton agent t'appelle : « Il faut qu'on parle. »"
     options:
       a:
         label: Affirmer ton attachement à la franchise
@@ -185,10 +185,10 @@ n:
 
   traded:
     title: Transféré
-    text: "Ton téléphone sonne à 6 h du matin. Ton agent : « Tu as été transféré. » Tu dois prendre un avion ce soir."
+    text: 'Ton téléphone sonne à 6 h du matin. Ton agent : « Tu as été transféré. » Tu dois prendre un avion ce soir.'
     options:
       a:
-        label: "Voir ça comme une nouvelle chance"
+        label: 'Voir ça comme une nouvelle chance'
         result: Nouveau départ. Tu arrives avec la rage.
       b:
         label: Le vivre comme une trahison
@@ -216,12 +216,12 @@ n:
         label: Te reposer et profiter de ta famille
         result: Un week-end de repos bien mérité.
       d:
-        label: "Faire le show pendant le match"
+        label: 'Faire le show pendant le match'
         result: Alley-oops et sourires. Le public adore.
 
   injury_return:
     title: Le retour de blessure
-    text: "Tu es blessé. Le staff médical des {{team}} te donne un calendrier. Tu as envie de griller les étapes."
+    text: 'Tu es blessé. Le staff médical des {{team}} te donne un calendrier. Tu as envie de griller les étapes.'
     options:
       a:
         label: Revenir plus tôt que prévu
@@ -234,7 +234,7 @@ n:
         label: Payer les meilleurs spécialistes
         result: Soins de pointe. Ton retour s'accélère.
       d:
-        label: "Prendre du recul avec tes proches"
+        label: 'Prendre du recul avec tes proches'
         result: Tu restes serein dans l'épreuve.
 
   playing_hurt:
@@ -275,7 +275,7 @@ n:
 
   press:
     title: Face aux journalistes
-    text: "Après une défaite, un journaliste te demande si le coach est le problème."
+    text: 'Après une défaite, un journaliste te demande si le coach est le problème.'
     options:
       a:
         label: Défendre le coach et l'équipe
@@ -292,7 +292,7 @@ n:
 
   film:
     title: La séance vidéo
-    text: "Séance vidéo avec le staff. Sur quoi travailler en priorité ?"
+    text: 'Séance vidéo avec le staff. Sur quoi travailler en priorité ?'
     options:
       a:
         label: La lecture du jeu et les passes
@@ -341,24 +341,6 @@ n:
         label: Apprendre de sa fraîcheur
         result: Ce gamin te rappelle pourquoi tu joues.
 
-  sneaker_deal:
-    title: Contrat de chaussures
-    text: "Ton agent a une proposition d'un grand équipementier : ta propre ligne de chaussures."
-    options:
-      a:
-        label: Signer un gros contrat de plusieurs années
-        result: Ta chaussure sort l'an prochain. Le chèque est énorme.
-      b:
-        label: Choisir la marque qui équipait ton lycée
-        result: Un contrat plus modeste, mais une belle histoire.
-      c:
-        label: Faire monter les enchères
-        success: Deux marques s'affrontent. Contrat record.
-        failure: Les marques se retirent. Il reste une petite offre.
-      d:
-        label: Refuser pour rester concentré sur le terrain
-        result: Tu laisses passer l'argent. Ta tête reste au basket.
-
   family_money:
     title: La famille
     text: "Un proche te demande de l'aider financièrement. Puis un autre. Ton argent attire du monde."
@@ -378,7 +360,7 @@ n:
 
   spending:
     title: Le train de vie
-    text: "Tes amis te poussent à profiter de ton argent. Une villa, des voitures, ou un placement « sûr » ?"
+    text: 'Tes amis te poussent à profiter de ton argent. Une villa, des voitures, ou un placement « sûr » ?'
     options:
       a:
         label: Acheter une villa avec piscine
@@ -396,7 +378,7 @@ n:
 
   night_out:
     title: Soirée en ville
-    text: "Jour de repos. Une soirée en ville se prépare avec des célébrités."
+    text: 'Jour de repos. Une soirée en ville se prépare avec des célébrités.'
     options:
       a:
         label: Y aller et profiter à fond
@@ -405,7 +387,7 @@ n:
         label: Rester te reposer
         result: Tu dors comme un bébé.
       c:
-        label: "Y aller, mais rester sage"
+        label: 'Y aller, mais rester sage'
         success: Tu soignes ton image. Les photos sont flatteuses.
         failure: Une vidéo embarrassante fuite. Le coach est furieux.
       d:
@@ -414,7 +396,7 @@ n:
 
   playoffs:
     title: Les playoffs
-    text: "Les playoffs NBA. Chaque possession compte, chaque série est une guerre. Le match qui peut faire basculer la série arrive."
+    text: 'Les playoffs NBA. Chaque possession compte, chaque série est une guerre. Le match qui peut faire basculer la série arrive.'
     options:
       a:
         label: Attaquer le cercle sans relâche
@@ -434,7 +416,7 @@ n:
 
   conference_finals:
     title: Plus que deux séries
-    text: "Finales de conférence, puis peut-être les Finales NBA. Le rêve de toute une carrière est à portée de main."
+    text: 'Finales de conférence, puis peut-être les Finales NBA. Le rêve de toute une carrière est à portée de main.'
     options:
       a:
         label: Prendre les tirs décisifs
@@ -472,7 +454,7 @@ n:
 
   missed:
     title: Pas de playoffs
-    text: "Pas de playoffs cette année. Tu regardes les autres jouer depuis ton canapé."
+    text: 'Pas de playoffs cette année. Tu regardes les autres jouer depuis ton canapé.'
     options:
       a:
         label: Te remettre au travail immédiatement
@@ -489,7 +471,7 @@ n:
 
   vacation:
     title: Pause
-    text: "La saison est finie pour toi. Comment occuper ces semaines ?"
+    text: 'La saison est finie pour toi. Comment occuper ces semaines ?'
     options:
       a:
         label: Partir au soleil
@@ -506,12 +488,12 @@ n:
 
   free_agency:
     title: Free agency
-    text: "Ton contrat se termine. Ton agent fait le tour des 30 équipes : ta carrière se joue maintenant."
+    text: 'Ton contrat se termine. Ton agent fait le tour des 30 équipes : ta carrière se joue maintenant.'
     result: "C'est décidé : {{target}}."
 
   rookie_extension:
     title: Prolongation
-    text: "Les {{team}} veulent te prolonger avant la fin de ton contrat rookie. Ton agent attend ta décision."
+    text: 'Les {{team}} veulent te prolonger avant la fin de ton contrat rookie. Ton agent attend ta décision.'
     options:
       a:
         label: Accepter une prolongation au prix du marché
@@ -529,10 +511,10 @@ n:
 
   retirement:
     title: La fin approche ?
-    text: "Ton corps te le rappelle chaque matin. Ta famille te pose la question : combien de temps encore ?"
+    text: 'Ton corps te le rappelle chaque matin. Ta famille te pose la question : combien de temps encore ?'
     options:
       a:
-        label: "Continuer : il te reste du basket"
+        label: 'Continuer : il te reste du basket'
         result: Tu repars pour une saison de plus.
       b:
         label: Annoncer ta retraite à la fin de la saison
@@ -597,7 +579,7 @@ n:
 
   team_usa:
     title: Team USA
-    text: "La fédération américaine te sélectionne pour représenter ton pays cet été."
+    text: 'La fédération américaine te sélectionne pour représenter ton pays cet été.'
     options:
       a:
         label: Accepter et viser la médaille d'or
@@ -615,7 +597,7 @@ n:
 
   youth_camp:
     title: Ton camp d'été
-    text: 'On te propose d''organiser un camp de basket pour les jeunes de ta ville.'
+    text: "On te propose d'organiser un camp de basket pour les jeunes de ta ville."
     options:
       a:
         label: Organiser un camp gratuit

@@ -52,7 +52,9 @@ export function ProPanel({ state }: { state: GameState }) {
             <dt>{t('pro.awardsTitle')}</dt>
             <dd>
               {palmares
-                .map((a) => (awards[a] > 1 ? `${awards[a]}× ${t(`awards.${a}`)}` : t(`awards.${a}`)))
+                .map((a) =>
+                  awards[a] > 1 ? `${awards[a]}× ${t(`awards.${a}`)}` : t(`awards.${a}`),
+                )
                 .join(' · ')}
             </dd>
           </>

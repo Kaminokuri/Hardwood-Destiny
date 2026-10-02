@@ -1,11 +1,11 @@
 {
   "name": "hardwood-destiny",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "private": true,
   "type": "module",
   "description": "Simulateur de carrière de basketteur par choix successifs.",
   "hardwood": {
-    "codename": "Pilaf"
+    "codename": "Shu"
   },
   "packageManager": "pnpm@12.8.1",
   "engines": {

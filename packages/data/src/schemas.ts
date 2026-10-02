@@ -30,6 +30,8 @@ export const TeamSchema = z.object({
   colors: z.object({ primary: HexColor, secondary: HexColor }),
   affiliateId: TeamIdSchema.optional(),
   tags: z.array(z.string()).optional(),
+  /** Taille du marché médiatique (1 : petit, 3 : très grand), pour les sponsors. */
+  market: z.number().int().min(1).max(3).optional(),
 });
 export type Team = z.infer<typeof TeamSchema>;
 
@@ -57,6 +59,40 @@ export const PersonSchema = z.object({
 export type Person = z.infer<typeof PersonSchema>;
 
 /** Pack de noms : tout ce qui est un nom propre réel, isolé pour pouvoir être remplacé. */
+/** Catégories de sponsors : un seul contrat actif par catégorie. */
+export const SponsorCategorySchema = z.enum([
+  'shoes',
+  'drink',
+  'tech',
+  'gaming',
+  'auto',
+  'insurance',
+  'luxury',
+]);
+export type SponsorCategory = z.infer<typeof SponsorCategorySchema>;
+
+/** Marque partenaire (nom dans le pack de noms). */
+export const BrandSchema = z.object({
+  id: z.string().regex(/^brand\.[a-z0-9_]+$/),
+  category: SponsorCategorySchema,
+  /** Prestige : une marque d'élite ne s'intéresse qu'aux joueurs très populaires. */
+  tier: z.enum(['elite', 'major', 'challenger']),
+  /** Image recherchée : classique (stricte sur les scandales), street, ou tape-à-l'œil. */
+  style: z.enum(['classic', 'street', 'flashy']),
+  /** Popularité minimale (0-100) pour recevoir une offre. */
+  minAppeal: z.number().min(0).max(100),
+  /** Générosité par rapport au marché (1 = prix du marché). */
+  payFactor: z.number().positive(),
+  /** La marque propose des modèles signature. */
+  signature: z.boolean().default(false),
+});
+export type Brand = z.infer<typeof BrandSchema>;
+
+export const BrandsFileSchema = z.object({
+  meta: DatasetMetaSchema,
+  brands: z.array(BrandSchema),
+});
+
 export const NamePackSchema = z.object({
   meta: z.object({ id: z.string(), label: z.string() }),
   leagues: z.record(z.string(), z.object({ name: z.string(), fullName: z.string() })),
@@ -69,6 +105,7 @@ export const NamePackSchema = z.object({
   people: z.record(z.string(), z.object({ first: z.string(), last: z.string() })),
   schools: z.record(z.string(), z.string()).default({}),
   colleges: z.record(z.string(), z.object({ name: z.string(), mascot: z.string() })).default({}),
+  brands: z.record(z.string(), z.string()).default({}),
 });
 export type NamePack = z.infer<typeof NamePackSchema>;
 

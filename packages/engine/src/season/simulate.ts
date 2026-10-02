@@ -87,7 +87,8 @@ export function simulateLine(rng: Rng, p: PlayerContext, opponentRating: number)
   if (elite) {
     // À l'université et chez les pros, tout le monde est fort : la production dépend de l'écart
     // avec l'adversaire (un rebondeur moyen ≈ 5 rebonds en 33 minutes, un dominant ≈ 12).
-    const edge = (value: number, scale = 35) => clamp(1 + (value - opponentRating) / scale, 0.3, 1.8) ** 2;
+    const edge = (value: number, scale = 35) =>
+      clamp(1 + (value - opponentRating) / scale, 0.3, 1.8) ** 2;
     reb = poisson(rng, min * 0.15 * edge(mean(a.offReb, a.defReb)));
     ast = poisson(rng, min * 0.11 * edge(a.passing) * clamp(usage / 0.2, 0.6, 1.2));
     stl = poisson(rng, min * 0.028 * edge(a.steal));

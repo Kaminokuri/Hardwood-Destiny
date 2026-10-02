@@ -6,7 +6,7 @@
       "https://en.wikipedia.org/wiki/National_Basketball_Association"
     ],
     "updatedAt": "2026-09-30",
-    "notes": "Couleurs à revérifier sur les chartes officielles (notamment Utah Jazz après le changement d’identité de 2025)."
+    "notes": "Couleurs à revérifier sur les chartes officielles (notamment Utah Jazz après le changement d’identité de 2025). Taille de marché (1 à 3) : estimation selon la taille de l’agglomération et l’exposition médiatique."
   },
   "teams": [
     {
@@ -22,7 +22,8 @@
       "colors": {
         "primary": "#007A33",
         "secondary": "#BA9653"
-      }
+      },
+      "market": 2
     },
     {
       "id": "nba.bkn",
@@ -37,7 +38,8 @@
       "colors": {
         "primary": "#000000",
         "secondary": "#FFFFFF"
-      }
+      },
+      "market": 3
     },
     {
       "id": "nba.nyk",
@@ -52,7 +54,8 @@
       "colors": {
         "primary": "#006BB6",
         "secondary": "#F58426"
-      }
+      },
+      "market": 3
     },
     {
       "id": "nba.phi",
@@ -67,7 +70,8 @@
       "colors": {
         "primary": "#006BB6",
         "secondary": "#ED174C"
-      }
+      },
+      "market": 2
     },
     {
       "id": "nba.tor",
@@ -82,7 +86,8 @@
       "colors": {
         "primary": "#CE1141",
         "secondary": "#000000"
-      }
+      },
+      "market": 2
     },
     {
       "id": "nba.chi",
@@ -97,7 +102,8 @@
       "colors": {
         "primary": "#CE1141",
         "secondary": "#000000"
-      }
+      },
+      "market": 3
     },
     {
       "id": "nba.cle",
@@ -112,7 +118,8 @@
       "colors": {
         "primary": "#860038",
         "secondary": "#FDBB30"
-      }
+      },
+      "market": 1
     },
     {
       "id": "nba.det",
@@ -127,7 +134,8 @@
       "colors": {
         "primary": "#C8102E",
         "secondary": "#1D42BA"
-      }
+      },
+      "market": 1
     },
     {
       "id": "nba.ind",
@@ -142,7 +150,8 @@
       "colors": {
         "primary": "#002D62",
         "secondary": "#FDBB30"
-      }
+      },
+      "market": 1
     },
     {
       "id": "nba.mil",
@@ -157,7 +166,8 @@
       "colors": {
         "primary": "#00471B",
         "secondary": "#EEE1C6"
-      }
+      },
+      "market": 1
     },
     {
       "id": "nba.atl",
@@ -172,7 +182,8 @@
       "colors": {
         "primary": "#C8102E",
         "secondary": "#FDB927"
-      }
+      },
+      "market": 2
     },
     {
       "id": "nba.cha",
@@ -187,7 +198,8 @@
       "colors": {
         "primary": "#1D1160",
         "secondary": "#00788C"
-      }
+      },
+      "market": 1
     },
     {
       "id": "nba.mia",
@@ -202,7 +214,8 @@
       "colors": {
         "primary": "#98002E",
         "secondary": "#F9A01B"
-      }
+      },
+      "market": 2
     },
     {
       "id": "nba.orl",
@@ -217,7 +230,8 @@
       "colors": {
         "primary": "#0077C0",
         "secondary": "#C4CED4"
-      }
+      },
+      "market": 1
     },
     {
       "id": "nba.was",
@@ -232,7 +246,8 @@
       "colors": {
         "primary": "#002B5C",
         "secondary": "#E31837"
-      }
+      },
+      "market": 2
     },
     {
       "id": "nba.den",
@@ -247,7 +262,8 @@
       "colors": {
         "primary": "#0E2240",
         "secondary": "#FEC524"
-      }
+      },
+      "market": 2
     },
     {
       "id": "nba.min",
@@ -262,7 +278,8 @@
       "colors": {
         "primary": "#0C2340",
         "secondary": "#236192"
-      }
+      },
+      "market": 1
     },
     {
       "id": "nba.okc",
@@ -277,7 +294,8 @@
       "colors": {
         "primary": "#007AC1",
         "secondary": "#EF3B24"
-      }
+      },
+      "market": 1
     },
     {
       "id": "nba.por",
@@ -292,7 +310,8 @@
       "colors": {
         "primary": "#E03A3E",
         "secondary": "#000000"
-      }
+      },
+      "market": 1
     },
     {
       "id": "nba.uta",
@@ -307,7 +326,8 @@
       "colors": {
         "primary": "#4E008E",
         "secondary": "#000000"
-      }
+      },
+      "market": 1
     },
     {
       "id": "nba.gsw",
@@ -322,7 +342,8 @@
       "colors": {
         "primary": "#1D428A",
         "secondary": "#FFC72C"
-      }
+      },
+      "market": 3
     },
     {
       "id": "nba.lac",
@@ -337,7 +358,8 @@
       "colors": {
         "primary": "#C8102E",
         "secondary": "#1D428A"
-      }
+      },
+      "market": 3
     },
     {
       "id": "nba.lal",
@@ -352,7 +374,8 @@
       "colors": {
         "primary": "#552583",
         "secondary": "#FDB927"
-      }
+      },
+      "market": 3
     },
     {
       "id": "nba.phx",
@@ -367,7 +390,8 @@
       "colors": {
         "primary": "#1D1160",
         "secondary": "#E56020"
-      }
+      },
+      "market": 2
     },
     {
       "id": "nba.sac",
@@ -382,7 +406,8 @@
       "colors": {
         "primary": "#5A2D81",
         "secondary": "#63727A"
-      }
+      },
+      "market": 1
     },
     {
       "id": "nba.dal",
@@ -397,7 +422,8 @@
       "colors": {
         "primary": "#00538C",
         "secondary": "#002B5E"
-      }
+      },
+      "market": 2
     },
     {
       "id": "nba.hou",
@@ -412,7 +438,8 @@
       "colors": {
         "primary": "#CE1141",
         "secondary": "#000000"
-      }
+      },
+      "market": 2
     },
     {
       "id": "nba.mem",
@@ -427,7 +454,8 @@
       "colors": {
         "primary": "#5D76A9",
         "secondary": "#12173F"
-      }
+      },
+      "market": 1
     },
     {
       "id": "nba.nop",
@@ -442,7 +470,8 @@
       "colors": {
         "primary": "#0C2340",
         "secondary": "#C8102E"
-      }
+      },
+      "market": 1
     },
     {
       "id": "nba.sas",
@@ -457,7 +486,8 @@
       "colors": {
         "primary": "#C4CED4",
         "secondary": "#000000"
-      }
+      },
+      "market": 1
     }
   ]
 }

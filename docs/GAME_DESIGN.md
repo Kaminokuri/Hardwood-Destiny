@@ -15,6 +15,16 @@ Chaque choix doit avoir un impact réel, et aucune partie ne doit ressembler à 
 | Rythme                 | 6 à 10 choix par saison, mélangeant préparation, matchs, moments décisifs et vie hors terrain                        |
 | Mesure                 | Le simulateur d'équilibrage mesure le taux de répétition et la variété des carrières                                 |
 
+## Difficulté maîtrisée : rester fun
+
+Le jeu doit rester amusant et rapide à jouer, jamais punitif. À chaque nouvelle mécanique :
+
+- **Un échec ouvre une autre histoire**, il ne bloque pas la partie (pas de NBA ? G League, étranger, plan B).
+- **Pas de corvée** : pas de micro-gestion répétitive, pas de grind ; une mécanique doit tenir en un choix par tour.
+- **Lisible** : des indications qualitatives (favorable / incertain / risqué) plutôt que des calculs.
+- **Rêve accessible** : un joueur attentif peut viser la NBA ; les sommets (MVP, Hall of Fame) restent rares.
+- **Méta-jeu sans pression** : séries, quêtes et boutique sont des bonus, jamais une obligation de revenir.
+
 ## Structure d'une saison (6 à 10 tours)
 
 1. Intersaison : entraînement, argent, camps, contrats ou recrutement
@@ -52,6 +62,9 @@ L'argent ouvre des options et pèse dans les dilemmes.
 - **Succès persistants** (bronze → légendaire), conservés d'une partie à l'autre, certains cachés.
 - **Legacy score** et classement historique en fin de carrière, avec comparaison aux légendes.
 - **Galerie des carrières** : historique des parties terminées.
+- **Badges et trophées** par catégorie, jusqu'au Platine ; chaque badge garde la trace du joueur et de la
+  carrière qui l'ont débloqué.
+- **Points de carrière** gagnés selon les performances, dépensés en boutique (jamais dans le Défi du jour).
 
 ## Réalisme vs rêve
 

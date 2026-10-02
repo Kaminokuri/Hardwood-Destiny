@@ -30,9 +30,19 @@
     - id: b
       effects: [{ clearFlag: changed_team }, { relation: coach, delta: 10 }]
     - id: c
-      effects: [{ clearFlag: changed_team }, { status: reputation, delta: 4 }, { status: morale, delta: 4 }]
+      effects:
+        [
+          { clearFlag: changed_team },
+          { status: reputation, delta: 4 },
+          { status: morale, delta: 4 },
+        ]
     - id: d
-      effects: [{ clearFlag: changed_team }, { attribute: basketballIQ, delta: 1 }, { attribute: workEthic, delta: 1 }]
+      effects:
+        [
+          { clearFlag: changed_team },
+          { attribute: basketballIQ, delta: 1 },
+          { attribute: workEthic, delta: 1 },
+        ]
 
 - id: n.camp
   phase: nba
@@ -149,7 +159,8 @@
       onFailure: [{ gameResult: loss }]
     - id: b
       check: { attributes: { block: 1, vertical: 1 }, difficulty: 74 }
-      onSuccess: [{ gameResult: win }, { gameStat: blk, delta: 3 }, { status: reputation, delta: 4 }]
+      onSuccess:
+        [{ gameResult: win }, { gameStat: blk, delta: 3 }, { status: reputation, delta: 4 }]
       onFailure: [{ gameResult: loss }]
     - id: c
       check: { attributes: { defReb: 1, strength: 1 }, difficulty: 72 }
@@ -176,7 +187,12 @@
       effects: [{ trade: true }, { status: morale, delta: 6 }, { relation: teammates, delta: -6 }]
     - id: d
       cost: 30000
-      effects: [{ attribute: ballHandling, delta: 1 }, { attribute: perimeterD, delta: 1 }, { attribute: threePoint, delta: 1 }]
+      effects:
+        [
+          { attribute: ballHandling, delta: 1 },
+          { attribute: perimeterD, delta: 1 },
+          { attribute: threePoint, delta: 1 },
+        ]
 
 - id: n.trade_rumors
   phase: nba
@@ -300,9 +316,9 @@
     - id: a
       effects: [{ relation: coach, delta: 6 }, { relation: teammates, delta: 4 }]
     - id: b
-      effects: [{ status: reputation, delta: 6 }, { relation: coach, delta: -8 }]
+      effects: [{ status: reputation, delta: 6 }, { relation: coach, delta: -8 }, { image: -6 }]
     - id: c
-      effects: [{ relation: teammates, delta: 8 }, { status: morale, delta: 2 }]
+      effects: [{ relation: teammates, delta: 8 }, { status: morale, delta: 2 }, { image: 3 }]
     - id: d
       effects: [{ status: reputation, delta: -3 }, { status: morale, delta: 4 }]
 
@@ -352,24 +368,6 @@
     - id: d
       effects: [{ attribute: basketballIQ, delta: 1 }, { attribute: composure, delta: 1 }]
 
-- id: n.sneaker_deal
-  phase: nba
-  when: { stage: [regular_season, summer], status: { reputation: { min: 60 } } }
-  once: true
-  weight: 30
-  scene: { location: coach_office, with: agent, mood: celebration }
-  options:
-    - id: a
-      effects: [{ money: 4000000 }, { status: reputation, delta: 8 }]
-    - id: b
-      effects: [{ money: 1500000 }, { status: reputation, delta: 4 }, { relation: family, delta: 6 }]
-    - id: c
-      check: { attributes: { composure: 1, leadership: 1 }, difficulty: 72 }
-      onSuccess: [{ money: 8000000 }, { status: reputation, delta: 12 }]
-      onFailure: [{ money: 1000000 }]
-    - id: d
-      effects: [{ status: morale, delta: 4 }]
-
 - id: n.family_money
   phase: nba
   when: { stage: [regular_season, offseason], cash: { min: 500000 } }
@@ -394,7 +392,8 @@
   scene: { location: home, with: friend, mood: fun }
   options:
     - id: a
-      effects: [{ money: -1200000 }, { status: morale, delta: 10 }, { status: reputation, delta: 3 }]
+      effects:
+        [{ money: -1200000 }, { status: morale, delta: 10 }, { status: reputation, delta: 3 }]
     - id: b
       effects: [{ money: -250000 }, { status: morale, delta: 5 }]
     - id: c
@@ -412,13 +411,20 @@
   scene: { location: street_court, with: friend, mood: fun }
   options:
     - id: a
-      effects: [{ status: morale, delta: 8 }, { status: fatigue, delta: 12 }, { money: -30000 }]
+      effects:
+        [
+          { status: morale, delta: 8 },
+          { status: fatigue, delta: 12 },
+          { money: -30000 },
+          { image: -4 },
+        ]
     - id: b
       effects: [{ status: fatigue, delta: -10 }]
     - id: c
       check: { attributes: { composure: 1 }, difficulty: 62 }
-      onSuccess: [{ status: reputation, delta: 4 }, { status: morale, delta: 5 }]
-      onFailure: [{ status: reputation, delta: -8 }, { relation: coach, delta: -10 }]
+      onSuccess: [{ status: reputation, delta: 4 }, { status: morale, delta: 5 }, { image: 4 }]
+      onFailure:
+        [{ status: reputation, delta: -8 }, { relation: coach, delta: -10 }, { image: -18 }]
     - id: d
       effects: [{ relation: teammates, delta: 5 }, { status: fatigue, delta: 4 }]
 
@@ -426,17 +432,20 @@
 
 - id: n.playoffs
   phase: nba
-  when: { stage: [postseason], flags: [playoffs_qualified], notFlags: [playoffs_deep, playoffs_out] }
+  when:
+    { stage: [postseason], flags: [playoffs_qualified], notFlags: [playoffs_deep, playoffs_out] }
   weight: 1000
   scene: { location: arena, with: teammate, mood: tense }
   options:
     - id: a
       check: { attributes: { finishing: 1, composure: 1 }, difficulty: 74 }
-      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 8 }, { status: reputation, delta: 6 }]
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 8 }, { status: reputation, delta: 6 }]
       onFailure: [{ gameResult: loss }]
     - id: b
       check: { attributes: { passing: 1, basketballIQ: 1 }, difficulty: 72 }
-      onSuccess: [{ gameResult: win }, { gameStat: ast, delta: 4 }, { relation: teammates, delta: 6 }]
+      onSuccess:
+        [{ gameResult: win }, { gameStat: ast, delta: 4 }, { relation: teammates, delta: 6 }]
       onFailure: [{ gameResult: loss }]
     - id: c
       check: { attributes: { perimeterD: 1, stamina: 1 }, difficulty: 73 }
@@ -453,7 +462,8 @@
   options:
     - id: a
       check: { attributes: { threePoint: 1, composure: 2 }, difficulty: 77 }
-      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 10 }, { status: reputation, delta: 10 }]
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 10 }, { status: reputation, delta: 10 }]
       onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]
     - id: b
       check: { attributes: { finishing: 1, strength: 1, composure: 1 }, difficulty: 76 }
@@ -461,7 +471,8 @@
       onFailure: [{ gameResult: loss }]
     - id: c
       check: { attributes: { leadership: 1, basketballIQ: 1 }, difficulty: 74 }
-      onSuccess: [{ gameResult: win }, { gameStat: ast, delta: 5 }, { relation: teammates, delta: 8 }]
+      onSuccess:
+        [{ gameResult: win }, { gameStat: ast, delta: 5 }, { relation: teammates, delta: 8 }]
       onFailure: [{ gameResult: loss }]
     - id: d
       check: { attributes: { interiorD: 1, block: 1 }, difficulty: 76 }
@@ -482,7 +493,12 @@
     - id: c
       effects: [{ relation: teammates, delta: 6 }, { attribute: leadership, delta: 1 }]
     - id: d
-      effects: [{ status: reputation, delta: -3 }, { relation: coach, delta: -6 }, { status: morale, delta: 4 }]
+      effects:
+        [
+          { status: reputation, delta: -3 },
+          { relation: coach, delta: -6 },
+          { status: morale, delta: 4 },
+        ]
 
 - id: n.missed
   phase: nba
@@ -542,13 +558,19 @@
     - id: a
       effects: [{ extension: 1 }, { status: morale, delta: 8 }]
     - id: b
-      effects: [{ extension: 0.85 }, { relation: coach, delta: 10 }, { relation: teammates, delta: 8 }]
+      effects:
+        [{ extension: 0.85 }, { relation: coach, delta: 10 }, { relation: teammates, delta: 8 }]
     - id: c
       check: { attributes: { composure: 1, leadership: 1 }, difficulty: 70 }
       onSuccess: [{ extension: 1.15 }, { status: reputation, delta: 4 }]
       onFailure: [{ clearFlag: extension_eligible }, { relation: coach, delta: -8 }]
     - id: d
-      effects: [{ clearFlag: extension_eligible }, { attribute: workEthic, delta: 2 }, { status: morale, delta: 4 }]
+      effects:
+        [
+          { clearFlag: extension_eligible },
+          { attribute: workEthic, delta: 2 },
+          { status: morale, delta: 4 },
+        ]
 
 - id: n.retirement
   phase: nba
@@ -575,7 +597,12 @@
   options:
     - id: a
       cost: 100000
-      effects: [{ attribute: strength, delta: 2 }, { attribute: stamina, delta: 1 }, { subscribe: trainer }]
+      effects:
+        [
+          { attribute: strength, delta: 2 },
+          { attribute: stamina, delta: 1 },
+          { subscribe: trainer },
+        ]
     - id: b
       cost: 60000
       effects: [{ attribute: threePoint, delta: 2 }, { attribute: midRange, delta: 1 }]
@@ -592,9 +619,15 @@
   scene: { location: street_court, with: parent, mood: celebration }
   options:
     - id: a
-      effects: [{ money: -1000000 }, { status: reputation, delta: 10 }, { relation: family, delta: 10 }]
+      effects:
+        [
+          { money: -1000000 },
+          { status: reputation, delta: 10 },
+          { relation: family, delta: 10 },
+          { image: 15 },
+        ]
     - id: b
-      effects: [{ money: -250000 }, { status: reputation, delta: 4 }]
+      effects: [{ money: -250000 }, { status: reputation, delta: 4 }, { image: 6 }]
     - id: c
       effects: [{ status: reputation, delta: 2 }, { relation: family, delta: 4 }]
     - id: d
@@ -610,7 +643,12 @@
   options:
     - id: a
       cost: 150000
-      effects: [{ attribute: speed, delta: 1 }, { attribute: acceleration, delta: 1 }, { attribute: vertical, delta: 1 }]
+      effects:
+        [
+          { attribute: speed, delta: 1 },
+          { attribute: acceleration, delta: 1 },
+          { attribute: vertical, delta: 1 },
+        ]
     - id: b
       effects: [{ attribute: basketballIQ, delta: 1 }, { attribute: passing, delta: 1 }]
     - id: c
@@ -627,7 +665,12 @@
   options:
     - id: a
       check: { attributes: { composure: 1, basketballIQ: 1 }, difficulty: 76 }
-      onSuccess: [{ status: reputation, delta: 15 }, { attribute: leadership, delta: 2 }, { status: fatigue, delta: 15 }]
+      onSuccess:
+        [
+          { status: reputation, delta: 15 },
+          { attribute: leadership, delta: 2 },
+          { status: fatigue, delta: 15 },
+        ]
       onFailure: [{ status: reputation, delta: 4 }, { status: fatigue, delta: 15 }]
     - id: b
       effects: [{ status: fatigue, delta: -20 }, { status: reputation, delta: -3 }]
@@ -644,7 +687,7 @@
   scene: { location: street_court, with: friend, mood: fun }
   options:
     - id: a
-      effects: [{ status: reputation, delta: 6 }, { money: -50000 }]
+      effects: [{ status: reputation, delta: 6 }, { money: -50000 }, { image: 6 }]
     - id: b
       effects: [{ money: 120000 }, { status: reputation, delta: 2 }]
     - id: c

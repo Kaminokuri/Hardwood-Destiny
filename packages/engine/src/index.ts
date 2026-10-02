@@ -147,3 +147,12 @@ export {
   type FreeAgencyOffer,
 } from './career/nba';
 export { careerEpilogue, type Epilogue } from './career/epilogue';
+export {
+  OBLIGATION_FATIGUE,
+  activeContracts,
+  appeal,
+  sponsorIncome,
+  type Obligations,
+  type SponsorContract,
+  type SponsorOffer,
+} from './career/sponsors';

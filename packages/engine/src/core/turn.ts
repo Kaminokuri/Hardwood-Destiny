@@ -18,6 +18,23 @@ import {
   type FreeAgencyOffer,
 } from '../career/nba';
 import type { Contract } from '../career/pro';
+import {
+  NEGOTIATION_CHECK,
+  NEGOTIATION_RAISE,
+  bestOffer,
+  driftImage,
+  obligationsFatigue,
+  raiseMainContract,
+  refreshSponsorInterest,
+  scandalDrop,
+  signSponsor,
+  sponsorOffers,
+  switchShoeBrand,
+  type SponsorContract,
+  type SponsorOffer,
+} from '../career/sponsors';
+import { nextSeason } from './season';
+import { record as recordLedger } from '../player/finances';
 import { applyEffects } from '../events/effects';
 import type { CalendarStep, ContentPack, Effect, EventOption, GameEvent } from '../events/schema';
 import { selectEvent } from '../events/select';
@@ -77,6 +94,8 @@ export interface OptionView {
   transfer?: CollegeState;
   /** Option générée : offre de free agency (contrat, ou départ à l'étranger / retraite). */
   offer?: FreeAgencyOffer;
+  /** Option générée : offre d'une marque, ou négociation. */
+  sponsorOffer?: SponsorOffer;
 }
 
 export type Odds = 'favorable' | 'uncertain' | 'risky';
@@ -120,6 +139,7 @@ function syncDate(state: GameState, content: ContentPack): void {
 
 /** Tire le prochain événement et l'enregistre dans l'état (modifié en place). */
 function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
+  refreshSponsorInterest(state);
   const event = currentStep(state, content) ? selectEvent(state, content, rng) : undefined;
   if (!event) {
     state.pending = null;
@@ -137,6 +157,12 @@ function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
     state.pending.transfers = transferChoices(state, rng, ppg);
   } else if (event.dynamic === 'free_agency') {
     state.pending.offers = freeAgencyOffers(state, rng, ageNow(state));
+  } else if (event.dynamic === 'sponsor_offer') {
+    // Signé pendant la saison : il commence tout de suite ; à l'intersaison, la saison prochaine.
+    const step = currentStep(state, content);
+    const later = step?.stage === 'offseason' || step?.stage === 'summer';
+    const start = later ? nextSeason(state.clock.season) : state.clock.season;
+    state.pending.sponsorOffers = sponsorOffers(state, rng, start);
   }
 }
 
@@ -201,6 +227,18 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
               },
             ]
           : [];
+      }
+      if (event.dynamic === 'sponsor_offer') {
+        const offer = state.pending?.sponsorOffers?.find((c) => c.id === o.id);
+        if (!offer) return [];
+        return [
+          {
+            id: o.id,
+            available: true,
+            sponsorOffer: offer,
+            ...(offer.negotiate ? { odds: oddsOf(successChance(state, NEGOTIATION_CHECK)) } : {}),
+          },
+        ];
       }
       if (event.dynamic === 'free_agency') {
         const offer = state.pending?.offers?.find((c) => c.id === o.id);
@@ -466,6 +504,49 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
       if (!next.pending?.offers?.some((o) => o.contract)) next.flags.push('no_offers');
     }
   }
+  // Sponsors : contrat signé, ou négociation sur la meilleure offre.
+  let sponsor: Outcome['sponsor'];
+  if (view.event.dynamic === 'sponsor_offer') {
+    const offers = next.pending?.sponsorOffers ?? [];
+    const offer = offers.find((c) => c.id === optionId);
+    next.flags = next.flags.filter((f) => f !== 'sponsor_interest');
+    let signed: SponsorContract | undefined = offer?.contract;
+    if (offer?.negotiate) {
+      success = rng.float() < successChance(next, NEGOTIATION_CHECK);
+      const best = bestOffer(offers);
+      // Réussite : la marque surenchérit ; échec : les marques se retirent.
+      signed =
+        success && best
+          ? { ...best, annual: Math.round((best.annual * NEGOTIATION_RAISE) / 10_000) * 10_000 }
+          : undefined;
+    }
+    if (signed) {
+      signSponsor(next, signed);
+      sponsor = { signed };
+      if (signed.signature) {
+        next.story.queue.push({
+          eventId: 'sp.signature_launch',
+          dueTurn: next.clock.turnNumber + 2,
+        });
+      }
+    }
+  }
+  for (const effect of effects) {
+    if ('sponsorRaise' in effect) {
+      raiseMainContract(next, effect.sponsorRaise);
+    } else if ('sponsorSwitch' in effect) {
+      const switched = switchShoeBrand(next, rng);
+      if (switched) {
+        recordLedger(
+          next.finances,
+          next.clock.turnNumber + 1,
+          'sponsor_penalty',
+          -switched.penalty,
+        );
+        sponsor = { signed: switched.contract, penalty: switched.penalty };
+      }
+    }
+  }
   for (const effect of effects) {
     if ('extension' in effect) {
       const extension = extensionContract(next, effect.extension, ageNow(next));
@@ -548,6 +629,13 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   const flow = cashFlow(next, next.clock.turnNumber + 1);
   if (next.finances.job)
     next.status.fatigue = Math.min(100, next.status.fatigue + JOB_FATIGUE[next.finances.job]);
+  if (next.phase === 'nba') {
+    // Obligations des sponsors, image qui revient à la normale, clause morale après un scandale.
+    next.status.fatigue = Math.min(100, next.status.fatigue + obligationsFatigue(next));
+    const dropped = scandalDrop(next, rng);
+    if (dropped) sponsor = { ...sponsor, dropped };
+    driftImage(next);
+  }
   const recovery =
     FATIGUE_RECOVERY + (next.finances.services.includes('physio') ? PHYSIO_RECOVERY : 0);
   next.status.fatigue = Math.max(0, next.status.fatigue - recovery);
@@ -622,6 +710,7 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     ...(draft ? { draft } : {}),
     ...(contract ? { contract } : {}),
     ...(trade ? { trade } : {}),
+    ...(sponsor ? { sponsor } : {}),
     ...(injury ? { injury } : {}),
     ...(seasonTurn.awards ? { awards: seasonTurn.awards } : {}),
     ...(commitment ? { commitment } : {}),

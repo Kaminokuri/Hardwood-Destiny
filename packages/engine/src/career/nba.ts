@@ -154,7 +154,11 @@ export function freeAgencyOffers(state: GameState, rng: Rng, age: number): FreeA
 }
 
 /** Prolongation : nouveau contrat de 4 ans au-delà de l'actuel, en part de la valeur sur le marché. */
-export function extensionContract(state: GameState, share: number, age: number): Contract | undefined {
+export function extensionContract(
+  state: GameState,
+  share: number,
+  age: number,
+): Contract | undefined {
   const contract = state.pro.contract;
   if (!contract) return undefined;
   const left = Math.max(0, contractYearsLeft(contract, state.clock.season) - 1);
@@ -208,7 +212,11 @@ export function seasonAwards(
   if (season.playoffs.champion) {
     awards.push('champion');
     const finals = season.playoffTotals;
-    if (finals && per(finals, 'pts') >= 18 && rng.chance(Math.min(0.85, (per(finals, 'pts') - 15) / 10))) {
+    if (
+      finals &&
+      per(finals, 'pts') >= 18 &&
+      rng.chance(Math.min(0.85, (per(finals, 'pts') - 15) / 10))
+    ) {
       awards.push('finals_mvp');
     }
   }
@@ -224,7 +232,9 @@ export function seasonAwards(
   if (rookie && pts >= 13 && rng.chance(Math.min(0.9, (pts - 12) / 8))) awards.push('roy');
   const a = state.player.attributes;
   const defense =
-    (a.perimeterD + a.interiorD + a.steal + a.block) / 4 + per(line, 'stl') * 3 + per(line, 'blk') * 3;
+    (a.perimeterD + a.interiorD + a.steal + a.block) / 4 +
+    per(line, 'stl') * 3 +
+    per(line, 'blk') * 3;
   if (defense >= 90 && rng.chance(Math.min(0.5, (defense - 90) / 12))) awards.push('dpoy');
   if ((season.role === 'rotation' || season.role === 'bench') && pts >= 11 && rng.chance(0.45)) {
     awards.push('sixth_man');

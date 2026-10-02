@@ -9,9 +9,10 @@ import { SchoolChoiceSchema, SchoolSchema } from '../player/school';
 import { CollegeStateSchema, NcaaStateSchema } from '../career/college';
 import { ContractSchema, DraftResultSchema, ProStateSchema } from '../career/pro';
 import { FreeAgencyOfferSchema } from '../career/nba';
+import { SponsorContractSchema, SponsorOfferSchema, SponsorsStateSchema } from '../career/sponsors';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
-export const SCHEMA_VERSION = 10;
+export const SCHEMA_VERSION = 11;
 
 /** Phases de carrière. « draft » et « pro_pending » : en attente du contenu pro (0.9). */
 export const CareerPhaseSchema = z.enum([
@@ -68,6 +69,14 @@ export const OutcomeSchema = z.object({
     .optional(),
   /** Transféré vers une autre équipe NBA pendant le tour. */
   trade: z.string().optional(),
+  /** Sponsors : contrat signé, marque partie (clause morale), changement d'équipementier. */
+  sponsor: z
+    .object({
+      signed: SponsorContractSchema.optional(),
+      dropped: z.string().optional(),
+      penalty: z.number().int().optional(),
+    })
+    .optional(),
   /** Engagement universitaire pris pendant le tour. */
   commitment: z.string().optional(),
   /** Nouvelles offres universitaires reçues pendant le tour. */
@@ -125,6 +134,7 @@ export const GameStateSchema = z.object({
   college: CollegeStateSchema.optional(),
   ncaa: NcaaStateSchema,
   pro: ProStateSchema,
+  sponsors: SponsorsStateSchema,
   recruiting: RecruitingSchema,
   /** Événement en attente de choix. Absent : à préparer ; null : plus de contenu disponible. */
   pending: z
@@ -142,6 +152,8 @@ export const GameStateSchema = z.object({
         .optional(),
       /** Options générées : offres de free agency. */
       offers: z.array(FreeAgencyOfferSchema).optional(),
+      /** Options générées : offres des marques. */
+      sponsorOffers: z.array(SponsorOfferSchema).optional(),
     })
     .nullable()
     .optional(),

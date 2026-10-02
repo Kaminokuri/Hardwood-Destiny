@@ -67,6 +67,8 @@ Un événement = **une structure** (YAML, dans `packages/content/src/events/`) +
 | Petit boulot                                                                 | `{ setJob: fast_food }` (`gym`, `none`)                                           |
 | Prolongation de contrat NBA (part de la valeur sur le marché)                | `{ extension: 0.9 }`                                                              |
 | Transfert vers une autre équipe NBA                                          | `{ trade: true }`                                                                 |
+| Image auprès des marques (0-100)                                             | `{ image: -10 }`                                                                  |
+| Revalorisation du principal sponsor / changement d'équipementier             | `{ sponsorRaise: 0.2 }` / `{ sponsorSwitch: true }`                               |
 | Blessure / retour anticipé (matchs d'absence en moins)                       | `{ injure: moderate }` (`minor`, `severe`) / `{ heal: 10 }`                       |
 
 ### Test de réussite
@@ -113,9 +115,21 @@ transfert subi), `champion_ring`, `award_<récompense>`. Drapeaux de choix lus e
 `retire`, `contract_overseas`. `dynamic: free_agency` génère les offres (équipe actuelle, offre la plus
 chère, prétendant au titre, ou étranger / retraite). Variable de texte : `{{team}}`.
 
+### Sponsors
+
+Les marques (`packages/data/brands/brands.json`, noms dans le pack) font des offres selon la **popularité**
+du joueur (réputation, rôle, distinctions de la dernière saison, marché de l'équipe, image). Un seul contrat
+par catégorie (chaussures, boisson, high-tech, jeu vidéo, automobile, assurance, luxe). Les obligations
+ajoutent de la fatigue chaque tour ; sous 30 d'image, une marque invoque sa clause morale.
+
+Drapeaux posés par le moteur : `sponsor_interest` (des marques veulent le joueur), `sponsored`, `shoe_deal`,
+`signature_shoe`. `dynamic: sponsor_offer` génère jusqu'à trois offres et une négociation ; les textes ont
+`result`, `resultNegotiated` et `resultNoDeal`. Variables de texte : `{{brand}}` (principal sponsor),
+`{{signatureBrand}}`.
+
 ### Événements dynamiques
 
-`dynamic: school_choice` (choix du lycée), `dynamic: commitment` (engagement universitaire), `dynamic: transfer_portal` (transfert universitaire) et `dynamic: free_agency` (offres NBA) : les
+`dynamic: school_choice` (choix du lycée), `dynamic: commitment` (engagement universitaire), `dynamic: transfer_portal` (transfert universitaire) et `dynamic: free_agency` (offres NBA) et `dynamic: sponsor_offer` (marques) : les
 options sont générées par le moteur (lycées de la région, offres reçues). Le contenu déclare 4 options
 vides (a à d) et, dans les textes, un seul `result` avec les variables `{{school}}` ou `{{target}}`.
 

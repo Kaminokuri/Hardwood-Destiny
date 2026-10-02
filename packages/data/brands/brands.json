@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "season": "2026-27",
+    "sources": ["https://www.forbes.com/athletes/", "https://www.sportico.com/"],
+    "updatedAt": "2026-10-02",
+    "notes": "Profils indicatifs (prestige, style, générosité) pour le jeu, pas des montants réels."
+  },
+  "brands": [
+    {
+      "id": "brand.nike",
+      "category": "shoes",
+      "tier": "elite",
+      "style": "classic",
+      "minAppeal": 72,
+      "payFactor": 1,
+      "signature": true
+    },
+    {
+      "id": "brand.jordan",
+      "category": "shoes",
+      "tier": "elite",
+      "style": "flashy",
+      "minAppeal": 86,
+      "payFactor": 1.2,
+      "signature": true
+    },
+    {
+      "id": "brand.adidas",
+      "category": "shoes",
+      "tier": "major",
+      "style": "street",
+      "minAppeal": 60,
+      "payFactor": 0.85,
+      "signature": true
+    },
+    {
+      "id": "brand.new_balance",
+      "category": "shoes",
+      "tier": "major",
+      "style": "classic",
+      "minAppeal": 58,
+      "payFactor": 0.8,
+      "signature": true
+    },
+    {
+      "id": "brand.under_armour",
+      "category": "shoes",
+      "tier": "challenger",
+      "style": "classic",
+      "minAppeal": 52,
+      "payFactor": 0.75,
+      "signature": true
+    },
+    {
+      "id": "brand.puma",
+      "category": "shoes",
+      "tier": "challenger",
+      "style": "flashy",
+      "minAppeal": 50,
+      "payFactor": 0.75,
+      "signature": true
+    },
+    {
+      "id": "brand.anta",
+      "category": "shoes",
+      "tier": "challenger",
+      "style": "street",
+      "minAppeal": 46,
+      "payFactor": 0.9,
+      "signature": true
+    },
+    {
+      "id": "brand.li_ning",
+      "category": "shoes",
+      "tier": "challenger",
+      "style": "street",
+      "minAppeal": 46,
+      "payFactor": 0.85,
+      "signature": true
+    },
+    {
+      "id": "brand.gatorade",
+      "category": "drink",
+      "tier": "major",
+      "style": "classic",
+      "minAppeal": 62,
+      "payFactor": 0.45,
+      "signature": false
+    },
+    {
+      "id": "brand.bodyarmor",
+      "category": "drink",
+      "tier": "challenger",
+      "style": "street",
+      "minAppeal": 48,
+      "payFactor": 0.35,
+      "signature": false
+    },
+    {
+      "id": "brand.beats",
+      "category": "tech",
+      "tier": "major",
+      "style": "flashy",
+      "minAppeal": 64,
+      "payFactor": 0.4,
+      "signature": false
+    },
+    {
+      "id": "brand.nba2k",
+      "category": "gaming",
+      "tier": "elite",
+      "style": "street",
+      "minAppeal": 88,
+      "payFactor": 0.5,
+      "signature": false
+    },
+    {
+      "id": "brand.kia",
+      "category": "auto",
+      "tier": "major",
+      "style": "classic",
+      "minAppeal": 60,
+      "payFactor": 0.35,
+      "signature": false
+    },
+    {
+      "id": "brand.state_farm",
+      "category": "insurance",
+      "tier": "major",
+      "style": "classic",
+      "minAppeal": 68,
+      "payFactor": 0.45,
+      "signature": false
+    },
+    {
+      "id": "brand.tag_heuer",
+      "category": "luxury",
+      "tier": "elite",
+      "style": "flashy",
+      "minAppeal": 78,
+      "payFactor": 0.5,
+      "signature": false
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { nextSeason } from '../core/season';
 import { initialFinances } from '../player/finances';
 import { INITIAL_NCAA } from '../career/college';
 import { INITIAL_PRO } from '../career/pro';
+import { INITIAL_SPONSORS } from '../career/sponsors';
 import type { FamilyBackground } from '../player/player';
 import { SCHEMA_VERSION } from '../core/state';
 import type { Entourage } from '../player/player';
@@ -178,6 +179,12 @@ const MIGRATIONS: Record<number, Migration | null> = {
       pending: inNba && state.pending === null ? undefined : state.pending,
     };
   },
+  // 0.10 → 0.11 : les sponsors deviennent de vrais contrats de marques.
+  10: (state) => ({
+    ...state,
+    meta: { ...(state.meta as object), schemaVersion: 11 },
+    sponsors: { ...INITIAL_SPONSORS, contracts: [] },
+  }),
 };
 
 export function migrate(raw: RawState): RawState {

@@ -5,6 +5,7 @@ import { Badge } from '../components/Badge';
 import { CareerStats } from '../components/CareerStats';
 import { CollegePanel } from '../components/CollegePanel';
 import { ProPanel } from '../components/ProPanel';
+import { brandName } from '@hd/data';
 import { formatMoney } from '../money';
 import { perGame } from './format';
 
@@ -82,6 +83,14 @@ export function EndScreen({ state, onNewCareer }: EndScreenProps) {
           <li>💰 {t('end.earned', { amount: formatMoney(epilogue.earned) })}</li>
           <li>🏦 {t('end.cash', { amount: formatMoney(epilogue.cash) })}</li>
           {epilogue.degree && <li>🎓 {t('end.degree')}</li>}
+          {epilogue.signatureShoe && (
+            <li>👟 {t('sponsors.endSignature', { brand: brandName(epilogue.signatureShoe) })}</li>
+          )}
+          {epilogue.sponsors.length > 0 && (
+            <li>
+              🤝 {t('sponsors.endBrands', { brands: epilogue.sponsors.map(brandName).join(', ') })}
+            </li>
+          )}
         </ul>
       </section>
 

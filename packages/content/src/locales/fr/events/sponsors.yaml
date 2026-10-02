@@ -1,0 +1,114 @@
+# Sponsors. Variables : {{brand}} (principal sponsor), {{signatureBrand}} (marque du modèle signature).
+sp:
+  offers:
+    title: Les marques frappent à la porte
+    text: 'Ton agent pose plusieurs propositions sur la table. Les marques veulent ton visage, ton nom, ton style.'
+    result: "C'est décidé : {{target}}."
+    resultNegotiated: '{{target}} surenchérit pour te convaincre. Contrat signé, et revalorisé.'
+    resultNoDeal: 'Les marques se lassent de tes exigences et se retirent. Pas de contrat cette fois.'
+
+  shoot:
+    title: Le tournage
+    text: 'Journée de tournage pour une publicité de {{brand}}. Caméras, maquillage, et quinze prises pour une phrase.'
+    options:
+      a:
+        label: Jouer le jeu à fond, toute la journée
+        result: La pub est réussie. La marque est ravie, tes jambes un peu moins.
+      b:
+        label: Faire le strict minimum
+        result: La marque note ton manque d'enthousiasme.
+      c:
+        label: Improviser une réplique culte
+        success: Ta réplique devient virale. La marque en redemande.
+        failure: L'improvisation tombe à plat. La séquence est coupée au montage.
+      d:
+        label: Annuler pour te reposer
+        result: Tu récupères. La marque, elle, n'oublie pas.
+
+  signature_launch:
+    title: Ta chaussure signature
+    text: "C'est le grand jour : ta propre chaussure chez {{signatureBrand}} sort en magasin. Quel coloris pour la première sortie ?"
+    options:
+      a:
+        label: Un coloris hommage à ta ville natale
+        result: Ton quartier fait la queue devant les magasins. Ta famille pleure de fierté.
+      b:
+        label: Un coloris flashy, impossible à manquer
+        result: Rupture de stock en quelques heures. Les critiques adorent détester.
+      c:
+        label: Une chaussure pensée pour la performance
+        result: Les joueurs du monde entier l'adoptent sur les playgrounds.
+      d:
+        label: Une édition limitée au profit d'une association
+        result: Un geste salué partout. Ton image n'a jamais été aussi bonne.
+
+  poach:
+    title: Une marque rivale
+    text: 'Une marque concurrente veut te débaucher de {{brand}}. Elle promet beaucoup plus, mais il faudra payer pour rompre ton contrat.'
+    options:
+      a:
+        label: Changer d'équipementier
+        result: Tu signes chez la concurrence. Il faut payer l'indemnité de rupture.
+      b:
+        label: Rester fidèle
+        result: Ta marque apprécie ta loyauté et le fait savoir.
+      c:
+        label: Utiliser l'offre pour renégocier
+        success: Ta marque s'aligne. Ton contrat est revalorisé.
+        failure: Ta marque n'apprécie pas le chantage.
+      d:
+        label: Ne pas donner suite
+        result: Tu restes concentré sur le basket.
+
+  social:
+    title: Le post sponsorisé
+    text: '{{brand}} attend un post sur tes réseaux cette semaine. Ton community manager propose plusieurs idées.'
+    options:
+      a:
+        label: Publier la photo fournie par la marque
+        result: Post propre, un peu froid. Contrat respecté.
+      b:
+        label: Faire une vidéo authentique, à ta façon
+        result: Tes fans adorent. La marque aussi.
+      c:
+        label: Jouer la provocation pour faire le buzz
+        result: Des millions de vues. Les marques détestent la polémique.
+      d:
+        label: Oublier de poster
+        result: La marque te relance. Pas très professionnel.
+
+  tabloid:
+    title: Rumeurs dans la presse
+    text: 'Un site à scandale publie des rumeurs sur ta vie privée. Les marques surveillent ta réaction.'
+    options:
+      a:
+        label: Démentir publiquement
+        success: Ton démenti est convaincant. L'affaire retombe.
+        failure: Ton démenti sonne faux. L'affaire enfle.
+      b:
+        label: Présenter des excuses
+        result: Tu fais profil bas. Les marques respirent.
+      c:
+        label: Confier l'affaire à des avocats
+        result: Le site retire l'article. Ça coûte cher, mais c'est réglé.
+      d:
+        label: Ignorer l'affaire
+        result: Le silence alimente les rumeurs.
+
+  gala:
+    title: Le gala de charité
+    text: 'Invitation à un grand gala de charité. Sponsors, célébrités et dirigeants seront là.'
+    options:
+      a:
+        label: Faire un don important
+        result: Ton don fait les gros titres. Ton image s'envole.
+      b:
+        label: Y faire une apparition
+        result: Une belle soirée, quelques photos.
+      c:
+        label: En profiter pour parler affaires
+        success: Ton sponsor principal revalorise ton contrat.
+        failure: Tu en fais trop. On te trouve intéressé.
+      d:
+        label: Rester chez toi
+        result: Une soirée tranquille.

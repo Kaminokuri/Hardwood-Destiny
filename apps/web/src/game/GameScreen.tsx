@@ -11,6 +11,7 @@ import { AcademicsPanel } from '../components/AcademicsPanel';
 import { CareerStats } from '../components/CareerStats';
 import { CollegePanel } from '../components/CollegePanel';
 import { ProPanel } from '../components/ProPanel';
+import { SponsorsPanel } from '../components/SponsorsPanel';
 import { FinancesPanel } from '../components/FinancesPanel';
 import { GrowthPreview } from '../components/GrowthPreview';
 import { ProfileCard } from '../components/ProfileCard';
@@ -74,6 +75,7 @@ export function GameScreen({ state, commit, onAbandon }: GameScreenProps) {
         <>
           <ProfileCard state={state} />
           <ProPanel state={state} />
+          <SponsorsPanel state={state} />
           {state.college && <CollegePanel state={state} />}
           <AcademicsPanel state={state} />
           <FinancesPanel state={state} />

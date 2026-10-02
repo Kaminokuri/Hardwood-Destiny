@@ -14,19 +14,18 @@ export function CareerStats({ state }: { state: GameState }) {
     team: string;
     awards?: string[];
     record: Pick<SeasonRecord, 'totals'>;
-  }[] =
-    state.career.seasons.map((s, i) => ({
-      key: `${s.season}-${i}`,
-      label: `${s.season} · ${t(`schoolYears.${s.schoolYear}`)}`,
-      team:
-        s.phase === 'ncaa'
-          ? collegeName(s.teamId)
-          : (s.phase === 'g_league' || s.phase === 'nba') && s.teamId
-            ? teamDisplayName(s.teamId)
-            : t(`levels.${s.level}`),
-      awards: s.awards ?? [],
-      record: s,
-    }));
+  }[] = state.career.seasons.map((s, i) => ({
+    key: `${s.season}-${i}`,
+    label: `${s.season} · ${t(`schoolYears.${s.schoolYear}`)}`,
+    team:
+      s.phase === 'ncaa'
+        ? collegeName(s.teamId)
+        : (s.phase === 'g_league' || s.phase === 'nba') && s.teamId
+          ? teamDisplayName(s.teamId)
+          : t(`levels.${s.level}`),
+    awards: s.awards ?? [],
+    record: s,
+  }));
   // Une saison terminée (playoffs joués) figure déjà dans les saisons passées.
   if (state.season && !state.season.playoffs && state.season.games.length > 0) {
     rows.push({

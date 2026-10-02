@@ -1,0 +1,119 @@
+# Sponsors : contrats de marques, obligations, image, modèle signature, ruptures.
+
+- id: sp.offers
+  phase: nba
+  when: { stage: [preseason, offseason, summer], flags: [sponsor_interest] }
+  weight: 3000
+  cooldown: 3
+  dynamic: sponsor_offer
+  scene: { location: coach_office, with: agent, mood: celebration }
+  options:
+    - { id: a, effects: [] }
+    - { id: b, effects: [] }
+    - { id: c, effects: [] }
+    - { id: d, effects: [] }
+
+- id: sp.shoot
+  phase: nba
+  when: { stage: [preseason, regular_season, summer], flags: [sponsored] }
+  weight: 10
+  cooldown: 6
+  scene: { location: press_room, with: agent, mood: fun }
+  options:
+    - id: a
+      effects: [{ image: 6 }, { status: fatigue, delta: 8 }]
+    - id: b
+      effects: [{ image: -2 }]
+    - id: c
+      check: { attributes: { composure: 1, leadership: 1 }, difficulty: 66 }
+      onSuccess: [{ image: 10 }, { status: reputation, delta: 4 }]
+      onFailure: [{ image: -6 }]
+    - id: d
+      effects: [{ image: -8 }, { status: fatigue, delta: -10 }]
+
+- id: sp.signature_launch
+  phase: nba
+  followUpOnly: true
+  scene: { location: street_court, with: friend, mood: celebration }
+  options:
+    - id: a
+      effects: [{ relation: family, delta: 10 }, { image: 6 }, { status: reputation, delta: 4 }]
+    - id: b
+      effects: [{ status: reputation, delta: 8 }, { image: -2 }, { sponsorRaise: 0.1 }]
+    - id: c
+      effects: [{ status: morale, delta: 5 }, { sponsorRaise: 0.05 }]
+    - id: d
+      effects: [{ money: -200000 }, { image: 12 }]
+
+- id: sp.poach
+  phase: nba
+  when: { stage: [regular_season, offseason, summer], flags: [shoe_deal] }
+  rarity: uncommon
+  weight: 6
+  cooldown: 15
+  scene: { location: coach_office, with: agent, mood: tense }
+  options:
+    - id: a
+      effects: [{ sponsorSwitch: true }, { image: -4 }]
+    - id: b
+      effects: [{ image: 6 }, { status: morale, delta: 2 }]
+    - id: c
+      check: { attributes: { composure: 1, leadership: 1 }, difficulty: 70 }
+      onSuccess: [{ sponsorRaise: 0.25 }]
+      onFailure: [{ image: -3 }]
+    - id: d
+      effects: [{ status: morale, delta: 1 }]
+
+- id: sp.social
+  phase: nba
+  when: { stage: [regular_season], flags: [sponsored] }
+  weight: 8
+  cooldown: 6
+  scene: { location: home, with: friend, mood: fun }
+  options:
+    - id: a
+      effects: [{ image: 2 }, { status: morale, delta: -1 }]
+    - id: b
+      effects: [{ image: 4 }, { status: morale, delta: 3 }]
+    - id: c
+      effects: [{ status: reputation, delta: 5 }, { image: -12 }]
+    - id: d
+      effects: [{ image: -2 }, { status: fatigue, delta: -5 }]
+
+- id: sp.tabloid
+  phase: nba
+  when: { stage: [regular_season, summer], status: { reputation: { min: 60 } } }
+  rarity: uncommon
+  weight: 6
+  cooldown: 12
+  scene: { location: press_room, with: reporter, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { composure: 1 }, difficulty: 68 }
+      onSuccess: [{ image: 3 }]
+      onFailure: [{ image: -10 }]
+    - id: b
+      effects: [{ image: 6 }, { status: morale, delta: -4 }]
+    - id: c
+      cost: 100000
+      effects: [{ image: 2 }]
+    - id: d
+      effects: [{ image: -8 }]
+
+- id: sp.gala
+  phase: nba
+  when: { stage: [offseason, summer], status: { reputation: { min: 60 } } }
+  weight: 6
+  cooldown: 10
+  scene: { location: arena, with: agent, mood: calm }
+  options:
+    - id: a
+      effects: [{ money: -300000 }, { image: 10 }]
+    - id: b
+      effects: [{ image: 4 }, { status: fatigue, delta: 5 }]
+    - id: c
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 66 }
+      onSuccess: [{ sponsorRaise: 0.1 }, { image: 2 }]
+      onFailure: [{ image: -2 }]
+    - id: d
+      effects: [{ status: fatigue, delta: -10 }]

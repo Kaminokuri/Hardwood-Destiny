@@ -56,6 +56,10 @@ export function applyEffects(state: GameState, effects: readonly Effect[]): Chan
       // Contrat de 10 jours : environ 1/17e du salaire minimum, net d'impôts.
       state.pro.callUps += 1;
       recordMoney(state.finances, state.clock.turnNumber + 1, 'ten_day', 45_000);
+    } else if ('image' in effect) {
+      const before = state.sponsors.image;
+      state.sponsors.image = clamp(before + effect.image, 0, 100);
+      record('status', 'image', state.sponsors.image - before);
     } else if ('draftStock' in effect) {
       state.pro.draftStock += effect.draftStock;
     } else if ('setFocus' in effect) {

@@ -1,4 +1,5 @@
-import { cityName, names, teamDisplayName } from '@hd/data';
+import { brandName, cityName, names, teamDisplayName } from '@hd/data';
+import { activeContracts } from '@hd/engine';
 import type { GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { frenchTypography } from '../typography';
@@ -20,6 +21,14 @@ export function useEventText(state: GameState) {
         : (names.colleges[teamId]?.name ?? '')
       : '',
     projection: t(`draft.${projection}`),
+    brand: brandName(
+      [...activeContracts(state)].sort((a, b) => b.annual - a.annual)[0]?.brandId ??
+        state.sponsors.contracts.at(-1)?.brandId ??
+        '',
+    ),
+    signatureBrand: state.sponsors.signatureShoe
+      ? brandName(state.sponsors.signatureShoe.brandId)
+      : '',
     team: state.pro.contract?.teamId.startsWith('nba.')
       ? teamDisplayName(state.pro.contract.teamId)
       : '',

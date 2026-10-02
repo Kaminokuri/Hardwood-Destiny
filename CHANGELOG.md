@@ -5,6 +5,29 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [0.11.0] « Shu » — 2026-10-02
+
+Les sponsors : de vrais contrats de marques, vécus au fil de la carrière NBA.
+
+### Ajouté
+
+- 15 marques partenaires dans 7 catégories (chaussures, boisson, high-tech, jeu vidéo, automobile, assurance, luxe), avec prestige, style et générosité ; noms dans le pack de noms.
+- Popularité auprès des marques : réputation, rôle, distinctions de la dernière saison, taille du marché de l'équipe (nouvelle donnée des 30 équipes NBA), image et style de vie.
+- Offres de marques générées (jusqu'à trois, un seul contrat par catégorie) : montant, durée, obligations légères à lourdes ; possibilité de faire monter les enchères (ça passe ou ça casse).
+- Modèle signature pour les joueurs les plus populaires : contrat majoré, royalties selon la popularité, lancement de la chaussure (choix du coloris).
+- Image auprès des marques : les scandales la font chuter, une marque rompt son contrat sous le seuil de la clause morale ; l'image revient lentement à la normale.
+- Obligations des sponsors : fatigue ajoutée chaque tour selon les contrats.
+- 7 événements sponsors (offres, tournage, lancement de la chaussure signature, marque rivale, post sponsorisé, rumeurs dans la presse, gala de charité) et effets d'image sur plusieurs événements NBA : 147 événements au total.
+- Interface : cartes d'offres de marques, contrat signé, rupture et indemnité dans les résultats ; panneau Sponsors dans le profil (popularité, image, contrats) ; chaussure signature et partenaires dans l'écran de fin de carrière.
+- Feuille de route : méta-jeu et modes (palmarès complet, tableau de carrière, profil global, points, badges et Platine, menu par modes, Défi du jour, quêtes, boutique, Mode Histoire, duel, Mode Manager, compétitions FIBA) et principe de difficulté maîtrisée.
+
+### Modifié
+
+- Les revenus de sponsoring viennent des contrats signés (et non plus d'un montant automatique selon la réputation) ; ils comptent dans les gains de carrière.
+- Le contrat de chaussures ponctuel de la 0.10 est remplacé par les vraies offres de marques.
+- Une chaussure signature favorise une reconversion dans les affaires.
+- Migration des sauvegardes 0.10 : les sponsors démarrent vierges.
+
 ## [0.10.0] « Pilaf » — 2026-10-02
 
 La carrière NBA : une carrière complète, de 14 ans à la retraite.

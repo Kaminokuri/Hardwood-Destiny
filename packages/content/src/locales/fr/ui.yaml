@@ -289,6 +289,37 @@ pro:
   endOverseas: "Tu pars jouer à l'étranger. Les championnats étrangers arriveront avec la version 2.0 « Kaio »."
   endRetired: Tu raccroches les baskets.
 
+sponsors:
+  title: Sponsors
+  appeal: Popularité
+  image: Image auprès des marques
+  none: Aucun contrat de sponsoring.
+  categories:
+    shoes: Chaussures
+    drink: Boisson
+    tech: High-tech
+    gaming: Jeu vidéo
+    auto: Automobile
+    insurance: Assurance
+    luxury: Luxe
+  obligations:
+    light: Obligations légères
+    standard: Obligations normales
+    heavy: Obligations lourdes
+  offerDetail: '{{amount}} par an · {{count}} an(s)'
+  signature: Modèle signature
+  negotiate: Faire monter les enchères
+  negotiateDetail: Ton agent joue les marques les unes contre les autres. Ça passe ou ça casse.
+  noDeal: Aucun contrat
+  signed: 'Contrat signé : {{brand}} ({{category}})'
+  signedDetail: '{{amount}} par an · {{count}} an(s) à partir de {{season}}'
+  dropped: '{{brand}} rompt ton contrat : clause morale.'
+  penalty: 'Indemnité de rupture : {{amount}}'
+  yearsLeft: '{{count}} saison(s) restante(s)'
+  upcoming: 'à partir de {{season}}'
+  endSignature: 'Ta chaussure signature chez {{brand}}'
+  endBrands: 'Partenaires : {{brands}}'
+
 awards:
   all_star: All-Star
   mvp: MVP
@@ -339,7 +370,7 @@ end:
     never_made_it: Le rêve inachevé
   legacyText:
     hall_of_fame: "Ton maillot est retiré, ton nom entre au Hall of Fame de Springfield. Tu fais partie de l'histoire du jeu."
-    all_star: "Les fans se souviendront de tes sélections au All-Star Game. Une très belle carrière."
+    all_star: 'Les fans se souviendront de tes sélections au All-Star Game. Une très belle carrière.'
     starter: 'Une longue carrière, respectée par tous les vestiaires où tu es passé.'
     journeyman: 'Plusieurs saisons en NBA, plusieurs maillots. Tu as fait ta place dans la meilleure ligue du monde.'
     cup_of_coffee: "Un passage rapide en NBA. Peu de joueurs peuvent dire qu'ils l'ont fait."
@@ -350,7 +381,7 @@ end:
     broadcaster: 'Les chaînes se battent pour toi. Consultant vedette, ta voix accompagne les grands matchs.'
     business: 'Franchises de restaurants, immobilier, parts dans une équipe : tu fais fructifier ta fortune.'
     foundation: 'Ta fondation change des vies dans ta ville natale : terrains, bourses scolaires, centres pour les jeunes.'
-    trainer: "Tu ouvres ta salle et entraînes les jeunes de ta ville. Ton éthique de travail devient ta méthode."
+    trainer: 'Tu ouvres ta salle et entraînes les jeunes de ta ville. Ton éthique de travail devient ta méthode.'
     teacher: 'Ton diplôme en poche, tu deviens professeur et coach de lycée. Tu inspires une nouvelle génération.'
     regular_job: "Le basket s'éloigne. Tu trouves un emploi stable et tu racontes tes souvenirs aux plus jeunes."
     broke: "L'argent est parti aussi vite qu'il est venu : train de vie, entourage, mauvais placements. Il faut tout reconstruire."
@@ -531,6 +562,7 @@ status:
   morale: Moral
   fatigue: Fatigue
   reputation: Réputation
+  image: Image
 
 relations:
   coach: Coach

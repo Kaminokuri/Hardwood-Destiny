@@ -2,7 +2,7 @@ import type { Change, GameEvent, GameState, Outcome } from '@hd/engine';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Badge';
-import { teamDisplayName } from '@hd/data';
+import { brandName, teamDisplayName } from '@hd/data';
 import { formatMoney, formatMoneyDelta } from '../money';
 import { Scene } from './Scene';
 import { DraftResultLine } from './DraftResultLine';
@@ -30,11 +30,15 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
   const schoolName = useSchoolName(state);
   const collegeName = useCollegeName();
   const base = `${event.id}.options.${outcome.optionId}`;
-  const resultKey = event.dynamic
-    ? `${event.id}.result`
-    : outcome.success === null
-      ? `${base}.result`
-      : `${base}.${outcome.success ? 'success' : 'failure'}`;
+  // Négociation avec les marques : réussie (surenchère) ou échouée (les marques se retirent).
+  const negotiated = event.dynamic === 'sponsor_offer' && outcome.success !== null;
+  const resultKey = negotiated
+    ? `${event.id}.${outcome.success ? 'resultNegotiated' : 'resultNoDeal'}`
+    : event.dynamic
+      ? `${event.id}.result`
+      : outcome.success === null
+        ? `${base}.result`
+        : `${base}.${outcome.success ? 'success' : 'failure'}`;
   // Engagement : une université précise (« ncaa.… ») ou un niveau / une voie de repli.
   const commitmentLabel = outcome.commitment
     ? outcome.commitment.startsWith('ncaa.')
@@ -53,15 +57,23 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         ? teamDisplayName(outcome.contract.teamId)
         : t(`pro.exits.${state.flags.includes('retire') ? 'retire' : 'overseas'}`)
       : '';
+  const sponsorLabel =
+    event.dynamic === 'sponsor_offer'
+      ? outcome.sponsor?.signed
+        ? brandName(outcome.sponsor.signed.brandId)
+        : t('sponsors.noDeal')
+      : '';
   const resultParams = {
     school: outcome.school ? schoolName(outcome.school) : '',
-    target: commitmentLabel || transferLabel || freeAgencyLabel,
+    target: commitmentLabel || transferLabel || freeAgencyLabel || sponsorLabel,
   };
-  const chosenLabel = event.dynamic
-    ? outcome.school
-      ? schoolName(outcome.school)
-      : commitmentLabel || transferLabel || freeAgencyLabel
-    : text(`${base}.label`);
+  const chosenLabel = negotiated
+    ? t('sponsors.negotiate')
+    : event.dynamic
+      ? outcome.school
+        ? schoolName(outcome.school)
+        : commitmentLabel || transferLabel || freeAgencyLabel || sponsorLabel
+      : text(`${base}.label`);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -129,6 +141,34 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
             })}
           </p>
         </section>
+      )}
+      {outcome.sponsor?.signed && (
+        <section className="panel draft-result">
+          <h3 className="season-summary-title">
+            {t('sponsors.signed', {
+              brand: brandName(outcome.sponsor.signed.brandId),
+              category: t(`sponsors.categories.${outcome.sponsor.signed.category}`),
+            })}
+            {outcome.sponsor.signed.signature && ` · ⭐ ${t('sponsors.signature')}`}
+          </h3>
+          <p className="draft-result-line">
+            {t('sponsors.signedDetail', {
+              amount: formatMoney(outcome.sponsor.signed.annual),
+              count: outcome.sponsor.signed.years,
+              season: outcome.sponsor.signed.startSeason,
+            })}
+          </p>
+          {outcome.sponsor.penalty && (
+            <p className="notice">
+              {t('sponsors.penalty', { amount: formatMoney(outcome.sponsor.penalty) })}
+            </p>
+          )}
+        </section>
+      )}
+      {outcome.sponsor?.dropped && (
+        <p className="notice notice-error">
+          {t('sponsors.dropped', { brand: brandName(outcome.sponsor.dropped) })}
+        </p>
       )}
       {outcome.trade && (
         <p className="notice notice-highlight">

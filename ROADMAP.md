@@ -20,9 +20,30 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 | ✅     | NCAA : ~180 universités, transition lycée-fac (redshirt, JUCO, prep school), saisons, March Madness, NIL, transfer portal, décision de draft — 0.8                                        |
 | ✅     | Draft (combine, entretiens, soirée de draft) et G League (31 équipes, appels en NBA, contrats) — 0.9                                                                                      |
 | ✅     | Carrière NBA jusqu'à 42 ans maximum : 82 matchs, playoffs en séries, récompenses, free agency, prolongation, transferts, blessures, déclin, retraite, épilogue et plan B — 0.10           |
-| 📋     | Sponsors (marques de chaussures et de vêtements)                                                                                                                                          |
+| ✅     | Sponsors : 15 marques, offres selon la popularité, négociation, obligations, image et clause morale, modèle signature, changement d'équipementier — 0.11                                  |
 | 🚧     | Objectifs, défis, succès, legacy et Hall of Fame — héritage et Hall of Fame simplifiés en 0.10                                                                                            |
 | ✅     | Sauvegarde unique en mode Ironman — 0.4                                                                                                                                                   |
+
+## Méta-jeu, modes et compétitions (idées du 2026-10-02)
+
+Ordre d'intégration proposé ; les dépendances sont indiquées entre parenthèses.
+
+| Statut | Idée                              | Version visée | Notes                                                                                                                                                      |
+| ------ | --------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 📋     | Difficulté maîtrisée              | en continu    | Principe de design (voir GAME_DESIGN.md) vérifié à chaque mécanique ; calibrage dédié en 0.13                                                              |
+| 📋     | Palmarès complet                  | 0.12          | Titres collectifs, distinctions et sélections, du lycée aux pros (s'appuie sur les récompenses 0.10)                                                       |
+| 📋     | Tableau de carrière « Wikipédia » | 0.12          | Saison, équipe, niveau (lycée, NCAA, G League, NBA), stats principales, lignes de playoffs                                                                 |
+| 📋     | Profil global multi-carrières     | 0.12          | Stockage persistant hors sauvegarde Ironman : « 24 carrières vécues · record 282 pts » (prérequis des points, badges, quêtes)                              |
+| 📋     | Points de carrière                | 0.12          | Score de fin de carrière selon les performances (dérivé du legacy score ; dépend du profil global)                                                         |
+| 📋     | Badges et trophées, Platine       | 0.12          | Catégories (précocité, distinctions, titres, performances, sélection, parcours), badges secrets, joueur et carrière du déblocage (dépend du profil global) |
+| 📋     | Menu d'accueil par modes          | 0.13          | Cartes : Carrière, Défi du jour, puis les autres modes au fil de leur arrivée                                                                              |
+| 📋     | Défi du jour                      | 0.13          | Profil et graine imposés par la date, objectif à paliers, identique pour tous ; aucun bonus de boutique (dépend du menu et des points)                     |
+| 💡     | Compétitions internationales FIBA | 1.x           | Coupe du monde FIBA et Jeux olympiques avec Team USA, en tours d'été ; EuroBasket et EuroLeague avec les nations européennes (2.0)                         |
+| 💡     | Quêtes et séries                  | 1.x           | Série de jours joués, quêtes du jour, défi de la semaine, défi légendaire, jokers (dépend des badges : mêmes conditions vérifiées)                         |
+| 💡     | Boutique                          | 1.x           | Avantages de départ et traits (2 équipés au plus), cosmétiques (cadres de carte, thèmes) ; jamais dans le Défi du jour (dépend des points)                 |
+| 💡     | Mode Histoire                     | 1.x           | Revivre la carrière d'une légende NBA et faire mieux qu'elle ; données dans les packs de noms (dépend des points pour comparer les scores)                 |
+| 💡     | Duel entre amis                   | 1.x           | Même graine et même départ, le meilleur score gagne, via un code de partie à partager (dépend des points)                                                  |
+| 💡     | Mode Manager                      | après 2.0     | Après la carrière, diriger une équipe : presque un jeu à part entière (dépend d'une ligue NBA simulée)                                                     |
 
 ## Futures mises à jour
 
@@ -35,7 +56,6 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 | 💡     | Retour après un arrêt de carrière     | Comeback après une blessure ou une pause                                                                |
 | 💡     | Championnats étrangers                | Europe (EuroLeague, ACB, LNB…), Australie (NBL), Chine…                                                 |
 | 💡     | Nationalités multiples                | Départ en Europe avant les USA                                                                          |
-| 💡     | Mode Histoire                         | Réécrire la carrière d'un vrai joueur NBA                                                               |
 | 💡     | Version anglaise                      | Textes déjà externalisés, il suffira d'ajouter `locales/en`                                             |
 | 💡     | Applications mobile et bureau         | Emballage de l'application web (Capacitor / Tauri)                                                      |
 | 💡     | Noms modifiés                         | Nouveau pack de noms (`packs/alt`) à la place de `packs/real`                                           |

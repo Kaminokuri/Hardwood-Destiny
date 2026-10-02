@@ -123,6 +123,12 @@ export const EffectSchema = z.union([
   z.object({ injure: z.enum(['minor', 'moderate', 'severe']) }).strict(),
   /** Retour de blessure anticipé (matchs d'absence réduits). */
   z.object({ heal: z.number().int().min(1) }).strict(),
+  /** Image auprès des marques (0-100). */
+  z.object({ image: z.number().int() }).strict(),
+  /** Revalorisation du principal contrat de sponsoring (ex. 0.25 = +25 %). */
+  z.object({ sponsorRaise: z.number().min(0).max(1) }).strict(),
+  /** Changement d'équipementier : contrat repris par une marque rivale, indemnité de rupture. */
+  z.object({ sponsorSwitch: z.literal(true) }).strict(),
   /** Moment décisif : impose le résultat du match phare de la semaine. */
   z.object({ gameResult: z.enum(['win', 'loss']) }).strict(),
   /** Moment décisif : ajoute des statistiques au match phare. */
@@ -210,7 +216,7 @@ export const EventSchema = z
      * contenu servent alors de gabarit (identifiants a-d, textes génériques).
      */
     dynamic: z
-      .enum(['school_choice', 'commitment', 'transfer_portal', 'free_agency'])
+      .enum(['school_choice', 'commitment', 'transfer_portal', 'free_agency', 'sponsor_offer'])
       .optional(),
     scene: z
       .object({

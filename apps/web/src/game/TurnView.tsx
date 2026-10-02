@@ -3,6 +3,7 @@ import {
   ageOn,
   seasonStartDate,
   type FreeAgencyOffer,
+  type SponsorOffer,
   type GameState,
   type OptionView,
   type TurnView as EngineTurnView,
@@ -15,7 +16,7 @@ import { ChoiceList, type ChoiceOption } from '../components/ChoiceList';
 import { ProfileBars } from '../components/ProfileBars';
 import { formatMoney } from '../money';
 import { useSchoolName } from './useSchoolName';
-import { names, teamDisplayName } from '@hd/data';
+import { brandName, names, teamDisplayName } from '@hd/data';
 import { useCollegeName } from './useCollegeName';
 import { Scene } from './Scene';
 import { useEventText } from './useEventText';
@@ -99,6 +100,39 @@ function offerOption(
   };
 }
 
+/** Offre d'une marque : nom, catégorie, montant, durée, obligations — ou négociation. */
+function sponsorOption(
+  id: OptionView['id'],
+  offer: SponsorOffer,
+  odds: OptionView['odds'],
+  t: TFunction,
+): ChoiceOption<OptionView['id']> {
+  if (!offer.contract) {
+    return {
+      id,
+      prefix: id.toUpperCase(),
+      title: t('sponsors.negotiate'),
+      description: t('sponsors.negotiateDetail'),
+      ...(odds ? { badge: `🎲 ${t(`game.odds.${odds}`)}`, badgeTone: odds } : {}),
+    };
+  }
+  const { contract } = offer;
+  return {
+    id,
+    prefix: id.toUpperCase(),
+    title: `${brandName(contract.brandId)} · ${t(`sponsors.categories.${contract.category}`)}`,
+    description: `${t('sponsors.offerDetail', {
+      amount: formatMoney(contract.annual),
+      count: contract.years,
+    })} · ${t(`sponsors.obligations.${contract.obligations}`)}`,
+    ...(contract.signature
+      ? { badge: `⭐ ${t('sponsors.signature')}`, badgeTone: 'favorable' as const }
+      : contract.obligations === 'heavy'
+        ? { badge: t('sponsors.obligations.heavy'), badgeTone: 'risky' as const }
+        : {}),
+  };
+}
+
 /** Écran « CHOIX n » : bandeau, contexte, scène, narration et options A–D. */
 export function TurnView({ state, view, onChoose }: TurnViewProps) {
   const { t } = useTranslation();
@@ -176,6 +210,7 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
             };
           }
           if (o.offer) return offerOption(o.id, o.offer, t);
+          if (o.sponsorOffer) return sponsorOption(o.id, o.sponsorOffer, o.odds, t);
           if (view.event.dynamic === 'transfer_portal') {
             return o.transfer
               ? {
