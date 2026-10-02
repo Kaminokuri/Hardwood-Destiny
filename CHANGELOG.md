@@ -5,6 +5,25 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [0.12.0] « Mai » — 2026-10-02
+
+Défis et legacy : chaque carrière laisse une trace, d'une partie à l'autre.
+
+### Ajouté
+
+- Objectifs de saison fixés par le coach (points par match, playoffs, moyenne scolaire), affichés pendant la saison ; récompense (confiance, moral, réputation, prime chez les pros) ou sanction à la fin. Cibles calibrées pour rester atteignables (difficulté maîtrisée).
+- Palmarès complet, du lycée aux pros : titres (État, conférence, NCAA, G League, NBA), distinctions, sélections (McDonald's All-American, Team USA) et jalons (étoiles, draft, débuts en NBA, chaussure signature).
+- Tableau de carrière façon Wikipédia : saison, équipe, niveau, statistiques, lignes de playoffs et totaux par niveau.
+- Points de carrière : décompte détaillé (lycée, université, draft, NBA, distinctions, Hall of Fame…) affiché en fin de carrière.
+- Profil global conservé hors sauvegarde Ironman : carrières vécues, record de points, badges ; « Nouvelle carrière » ne l'efface pas.
+- 33 badges en 6 catégories (précocité, distinctions, titres, performances, parcours, argent et image), dont des badges secrets, et le Platine pour qui les obtient tous ; chaque badge indique avec quel joueur et quelle carrière il a été débloqué.
+- Écrans Badges et Galerie des carrières ; compteur « carrières vécues · record · badges » sur l'accueil ; nouveaux badges et nouveau record sur l'écran de fin.
+- Palmarès dans le profil et sur l'écran de fin de carrière.
+
+### Modifié
+
+- Après une carrière terminée, « Nouvelle carrière » ne demande plus de confirmation (la carrière est déjà enregistrée au profil).
+
 ## [0.11.0] « Shu » — 2026-10-02
 
 Les sponsors : de vrais contrats de marques, vécus au fil de la carrière NBA.

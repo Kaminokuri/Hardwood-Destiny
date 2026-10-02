@@ -43,6 +43,15 @@ export function SeasonSummary({ summary }: { summary: SeasonRecord }) {
           </div>
         ))}
       </dl>
+      {summary.objective && (
+        <p className={`notice ${summary.objective.met ? 'notice-highlight' : 'notice-error'}`}>
+          🎯{' '}
+          {t(`objectives.${summary.objective.kind}`, {
+            target: String(summary.objective.target).replace('.', ','),
+          })}{' '}
+          · {t(summary.objective.met ? 'objectives.met' : 'objectives.missed')}
+        </p>
+      )}
       {summary.awards && summary.awards.length > 0 && (
         <ul className="awards">
           {summary.awards.map((award) => (

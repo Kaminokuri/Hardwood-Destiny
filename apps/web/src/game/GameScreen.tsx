@@ -4,6 +4,7 @@ import {
   getTurnView,
   seasonStartDate,
   type GameState,
+  type Profile,
 } from '@hd/engine';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +12,7 @@ import { AcademicsPanel } from '../components/AcademicsPanel';
 import { CareerStats } from '../components/CareerStats';
 import { CollegePanel } from '../components/CollegePanel';
 import { ProPanel } from '../components/ProPanel';
+import { PalmaresPanel } from '../components/PalmaresPanel';
 import { SponsorsPanel } from '../components/SponsorsPanel';
 import { FinancesPanel } from '../components/FinancesPanel';
 import { GrowthPreview } from '../components/GrowthPreview';
@@ -23,12 +25,23 @@ import { TurnView } from './TurnView';
 
 interface GameScreenProps {
   state: GameState;
+  profile: Profile;
+  /** Recommencer après une carrière terminée (déjà enregistrée dans le profil). */
+  onNewCareer: () => void;
+  onBadges: () => void;
   /** Sauvegarde puis affiche le nouvel état (Ironman). */
   commit: (state: GameState) => Promise<void>;
   onAbandon: () => void;
 }
 
-export function GameScreen({ state, commit, onAbandon }: GameScreenProps) {
+export function GameScreen({
+  state,
+  profile,
+  commit,
+  onAbandon,
+  onNewCareer,
+  onBadges,
+}: GameScreenProps) {
   const { t } = useTranslation();
   const [tab, setTab] = useState<'play' | 'profile'>('play');
   // Évite qu'un double clic (ou clic + Entrée) joue deux fois le même tour.
@@ -75,6 +88,7 @@ export function GameScreen({ state, commit, onAbandon }: GameScreenProps) {
         <>
           <ProfileCard state={state} />
           <ProPanel state={state} />
+          <PalmaresPanel state={state} />
           <SponsorsPanel state={state} />
           {state.college && <CollegePanel state={state} />}
           <AcademicsPanel state={state} />
@@ -107,7 +121,7 @@ export function GameScreen({ state, commit, onAbandon }: GameScreenProps) {
           onChoose={(optionId) => void run(() => choose(state, content, optionId))}
         />
       ) : state.phase === 'retired' || state.phase === 'overseas' ? (
-        <EndScreen state={state} onNewCareer={onAbandon} />
+        <EndScreen state={state} profile={profile} onNewCareer={onNewCareer} onBadges={onBadges} />
       ) : (
         <section className="turn">
           <h2 className="screen-title">{t('game.endTitle')}</h2>

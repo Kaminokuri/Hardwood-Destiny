@@ -1,86 +1,162 @@
-import { sumLines, type GameState, type SeasonRecord } from '@hd/engine';
+import { teamDisplayName } from '@hd/data';
+import {
+  EMPTY_LINE,
+  addLines,
+  sumLines,
+  type GameState,
+  type SeasonRecord,
+  type StatLine,
+} from '@hd/engine';
+import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { pct, perGame } from '../game/format';
 import { useCollegeName } from '../game/useCollegeName';
-import { teamDisplayName } from '@hd/data';
+import { useSchoolName } from '../game/useSchoolName';
 
-/** Tableau des saisons (terminées + en cours) dans le profil. */
+type Phase = NonNullable<SeasonRecord['phase']>;
+
+interface Row {
+  key: string;
+  season: string;
+  team: string;
+  phase: Phase;
+  level: string;
+  line: StatLine;
+  playoffs?: StatLine;
+  awards?: string[];
+}
+
+const COLUMNS = ['games', 'pts', 'reb', 'ast', 'stl', 'blk', 'fgPct', 'tpPct', 'ftPct'] as const;
+
+function Cells({ line }: { line: StatLine }) {
+  return (
+    <>
+      <td>{line.games}</td>
+      <td>{perGame(line, 'pts')}</td>
+      <td>{perGame(line, 'reb')}</td>
+      <td>{perGame(line, 'ast')}</td>
+      <td>{perGame(line, 'stl')}</td>
+      <td>{perGame(line, 'blk')}</td>
+      <td>{pct(line.fgm, line.fga)}</td>
+      <td>{pct(line.tpm, line.tpa)}</td>
+      <td>{pct(line.ftm, line.fta)}</td>
+    </>
+  );
+}
+
+/** Tableau de carrière façon Wikipédia : saison, équipe, niveau, statistiques, totaux par niveau. */
 export function CareerStats({ state }: { state: GameState }) {
   const { t } = useTranslation();
   const collegeName = useCollegeName();
-  const rows: {
-    key: string;
-    label: string;
-    team: string;
-    awards?: string[];
-    record: Pick<SeasonRecord, 'totals'>;
-  }[] = state.career.seasons.map((s, i) => ({
-    key: `${s.season}-${i}`,
-    label: `${s.season} · ${t(`schoolYears.${s.schoolYear}`)}`,
-    team:
-      s.phase === 'ncaa'
-        ? collegeName(s.teamId)
-        : (s.phase === 'g_league' || s.phase === 'nba') && s.teamId
-          ? teamDisplayName(s.teamId)
-          : t(`levels.${s.level}`),
-    awards: s.awards ?? [],
-    record: s,
-  }));
+  const schoolName = useSchoolName(state);
+  const teamOf = (phase: Phase, teamId: string | undefined, level: string) =>
+    phase === 'ncaa'
+      ? collegeName(teamId)
+      : (phase === 'g_league' || phase === 'nba') && teamId
+        ? teamDisplayName(teamId)
+        : phase === 'high_school'
+          ? state.school
+            ? schoolName(state.school)
+            : t(`levels.${level}`)
+          : t(`levels.${level}`);
+  const rows: Row[] = state.career.seasons.map((s, i) => {
+    const phase = s.phase ?? 'high_school';
+    return {
+      key: `${s.season}-${i}`,
+      season: s.season,
+      team: teamOf(phase, s.teamId, s.level),
+      phase,
+      level:
+        phase === 'high_school'
+          ? `${t('careerTable.levels.high_school')} · ${t(`levels.${s.level}`)}`
+          : t(`careerTable.levels.${phase}`),
+      line: s.totals,
+      ...(s.playoffTotals && s.playoffTotals.games > 0 ? { playoffs: s.playoffTotals } : {}),
+      ...(s.awards?.length ? { awards: s.awards } : {}),
+    };
+  });
   // Une saison terminée (playoffs joués) figure déjà dans les saisons passées.
   if (state.season && !state.season.playoffs && state.season.games.length > 0) {
+    const phase =
+      (['ncaa', 'g_league', 'nba'] as const).find((p) => p === state.phase) ?? 'high_school';
     rows.push({
       key: 'current',
-      label: t('season.current'),
-      team:
-        state.phase === 'ncaa'
-          ? collegeName(state.college?.teamId)
-          : state.phase === 'nba' && state.pro.contract
-            ? teamDisplayName(state.pro.contract.teamId)
-            : t(`levels.${state.season.level}`),
-      record: { totals: sumLines(state.season.games) },
+      season: `${state.clock.season} *`,
+      team: teamOf(
+        phase,
+        phase === 'ncaa'
+          ? state.college?.teamId
+          : phase === 'g_league'
+            ? state.pro.gLeagueTeamId
+            : state.pro.contract?.teamId,
+        state.season.level,
+      ),
+      phase,
+      level: t(`careerTable.levels.${phase}`),
+      line: sumLines(state.season.games),
     });
   }
+  const phases = [...new Set(rows.map((r) => r.phase))];
 
   return (
     <section className="panel career-stats">
-      <h3 className="panel-subtitle">{t('season.careerTitle')}</h3>
+      <h3 className="panel-subtitle">{t('careerTable.tableTitle')}</h3>
       {rows.length === 0 ? (
         <p className="notice">{t('season.noSeason')}</p>
       ) : (
         <div className="table-scroll">
-          <table>
+          <table className="wiki-table">
             <thead>
               <tr>
-                <th />
-                {(
-                  ['games', 'pts', 'reb', 'ast', 'stl', 'blk', 'fgPct', 'tpPct', 'ftPct'] as const
-                ).map((k) => (
+                <th>{t('careerTable.season')}</th>
+                <th>{t('careerTable.team')}</th>
+                <th>{t('careerTable.level')}</th>
+                {COLUMNS.map((k) => (
                   <th key={k}>{t(`stats.${k}`)}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {rows.map(({ key, label, team, awards, record: { totals: l } }) => (
-                <tr key={key}>
-                  <th>
-                    {label} <small>{team}</small>
-                    {awards && awards.length > 0 && (
-                      <small className="season-awards">
-                        {awards.map((a) => t(`awards.${a}`)).join(' · ')}
-                      </small>
+              {phases.map((phase) => {
+                const list = rows.filter((r) => r.phase === phase);
+                const total = list.reduce((sum, r) => addLines(sum, r.line), { ...EMPTY_LINE });
+                return (
+                  <Fragment key={phase}>
+                    {list.map((r) => (
+                      <Fragment key={r.key}>
+                        <tr>
+                          <th>{r.season}</th>
+                          <td className="wiki-team">
+                            {r.team}
+                            {r.awards && (
+                              <small className="season-awards">
+                                {r.awards.map((a) => t(`awards.${a}`)).join(' · ')}
+                              </small>
+                            )}
+                          </td>
+                          <td>{r.level}</td>
+                          <Cells line={r.line} />
+                        </tr>
+                        {r.playoffs && (
+                          <tr className="wiki-playoffs">
+                            <th />
+                            <td colSpan={2}>{t('careerTable.playoffs')}</td>
+                            <Cells line={r.playoffs} />
+                          </tr>
+                        )}
+                      </Fragment>
+                    ))}
+                    {list.length > 1 && (
+                      <tr className="wiki-total">
+                        <th colSpan={3}>
+                          {t('careerTable.total')} · {t(`careerTable.levels.${phase}`)}
+                        </th>
+                        <Cells line={total} />
+                      </tr>
                     )}
-                  </th>
-                  <td>{l.games}</td>
-                  <td>{perGame(l, 'pts')}</td>
-                  <td>{perGame(l, 'reb')}</td>
-                  <td>{perGame(l, 'ast')}</td>
-                  <td>{perGame(l, 'stl')}</td>
-                  <td>{perGame(l, 'blk')}</td>
-                  <td>{pct(l.fgm, l.fga)}</td>
-                  <td>{pct(l.tpm, l.tpa)}</td>
-                  <td>{pct(l.ftm, l.fta)}</td>
-                </tr>
-              ))}
+                  </Fragment>
+                );
+              })}
             </tbody>
           </table>
         </div>

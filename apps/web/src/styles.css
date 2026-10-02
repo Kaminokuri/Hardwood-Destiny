@@ -902,6 +902,159 @@ body {
     linear-gradient(to bottom, transparent 68%, #5b4636 68%, #45352a 100%),
     linear-gradient(to bottom, #d9d4c7, #b8b1a1);
 }
+.home-stats {
+  font-weight: 700;
+  text-align: center;
+}
+.actions-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.objective-line {
+  margin: -4px 0 8px;
+  font-size: 0.85rem;
+  color: #ffc72c;
+}
+.badges-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 760px;
+  align-self: flex-start;
+}
+.back-button {
+  align-self: flex-start;
+}
+.progress-bar {
+  height: 14px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.progress-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #b8860b, #ffc72c);
+}
+.badge-category h3 {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+.badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border-radius: 12px;
+  text-align: center;
+  background: #1d1638;
+  border: 1px solid #3a3160;
+}
+.badge-card.is-unlocked {
+  background: #2e2440;
+  border-color: #ffc72c;
+}
+.badge-card.is-platinum.is-unlocked {
+  background: linear-gradient(135deg, #2c3d5c, #1d1638);
+  border-color: #cfe8ff;
+}
+.badge-card.is-locked {
+  color: #b9b3cc;
+}
+.badge-icon {
+  font-size: 1.8rem;
+}
+.badge-card em {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+.badge-unlock {
+  font-size: 0.7rem;
+  color: #ffc72c;
+  border-top: 1px dashed rgba(255, 199, 44, 0.4);
+  padding-top: 4px;
+}
+.gallery {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gallery-card {
+  background: #1d1638;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+}
+.gallery-card small {
+  display: block;
+  opacity: 0.8;
+}
+.gallery-legacy {
+  grid-column: 1;
+  font-size: 0.85rem;
+}
+.gallery-points {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+.gallery-card.is-record {
+  border-color: #ffc72c;
+}
+.score-lines {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 2px;
+}
+.score-lines li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+.score-record {
+  font-size: 1rem;
+  color: #ffc72c;
+}
+.palmares-group h4 {
+  margin: 10px 0 4px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+.palmares-group ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.wiki-table .wiki-team {
+  text-align: left;
+}
+.wiki-playoffs {
+  font-style: italic;
+  opacity: 0.8;
+}
+.wiki-total {
+  font-weight: 800;
+  border-top: 2px solid rgba(255, 255, 255, 0.3);
+}
 .awards {
   list-style: none;
   display: flex;

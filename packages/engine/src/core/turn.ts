@@ -52,6 +52,7 @@ import { develop } from '../player/progression';
 import { commitChoices, prospectScore, updateRecruiting, type Tier } from '../player/recruiting';
 import { schoolChoices, transferTarget, type School } from '../player/school';
 import { MINUTES_BY_ROLE } from '../season/role';
+import { objectiveEffects } from '../season/objectives';
 import {
   atLargeBid,
   finishSeason,
@@ -600,6 +601,14 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
 
   const seasonTurn = playSeason(next, view.step, rng, matchEffectsOf(effects));
   const { games, summary } = seasonTurn;
+  // Objectif du coach : récompense ou sanction à la fin de la saison.
+  if (summary?.objective) {
+    for (const change of applyEffects(next, objectiveEffects(next, summary.objective.met))) {
+      const existing = changes.find((c) => c.kind === change.kind && c.id === change.id);
+      if (existing) existing.delta += change.delta;
+      else changes.push(change);
+    }
+  }
   if (seasonTurn.injury) {
     injury = seasonTurn.injury;
     changes.push(...(seasonTurn.injuryChanges ?? []));

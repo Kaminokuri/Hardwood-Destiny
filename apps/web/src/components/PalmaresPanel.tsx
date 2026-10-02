@@ -1,0 +1,67 @@
+import { careerHonours, groupHonours, type GameState } from '@hd/engine';
+import { useTranslation } from 'react-i18next';
+
+const GROUP_TITLE = {
+  title: 'honours.titles',
+  award: 'honours.awards',
+  selection: 'honours.selections',
+};
+
+/** Palmarès complet : titres, distinctions, sélections, puis les jalons de la carrière. */
+export function PalmaresPanel({ state }: { state: GameState }) {
+  const { t } = useTranslation();
+  const honours = careerHonours(state);
+  const groups = groupHonours(honours);
+  const milestones = honours.filter((h) => h.category === 'milestone');
+  const label = (id: string) => t(`honours.${id}`, { defaultValue: '' }) || t(`awards.${id}`);
+  const milestoneLabel = (id: string, detail: Record<string, string | number> = {}) =>
+    id === 'drafted'
+      ? t('honours.drafted', {
+          round: t(detail.round === 1 ? 'pro.round1' : 'pro.round2'),
+          pick: detail.pick === 1 ? '1er' : `${detail.pick}e`,
+        })
+      : t(`honours.${id}`, detail);
+  const years = (seasons: string[]) =>
+    seasons.length > 0 ? ` (${seasons.map((s) => s.slice(0, 4)).join(', ')})` : '';
+
+  return (
+    <section className="panel palmares">
+      <h3 className="panel-subtitle">{t('honours.title')}</h3>
+      {groups.length === 0 ? (
+        <p className="notice">{t('honours.none')}</p>
+      ) : (
+        (['title', 'award', 'selection'] as const).map((category) => {
+          const list = groups.filter((g) => g.category === category);
+          if (list.length === 0) return null;
+          return (
+            <div key={category} className="palmares-group">
+              <h4>{t(GROUP_TITLE[category])}</h4>
+              <ul>
+                {list.map((g) => (
+                  <li key={g.id}>
+                    {g.count > 1 && <strong>{t('honours.count', { count: g.count })} </strong>}
+                    {label(g.id)}
+                    <small>{years(g.seasons)}</small>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })
+      )}
+      {milestones.length > 0 && (
+        <div className="palmares-group">
+          <h4>{t('honours.milestones')}</h4>
+          <ul>
+            {milestones.map((m, i) => (
+              <li key={`${m.id}-${i}`}>
+                {milestoneLabel(m.id, m.detail)}
+                {m.season && <small> ({m.season})</small>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}

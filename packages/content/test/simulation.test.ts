@@ -7,6 +7,8 @@ import {
   MAX_CAREER_AGE,
   acknowledgeOutcome,
   careerEpilogue,
+  careerScore,
+  earnedBadges,
   choose,
   draftProjection,
   draftScore,
@@ -116,6 +118,22 @@ describe('simulation de carrières, du lycée à la retraite', () => {
       const categories = c.sponsors.contracts.map((s) => `${s.category}-${s.startSeason}`);
       expect(new Set(categories).size).toBe(categories.length);
     }
+  });
+
+  it('fixe des objectifs de saison atteignables (difficulté maîtrisée)', () => {
+    const objectives = careers.flatMap((c) => c.career.seasons.filter((s) => s.objective));
+    expect(objectives.length / careers.length).toBeGreaterThan(4);
+    const met = objectives.filter((s) => s.objective!.met).length / objectives.length;
+    expect(met).toBeGreaterThan(0.45);
+    expect(met).toBeLessThan(0.8);
+  });
+
+  it('étale les points de carrière et rend des badges accessibles', () => {
+    const points = careers.map((c) => careerScore(c).total).sort((a, b) => a - b);
+    expect(points[Math.floor(N / 2)]).toBeGreaterThan(10);
+    expect(points[Math.floor(N * 0.99)]).toBeGreaterThan(100);
+    const withBadge = careers.filter((c) => earnedBadges(c).length > 0).length / N;
+    expect(withBadge).toBeGreaterThan(0.3);
   });
 
   it('propose des plans B variés', () => {

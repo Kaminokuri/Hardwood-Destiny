@@ -162,6 +162,14 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
         title={text(`${event.id}.title`)}
       />
       <p className="context-line">{contextLine(state, view.step.schoolYear, t)}</p>
+      {state.season?.objective && !state.season.playoffs && (
+        <p className="objective-line">
+          🎯 {t('objectives.title')} :{' '}
+          {t(`objectives.${state.season.objective.kind}`, {
+            target: String(state.season.objective.target).replace('.', ','),
+          })}
+        </p>
+      )}
       <Scene
         state={state}
         location={event.scene.location}

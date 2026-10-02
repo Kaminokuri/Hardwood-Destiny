@@ -21,7 +21,7 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 | ✅     | Draft (combine, entretiens, soirée de draft) et G League (31 équipes, appels en NBA, contrats) — 0.9                                                                                      |
 | ✅     | Carrière NBA jusqu'à 42 ans maximum : 82 matchs, playoffs en séries, récompenses, free agency, prolongation, transferts, blessures, déclin, retraite, épilogue et plan B — 0.10           |
 | ✅     | Sponsors : 15 marques, offres selon la popularité, négociation, obligations, image et clause morale, modèle signature, changement d'équipementier — 0.11                                  |
-| 🚧     | Objectifs, défis, succès, legacy et Hall of Fame — héritage et Hall of Fame simplifiés en 0.10                                                                                            |
+| ✅     | Objectifs de saison, palmarès, points de carrière, badges et Platine, galerie des carrières, Hall of Fame — 0.10 et 0.12                                                                  |
 | ✅     | Sauvegarde unique en mode Ironman — 0.4                                                                                                                                                   |
 
 ## Méta-jeu, modes et compétitions (idées du 2026-10-02)
@@ -31,11 +31,11 @@ Ordre d'intégration proposé ; les dépendances sont indiquées entre parenthè
 | Statut | Idée                              | Version visée | Notes                                                                                                                                                      |
 | ------ | --------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 📋     | Difficulté maîtrisée              | en continu    | Principe de design (voir GAME_DESIGN.md) vérifié à chaque mécanique ; calibrage dédié en 0.13                                                              |
-| 📋     | Palmarès complet                  | 0.12          | Titres collectifs, distinctions et sélections, du lycée aux pros (s'appuie sur les récompenses 0.10)                                                       |
-| 📋     | Tableau de carrière « Wikipédia » | 0.12          | Saison, équipe, niveau (lycée, NCAA, G League, NBA), stats principales, lignes de playoffs                                                                 |
-| 📋     | Profil global multi-carrières     | 0.12          | Stockage persistant hors sauvegarde Ironman : « 24 carrières vécues · record 282 pts » (prérequis des points, badges, quêtes)                              |
-| 📋     | Points de carrière                | 0.12          | Score de fin de carrière selon les performances (dérivé du legacy score ; dépend du profil global)                                                         |
-| 📋     | Badges et trophées, Platine       | 0.12          | Catégories (précocité, distinctions, titres, performances, sélection, parcours), badges secrets, joueur et carrière du déblocage (dépend du profil global) |
+| ✅     | Palmarès complet                  | 0.12 ✅       | Titres collectifs, distinctions et sélections, du lycée aux pros (s'appuie sur les récompenses 0.10)                                                       |
+| ✅     | Tableau de carrière « Wikipédia » | 0.12 ✅       | Saison, équipe, niveau (lycée, NCAA, G League, NBA), stats principales, lignes de playoffs                                                                 |
+| ✅     | Profil global multi-carrières     | 0.12 ✅       | Stockage persistant hors sauvegarde Ironman : « 24 carrières vécues · record 282 pts » (prérequis des points, badges, quêtes)                              |
+| ✅     | Points de carrière                | 0.12 ✅       | Score de fin de carrière selon les performances (dérivé du legacy score ; dépend du profil global)                                                         |
+| ✅     | Badges et trophées, Platine       | 0.12 ✅       | Catégories (précocité, distinctions, titres, performances, sélection, parcours), badges secrets, joueur et carrière du déblocage (dépend du profil global) |
 | 📋     | Menu d'accueil par modes          | 0.13          | Cartes : Carrière, Défi du jour, puis les autres modes au fil de leur arrivée                                                                              |
 | 📋     | Défi du jour                      | 0.13          | Profil et graine imposés par la date, objectif à paliers, identique pour tous ; aucun bonus de boutique (dépend du menu et des points)                     |
 | 💡     | Compétitions internationales FIBA | 1.x           | Coupe du monde FIBA et Jeux olympiques avec Team USA, en tours d'été ; EuroBasket et EuroLeague avec les nations européennes (2.0)                         |

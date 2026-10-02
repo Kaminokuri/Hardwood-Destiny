@@ -156,3 +156,26 @@ export {
   type SponsorContract,
   type SponsorOffer,
 } from './career/sponsors';
+export { careerHonours, groupHonours, type Honour, type HonourCategory } from './legacy/honours';
+export { careerScore, type ScoreLine } from './legacy/score';
+export {
+  BADGES,
+  BADGE_CATEGORIES,
+  PLATINUM,
+  earnedBadges,
+  type BadgeCategory,
+  type BadgeDefinition,
+} from './legacy/badges';
+export {
+  PROFILE_SLOT,
+  ProfileSchema,
+  careerId,
+  emptyProfile,
+  isCareerOver,
+  profileStats,
+  recordCareer,
+  type BadgeUnlock,
+  type CareerEntry,
+  type Profile,
+} from './legacy/profile';
+export { type Objective } from './season/objectives';

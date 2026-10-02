@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ObjectiveSchema } from './objectives';
 
 export const RoleSchema = z.enum(['bench', 'rotation', 'starter', 'star']);
 export type Role = z.infer<typeof RoleSchema>;
@@ -93,6 +94,8 @@ export const SeasonStateSchema = z.object({
     .optional(),
   /** Distinctions obtenues en cours de saison (All-Star). */
   awards: z.array(z.string()).optional(),
+  /** Objectif de la saison fixé par le coach. */
+  objective: ObjectiveSchema.optional(),
 });
 export type SeasonState = z.infer<typeof SeasonStateSchema>;
 
@@ -117,6 +120,8 @@ export const SeasonRecordSchema = z.object({
   playoffTotals: StatLineSchema.optional(),
   /** Distinctions de la saison (All-Star, MVP, titre…). */
   awards: z.array(z.string()).optional(),
+  /** Objectif du coach et résultat. */
+  objective: ObjectiveSchema.extend({ met: z.boolean() }).optional(),
   playoffs: z.object({
     qualified: z.boolean(),
     roundReached: z.number().int().min(0),

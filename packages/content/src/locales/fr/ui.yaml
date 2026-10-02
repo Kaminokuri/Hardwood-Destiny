@@ -9,6 +9,240 @@ home:
   abandon: Abandonner la carrière
   abandonConfirm: 'Mode Ironman : ta carrière sera définitivement perdue. Continuer ?'
   ironmanNotice: Mode Ironman — une seule sauvegarde, aucun retour en arrière.
+  stats: '{{careers}} carrière(s) vécue(s) · record : {{record}} pts · {{badges}}/{{total}} badges'
+  noStats: Aucune carrière terminée pour l'instant.
+  badges: Badges
+  gallery: Galerie des carrières
+  back: Retour
+
+objectives:
+  title: Objectif du coach
+  ppg: '{{target}} points par match'
+  playoffs: Qualifier l'équipe pour les playoffs
+  gpa: 'Garder une moyenne de {{target}}'
+  starter: Gagner une place de titulaire
+  met: Objectif atteint
+  missed: Objectif manqué
+
+honours:
+  title: Palmarès
+  titles: Titres
+  awards: Distinctions
+  selections: Sélections
+  milestones: Jalons
+  none: Aucun titre pour l'instant.
+  count: '{{count}} ×'
+  state_champion: Champion d'État (lycée)
+  conference_champion: Champion de conférence (NCAA)
+  ncaa_champion: Champion NCAA
+  g_league_champion: Champion de G League
+  nba_champion: Champion NBA
+  mcdonalds: McDonald's All-American
+  olympic_gold: Médaille d'or avec Team USA
+  team_usa: Sélection Team USA
+  varsity_freshman: En varsity dès le freshman
+  stars: 'Recrue {{stars}} étoiles'
+  drafted: 'Drafté : {{round}} tour, {{pick}} choix'
+  nba_debut: Débuts en NBA
+  signature_shoe: Chaussure signature
+
+score:
+  title: Points de carrière
+  total: '{{points}} pts'
+  record: Nouveau record !
+  stars: Étoiles du recrutement
+  state_titles: Titres d'État
+  ncaa_seasons: Saisons universitaires
+  conference_titles: Titres de conférence
+  ncaa_titles: Titres NCAA
+  draft: Draft
+  g_league: Saisons de G League
+  g_league_titles: Titres de G League
+  nba_seasons: Saisons NBA
+  nba_points: Points marqués en NBA
+  award_mvp: MVP
+  award_finals_mvp: MVP des Finales
+  award_champion: Titres NBA
+  award_dpoy: Défenseur de l'année
+  award_all_nba: All-NBA
+  award_roy: Rookie de l'année
+  award_all_star: All-Star
+  award_sixth_man: Meilleur 6e homme
+  hall_of_fame: Hall of Fame
+  signature_shoe: Chaussure signature
+  overseas: Carrière à l'étranger
+  degree: Diplôme
+
+careerTable:
+  tableTitle: Carrière saison par saison
+  season: Saison
+  team: Équipe
+  level: Niveau
+  playoffs: Playoffs
+  total: Total
+  levels:
+    high_school: Lycée
+    ncaa: NCAA
+    g_league: G League
+    nba: NBA
+
+badges:
+  title: Badges
+  progress: '{{count}}/{{total}} badges'
+  unlockedWith: 'Débloqué avec {{name}} ({{position}}, carrière {{years}})'
+  secret: Badge secret
+  secretHint: Son existence même est un indice…
+  newBadges: Nouveaux badges
+  categories:
+    precocity: Précocité
+    awards: Distinctions
+    titles: Titres
+    performance: Performances
+    journey: Parcours
+    business: Argent et image
+  list:
+    platinum:
+      name: Platine
+      description: Obtenir tous les badges.
+      hint: Tout, absolument tout…
+    prodigy:
+      name: Prodige
+      description: Jouer en varsity dès le freshman.
+      hint: Les grands avant l'heure…
+    five_star:
+      name: Cinq étoiles
+      description: Devenir une recrue 5 étoiles.
+      hint: Le pays entier te regarde…
+    one_and_done:
+      name: One and done
+      description: Être drafté après une seule saison universitaire.
+      hint: Une saison, et puis s'en va…
+    teen_lottery:
+      name: Loterie à 19 ans
+      description: Être choisi dans le top 14 de la draft à 19 ans ou moins.
+      hint: Si jeune, déjà si haut…
+    rookie_of_year:
+      name: Rookie de l'année
+      description: Être élu meilleur rookie de la saison NBA.
+      hint: Une entrée fracassante…
+    all_star:
+      name: Étoile
+      description: Être sélectionné au All-Star Game.
+      hint: Parmi les meilleurs du monde…
+    all_star_10:
+      name: Habitué des étoiles
+      description: Être sélectionné 10 fois au All-Star Game.
+      hint: Février n'a plus de secret pour toi…
+    mvp:
+      name: MVP
+      description: Être élu MVP de la saison NBA.
+      hint: La plus haute distinction individuelle…
+    mvp_3:
+      name: Trois fois le meilleur
+      description: Être élu MVP trois fois.
+      hint: Régner, encore et encore…
+    dpoy:
+      name: Mur infranchissable
+      description: Être élu Défenseur de l'année.
+      hint: Rien ne passe…
+    finals_mvp:
+      name: Homme des Finales
+      description: Être élu MVP des Finales NBA.
+      hint: Quand tout se joue, c'est toi…
+    state_champion:
+      name: Roi de l'État
+      description: Remporter le titre de champion d'État au lycée.
+      hint: Le gymnase entier chante ton nom…
+    ncaa_champion:
+      name: One Shining Moment
+      description: Remporter le titre NCAA.
+      hint: Couper le filet en avril…
+    nba_champion:
+      name: Bague au doigt
+      description: Remporter le titre NBA.
+      hint: Le trophée Larry O'Brien…
+    dynasty:
+      name: Dynastie
+      description: Remporter trois titres NBA.
+      hint: Une bague ne suffit pas…
+    triple_crown:
+      name: Triple couronne
+      description: Être champion d'État, champion NCAA et champion NBA.
+      hint: Partout où tu passes…
+    g_league_champion:
+      name: Champion de l'ombre
+      description: Remporter le titre de G League.
+      hint: Loin des projecteurs…
+    points_10k:
+      name: 10 000 points
+      description: Marquer 10 000 points en NBA.
+      hint: Un cap symbolique…
+    points_25k:
+      name: Machine à scorer
+      description: Marquer 25 000 points en NBA.
+      hint: Parmi les plus grands scoreurs…
+    scoring_30:
+      name: Trente de moyenne
+      description: Tourner à 30 points par match sur une saison NBA.
+      hint: Chaque soir, la même pluie de points…
+    triple_double:
+      name: Triple-double de moyenne
+      description: Tourner à 10 points, 10 rebonds et 10 passes par match sur une saison NBA.
+      hint: Partout sur la feuille de match…
+    iron_man:
+      name: Inusable
+      description: Jouer 1 000 matchs en NBA.
+      hint: Toujours là, soir après soir…
+    undrafted_to_nba:
+      name: Personne n'y croyait
+      description: Atteindre la NBA sans avoir été drafté.
+      hint: Le soir de la draft, ton nom n'a pas sonné…
+    juco_to_nba:
+      name: Par la petite porte
+      description: Atteindre la NBA en passant par une fac communautaire.
+      hint: Le chemin le plus long…
+    one_team:
+      name: Une vie, un maillot
+      description: Jouer au moins 10 saisons NBA, toutes dans la même équipe.
+      hint: Fidèle, coûte que coûte…
+    globetrotter:
+      name: Globe-trotter
+      description: Jouer pour au moins 5 équipes NBA.
+      hint: Des valises toujours prêtes…
+    longevity:
+      name: Vieux lion
+      description: Finir sa carrière à 40 ans ou plus après avoir joué en NBA.
+      hint: La classe ne prend pas sa retraite…
+    scholar:
+      name: Tête bien faite
+      description: Obtenir son diplôme universitaire et jouer en NBA.
+      hint: Le parquet et les amphis…
+    hall_of_fame:
+      name: Immortel
+      description: Entrer au Hall of Fame.
+      hint: Springfield t'attend…
+    hundred_million:
+      name: Nabab
+      description: Gagner 100 M$ au cours de sa carrière.
+      hint: Les zéros s'accumulent…
+    signature_shoe:
+      name: À ton nom
+      description: Obtenir sa chaussure signature.
+      hint: Tout le monde porte tes pas…
+    philanthropist:
+      name: Cœur sur la main
+      description: Créer une grande fondation.
+      hint: Rendre ce qu'on a reçu…
+    broke:
+      name: Tout claqué
+      description: Finir sa carrière ruiné malgré des millions gagnés.
+      hint: L'argent file entre les doigts…
+
+gallery:
+  title: Galerie des carrières
+  empty: Aucune carrière terminée.
+  points: '{{points}} pts'
+  nbaSeasons: '{{count}} saison(s) NBA'
 
 creation:
   badge: Création

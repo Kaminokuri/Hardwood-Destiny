@@ -6,6 +6,7 @@ import { isInjured, passInjuryGame } from '../career/injury';
 import { NBA_ROSTER_OFFSET, NBA_TEAM_MEAN } from '../career/nba';
 import { overallRating } from '../player/overall';
 import { MINUTES_BY_ROLE, computeRole } from './role';
+import { objectiveMet, pickObjective } from './objectives';
 import { forceResult, simulateGame, type PlayerContext } from './simulate';
 import {
   EMPTY_LINE,
@@ -166,7 +167,7 @@ export function startSeason(state: GameState, rng: Rng, games: number, yearIndex
     opponentId: rng.pick(pool),
     opponentRating: Math.round(rng.normal(opponentMean, state.phase === 'nba' ? 4 : 6)),
   }));
-  return {
+  const season: SeasonState = {
     level,
     teamRating,
     rosterRating,
@@ -174,6 +175,9 @@ export function startSeason(state: GameState, rng: Rng, games: number, yearIndex
     schedule,
     games: [],
   };
+  // Pas d'objectif pour une saison passée à regarder (redshirt).
+  if (!state.flags.includes('redshirt_year')) season.objective = pickObjective(state, season, rng);
+  return season;
 }
 
 /** Durée d'un match selon la phase de carrière. */
@@ -395,7 +399,7 @@ export function finishSeason(state: GameState, schoolYear: string): SeasonRecord
   // En NBA, les statistiques de carrière sont celles de la saison régulière ; les playoffs à part.
   const nba = phase === 'nba';
   const playoffGames = season.games.filter((g) => g.playoffRound);
-  return {
+  const result: SeasonRecord = {
     season: state.clock.season,
     schoolYear,
     phase,
@@ -411,6 +415,10 @@ export function finishSeason(state: GameState, schoolYear: string): SeasonRecord
     ...(season.awards?.length ? { awards: [...season.awards] } : {}),
     playoffs: season.playoffs ?? { qualified: false, roundReached: 0, champion: false },
   };
+  if (season.objective) {
+    result.objective = { ...season.objective, met: objectiveMet(state, season.objective, result) };
+  }
+  return result;
 }
 
 /** Bilan nécessaire pour une invitation au tournoi NCAA sans gagner le tournoi de conférence. */

@@ -1,4 +1,14 @@
-import { AWARDS, careerEpilogue, type GameState } from '@hd/engine';
+import {
+  AWARDS,
+  careerEpilogue,
+  careerId,
+  careerScore,
+  profileStats,
+  type GameState,
+  type Profile,
+} from '@hd/engine';
+import { PalmaresPanel } from '../components/PalmaresPanel';
+import { BADGE_ICONS } from '../screens/BadgesScreen';
 import { useTranslation } from 'react-i18next';
 import { AcademicsPanel } from '../components/AcademicsPanel';
 import { Badge } from '../components/Badge';
@@ -11,13 +21,19 @@ import { perGame } from './format';
 
 interface EndScreenProps {
   state: GameState;
+  profile: Profile;
   onNewCareer: () => void;
+  onBadges: () => void;
 }
 
 /** Fin de carrière : héritage, palmarès, argent et plan B. */
-export function EndScreen({ state, onNewCareer }: EndScreenProps) {
+export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenProps) {
   const { t } = useTranslation();
   const epilogue = careerEpilogue(state);
+  const score = careerScore(state);
+  const entry = profile.careers.find((c) => c.id === careerId(state));
+  const { record } = profileStats(profile);
+  const isRecord = entry !== undefined && entry.points >= record && profile.careers.length > 1;
   const exit = state.pro.exit;
   const { nbaTotals: line } = epilogue;
   const palmares = AWARDS.filter((a) => epilogue.awards[a] > 0);
@@ -94,11 +110,43 @@ export function EndScreen({ state, onNewCareer }: EndScreenProps) {
         </ul>
       </section>
 
+      <section className="panel score-panel">
+        <h3 className="season-summary-title">{t('score.title')}</h3>
+        <p className="legacy-name">
+          {t('score.total', { points: score.total })}
+          {isRecord && <span className="score-record"> 👑 {t('score.record')}</span>}
+        </p>
+        <ul className="score-lines">
+          {score.lines.map((l) => (
+            <li key={l.id}>
+              <span>{t(`score.${l.id}`)}</span>
+              <strong>+{l.points}</strong>
+            </li>
+          ))}
+        </ul>
+        {entry && entry.newBadges.length > 0 && (
+          <>
+            <h4>{t('badges.newBadges')}</h4>
+            <ul className="awards">
+              {entry.newBadges.map((b) => (
+                <li key={b}>
+                  {BADGE_ICONS[b]} {t(`badges.list.${b}.name`)}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+
+      <PalmaresPanel state={state} />
       <ProPanel state={state} />
       {state.college && <CollegePanel state={state} />}
       <AcademicsPanel state={state} />
       <CareerStats state={state} />
-      <div className="actions">
+      <div className="actions actions-row">
+        <button className="button button-ghost" onClick={onBadges}>
+          🏅 {t('home.badges')}
+        </button>
         <button className="button" onClick={onNewCareer}>
           {t('end.newCareer')}
         </button>
