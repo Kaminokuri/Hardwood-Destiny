@@ -5,6 +5,22 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [1.0.0] « Shenron » — 2026-10-03
+
+La sortie « carrière USA » : de 14 ans au lycée jusqu'à la retraite, une carrière complète, testée de bout en bout.
+
+### Ajouté
+
+- Test de robustesse permanent : 150 carrières complètes vérifiées à chaque étape (état valide, sauvegarde et rechargement identiques, valeurs numériques saines, fin de carrière atteinte, enregistrement au profil).
+- Campagne de recette : 2 500 carrières simulées sans erreur ni blocage, carrières complètes jouées dans l'interface sans erreur, affichage mobile vérifié (aucun débordement).
+- Préparation de la refonte graphique : jetons de design pour toutes les couleurs (`styles/tokens.css`), feuilles de style par zone, couleurs des personnages dans un thème séparé, et contrat de rendu de scène (le moteur décrit la scène, le rendu 2D la dessine ; le rendu 3D sera une autre implémentation).
+
+### Modifié
+
+- Le tableau de carrière affiche le bon lycée pour chaque saison, même après un transfert.
+- Le titre de conférence n'est attribué que dans les vraies conférences de Division I.
+- Documentation mise à jour (README, architecture : contrat moteur / interface, thème, sauvegardes et profil).
+
 ## [0.13.0] « Krillin » — 2026-10-03
 
 Équilibrage, contenu et menu d'accueil : plus de variété, et un défi chaque jour.

@@ -4,6 +4,7 @@ import {
   addLines,
   sumLines,
   type GameState,
+  type School,
   type SeasonRecord,
   type StatLine,
 } from '@hd/engine';
@@ -49,14 +50,19 @@ export function CareerStats({ state }: { state: GameState }) {
   const { t } = useTranslation();
   const collegeName = useCollegeName();
   const schoolName = useSchoolName(state);
-  const teamOf = (phase: Phase, teamId: string | undefined, level: string) =>
+  const teamOf = (
+    phase: Phase,
+    teamId: string | undefined,
+    level: string,
+    school: Pick<School, 'id' | 'kind' | 'cityId'> | undefined = state.school,
+  ) =>
     phase === 'ncaa'
       ? collegeName(teamId)
       : (phase === 'g_league' || phase === 'nba') && teamId
         ? teamDisplayName(teamId)
         : phase === 'high_school'
-          ? state.school
-            ? schoolName(state.school)
+          ? school
+            ? schoolName(school)
             : t(`levels.${level}`)
           : t(`levels.${level}`);
   const rows: Row[] = state.career.seasons.map((s, i) => {
@@ -64,7 +70,7 @@ export function CareerStats({ state }: { state: GameState }) {
     return {
       key: `${s.season}-${i}`,
       season: s.season,
-      team: teamOf(phase, s.teamId, s.level),
+      team: teamOf(phase, s.teamId, s.level, s.school ?? state.school),
       phase,
       level:
         phase === 'high_school'

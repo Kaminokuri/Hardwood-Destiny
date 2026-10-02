@@ -1,0 +1,74 @@
+/* Variations « TOUR +12 » de la vidéo */
+.changes {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+}
+
+.changes li {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 1.125rem;
+  padding: 4px 12px;
+  color: var(--ink-dark);
+  animation: pop 0.35s ease-out both;
+}
+
+.changes li:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.changes li:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.changes li:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.change-good {
+  background: var(--accent-2);
+}
+
+.change-bad {
+  background: var(--color-bad);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .changes li {
+    animation: none;
+  }
+}
+
+.seed {
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .scene {
+    height: 190px;
+  }
+}
+
+.tone-favorable {
+  color: var(--color-good);
+}
+.tone-uncertain {
+  color: var(--accent-2);
+}
+.tone-risky {
+  color: var(--color-bad);
+}

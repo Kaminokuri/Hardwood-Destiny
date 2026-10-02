@@ -1,0 +1,48 @@
+/* Bilan de saison */
+.season-summary-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 1.5rem;
+  margin: 0;
+  color: var(--accent-2);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.stat-grid div {
+  background: var(--bg-raised);
+  padding: 8px;
+  text-align: center;
+}
+
+.stat-grid dt {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.stat-grid dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+
+.playoffs {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.playoffs.is-champion {
+  color: var(--accent-2);
+  font-size: 1.5rem;
+}

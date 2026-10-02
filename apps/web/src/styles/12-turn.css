@@ -1,0 +1,58 @@
+/* Tour de jeu, façon vidéo de référence */
+.turn {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.context-line {
+  margin: -4px 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.scene {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 4px solid var(--scrim-medium);
+}
+
+.scene-cast {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  height: 100%;
+  padding-bottom: 8px;
+}
+
+.scene-actor {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.scene-actor .player-figure {
+  height: 88%;
+  width: auto;
+}
+
+.scene-actor figcaption {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  background: var(--scrim-strong);
+  padding: 2px 8px;
+  margin-top: -6px;
+}

@@ -1,3 +1,5 @@
+import { CAST_COLORS, SKIN_TONE } from '../theme/cast';
+
 interface PlayerFigureProps {
   heightCm: number;
   weightKg: number;
@@ -19,8 +21,8 @@ const GROUND = 252;
 export function PlayerFigure({
   heightCm,
   weightKg,
-  jerseyColor = '#7b3fe4',
-  trimColor = '#ffc72c',
+  jerseyColor = CAST_COLORS.player.jersey,
+  trimColor = CAST_COLORS.player.trim,
   number,
 }: PlayerFigureProps) {
   const h = (heightCm / SCALE_MAX_CM) * (GROUND - 8);
@@ -32,7 +34,7 @@ export function PlayerFigure({
   const headR = 0.068 * h;
   const armW = shoulders * 0.22;
   const legW = shoulders * 0.3;
-  const skin = '#b9794f';
+  const skin = SKIN_TONE;
 
   return (
     <svg

@@ -107,6 +107,10 @@ export const SeasonRecordSchema = z.object({
   phase: z.enum(['high_school', 'ncaa', 'g_league', 'nba']).optional(),
   /** Équipe : université (« ncaa.duke »…), équipe de G League (« gl.… ») ou NBA. */
   teamId: z.string().optional(),
+  /** Lycée de la saison (les lycées locaux n'ont pas d'identifiant dans le pack de noms). */
+  school: z
+    .object({ id: z.string(), kind: z.enum(['real', 'local']), cityId: z.string().optional() })
+    .optional(),
   /** Saison passée sans jouer (redshirt). */
   redshirt: z.boolean().optional(),
   /** Champion du tournoi de conférence. */

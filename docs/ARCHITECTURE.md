@@ -68,31 +68,48 @@ hardwood-destiny/
 L'interface ne fait qu'appeler ces fonctions et afficher ce qu'elles renvoient :
 
 ```ts
-newCareer(setup: PlayerSetup, seed: string): GameState
-currentTurn(state: GameState): Turn          // ce qu'il faut afficher
-choose(state: GameState, optionId: OptionId): { state: GameState; outcome: Outcome }
+newGame({ setup, seed, gameVersion, now, challenge? }): GameState
+prepareTurn(state, content): GameState             // tire l'événement du tour (sauvegardé : Ironman)
+getTurnView(state, content): TurnView              // numéro, événement, étape, options A–D (cotes, coûts, offres)
+choose(state, content, optionId): GameState        // joue le choix ; le résultat est dans state.lastOutcome
+acknowledgeOutcome(state): GameState               // le joueur a lu le résultat
+describeScene(state, event.scene): SceneDescriptor // ce que montre la scène (2D aujourd'hui, 3D demain)
 ```
 
-- `Turn` contient : le numéro du choix, un titre, le contexte (« JUNIOR 2028 · TITULAIRE · #21 »),
-  une **scène**, un texte de narration et 4 options (A–D) avec leurs éventuels prérequis ou coûts.
-- `Outcome` contient : le texte du résultat, les changements (« TIR +3 », « 💰 -2 000 $ ») et les éventuels
-  panneaux à afficher (bilan de fin de saison, feuille de match, offre de contrat…).
+- Lectures complémentaires, sans effet : `careerEpilogue`, `careerScore`, `careerHonours`, `earnedBadges`,
+  `appeal`, `teamAmbition`, `contractYearsLeft`, `dailyChallenge`, `recordCareer` (profil)…
 - Tous les textes sont des **clés de traduction avec des paramètres**, jamais du texte brut.
+- Les dates (création, jour du défi) sont **injectées** par l'application : le moteur reste déterministe.
 
 ### Description de scène
 
 ```ts
-interface Scene {
-  location: 'hs_gym' | 'college_arena' | 'nba_arena' | 'locker_room' | 'home' | 'office' | 'draft_stage' | …
-  cast: Array<{ role: 'player' | 'coach' | 'agent' | 'rival' | 'teammate' | 'parent' | 'scout' | …; pose?: string }>
-  mood?: 'tense' | 'celebration' | 'calm' | …
-  teamColors?: string   // identifiant d'équipe → couleurs du maillot
+interface SceneDescriptor {
+  location:
+    | 'hs_gym'
+    | 'school'
+    | 'home'
+    | 'street_court'
+    | 'locker_room'
+    | 'coach_office'
+    | 'hospital'
+    | 'arena'
+    | 'press_room';
+  mood: 'calm' | 'tense' | 'fun' | 'sad' | 'celebration';
+  actors: Array<{ role: 'player' | CastRole; heightCm: number; weightKg: number; name?: string }>;
 }
 ```
 
-L'interface 2D affiche un fond et deux silhouettes (le joueur plus un autre personnage, comme dans la vidéo).
-L'interface 3D se servira de la même description pour poser la caméra, les personnages et le décor.
-**Le moteur ne changera pas.**
+Le moteur décide **qui** est à l'écran et **avec quelle morphologie**. L'interface décide **comment** le
+dessiner : `SceneRenderer` (`apps/web/src/game/Scene.tsx`) est le contrat de rendu ; `Scene2D` en est
+l'implémentation actuelle, le futur rendu 3D en sera une autre. **Le moteur ne changera pas.**
+
+### Thème graphique (préparation de la refonte)
+
+- `apps/web/src/styles/tokens.css` : **toutes** les couleurs, typographies et teintes, en variables CSS.
+- `apps/web/src/styles/NN-zone.css` : une feuille par zone de l'interface, importées dans l'ordre par `index.css`.
+- `apps/web/src/theme/cast.ts` : couleurs des tenues des personnages et teinte de peau des silhouettes.
+- Aucune règle de jeu dans l'interface : les calculs (popularité, ambition d'une équipe, points…) viennent du moteur.
 
 ## Machine de phases de carrière
 
@@ -160,14 +177,15 @@ Une faute de frappe fait échouer les tests au lieu de planter le jeu.
 
 ## Sauvegarde Ironman
 
-- Un seul emplacement. Sauvegarde automatique **juste après chaque choix, avant l'affichage du résultat**.
+- Un emplacement par mode : `ironman` (carrière) et `daily` (Défi du jour). Sauvegarde automatique
+  **juste après chaque choix, avant l'affichage du résultat**.
 - L'état contient la graine et la position du générateur aléatoire : recharger la page redonne le même résultat.
   Impossible de relancer les dés.
 - Stockage via une interface `SaveStorage` (IndexedDB sur le web, système de fichiers sur mobile / bureau plus tard).
-- Chaque sauvegarde porte la **version du jeu** et une **version de schéma**. Des migrations assurent que les
-  sauvegardes survivent aux mises à jour mineures.
-- Les succès (achievements) et l'historique des carrières terminées sont stockés **à part**,
-  pour être conservés d'une partie à l'autre.
+- Chaque sauvegarde porte la **version du jeu** et une **version de schéma**, avec une empreinte (FNV-1a).
+  Des migrations assurent que les sauvegardes survivent aux mises à jour.
+- Le **profil** (emplacement `profile`) est stocké à part : carrières terminées, record, badges et résultats
+  du Défi du jour, conservés d'une partie à l'autre.
 
 ## Extensibilité prévue (sans l'implémenter tout de suite)
 

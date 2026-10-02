@@ -1,0 +1,29 @@
+/* Arène : fond violet, parquet en bas, comme la vidéo de référence. Fixe pendant le défilement. */
+.app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse 60% 12% at 50% 92%,
+      transparent 70%,
+      var(--court-line) 71% 72%,
+      transparent 73%
+    ),
+    linear-gradient(
+      to bottom,
+      var(--bg-deep) 0%,
+      var(--bg) 74%,
+      var(--court) 74.1%,
+      var(--c-app-before-1) 100%
+    );
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}

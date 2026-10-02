@@ -404,6 +404,15 @@ export function finishSeason(state: GameState, schoolYear: string): SeasonRecord
     schoolYear,
     phase,
     ...(teamId ? { teamId } : {}),
+    ...(phase === 'high_school' && state.school
+      ? {
+          school: {
+            id: state.school.id,
+            kind: state.school.kind,
+            ...(state.school.cityId ? { cityId: state.school.cityId } : {}),
+          },
+        }
+      : {}),
     ...(state.flags.includes('redshirt_year') ? { redshirt: true } : {}),
     ...(state.flags.includes('conference_champion') ? { conferenceChampion: true } : {}),
     level: season.level,
@@ -461,9 +470,9 @@ export function playCollegePostseason(
       break;
     }
   }
-  if (conferenceChampion) state.flags.push('conference_champion');
-
   const isD1 = !!state.college && !state.college.teamId.startsWith('generic.');
+  // Titre de conférence : réservé aux vraies conférences de Division I.
+  if (conferenceChampion && isD1) state.flags.push('conference_champion');
   const qualified = isD1 && (conferenceChampion || state.flags.includes('march_madness'));
   season.playoffs = { qualified, roundReached: 0, champion: false };
   if (qualified) {

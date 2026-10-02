@@ -1,0 +1,143 @@
+/* Fiche profil */
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-hero {
+  display: grid;
+  grid-template-columns: minmax(110px, 180px) 1fr;
+  gap: 16px;
+  align-items: end;
+  background: var(--overlay);
+  padding: 16px;
+}
+
+.player-figure {
+  width: 100%;
+  height: auto;
+}
+
+.profile-headline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.profile-highlight {
+  color: var(--accent);
+}
+
+.profile-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  margin: 8px 0;
+}
+
+.profile-name strong {
+  font-weight: 800;
+}
+
+.profile-overall {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  background: var(--accent-2);
+  color: var(--ink-dark);
+  padding: 2px 12px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+.profile-overall-value {
+  font-weight: 800;
+  font-size: 2rem;
+}
+
+.profile-overall-label {
+  font-weight: 600;
+}
+
+.profile-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 12px 0 0;
+  font-size: 0.9375rem;
+}
+
+.profile-facts dt {
+  color: var(--ink-soft);
+}
+
+.profile-facts dd {
+  margin: 0;
+}
+
+.profile-attributes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.attr-group {
+  background: var(--overlay);
+  padding: 12px;
+}
+
+.attr-group h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 1rem;
+  color: var(--accent-2);
+  margin: 0 0 8px;
+}
+
+.attr {
+  display: grid;
+  grid-template-columns: 1fr 70px 26px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  padding: 2px 0;
+}
+
+.attr-track {
+  height: 6px;
+  background: var(--bg-raised);
+}
+
+.attr-fill {
+  display: block;
+  height: 100%;
+}
+
+.attr-low {
+  background: var(--c-attr-low-1);
+}
+.attr-average {
+  background: var(--c-attr-average-1);
+}
+.attr-good {
+  background: var(--color-good);
+}
+.attr-elite {
+  background: var(--accent-2);
+}
+
+.attr-value {
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+}

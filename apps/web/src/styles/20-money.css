@@ -1,0 +1,38 @@
+/* Argent */
+.gauge-cash {
+  grid-template-columns: auto;
+}
+
+.finances-cash {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--accent-2);
+}
+
+.ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.ledger li {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--bg-raised);
+}
+
+.is-positive {
+  color: var(--color-good);
+}
+
+.draft-result-line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  text-transform: uppercase;
+}

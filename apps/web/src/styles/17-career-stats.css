@@ -1,0 +1,43 @@
+/* Statistiques de carrière */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.career-stats table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.875rem;
+}
+
+.career-stats th,
+.career-stats td {
+  padding: 6px 8px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.career-stats thead th {
+  font-family: var(--font-display);
+  color: var(--ink-soft);
+}
+
+.career-stats tbody th {
+  text-align: left;
+  font-weight: 600;
+}
+
+.career-stats small {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 480px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .games li {
+    grid-template-columns: 24px 56px 1fr;
+  }
+  .games .line {
+    grid-column: 2 / -1;
+  }
+}

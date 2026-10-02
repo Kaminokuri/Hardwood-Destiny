@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Badge';
 import { brandName, teamDisplayName } from '@hd/data';
 import { formatMoney, formatMoneyDelta } from '../money';
+import { describeScene } from '@hd/engine';
 import { Scene } from './Scene';
 import { DraftResultLine } from './DraftResultLine';
 import { useSchoolName } from './useSchoolName';
@@ -96,12 +97,7 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         label={t('game.choice', { number: String(outcome.turn).padStart(2, '0') })}
         title={text(`${event.id}.title`)}
       />
-      <Scene
-        state={state}
-        location={event.scene.location}
-        mood={event.scene.mood}
-        with={event.scene.with}
-      />
+      <Scene scene={describeScene(state, event.scene)} />
       <p className="choice-recall">
         <span className="choice-key-inline">{outcome.optionId.toUpperCase()}</span>
         {chosenLabel}

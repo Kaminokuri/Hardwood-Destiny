@@ -2,6 +2,14 @@
 
 Simulateur de carrière de basketteur par choix successifs : du lycée américain jusqu'à la légende NBA.
 
+À chaque tour, une situation et quatre choix. Lycée (4 saisons, recrutement, scolarité), université
+(NCAA, March Madness, transfer portal), draft et G League, puis carrière NBA (82 matchs, playoffs,
+récompenses, contrats, sponsors, blessures) jusqu'à la retraite, avec un épilogue et un plan B.
+Sauvegarde unique en mode Ironman : chaque choix est définitif.
+
+Modes : **Carrière** et **Défi du jour** (même joueur et même objectif pour tout le monde). Le profil
+conserve les carrières vécues, le record de points et 34 badges jusqu'au Platine.
+
 > Projet privé — tous droits réservés.
 
 ## Démarrer
@@ -26,8 +34,8 @@ pnpm dev        # lance le jeu sur http://localhost:5173
 | Dossier            | Contenu                                                                                                                                                                                          |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `packages/engine`  | Moteur de simulation, sans aucune dépendance d'affichage                                                                                                                                         |
-| `packages/data`    | Équipes, ligues, personnes réelles, packs de noms                                                                                                                                                |
-| `packages/content` | Textes (YAML) et, bientôt, événements narratifs                                                                                                                                                  |
+| `packages/data`    | Équipes, lycées, universités, marques, lieux ; noms réels dans les packs de noms                                                                                                                 |
+| `packages/content` | Événements narratifs et textes (YAML), compilés en JSON ; tests de simulation de milliers de carrières                                                                                           |
 | `apps/web`         | Interface React                                                                                                                                                                                  |
 | `docs/`            | Conception : [architecture](docs/ARCHITECTURE.md), [modèle de données](docs/DATA_MODEL.md), [game design](docs/GAME_DESIGN.md), [versions](docs/VERSIONING.md), [plan](docs/DEVELOPMENT_PLAN.md) |
 

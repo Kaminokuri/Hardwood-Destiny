@@ -1,0 +1,87 @@
+/* Partie : navigation, jauges */
+.game {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.game-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.tabs button {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  background: var(--bg-raised);
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.tabs button.is-selected {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.status-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gauge {
+  display: grid;
+  grid-template-columns: auto 60px 22px;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+}
+
+.gauge-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.gauge-track {
+  height: 6px;
+  background: var(--bg-raised);
+}
+
+.gauge-fill {
+  display: block;
+  height: 100%;
+  background: var(--color-good);
+}
+
+.gauge-fatigue .gauge-fill {
+  background: var(--accent);
+}
+
+.gauge-reputation .gauge-fill {
+  background: var(--accent-2);
+}
+
+.gauge-value {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-align: right;
+}

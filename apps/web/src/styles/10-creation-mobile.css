@@ -1,0 +1,6 @@
+/* Sur petit écran, le bandeau « CRÉATION · ÉTAPE » nomme déjà l'étape en cours. */
+@media (max-width: 560px) {
+  .stepper-label {
+    display: none;
+  }
+}

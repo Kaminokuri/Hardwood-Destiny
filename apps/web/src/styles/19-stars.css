@@ -1,0 +1,47 @@
+/* Étoiles du recrutement */
+.stars {
+  color: var(--accent-2);
+  letter-spacing: 1px;
+}
+
+.stars-empty {
+  color: var(--line-strong);
+}
+
+.academics-school {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.academics-school strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 1.25rem;
+}
+
+.committed {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+.notice-highlight {
+  color: var(--accent-2);
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 1rem;
+}
+
+.changes-secondary li {
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 480px) {
+  .program-bars {
+    grid-template-columns: 1fr;
+  }
+}

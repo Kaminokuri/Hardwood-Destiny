@@ -1,4 +1,5 @@
 import {
+  describeScene,
   teamAmbition,
   ageOn,
   seasonStartDate,
@@ -163,12 +164,7 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
           })}
         </p>
       )}
-      <Scene
-        state={state}
-        location={event.scene.location}
-        mood={event.scene.mood}
-        with={event.scene.with}
-      />
+      <Scene scene={describeScene(state, event.scene)} />
       <p className="caption">{text(`${event.id}.text`)}</p>
       {event.dynamic === 'free_agency' && !view.options.some((o) => o.offer?.contract) && (
         <p className="notice notice-error">{t('pro.noOffer')}</p>

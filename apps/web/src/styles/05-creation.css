@@ -1,0 +1,79 @@
+/* Création */
+.creation {
+  width: 100%;
+  max-width: 640px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.field > span,
+.field > legend {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.field small {
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select {
+  font: inherit;
+  font-size: 1.125rem;
+  color: var(--ink);
+  background: var(--bg-raised);
+  border: 2px solid transparent;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--accent-2);
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--accent);
+}
+
+.field-error {
+  color: var(--color-bad);
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.segmented {
+  display: flex;
+  gap: 8px;
+}
+
+.segmented button {
+  flex: 1;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.125rem;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--bg-raised);
+  border: 2px solid transparent;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.segmented button.is-selected {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}

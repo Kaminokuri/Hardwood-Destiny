@@ -1,0 +1,90 @@
+/* Semaine de matchs */
+.week {
+  gap: 8px;
+}
+
+.games {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.games li {
+  display: grid;
+  grid-template-columns: 28px 64px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--bg-raised);
+}
+
+.games li.is-featured {
+  background: var(--accent-2-a08);
+}
+
+.result {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-align: center;
+  color: var(--ink-dark);
+}
+
+.result-win {
+  background: var(--color-good);
+}
+
+.result-loss {
+  background: var(--color-bad);
+}
+
+.score {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.opponent {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.featured-tag {
+  font-style: normal;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin-left: 8px;
+}
+
+.line {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.progression {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.progression strong {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.overall-up {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--accent-2);
+}

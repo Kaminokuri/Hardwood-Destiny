@@ -1,0 +1,30 @@
+/* Outils de développement */
+.dev-panel {
+  margin-top: 16px;
+  background: var(--scrim-strong);
+  border: 1px dashed var(--ink-soft);
+  padding: 8px 12px;
+  font-size: 0.875rem;
+}
+
+.dev-panel summary {
+  cursor: pointer;
+  color: var(--accent-2);
+}
+
+.dev-panel table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.dev-panel th,
+.dev-panel td {
+  text-align: left;
+  padding: 2px 8px;
+}
+
+@media (max-width: 480px) {
+  .profile-hero {
+    grid-template-columns: 90px 1fr;
+  }
+}

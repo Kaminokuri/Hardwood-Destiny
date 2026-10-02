@@ -3,7 +3,7 @@ import '@fontsource/barlow-condensed/800.css';
 import '@fontsource/barlow/400.css';
 import '@fontsource/barlow/600.css';
 import './i18n';
-import './styles.css';
+import './styles/index.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';

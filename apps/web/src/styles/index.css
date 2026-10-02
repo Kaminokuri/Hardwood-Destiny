@@ -1,0 +1,23 @@
+/* Feuilles de style par zone, importées dans l'ordre (la cascade est conservée). */
+@import './tokens.css';
+@import './00-base.css';
+@import './01-arena.css';
+@import './02-home.css';
+@import './03-badge.css';
+@import './04-caption.css';
+@import './05-creation.css';
+@import './06-choices.css';
+@import './07-profile.css';
+@import './08-dev.css';
+@import './09-creation-wizard.css';
+@import './10-creation-mobile.css';
+@import './11-game-nav.css';
+@import './12-turn.css';
+@import './13-scenes.css';
+@import './14-changes.css';
+@import './15-week.css';
+@import './16-season.css';
+@import './17-career-stats.css';
+@import './18-schools.css';
+@import './19-stars.css';
+@import './20-money.css';

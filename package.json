@@ -1,11 +1,11 @@
 {
   "name": "hardwood-destiny",
-  "version": "0.13.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Simulateur de carrière de basketteur par choix successifs.",
   "hardwood": {
-    "codename": "Krillin"
+    "codename": "Shenron"
   },
   "packageManager": "pnpm@12.8.1",
   "engines": {

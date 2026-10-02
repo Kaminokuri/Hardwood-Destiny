@@ -1,0 +1,91 @@
+/* Jetons de design : toutes les couleurs, typographies et teintes du jeu.
+   La refonte graphique se fait ici et dans les feuilles par zone, sans toucher au moteur. */
+:root {
+  --bg-deep: #150b29;
+  --bg: #1b1033;
+  --bg-raised: #2a1a4d;
+  --court: #c98a4b;
+  --court-line: #f4e3c7;
+  --accent: #e03a3e;
+  --accent-2: #ffc72c;
+  --ink: #ffffff;
+  --ink-soft: #cfc6e6;
+  --ink-dark: #150b29;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
+  color-scheme: dark;
+
+  /* Teintes sémantiques */
+  --accent-2-dark: #b38714;
+  --color-good: #6fd67a;
+  --color-bad: #ff8a8d;
+  --surface-card: #1d1638;
+  --overlay: rgba(10, 5, 20, 0.85);
+  --scrim: rgba(0, 0, 0, 0.35);
+  --scrim-medium: rgba(0, 0, 0, 0.4);
+  --scrim-strong: rgba(0, 0, 0, 0.6);
+  --line-soft: rgba(255, 255, 255, 0.12);
+  --line: rgba(255, 255, 255, 0.15);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --line-bold: rgba(255, 255, 255, 0.3);
+  --accent-2-a08: rgba(255, 199, 44, 0.08);
+  --accent-2-a15: rgba(255, 199, 44, 0.15);
+  --accent-2-a40: rgba(255, 199, 44, 0.4);
+  --accent-2-a50: rgba(255, 199, 44, 0.5);
+  --accent-a25: rgba(224, 58, 62, 0.25);
+  --accent-a35: rgba(224, 58, 62, 0.35);
+
+  /* Teintes propres à un décor ou à un composant */
+  --c-app-before-1: #a86f38;
+  --c-attr-low-1: #8a7fa8;
+  --c-attr-average-1: #e7e2f5;
+  --c-scene-hs-gym-1: #a86f38;
+  --c-scene-hs-gym-2: #3a2466;
+  --c-scene-hs-gym-3: #24163f;
+  --c-scene-school-1: #7d7f86;
+  --c-scene-school-2: #5e6068;
+  --c-scene-school-3: #6fa8dc;
+  --c-scene-school-4: #cfe2f3;
+  --c-scene-home-1: #8b5e3c;
+  --c-scene-home-2: #6d4a2f;
+  --c-scene-home-3: #e8c89a;
+  --c-scene-home-4: #c7a06e;
+  --c-scene-street-court-1: #3f6fb5;
+  --c-scene-street-court-2: #2c5089;
+  --c-scene-street-court-3: #f4a261;
+  --c-scene-street-court-4: #e76f51;
+  --c-scene-locker-room-1: #4b5563;
+  --c-scene-locker-room-2: #374151;
+  --c-scene-locker-room-3: #7b3fe4;
+  --c-scene-locker-room-4: #6a34c9;
+  --c-scene-coach-office-1: #5b4636;
+  --c-scene-coach-office-2: #45352a;
+  --c-scene-coach-office-3: #d9d4c7;
+  --c-scene-coach-office-4: #b8b1a1;
+  --c-mode-career-1: #2b4c8c;
+  --c-mode-career-2: #142347;
+  --c-mode-daily-1: #b23a48;
+  --c-mode-daily-2: #5c1823;
+  --c-mode-soon-1: #3a3354;
+  --c-mode-soon-2: #1f1a33;
+  --c-progress-bar-1: #b8860b;
+  --c-badge-card-1: #3a3160;
+  --c-badge-card-is-unlocked-1: #2e2440;
+  --c-badge-card-is-platinum-is-unlocked-1: #2c3d5c;
+  --c-badge-card-is-platinum-is-unlocked-2: #cfe8ff;
+  --c-badge-card-is-locked-1: #b9b3cc;
+  --c-scene-arena-1: #d9a066;
+  --c-scene-arena-2: #b97f45;
+  --c-scene-arena-3: #f5f1e6;
+  --c-scene-arena-4: #3b3f5c;
+  --c-scene-arena-5: #12131f;
+  --c-scene-press-room-1: #2b2d42;
+  --c-scene-press-room-2: #1d1e2c;
+  --c-scene-press-room-3: #1d3557;
+  --c-scene-press-room-4: #457b9d;
+  --c-scene-hospital-1: #cfd8dc;
+  --c-scene-hospital-2: #b0bec5;
+  --c-scene-hospital-3: #eceff1;
+  --c-scene-hospital-4: #dfe6e9;
+  --c-verdict-success-1: #2f9e44;
+}
