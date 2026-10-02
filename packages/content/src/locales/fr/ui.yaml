@@ -15,6 +15,39 @@ home:
   gallery: Galerie des carrières
   back: Retour
 
+modes:
+  soon: Bientôt
+  menu: Menu
+  career:
+    label: Carrière
+    pitch: "De 14 ans à la retraite, écris ta carrière de basketteur, saison après saison. Chaque choix compte."
+    start: Commencer ma carrière
+    continue: 'Reprendre : {{name}}'
+  daily:
+    label: Défi du jour
+    objective: Objectif du jour
+    notTried: Pas encore tenté aujourd'hui.
+    ongoing: Défi en cours.
+    done: 'Résultat du jour : {{stars}} ({{value}})'
+    play: Jouer maintenant
+    continue: Reprendre le défi
+    tomorrow: Nouveau défi demain
+    result: 'Défi du jour : {{value}} · {{stars}}'
+    kinds:
+      career_points: Points de carrière
+      honours: Lignes au palmarès
+      badges: Badges obtenus
+      nba_seasons: Saisons en NBA
+  story:
+    label: Mode Histoire
+    pitch: Revis la carrière d'une légende, et essaie de faire mieux qu'elle.
+  duel:
+    label: Duel entre amis
+    pitch: "Même joueur, même départ : le meilleur score gagne."
+  manager:
+    label: Mode Manager
+    pitch: "Après la retraite, prends les commandes d'une équipe."
+
 objectives:
   title: Objectif du coach
   ppg: '{{target}} points par match'

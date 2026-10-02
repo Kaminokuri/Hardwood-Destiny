@@ -29,6 +29,8 @@ interface GameScreenProps {
   /** Recommencer après une carrière terminée (déjà enregistrée dans le profil). */
   onNewCareer: () => void;
   onBadges: () => void;
+  /** Retour au menu d'accueil (la partie reste sauvegardée). */
+  onHome: () => void;
   /** Sauvegarde puis affiche le nouvel état (Ironman). */
   commit: (state: GameState) => Promise<void>;
   onAbandon: () => void;
@@ -41,6 +43,7 @@ export function GameScreen({
   onAbandon,
   onNewCareer,
   onBadges,
+  onHome,
 }: GameScreenProps) {
   const { t } = useTranslation();
   const [tab, setTab] = useState<'play' | 'profile'>('play');
@@ -68,6 +71,9 @@ export function GameScreen({
   return (
     <main className="game">
       <nav className="game-nav">
+        <button className="button button-ghost menu-button" onClick={onHome}>
+          ← {t('modes.menu')}
+        </button>
         <div className="tabs" role="tablist">
           {(['play', 'profile'] as const).map((id) => (
             <button

@@ -2,19 +2,19 @@
 
 - id: g.arrival
   phase: g_league
-  when: { stage: [preseason] }
+  when: { stage: [preseason], notFlags: [gl_arrived] }
   weight: 100000
   cooldown: 9
   scene: { location: locker_room, with: coach, mood: calm }
   options:
     - id: a
-      effects: [{ attribute: workEthic, delta: 2 }, { relation: coach, delta: 5 }]
+      effects: [{ setFlag: gl_arrived }, { attribute: workEthic, delta: 2 }, { relation: coach, delta: 5 }]
     - id: b
-      effects: [{ relation: teammates, delta: 8 }]
+      effects: [{ setFlag: gl_arrived }, { relation: teammates, delta: 8 }]
     - id: c
-      effects: [{ status: morale, delta: -6 }]
+      effects: [{ setFlag: gl_arrived }, { status: morale, delta: -6 }]
     - id: d
-      effects: [{ attribute: basketballIQ, delta: 2 }]
+      effects: [{ setFlag: gl_arrived }, { attribute: basketballIQ, delta: 2 }]
 
 - id: g.callup
   phase: g_league

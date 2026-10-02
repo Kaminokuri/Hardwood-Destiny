@@ -29,10 +29,7 @@ export function pickObjective(state: GameState, season: SeasonState, rng: Rng): 
     .at(-1);
   const base = (PPG_BY_ROLE[season.role] ?? 5) * 0.8;
   const prevPpg = previous ? previous.totals.pts / previous.totals.games : undefined;
-  const ppg = Math.max(
-    2,
-    Math.floor(prevPpg !== undefined ? Math.max(base * 0.8, prevPpg) : base),
-  );
+  const ppg = Math.max(2, Math.floor(prevPpg !== undefined ? Math.max(base * 0.8, prevPpg) : base));
   const options: Objective[] = [{ kind: 'ppg', target: ppg }];
   if (season.teamRating >= season.rosterRating + (phase === 'ncaa' ? 2 : -2)) {
     options.push({ kind: 'playoffs', target: 1 });

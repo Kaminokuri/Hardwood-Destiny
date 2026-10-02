@@ -6,6 +6,7 @@ import {
   prepareTurn,
   serialize,
   type GameState,
+  type Challenge,
   type PlayerSetup,
   type SaveStorage,
 } from '@hd/engine';
@@ -23,21 +24,21 @@ export type SaveStatus =
  * Gère l'emplacement unique du mode Ironman : chaque nouvel état est sauvegardé
  * avant d'être affiché, pour qu'un rechargement ne permette jamais de revenir en arrière.
  */
-export function useIronmanSave(storage: SaveStorage) {
+export function useIronmanSave(storage: SaveStorage, slot: string = IRONMAN_SLOT) {
   const [status, setStatus] = useState<SaveStatus>({ kind: 'loading' });
 
   const commit = useCallback(
     async (state: GameState) => {
-      await storage.write(IRONMAN_SLOT, serialize(state));
+      await storage.write(slot, serialize(state));
       setStatus({ kind: 'ready', state });
     },
-    [storage],
+    [storage, slot],
   );
 
   useEffect(() => {
     let cancelled = false;
     storage
-      .read(IRONMAN_SLOT)
+      .read(slot)
       .then(async (data) => {
         if (cancelled) return;
         if (data === undefined) {
@@ -58,15 +59,16 @@ export function useIronmanSave(storage: SaveStorage) {
     return () => {
       cancelled = true;
     };
-  }, [storage, commit]);
+  }, [storage, slot, commit]);
 
   const startCareer = useCallback(
-    async (setup: PlayerSetup, seed: string) => {
+    async (setup: PlayerSetup, seed: string, challenge?: Challenge) => {
       const state = newGame({
         setup,
         seed,
         gameVersion: APP_VERSION,
         now: new Date().toISOString(),
+        ...(challenge ? { challenge } : {}),
       });
       await commit(prepareTurn(state, content));
     },
@@ -74,9 +76,9 @@ export function useIronmanSave(storage: SaveStorage) {
   );
 
   const abandonCareer = useCallback(async () => {
-    await storage.remove(IRONMAN_SLOT);
+    await storage.remove(slot);
     setStatus({ kind: 'empty' });
-  }, [storage]);
+  }, [storage, slot]);
 
   return { status, startCareer, abandonCareer, commit };
 }

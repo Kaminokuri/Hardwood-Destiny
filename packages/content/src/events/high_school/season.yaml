@@ -282,3 +282,25 @@
       effects: [{ status: reputation, delta: 4 }, { attribute: workEthic, delta: -1 }]
     - id: d
       effects: [{ status: fatigue, delta: -10 }, { status: morale, delta: 2 }]
+
+- id: m.playoff_upset
+  phase: high_school
+  when: { stage: [postseason], flags: [playoffs_qualified] }
+  weight: 600
+  cooldown: 3
+  scene: { location: hs_gym, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { composure: 1, midRange: 1 }, difficulty: 50, vsProgram: true }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 5 }, { status: reputation, delta: 5 }]
+      onFailure: [{ gameResult: loss }]
+    - id: b
+      check: { attributes: { perimeterD: 1, stamina: 1 }, difficulty: 48, vsProgram: true }
+      onSuccess: [{ gameResult: win }, { gameStat: stl, delta: 2 }, { relation: coach, delta: 5 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { passing: 1, leadership: 1 }, difficulty: 48, vsProgram: true }
+      onSuccess: [{ gameResult: win }, { gameStat: ast, delta: 3 }, { relation: teammates, delta: 5 }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      effects: [{ status: morale, delta: 3 }]

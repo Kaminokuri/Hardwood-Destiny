@@ -5,6 +5,23 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [0.13.0] « Krillin » — 2026-10-03
+
+Équilibrage, contenu et menu d'accueil : plus de variété, et un défi chaque jour.
+
+### Ajouté
+
+- Menu d'accueil par modes : Carrière (commencer ou reprendre), Défi du jour, et les modes à venir (Mode Histoire, Duel entre amis, Mode Manager) ; bouton Menu pendant la partie.
+- Défi du jour : même joueur, même graine et même objectif pour tout le monde (points de carrière, palmarès, badges ou saisons NBA), trois paliers d'étoiles calibrés par simulation ; un essai par jour, sauvegarde séparée de la carrière, résultat conservé dans le profil (sans compter pour la galerie ni les badges).
+- 41 nouveaux événements : 188 au total. NCAA (salle hostile, duel de pivots, nouveau système, examens, match télévisé, vestiaire, Midnight Madness, cours d'été, pro-am, équipe nationale jeunes…), G League (trajets en bus, recruteur dans la salle, vétéran, fins de mois, entraînement avec l'équipe NBA, camp de sélection, appel de l'agent, pro-am), NBA (back-to-back, provocation, prolongation, retour au pays, coach renvoyé, série noire, arbitrage, la relève, podcast, match décisif, pression des Finales, tournée internationale, coach de skills, rookie à ton poste, vacances) et un exploit en playoffs au lycée.
+- Feuille de route : refonte graphique totale (visée 1.1 « Lunch ») et sa préparation.
+
+### Modifié
+
+- Équilibrage de la variété : répétitions en saison régulière ramenées de 47 % à 24 % en NCAA, de 67 % à 29 % en G League et de 71 % à 58 % en NBA ; l'été universitaire n'est plus dominé par un seul événement ; l'arrivée en G League n'a lieu qu'une fois.
+- L'ambition des équipes en free agency est calculée par le moteur (préparation de la refonte graphique).
+- Un test de simulation surveille désormais la variété du contenu universitaire et de G League.
+
 ## [0.12.0] « Mai » — 2026-10-02
 
 Défis et legacy : chaque carrière laisse une trace, d'une partie à l'autre.

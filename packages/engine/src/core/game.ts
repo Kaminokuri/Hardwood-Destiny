@@ -12,6 +12,7 @@ import { INITIAL_STATUS, initialRelations } from './initial';
 import { Rng } from './rng';
 import { FIRST_SEASON } from './season';
 import { SCHEMA_VERSION, type GameState } from './state';
+import type { Challenge } from '../modes/challenge';
 
 export interface NewGameOptions {
   /** Choix du joueur à la création. */
@@ -22,9 +23,11 @@ export interface NewGameOptions {
   gameVersion: string;
   /** Date de création (ISO). Injectée pour que le moteur reste déterministe. */
   now: string;
+  /** Défi associé à la partie (Défi du jour). */
+  challenge?: Challenge;
 }
 
-export function newGame({ setup, seed, gameVersion, now }: NewGameOptions): GameState {
+export function newGame({ setup, seed, gameVersion, now, challenge }: NewGameOptions): GameState {
   const validSetup = PlayerSetupSchema.parse(setup);
   if (!isPlayableNation(validSetup.nationality)) {
     throw new RangeError(`Nation non jouable : ${validSetup.nationality}`);
@@ -36,7 +39,13 @@ export function newGame({ setup, seed, gameVersion, now }: NewGameOptions): Game
   const player = createPlayer(validSetup, rng, FIRST_SEASON);
   const academics = initialAcademics(player, rng);
   return {
-    meta: { gameVersion, schemaVersion: SCHEMA_VERSION, createdAt: now, mode: 'ironman' },
+    meta: {
+      gameVersion,
+      schemaVersion: SCHEMA_VERSION,
+      createdAt: now,
+      mode: 'ironman',
+      ...(challenge ? { challenge } : {}),
+    },
     rng: { seed, state: rng.snapshot() },
     clock: { season: FIRST_SEASON, turnNumber: 0, yearIndex: 0, stepIndex: 0, turnInStep: 0 },
     phase: 'high_school',

@@ -143,6 +143,7 @@ export {
   maxSalary,
   nbaSeasonsPlayed,
   salaryCap,
+  teamAmbition,
   type Award,
   type FreeAgencyOffer,
 } from './career/nba';
@@ -176,6 +177,15 @@ export {
   recordCareer,
   type BadgeUnlock,
   type CareerEntry,
+  type DailyResult,
   type Profile,
 } from './legacy/profile';
 export { type Objective } from './season/objectives';
+export {
+  CHALLENGE_TIERS,
+  challengeStars,
+  challengeValue,
+  dailyChallenge,
+  type DailyChallenge,
+} from './modes/daily';
+export { CHALLENGE_KINDS, type Challenge, type ChallengeKind } from './modes/challenge';

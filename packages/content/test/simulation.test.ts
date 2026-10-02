@@ -101,7 +101,9 @@ describe('simulation de carrières, du lycée à la retraite', () => {
     const epilogues = nbaCareers.map(careerEpilogue);
     const mvp = epilogues.filter((e) => e.awards.mvp > 0).length / epilogues.length;
     expect(mvp).toBeLessThan(0.1);
-    expect(epilogues.filter((e) => e.legacy === 'hall_of_fame').length / epilogues.length).toBeLessThan(0.15);
+    expect(
+      epilogues.filter((e) => e.legacy === 'hall_of_fame').length / epilogues.length,
+    ).toBeLessThan(0.15);
     const lengths = epilogues.map((e) => e.nbaSeasons);
     expect(Math.min(...lengths)).toBeLessThanOrEqual(2);
     expect(Math.max(...lengths)).toBeGreaterThanOrEqual(12);
@@ -203,6 +205,20 @@ describe('simulation de carrières, du lycée à la retraite', () => {
     ]);
     for (const event of content.events) {
       if (!rare.has(event.id)) expect(seen.has(event.id), event.id).toBe(true);
+    }
+  });
+
+  it('limite les répétitions en saison régulière universitaire et pro (variété du contenu)', () => {
+    for (const phase of ['ncaa', 'g_league'] as const) {
+      const seasons = careers.filter((c) => c.career.seasons.some((s) => s.phase === phase));
+      const ratio =
+        seasons.reduce((sum, c) => {
+          const ids = c.log
+            .filter((l) => l.eventId.startsWith(phase === 'ncaa' ? 'c.' : 'g.'))
+            .map((l) => l.eventId);
+          return sum + (ids.length - new Set(ids).size) / Math.max(1, ids.length);
+        }, 0) / Math.max(1, seasons.length);
+      expect(ratio, phase).toBeLessThan(0.55);
     }
   });
 

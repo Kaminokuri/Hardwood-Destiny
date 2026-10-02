@@ -9,6 +9,7 @@ import { SchoolChoiceSchema, SchoolSchema } from '../player/school';
 import { CollegeStateSchema, NcaaStateSchema } from '../career/college';
 import { ContractSchema, DraftResultSchema, ProStateSchema } from '../career/pro';
 import { FreeAgencyOfferSchema } from '../career/nba';
+import { ChallengeSchema } from '../modes/challenge';
 import { SponsorContractSchema, SponsorOfferSchema, SponsorsStateSchema } from '../career/sponsors';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
@@ -96,6 +97,8 @@ export const GameStateSchema = z.object({
     schemaVersion: z.literal(SCHEMA_VERSION),
     createdAt: z.string(),
     mode: z.literal('ironman'),
+    /** Partie lancée depuis un défi (Défi du jour) plutôt qu'une carrière libre. */
+    challenge: ChallengeSchema.optional(),
   }),
   rng: z.object({
     seed: z.string(),

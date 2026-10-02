@@ -386,7 +386,7 @@
 - id: c.summer
   phase: ncaa
   when: { stage: [summer] }
-  weight: 1000
+  weight: 12
   scene: { location: hs_gym, with: trainer, mood: calm }
   options:
     - id: a

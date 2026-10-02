@@ -1,0 +1,269 @@
+# NCAA : vie de saison, campus, été (0.13). Variables : {{college}}.
+c:
+  road_game:
+    title: Salle hostile
+    text: "Match à l'extérieur, dans l'une des salles les plus bruyantes du pays. Les étudiants adverses scandent ton nom pour te déstabiliser."
+    options:
+      a:
+        label: Les faire taire avec un tir à 3 points
+        success: Ficelle. Le silence s'abat sur la salle. Victoire.
+        failure: Raté, et la salle redouble. Défaite.
+      b:
+        label: Calmer le jeu et organiser l'attaque
+        success: Tu poses le tempo. Victoire maîtrisée.
+        failure: Le bruit te fait perdre le fil. Pertes de balle, défaite.
+      c:
+        label: Faire la différence en défense
+        success: Interceptions en série. Victoire.
+        failure: Ils trouvent la faille. Défaite.
+      d:
+        label: Rassurer les plus jeunes du groupe
+        result: Les freshmen tiennent le choc grâce à toi.
+
+  big_man_duel:
+    title: Duel de pivots
+    text: "Le meilleur intérieur de la conférence se dresse face à toi. Le match se jouera dans la raquette."
+    options:
+      a:
+        label: Le travailler dos au panier
+        success: Tes feintes le font décoller. Victoire.
+        failure: Il tient sa position. Défaite.
+      b:
+        label: Lui fermer le cercle
+        success: Trois contres, et il n'ose plus attaquer. Victoire.
+        failure: Il te fait faute. Défaite.
+      c:
+        label: Dominer le rebond
+        success: Chaque ballon est pour toi. Victoire.
+        failure: Il gagne la bataille des planches. Défaite.
+      d:
+        label: L'observer pour la prochaine fois
+        result: Tu prends des notes. Le prochain duel sera différent.
+
+  coach_scheme:
+    title: Nouveau système
+    text: "Le coach installe un nouveau système de jeu, plus exigeant. Tout le monde doit s'adapter."
+    options:
+      a:
+        label: Apprendre le système par cœur
+        result: Tu connais chaque option. Le coach te cite en exemple.
+      b:
+        label: Dire que l'ancien système marchait mieux
+        result: Le coach n'apprécie pas, mais tu as vidé ton sac.
+      c:
+        label: Faire tourner le ballon pour aider le groupe
+        result: L'équipe trouve vite ses automatismes.
+      d:
+        label: Rester après l'entraînement pour répéter
+        result: Ça fatigue, mais tout devient naturel.
+
+  exam_week:
+    title: Semaine d'examens
+    text: "Les partiels tombent en pleine saison, entre deux déplacements. Tes professeurs ne feront pas de cadeau."
+    options:
+      a:
+        label: Réviser tard chaque soir
+        result: Tes notes remontent. Tes jambes, elles, sont lourdes.
+      b:
+        label: Tout miser sur le basket cette semaine
+        result: Ton tir progresse. Tes notes, beaucoup moins.
+      c:
+        label: Payer un tuteur pour aller à l'essentiel
+        result: Une méthode efficace. Les examens se passent bien.
+      d:
+        label: Faire le minimum partout
+        result: Tu t'en sors, sans briller.
+
+  national_tv:
+    title: Match télévisé
+    text: "Ce soir, {{college}} joue sur une chaîne nationale. Des millions de téléspectateurs, des recruteurs NBA devant leur écran."
+    options:
+      a:
+        label: Chercher l'action spectaculaire
+        success: Ton dunk fait le tour du pays.
+        failure: Raté en pleine lucarne. Les réseaux s'en donnent à cœur joie.
+      b:
+        label: Faire briller tes coéquipiers
+        result: Tu distribues le jeu. Le collectif en profite.
+      c:
+        label: Rester concentré sur la victoire
+        success: Match maîtrisé de bout en bout. Victoire.
+        failure: La pression était trop forte. Défaite.
+      d:
+        label: Dédier le match à ta famille
+        result: Ta famille regarde, fière, devant la télé.
+
+  locker_conflict:
+    title: Tension dans le vestiaire
+    text: "Deux coéquipiers en viennent presque aux mains après une défaite. Tout le monde te regarde."
+    options:
+      a:
+        label: Prendre la parole pour recadrer le groupe
+        success: Ton discours ressoude l'équipe.
+        failure: Tu jettes de l'huile sur le feu.
+      b:
+        label: Aller voir le coach
+        result: Le coach règle l'affaire. Certains te trouvent rapporteur.
+      c:
+        label: Prendre parti pour l'un des deux
+        result: Le vestiaire se divise.
+      d:
+        label: Rester en dehors de ça
+        result: L'ambiance reste pesante.
+
+  campus_party:
+    title: Soirée sur le campus
+    text: "Une grande fête est organisée sur le campus ce soir. Tout le monde y sera."
+    options:
+      a:
+        label: Y aller et rentrer à l'aube
+        result: Une nuit mémorable. Le coach apprend que tu étais là.
+      b:
+        label: Rester te reposer
+        result: Tu dors bien. Rien d'autre à signaler.
+      c:
+        label: Y passer une heure avec l'équipe
+        result: Un bon moment entre coéquipiers.
+      d:
+        label: Profiter du calme pour travailler tes cours
+        result: Tu avances dans tes révisions.
+
+  injury_scare:
+    title: Alerte physique
+    text: "Une douleur à la cheville après un mauvais appui. Le kiné de l'équipe te regarde, perplexe."
+    options:
+      a:
+        label: Serrer les dents et continuer
+        success: La douleur passe. Le coach apprécie ton courage.
+        failure: Tu compenses mal. Tu perds un peu de vitesse.
+      b:
+        label: Prendre quelques jours de repos
+        result: Ta cheville guérit. Le coach aurait préféré t'avoir.
+      c:
+        label: Consulter un spécialiste
+        result: Diagnostic rassurant, soins efficaces.
+      d:
+        label: Profiter du repos pour étudier la vidéo
+        result: Tu reviens reposé, et plus malin.
+
+  midnight_madness:
+    title: Midnight Madness
+    text: "Minuit pile : la saison s'ouvre devant une salle pleine. Concours de dunks, présentations, musique à fond."
+    options:
+      a:
+        label: Participer au concours de dunks
+        success: Un dunk de folie. La salle explose.
+        failure: Raté devant tout le campus. Ça arrive.
+      b:
+        label: Prendre le micro pour motiver le public
+        result: Le campus est derrière toi et l'équipe.
+      c:
+        label: Saluer ta famille venue pour l'occasion
+        result: Un beau moment, simple.
+      d:
+        label: Faire une apparition rapide et rentrer
+        result: Tu gardes tes forces pour la saison.
+
+  summer_school:
+    title: Cours d'été
+    text: "Ta moyenne est fragile. Le conseiller académique propose des cours d'été pour la remonter."
+    options:
+      a:
+        label: Suivre les cours d'été sérieusement
+        result: Ta moyenne remonte nettement.
+      b:
+        label: Prendre un tuteur privé
+        result: Des progrès rapides, mais ça coûte.
+      c:
+        label: Privilégier la musculation
+        result: Tu te renforces. Tes notes stagnent.
+      d:
+        label: Aller voir tes professeurs un par un
+        result: Ils apprécient ta démarche et t'aident.
+
+  nba_feedback:
+    title: L'avis des recruteurs
+    text: "Le coach te transmet l'avis des recruteurs NBA : ils t'ont à l'œil, mais pointent des faiblesses."
+    options:
+      a:
+        label: Travailler ton tir extérieur
+        result: Tu passes l'été à shooter. Ça se voit.
+      b:
+        label: Devenir un défenseur complet
+        result: Ta défense progresse sur tous les plans.
+      c:
+        label: Prendre du muscle
+        result: Tu arrives plus fort physiquement.
+      d:
+        label: Garder confiance en ton jeu
+        result: Tu restes toi-même, serein.
+
+  pro_am:
+    title: Le pro-am
+    text: "Une ligue d'été où jouent des pros, des universitaires et des légendes des playgrounds. L'ambiance est électrique."
+    options:
+      a:
+        label: Défier les pros balle en main
+        success: Tu tiens tête aux pros. Les vidéos tournent partout.
+        failure: Les pros te remettent à ta place.
+      b:
+        label: Apprendre au contact des pros
+        result: Tu ramasses des astuces et du muscle.
+      c:
+        label: Rester au repos cet été
+        result: Ton corps récupère.
+      d:
+        label: Y aller avec tes coéquipiers
+        result: L'équipe se soude avant la saison.
+
+  summer_job:
+    title: Un été pour respirer
+    text: "L'été avant la saison. Un peu d'argent, un peu de cours, un peu de basket ?"
+    options:
+      a:
+        label: Prendre un job d'été
+        result: Ton compte en banque te dit merci.
+      b:
+        label: Faire un stage lié à tes études
+        result: Une expérience utile pour l'après-basket.
+      c:
+        label: Payer un stage de préparation physique
+        result: Tu reviendras plus rapide et plus endurant.
+      d:
+        label: Rentrer passer l'été en famille
+        result: Ta famille est ravie de te retrouver.
+
+  usa_youth:
+    title: Équipe nationale jeunes
+    text: "La fédération t'invite au camp de l'équipe nationale jeunes. Une vitrine face aux meilleurs de ta génération."
+    options:
+      a:
+        label: Tout donner pour décrocher une médaille
+        success: Médaille autour du cou, recruteurs NBA conquis.
+        failure: Une belle expérience, sans podium.
+      b:
+        label: Y aller pour l'esprit d'équipe
+        result: Tu te fais des amis parmi les meilleurs du pays.
+      c:
+        label: Décliner pour te reposer
+        result: Ton corps récupère avant la saison.
+      d:
+        label: Devenir le capitaine du groupe
+        result: Les entraîneurs remarquent ton leadership.
+
+  preseason_trip:
+    title: Tournée de présaison
+    text: "L'équipe part en tournée de présaison à l'étranger : quelques matchs amicaux et beaucoup de temps ensemble."
+    options:
+      a:
+        label: Passer tout ton temps avec l'équipe
+        result: Le groupe n'a jamais été aussi soudé.
+      b:
+        label: Rester concentré sur les matchs
+        result: Le coach apprécie ton sérieux.
+      c:
+        label: Visiter et profiter du voyage
+        result: Des souvenirs plein la tête.
+      d:
+        label: Te reposer au maximum
+        result: Tu rentres en forme.

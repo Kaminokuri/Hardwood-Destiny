@@ -1,5 +1,5 @@
 import {
-  NBA_TEAM_MEAN,
+  teamAmbition,
   ageOn,
   seasonStartDate,
   type FreeAgencyOffer,
@@ -64,13 +64,6 @@ export function contextLine(state: GameState, schoolYear: string | undefined, t:
   });
 }
 
-/** Ambition d'une équipe d'après sa force prévue. */
-function ambition(strength: number | undefined): 'contender' | 'playoff' | 'rebuilding' {
-  if (strength === undefined) return 'playoff';
-  if (strength >= NBA_TEAM_MEAN + 4) return 'contender';
-  return strength >= NBA_TEAM_MEAN - 1 ? 'playoff' : 'rebuilding';
-}
-
 /** Offre de free agency : équipe, salaire, durée, ambition — ou sortie de la NBA. */
 function offerOption(
   id: OptionView['id'],
@@ -95,8 +88,8 @@ function offerOption(
       amount: formatMoney(contract.salary),
       count: contract.years,
     })}`,
-    badge: t(`pro.ambition.${ambition(offer.teamStrength)}`),
-    badgeTone: ambition(offer.teamStrength) === 'contender' ? 'favorable' : undefined,
+    badge: t(`pro.ambition.${teamAmbition(offer.teamStrength)}`),
+    badgeTone: teamAmbition(offer.teamStrength) === 'contender' ? 'favorable' : undefined,
   };
 }
 

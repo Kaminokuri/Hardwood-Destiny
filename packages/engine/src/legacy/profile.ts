@@ -4,6 +4,7 @@ import type { GameState } from '../core/state';
 import { careerEpilogue } from '../career/epilogue';
 import { BADGES, PLATINUM, earnedBadges } from './badges';
 import { careerScore } from './score';
+import { challengeStars, challengeValue } from '../modes/daily';
 
 /** Une carrière terminée, dans la galerie des carrières. */
 export const CareerEntrySchema = z.object({
@@ -35,18 +36,30 @@ export const BadgeUnlockSchema = z.object({
 });
 export type BadgeUnlock = z.infer<typeof BadgeUnlockSchema>;
 
+/** Résultat d'un Défi du jour. */
+export const DailyResultSchema = z.object({
+  objective: z.string(),
+  value: z.number(),
+  stars: z.number().int().min(0).max(3),
+  firstName: z.string(),
+  lastName: z.string(),
+});
+export type DailyResult = z.infer<typeof DailyResultSchema>;
+
 /** Profil du joueur, conservé d'une partie à l'autre (hors sauvegarde Ironman). */
 export const ProfileSchema = z.object({
   version: z.literal(1),
   careers: z.array(CareerEntrySchema),
   badges: z.record(z.string(), BadgeUnlockSchema),
+  /** Défis du jour terminés, par date (un seul essai compté par jour). */
+  daily: z.record(z.string(), DailyResultSchema).default({}),
 });
 export type Profile = z.infer<typeof ProfileSchema>;
 
 export const PROFILE_SLOT = 'profile';
 
 export function emptyProfile(): Profile {
-  return { version: 1, careers: [], badges: {} };
+  return { version: 1, careers: [], badges: {}, daily: {} };
 }
 
 /** Identifiant stable d'une carrière (graine + date de création). */
@@ -84,7 +97,22 @@ export function profileStats(profile: Profile): {
  */
 export function recordCareer(profile: Profile, state: GameState, today: string): Profile {
   const id = careerId(state);
-  if (!isCareerOver(state) || profile.careers.some((c) => c.id === id)) return profile;
+  if (!isCareerOver(state)) return profile;
+  // Défi du jour : un résultat à part, qui ne compte ni pour la galerie ni pour les badges.
+  const challenge = state.meta.challenge;
+  if (challenge) {
+    if (profile.daily[challenge.date]) return profile;
+    const value = challengeValue(state, challenge.objective);
+    const result: DailyResult = {
+      objective: challenge.objective,
+      value,
+      stars: challengeStars(challenge.objective, value),
+      firstName: state.player.identity.firstName,
+      lastName: state.player.identity.lastName,
+    };
+    return { ...profile, daily: { ...profile.daily, [challenge.date]: result } };
+  }
+  if (profile.careers.some((c) => c.id === id)) return profile;
   const { identity } = state.player;
   const years = careerYears(state);
   const who = {

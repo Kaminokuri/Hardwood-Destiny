@@ -1,0 +1,164 @@
+# G League : vie quotidienne (0.13).
+g:
+  bus_trip:
+    title: Les longs trajets
+    text: "Huit heures de bus pour aller jouer à l'autre bout de l'État. Loin, très loin des jets privés de la NBA."
+    options:
+      a:
+        label: Regarder les vidéos des adversaires
+        result: Tu arrives fatigué, mais prêt.
+      b:
+        label: Dormir tout le trajet
+        result: Tu arrives reposé.
+      c:
+        label: Animer le fond du bus
+        result: "Cartes, musique, fous rires : le groupe se soude."
+      d:
+        label: Appeler ta famille
+        result: Leur voix te rappelle pourquoi tu t'accroches.
+
+  scout:
+    title: Un recruteur dans la salle
+    text: "Le bruit court : un recruteur NBA est assis au premier rang ce soir. C'est peut-être ta chance."
+    options:
+      a:
+        label: Montrer tout ton arsenal offensif
+        success: Grosse soirée offensive. Le recruteur prend des notes.
+        failure: Tu forces. Mauvaise soirée au pire moment.
+      b:
+        label: Montrer que tu peux défendre en NBA
+        success: Tu étouffes ton adversaire direct. Le recruteur est conquis.
+        failure: Ton adversaire te passe. Défaite.
+      c:
+        label: Jouer collectif, comme d'habitude
+        result: Ton jeu altruiste fait gagner l'équipe.
+      d:
+        label: Ne pas y penser
+        result: Tu joues libéré.
+
+  veteran:
+    title: Le vétéran
+    text: "Un coéquipier a joué huit saisons en NBA avant de redescendre. Il a vu passer des dizaines de jeunes comme toi."
+    options:
+      a:
+        label: Lui demander de te prendre sous son aile
+        result: Il t'apprend les ficelles du métier.
+      b:
+        label: T'entraîner à ses côtés chaque matin
+        result: Sa discipline devient la tienne.
+      c:
+        label: Lui faire comprendre que tu viens prendre sa place
+        result: L'ambiance se tend. Mais on parle de toi.
+      d:
+        label: L'écouter raconter ses souvenirs
+        result: Ses histoires te donnent du recul.
+
+  side_hustle:
+    title: Fins de mois difficiles
+    text: "Le salaire de G League ne suffit pas à payer le loyer, la voiture et les factures. Il faut trouver une solution."
+    options:
+      a:
+        label: Donner des cours de basket le week-end
+        result: Un peu d'argent, beaucoup de fatigue.
+      b:
+        label: Demander de l'aide à ta famille
+        result: Ils t'aident, mais ça les met en difficulté.
+      c:
+        label: Faire des apparitions payées dans des événements locaux
+        result: Un petit complément, et un peu de notoriété.
+      d:
+        label: Serrer le budget au maximum
+        result: Pâtes tous les soirs. Le mental se forge.
+
+  clutch_defense:
+    title: Le stop défensif
+    text: "Dernière possession, un point d'avance. Tout se joue en défense."
+    options:
+      a:
+        label: Coller au porteur de balle
+        success: Interception ! Victoire.
+        failure: Il te prend de vitesse. Défaite.
+      b:
+        label: Protéger le cercle
+        success: Contre décisif. Victoire.
+        failure: Faute, deux lancers, défaite.
+      c:
+        label: Assurer le rebond
+        success: Ballon sécurisé. Victoire.
+        failure: Rebond offensif adverse. Défaite.
+      d:
+        label: Encourager tes coéquipiers depuis le banc
+        result: Ton énergie porte l'équipe.
+
+  affiliate_practice:
+    title: Entraînement avec l'équipe NBA
+    text: "L'équipe NBA affiliée t'invite à un entraînement. Les titulaires, le staff, le directeur général : tout le monde regarde."
+    options:
+      a:
+        label: Te donner à fond face aux titulaires
+        success: Tu tiens tête aux titulaires. Le staff note ton nom.
+        failure: Le niveau est trop élevé aujourd'hui.
+      b:
+        label: Observer et apprendre
+        result: Tu comprends ce qui sépare la G League de la NBA.
+      c:
+        label: Te faire remarquer coûte que coûte
+        result: On te remarque. Tes coéquipiers de G League un peu moins.
+      d:
+        label: Y aller sans pression
+        result: Une belle journée, sans plus.
+
+  tryout_camp:
+    title: Le camp de sélection
+    text: "Des dizaines de joueurs pour quelques places dans l'effectif. Rien n'est acquis, même pour toi."
+    options:
+      a:
+        label: Gagner chaque sprint, chaque exercice
+        success: Tu es le meilleur du camp. Le coach te fait confiance.
+        failure: Tu te vides avant la fin.
+      b:
+        label: Montrer ton adresse
+        success: Tu rentres tout. Ta place est assurée.
+        failure: Ton tir te lâche. Le coach doute.
+      c:
+        label: Aider les nouveaux à s'intégrer
+        result: Le vestiaire apprécie ton attitude.
+      d:
+        label: T'économiser pour la saison
+        result: Le coach aurait aimé plus d'intensité.
+
+  agent_call:
+    title: L'appel de l'agent
+    text: "Ton agent a deux pistes pour l'été : une Summer League avec une équipe NBA, ou un contrat confortable en Europe."
+    options:
+      a:
+        label: Tenter la Summer League
+        success: Tu crèves l'écran. Des équipes NBA appellent ton agent.
+        failure: Peu de minutes, peu de ballons. Été décevant.
+      b:
+        label: Signer en Europe
+        result: Un vrai salaire, un nouveau continent.
+      c:
+        label: Rester et bosser pour la saison prochaine
+        result: Tu te remets au travail.
+      d:
+        label: Prendre le temps d'y réfléchir en famille
+        result: Ta famille t'aide à y voir clair.
+
+  pro_am:
+    title: Le pro-am de l'été
+    text: "Le pro-am le plus réputé de la ville. Des joueurs NBA viennent s'y entretenir, les recruteurs aussi."
+    options:
+      a:
+        label: Défier les joueurs NBA
+        success: Tu tiens la comparaison. Les vidéos font le tour des réseaux.
+        failure: Les joueurs NBA te remettent à ta place.
+      b:
+        label: Travailler ton jeu discrètement
+        result: Tu progresses au contact des meilleurs.
+      c:
+        label: Te reposer cet été
+        result: Ton corps récupère.
+      d:
+        label: Accepter un cachet pour jouer
+        result: Quelques billets, un peu de notoriété.

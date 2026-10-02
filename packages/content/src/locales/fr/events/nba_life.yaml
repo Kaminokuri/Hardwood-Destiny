@@ -1,0 +1,290 @@
+# NBA : densification 0.13. Variables : {{team}}.
+n:
+  back_to_back:
+    title: Le back-to-back
+    text: "Deux matchs en deux soirs, dans deux villes différentes. Ton corps proteste avant même l'échauffement."
+    options:
+      a:
+        label: Jouer les deux matchs à fond
+        result: Le coach apprécie. Tes jambes, beaucoup moins.
+      b:
+        label: Demander à souffler un soir
+        result: Tu récupères. Le coach note ton absence.
+      c:
+        label: Payer une séance de récupération complète
+        result: "Cryothérapie, massages, sommeil : tu revis."
+      d:
+        label: Économiser ton énergie en jouant malin
+        result: Tu choisis tes efforts. Une leçon de vétéran.
+
+  trash_talk:
+    title: Provocation
+    text: "Ton adversaire direct te chambre depuis l'échauffement. Les caméras attendent ta réaction."
+    options:
+      a:
+        label: Répondre sur le terrain
+        success: Tu le punis possession après possession. Victoire.
+        failure: Tu perds tes nerfs. Défaite.
+      b:
+        label: Rester de glace
+        success: Il s'épuise à parler. Victoire.
+        failure: Il prend l'ascendant. Défaite.
+      c:
+        label: Lui répondre devant les caméras
+        result: La séquence buzze. L'amende tombe, les marques grimacent.
+      d:
+        label: Laisser tes coéquipiers régler ça
+        result: Le groupe fait front avec toi.
+
+  overtime:
+    title: Prolongation
+    text: "Égalité au bout du temps réglementaire. Cinq minutes de plus, et les jambes sont vides des deux côtés."
+    options:
+      a:
+        label: Puiser dans tes réserves
+        success: Tu marques les points décisifs. Victoire.
+        failure: Le réservoir est vide. Défaite.
+      b:
+        label: Trouver l'homme ouvert
+        success: Tes passes font la différence. Victoire.
+        failure: La défense lit tes intentions. Défaite.
+      c:
+        label: Prendre tous les rebonds
+        success: Chaque deuxième chance est pour vous. Victoire.
+        failure: Ils dominent les planches. Défaite.
+      d:
+        label: Laisser les autres finir le travail
+        result: Tu souffles sur le banc.
+
+  hometown_game:
+    title: Retour au pays
+    text: "Ce soir, les {{team}} jouent dans ta ville natale. Ta famille, tes anciens coachs, tes amis d'enfance sont dans la salle."
+    options:
+      a:
+        label: Leur offrir un grand match
+        success: Grosse soirée devant les tiens. La salle t'acclame.
+        failure: L'émotion te paralyse. Soirée ratée.
+      b:
+        label: Offrir des places à tout le quartier
+        result: Une tribune entière porte ton maillot.
+      c:
+        label: Rendre visite à ton ancien lycée
+        result: Les élèves n'en reviennent pas. Belle image.
+      d:
+        label: Rester concentré, sans distraction
+        result: Tu gardes la tête froide.
+
+  coach_fired:
+    title: Le coach est renvoyé
+    text: "La direction vient de renvoyer le coach en pleine saison. Les journalistes veulent ta réaction."
+    options:
+      a:
+        label: Accueillir le nouveau coach et montrer l'exemple
+        result: Le nouveau coach sait sur qui compter.
+      b:
+        label: Remercier publiquement l'ancien coach
+        result: Le vestiaire apprécie la classe. Le moral en prend un coup.
+      c:
+        label: Critiquer la direction
+        result: Tu fais les gros titres. Pas forcément les bons.
+      d:
+        label: Te concentrer sur ton travail
+        result: Tu restes en dehors du bruit.
+
+  losing_streak:
+    title: Série noire
+    text: "Six défaites de suite. Le vestiaire est silencieux, les fans sifflent."
+    options:
+      a:
+        label: Faire un discours pour réveiller l'équipe
+        success: Le message passe. Victoire dès le match suivant.
+        failure: Personne n'écoute vraiment.
+      b:
+        label: Montrer l'exemple à l'entraînement
+        result: Tu travailles plus que tout le monde.
+      c:
+        label: Remettre en cause le plan de jeu
+        result: Le coach n'apprécie pas. Toi, tu te sens mieux.
+      d:
+        label: Dédramatiser avec une soirée d'équipe
+        result: Les sourires reviennent.
+
+  hospital_visit:
+    title: Visite à l'hôpital
+    text: "L'équipe organise une visite dans un hôpital pour enfants. Les petits t'attendent avec des maillots."
+    options:
+      a:
+        label: Passer l'après-midi avec eux
+        result: Des sourires inoubliables. Tu repars ému.
+      b:
+        label: Offrir du matériel au service
+        result: Ton geste est salué partout.
+      c:
+        label: Faire une apparition rapide
+        result: Quelques photos, quelques autographes.
+      d:
+        label: Te faire excuser pour te reposer
+        result: On remarque ton absence.
+
+  referee:
+    title: Coup de sifflet contesté
+    text: "Une faute imaginaire sifflée contre toi dans un moment clé. Tu bouillonnes."
+    options:
+      a:
+        label: Exploser contre l'arbitre
+        result: Faute technique et amende. Mais tu as dit ce que tu pensais.
+      b:
+        label: Garder ton sang-froid et rejouer
+        success: Tu restes concentré. Victoire.
+        failure: Le match t'échappe. Défaite.
+      c:
+        label: Laisser le coach défendre ta cause
+        result: Le coach prend la technique pour toi.
+      d:
+        label: En rire avec tes coéquipiers
+        result: La tension retombe.
+
+  young_gun:
+    title: La relève
+    text: "Un jeune prodige de la ligue a déclaré qu'il allait « envoyer les vieux à la retraite ». Ce soir, il est en face."
+    options:
+      a:
+        label: Lui donner une leçon de basket
+        success: L'expérience parle. Victoire, et une belle soirée.
+        failure: Sa fraîcheur fait la différence. Défaite.
+      b:
+        label: Le défendre toi-même
+        success: Tu lis toutes ses intentions. Victoire.
+        failure: Il est trop rapide. Défaite.
+      c:
+        label: Le féliciter publiquement après le match
+        result: Un geste de grand joueur.
+      d:
+        label: Ménager tes forces
+        result: Tu ne tombes pas dans le piège.
+
+  podcast:
+    title: Le podcast
+    text: "Un podcast très écouté t'invite. Deux heures de discussion, sans filtre."
+    options:
+      a:
+        label: Parler de ton parcours avec sincérité
+        result: Ton histoire touche beaucoup de monde.
+      b:
+        label: Balancer des anecdotes de vestiaire
+        result: Énorme audience. Tes coéquipiers grincent des dents.
+      c:
+        label: Parler de ta famille et de tes racines
+        result: Un épisode émouvant.
+      d:
+        label: Décliner l'invitation
+        result: Tu préfères le calme.
+
+  game_seven:
+    title: Match décisif
+    text: "Tout se joue sur un match. Le vainqueur continue, le perdant part en vacances."
+    options:
+      a:
+        label: Prendre les tirs décisifs
+        success: Tu ne trembles pas. La série est à vous.
+        failure: Le cercle se ferme. Saison terminée.
+      b:
+        label: Attaquer le cercle sans relâche
+        success: Tu forces le passage. Victoire.
+        failure: La défense tient. Défaite.
+      c:
+        label: Prendre le groupe en main
+        success: Ton équipe joue comme un seul homme. Victoire.
+        failure: Le message ne passe pas. Défaite.
+      d:
+        label: Éteindre leur meilleur joueur
+        success: Il ne touche pas un ballon. Victoire.
+        failure: Il trouve la solution. Défaite.
+
+  finals_pressure:
+    title: La pression des sommets
+    text: "Conférence de presse avant le match le plus important de ta carrière. Des centaines de journalistes du monde entier."
+    options:
+      a:
+        label: Promettre la victoire
+        success: Tu tiens ta promesse. Légendaire.
+        failure: Ta promesse te revient en pleine figure.
+      b:
+        label: Rester humble et préparer chaque détail
+        success: Ton intelligence de jeu fait la différence. Victoire.
+        failure: Ils avaient tout prévu. Défaite.
+      c:
+        label: Mettre l'accent sur la défense et le rebond
+        success: Votre combat fait la différence. Victoire.
+        failure: Ils sont plus forts ce soir. Défaite.
+      d:
+        label: Rester calme et dormir
+        result: Tu abordes le match serein.
+
+  world_tour:
+    title: Tournée internationale
+    text: "La NBA envoie les {{team}} jouer un match de présaison à l'étranger. Des fans partout, des sollicitations sans fin."
+    options:
+      a:
+        label: Multiplier les rencontres avec les fans
+        result: Tu gagnes des fans sur un nouveau continent.
+      b:
+        label: Profiter du voyage avec l'équipe
+        result: Le groupe se soude loin de chez lui.
+      c:
+        label: Gérer le décalage horaire au calme
+        result: Tu rentres en forme.
+      d:
+        label: Observer le basket local
+        result: Une autre façon de voir le jeu.
+
+  skills_coach:
+    title: Le coach de skills
+    text: "Le coach de skills le plus demandé de la ligue a une place libre cet été. Il est cher, mais efficace."
+    options:
+      a:
+        label: Travailler le dribble et le tir à mi-distance
+        result: Tes appuis deviennent imprévisibles.
+      b:
+        label: Travailler le jeu dos au panier
+        result: De nouvelles armes près du cercle.
+      c:
+        label: Corriger tes lancers francs
+        result: Ta mécanique est enfin régulière.
+      d:
+        label: Passer l'été au repos
+        result: Ton corps te remercie.
+
+  rookie_rival:
+    title: Le rookie à ton poste
+    text: "Les {{team}} viennent de drafter un rookie très attendu, à ton poste. Les journalistes parlent déjà de succession."
+    options:
+      a:
+        label: Travailler deux fois plus cet été
+        result: Tu ne lâcheras pas ta place.
+      b:
+        label: L'accueillir et l'encadrer
+        result: Un leader ne craint pas la concurrence.
+      c:
+        label: Demander un transfert
+        result: Ton agent te trouve une nouvelle équipe.
+      d:
+        label: Bouder
+        result: L'ambiance se dégrade.
+
+  vacation_choice:
+    title: Vacances
+    text: "Quelques semaines de liberté avant de reprendre. Que faire de ce temps ?"
+    options:
+      a:
+        label: Partir au bout du monde
+        result: Plages, soleil, et une facture salée.
+      b:
+        label: Rester en famille
+        result: Des moments simples et précieux.
+      c:
+        label: Garder une routine légère
+        result: Tu restes en forme sans t'épuiser.
+      d:
+        label: Participer à des événements caritatifs
+        result: Ton image en sort grandie.

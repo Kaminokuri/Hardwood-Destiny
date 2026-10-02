@@ -160,6 +160,26 @@ m:
         label: Demander un bilan au coach
         result: Il te liste tes points à travailler. Tu sais où aller.
 
+  playoff_upset:
+    title: L'exploit en vue
+    text: "Playoffs. En face, une équipe bien plus forte sur le papier. Personne ne vous donne la moindre chance."
+    options:
+      a:
+        label: Prendre le match à ton compte
+        success: Tu renverses le favori. Exploit !
+        failure: Le favori était trop fort. Saison terminée.
+      b:
+        label: Les étouffer en défense
+        success: Ils ne trouvent jamais la solution. Exploit !
+        failure: Ils finissent par passer. Défaite.
+      c:
+        label: Faire jouer toute l'équipe
+        success: Tout le monde marque. Exploit collectif !
+        failure: Le collectif ne suffit pas. Défaite.
+      d:
+        label: Profiter du moment, sans pression
+        result: Quoi qu'il arrive, tu savoures.
+
 s:
   summer_camp:
     title: Camp d'été
@@ -214,3 +234,4 @@ s:
       d:
         label: Rester te reposer
         result: Tu passes ton tour. Le repos aussi fait partie du métier.
+

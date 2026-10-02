@@ -74,6 +74,13 @@ function maxFor(state: GameState): number {
   return maxSalary(state.clock.season, nbaSeasonsPlayed(state), supermax);
 }
 
+/** Ambition affichée d'une équipe d'après sa force prévue. */
+export function teamAmbition(strength: number | undefined): 'contender' | 'playoff' | 'rebuilding' {
+  if (strength === undefined) return 'playoff';
+  if (strength >= NBA_TEAM_MEAN + 4) return 'contender';
+  return strength >= NBA_TEAM_MEAN - 1 ? 'playoff' : 'rebuilding';
+}
+
 /** Force d'une équipe NBA pour une saison. */
 export function teamStrength(rng: Rng): number {
   return Math.round(rng.normal(NBA_TEAM_MEAN, NBA_TEAM_SPREAD));

@@ -30,20 +30,29 @@ Ordre d'intégration proposé ; les dépendances sont indiquées entre parenthè
 
 | Statut | Idée                              | Version visée | Notes                                                                                                                                                      |
 | ------ | --------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 📋     | Difficulté maîtrisée              | en continu    | Principe de design (voir GAME_DESIGN.md) vérifié à chaque mécanique ; calibrage dédié en 0.13                                                              |
+| 🚧     | Difficulté maîtrisée              | en continu    | Principe de design (voir GAME_DESIGN.md) vérifié à chaque mécanique ; calibrage dédié en 0.13                                                              |
 | ✅     | Palmarès complet                  | 0.12 ✅       | Titres collectifs, distinctions et sélections, du lycée aux pros (s'appuie sur les récompenses 0.10)                                                       |
 | ✅     | Tableau de carrière « Wikipédia » | 0.12 ✅       | Saison, équipe, niveau (lycée, NCAA, G League, NBA), stats principales, lignes de playoffs                                                                 |
 | ✅     | Profil global multi-carrières     | 0.12 ✅       | Stockage persistant hors sauvegarde Ironman : « 24 carrières vécues · record 282 pts » (prérequis des points, badges, quêtes)                              |
 | ✅     | Points de carrière                | 0.12 ✅       | Score de fin de carrière selon les performances (dérivé du legacy score ; dépend du profil global)                                                         |
 | ✅     | Badges et trophées, Platine       | 0.12 ✅       | Catégories (précocité, distinctions, titres, performances, sélection, parcours), badges secrets, joueur et carrière du déblocage (dépend du profil global) |
-| 📋     | Menu d'accueil par modes          | 0.13          | Cartes : Carrière, Défi du jour, puis les autres modes au fil de leur arrivée                                                                              |
-| 📋     | Défi du jour                      | 0.13          | Profil et graine imposés par la date, objectif à paliers, identique pour tous ; aucun bonus de boutique (dépend du menu et des points)                     |
+| ✅     | Menu d'accueil par modes          | 0.13 ✅       | Cartes : Carrière, Défi du jour, puis les autres modes au fil de leur arrivée                                                                              |
+| ✅     | Défi du jour                      | 0.13 ✅       | Profil et graine imposés par la date, objectif à paliers, identique pour tous ; aucun bonus de boutique (dépend du menu et des points)                     |
 | 💡     | Compétitions internationales FIBA | 1.x           | Coupe du monde FIBA et Jeux olympiques avec Team USA, en tours d'été ; EuroBasket et EuroLeague avec les nations européennes (2.0)                         |
 | 💡     | Quêtes et séries                  | 1.x           | Série de jours joués, quêtes du jour, défi de la semaine, défi légendaire, jokers (dépend des badges : mêmes conditions vérifiées)                         |
 | 💡     | Boutique                          | 1.x           | Avantages de départ et traits (2 équipés au plus), cosmétiques (cadres de carte, thèmes) ; jamais dans le Défi du jour (dépend des points)                 |
 | 💡     | Mode Histoire                     | 1.x           | Revivre la carrière d'une légende NBA et faire mieux qu'elle ; données dans les packs de noms (dépend des points pour comparer les scores)                 |
 | 💡     | Duel entre amis                   | 1.x           | Même graine et même départ, le meilleur score gagne, via un code de partie à partager (dépend des points)                                                  |
 | 💡     | Mode Manager                      | après 2.0     | Après la carrière, diriger une équipe : presque un jeu à part entière (dépend d'une ligue NBA simulée)                                                     |
+
+## Refonte graphique (idée du 2026-10-02)
+
+| Statut | Idée                                      | Version visée | Notes                                                                                                                                                                                 |
+| ------ | ----------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 📋     | Refonte graphique totale                  | 1.1 « Lunch » | Une fois le cœur du jeu stable (après la 1.0), pour ne pas refaire le design deux fois ; plusieurs directions graphiques proposées avant de commencer, pensées pour mener au rendu 3D |
+| 📋     | Préparation : jetons de design            | 0.13 → 1.0    | Toutes les couleurs, typographies, espacements et rayons en variables (`--color-*`, `--space-*`…), y compris les couleurs des personnages de la scène 2D                              |
+| 📋     | Préparation : découpage des styles        | 1.0           | Une feuille de style par composant au lieu d'un fichier unique                                                                                                                        |
+| 📋     | Préparation : interface de rendu de scène | 1.0           | La scène reçoit un descripteur (lieu, ambiance, personnages, morphologie) ; le rendu 2D actuel et le futur rendu 3D en sont deux implémentations interchangeables                     |
 
 ## Futures mises à jour
 
