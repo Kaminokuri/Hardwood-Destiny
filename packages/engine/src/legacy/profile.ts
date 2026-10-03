@@ -4,6 +4,22 @@ import type { GameState } from '../core/state';
 import { careerEpilogue } from '../career/epilogue';
 import { BADGES, PLATINUM, earnedBadges } from './badges';
 import { careerScore } from './score';
+import {
+  QUEST_REWARDS,
+  REROLL_COST,
+  STREAK_REWARDS,
+  WEEKLY_REWARD,
+  dailyQuests,
+  weeklyChallenges,
+} from '../modes/quests';
+import {
+  MAX_EQUIPPED_PERKS,
+  MAX_STREAK_JOKERS,
+  priceOf,
+  type JerseyId,
+  type PerkId,
+  type ShopItemId,
+} from '../modes/shop';
 import { challengeStars, challengeValue } from '../modes/daily';
 
 /** Une carrière terminée, dans la galerie des carrières. */
@@ -57,13 +73,51 @@ export const ProfileSchema = z.object({
   eventMemory: z.record(z.string(), z.number()).default({}),
   /** Carrières déjà prises en compte dans la mémoire. */
   memoryIds: z.array(z.string()).default([]),
+  /** Jetons gagnés avec les quêtes et les séries, dépensés en boutique. */
+  tokens: z.number().int().min(0).default(0),
+  /** Série de jours joués. */
+  streak: z
+    .object({
+      current: z.number().int().min(0),
+      best: z.number().int().min(0),
+      lastDay: z.string().optional(),
+      jokers: z.number().int().min(0),
+    })
+    .default({ current: 0, best: 0, jokers: 0 }),
+  /** Quêtes du jour réussies et re-tirages achetés, par date. */
+  quests: z
+    .record(
+      z.string(),
+      z.object({ done: z.array(z.string()), rerolls: z.record(z.string(), z.number().int()) }),
+    )
+    .default({}),
+  /** Défi de la semaine (progression) et défi légendaire, par semaine. */
+  weekly: z
+    .record(
+      z.string(),
+      z.object({ count: z.number().int(), done: z.boolean(), legendaryDone: z.boolean() }),
+    )
+    .default({}),
+  /** Carrières déjà prises en compte pour les quêtes. */
+  questIds: z.array(z.string()).default([]),
+  /** Quêtes validées par la dernière carrière terminée (affichées en fin de carrière). */
+  lastQuests: z
+    .object({
+      careerId: z.string(),
+      completed: z.array(z.object({ id: z.string(), tokens: z.number() })),
+    })
+    .optional(),
+  /** Boutique : objets achetés, avantages équipés, maillot porté. */
+  owned: z.array(z.string()).default([]),
+  equippedPerks: z.array(z.string()).default([]),
+  jersey: z.string().optional(),
 });
 export type Profile = z.infer<typeof ProfileSchema>;
 
 export const PROFILE_SLOT = 'profile';
 
 export function emptyProfile(): Profile {
-  return { version: 1, careers: [], badges: {}, daily: {}, eventMemory: {}, memoryIds: [] };
+  return ProfileSchema.parse({ version: 1, careers: [], badges: {} });
 }
 
 /** Identifiant stable d'une carrière (graine + date de création). */
@@ -119,6 +173,10 @@ export function profileStats(profile: Profile): {
  * les badges sont obtenus). Sans effet si la carrière est déjà enregistrée.
  */
 export function recordCareer(profile: Profile, state: GameState, today: string): Profile {
+  return evaluateQuests(recordCareerOnly(profile, state, today), state, today);
+}
+
+function recordCareerOnly(profile: Profile, state: GameState, today: string): Profile {
   const id = careerId(state);
   if (!isCareerOver(state)) return profile;
   // Défi du jour : un résultat à part, qui ne compte ni pour la galerie ni pour les badges.
@@ -168,4 +226,123 @@ export function recordCareer(profile: Profile, state: GameState, today: string):
     endedAt: today,
   };
   return rememberEvents({ ...profile, careers: [...profile.careers, entry], badges }, state);
+}
+
+// --- Quêtes, séries, boutique ---
+
+const dayNumber = (date: string) =>
+  Math.round(Date.UTC(+date.slice(0, 4), +date.slice(5, 7) - 1, +date.slice(8, 10)) / 86_400_000);
+
+/**
+ * Valide les quêtes du jour, le défi de la semaine et le défi légendaire avec une carrière
+ * terminée (une seule fois par carrière).
+ */
+export function evaluateQuests(profile: Profile, state: GameState, today: string): Profile {
+  const id = careerId(state);
+  if (!isCareerOver(state) || profile.questIds.includes(id)) return profile;
+  const day = profile.quests[today] ?? { done: [], rerolls: {} };
+  const completed: { id: string; tokens: number }[] = [];
+  const done = [...day.done];
+  for (const quest of dailyQuests(today, day.rerolls)) {
+    if (done.includes(quest.id) || !quest.test(state)) continue;
+    done.push(quest.id);
+    completed.push({ id: quest.id, tokens: QUEST_REWARDS[quest.tier] });
+  }
+  const { week, weekly, legendary } = weeklyChallenges(today);
+  const progress = profile.weekly[week] ?? { count: 0, done: false, legendaryDone: false };
+  const next = { ...progress };
+  if (!next.done && weekly.test(state)) {
+    next.count += 1;
+    if (next.count >= weekly.goal) {
+      next.done = true;
+      completed.push({ id: weekly.id, tokens: WEEKLY_REWARD });
+    }
+  }
+  if (!next.legendaryDone && legendary.test(state)) {
+    next.legendaryDone = true;
+    completed.push({ id: legendary.id, tokens: QUEST_REWARDS.legendary });
+  }
+  return {
+    ...profile,
+    tokens: profile.tokens + completed.reduce((sum, c) => sum + c.tokens, 0),
+    quests: { ...profile.quests, [today]: { ...day, done } },
+    weekly: { ...profile.weekly, [week]: next },
+    questIds: [...profile.questIds, id].slice(-50),
+    lastQuests: { careerId: id, completed },
+  };
+}
+
+/**
+ * Série de jours joués : +1 chaque nouveau jour consécutif ; un joker pardonne un jour manqué.
+ * Récompenses aux paliers, un joker gagné tous les 7 jours (2 au plus).
+ */
+export function touchStreak(profile: Profile, today: string): { profile: Profile; reward: number } {
+  const streak = profile.streak;
+  if (streak.lastDay === today) return { profile, reward: 0 };
+  const gap = streak.lastDay ? dayNumber(today) - dayNumber(streak.lastDay) : Infinity;
+  let current = 1;
+  let jokers = streak.jokers;
+  if (gap === 1) current = streak.current + 1;
+  else if (gap === 2 && jokers > 0) {
+    jokers -= 1;
+    current = streak.current + 1;
+  }
+  if (current % 7 === 0) jokers = Math.min(MAX_STREAK_JOKERS, jokers + 1);
+  const reward = STREAK_REWARDS.find((r) => r.days === current)?.tokens ?? 0;
+  return {
+    profile: {
+      ...profile,
+      tokens: profile.tokens + reward,
+      streak: { current, best: Math.max(streak.best, current), lastDay: today, jokers },
+    },
+    reward,
+  };
+}
+
+/** Achète un objet de la boutique (sans effet si les jetons manquent ou s'il est déjà possédé). */
+export function buyItem(profile: Profile, item: ShopItemId): Profile {
+  const price = priceOf(item);
+  if (profile.tokens < price) return profile;
+  if (item === 'streak_joker') {
+    if (profile.streak.jokers >= MAX_STREAK_JOKERS) return profile;
+    return {
+      ...profile,
+      tokens: profile.tokens - price,
+      streak: { ...profile.streak, jokers: profile.streak.jokers + 1 },
+    };
+  }
+  if (profile.owned.includes(item)) return profile;
+  return { ...profile, tokens: profile.tokens - price, owned: [...profile.owned, item] };
+}
+
+/** Équipe ou retire un avantage de carrière (2 au plus). */
+export function togglePerk(profile: Profile, perk: PerkId): Profile {
+  if (profile.equippedPerks.includes(perk)) {
+    return { ...profile, equippedPerks: profile.equippedPerks.filter((p) => p !== perk) };
+  }
+  if (!profile.owned.includes(perk) || profile.equippedPerks.length >= MAX_EQUIPPED_PERKS)
+    return profile;
+  return { ...profile, equippedPerks: [...profile.equippedPerks, perk] };
+}
+
+/** Porte un maillot acheté (ou le maillot d'origine). */
+export function wearJersey(profile: Profile, jersey: JerseyId | undefined): Profile {
+  if (jersey && !profile.owned.includes(jersey)) return profile;
+  const next = { ...profile };
+  if (jersey) next.jersey = jersey;
+  else delete next.jersey;
+  return next;
+}
+
+/** Re-tire une quête du jour pas encore réussie, contre des jetons. */
+export function rerollQuest(profile: Profile, today: string, slot: 0 | 1 | 2): Profile {
+  const day = profile.quests[today] ?? { done: [], rerolls: {} };
+  const current = dailyQuests(today, day.rerolls)[slot]!;
+  if (profile.tokens < REROLL_COST || day.done.includes(current.id)) return profile;
+  const rerolls = { ...day.rerolls, [slot]: (day.rerolls[slot] ?? 0) + 1 };
+  return {
+    ...profile,
+    tokens: profile.tokens - REROLL_COST,
+    quests: { ...profile.quests, [today]: { ...day, rerolls } },
+  };
 }

@@ -201,3 +201,34 @@ export {
 
 /** Réglages d'équilibre (packages/data/balance/balance.json). */
 export { balance, type Balance } from '@hd/data';
+export {
+  QUESTS,
+  QUEST_REWARDS,
+  REROLL_COST,
+  STREAK_REWARDS,
+  WEEKLY,
+  WEEKLY_REWARD,
+  dailyQuests,
+  weekKey,
+  weeklyChallenges,
+  type QuestDefinition,
+  type QuestTier,
+} from './modes/quests';
+export {
+  JERSEYS,
+  MAX_EQUIPPED_PERKS,
+  MAX_STREAK_JOKERS,
+  PERKS,
+  priceOf,
+  type JerseyId,
+  type PerkId,
+  type ShopItemId,
+} from './modes/shop';
+export {
+  buyItem,
+  evaluateQuests,
+  rerollQuest,
+  togglePerk,
+  touchStreak,
+  wearJersey,
+} from './legacy/profile';

@@ -1,4 +1,6 @@
-import { CAST_COLORS, SKIN_TONE } from '../theme/cast';
+import { useContext } from 'react';
+import { SKIN_TONE } from '../theme/cast';
+import { JerseyContext } from '../theme/JerseyContext';
 
 interface PlayerFigureProps {
   heightCm: number;
@@ -21,10 +23,14 @@ const GROUND = 252;
 export function PlayerFigure({
   heightCm,
   weightKg,
-  jerseyColor = CAST_COLORS.player.jersey,
-  trimColor = CAST_COLORS.player.trim,
+  jerseyColor,
+  trimColor,
   number,
 }: PlayerFigureProps) {
+  // Sans couleurs imposées, la silhouette porte le maillot du joueur (boutique).
+  const worn = useContext(JerseyContext);
+  jerseyColor ??= worn.jersey;
+  trimColor ??= worn.trim;
   const h = (heightCm / SCALE_MAX_CM) * (GROUND - 8);
   const bmi = weightKg / (heightCm / 100) ** 2;
   const shoulders = 0.27 * h * Math.sqrt(bmi / 22);

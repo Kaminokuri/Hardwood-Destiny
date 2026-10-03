@@ -16,14 +16,15 @@ export const Scene2D: SceneRenderer = ({ scene }) => {
     <div className={`scene scene-${scene.location} mood-${scene.mood}`}>
       <div className="scene-cast">
         {scene.actors.map((actor) => {
-          const colors = CAST_COLORS[actor.role];
+          // Le joueur porte son maillot (boutique) ; les autres personnages, leur tenue.
+          const colors = actor.role === 'player' ? undefined : CAST_COLORS[actor.role];
           return (
             <figure key={actor.role} className="scene-actor">
               <PlayerFigure
                 heightCm={actor.heightCm}
                 weightKg={actor.weightKg}
-                jerseyColor={colors.jersey}
-                trimColor={colors.trim}
+                jerseyColor={colors?.jersey}
+                trimColor={colors?.trim}
               />
               <figcaption>{actor.name ?? t(`cast.${actor.role}`)}</figcaption>
             </figure>

@@ -7,6 +7,7 @@ import {
   serialize,
   type GameState,
   type Challenge,
+  type PerkId,
   type PlayerSetup,
   type SaveStorage,
 } from '@hd/engine';
@@ -65,7 +66,11 @@ export function useIronmanSave(storage: SaveStorage, slot: string = IRONMAN_SLOT
     async (
       setup: PlayerSetup,
       seed: string,
-      options: { challenge?: Challenge; familiarity?: Record<string, number> } = {},
+      options: {
+        challenge?: Challenge;
+        familiarity?: Record<string, number>;
+        perks?: PerkId[];
+      } = {},
     ) => {
       const state = newGame({
         setup,
@@ -74,6 +79,7 @@ export function useIronmanSave(storage: SaveStorage, slot: string = IRONMAN_SLOT
         now: new Date().toISOString(),
         ...(options.challenge ? { challenge: options.challenge } : {}),
         ...(options.familiarity ? { familiarity: options.familiarity } : {}),
+        ...(options.perks?.length ? { perks: options.perks } : {}),
       });
       await commit(prepareTurn(state, content));
     },

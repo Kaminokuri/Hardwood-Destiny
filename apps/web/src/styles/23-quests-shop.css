@@ -1,0 +1,152 @@
+/* Quêtes, série, boutique */
+.streak-card {
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+.streak-flame {
+  font-size: 2.6rem;
+}
+.streak-count {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--gold);
+}
+.streak-stats {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+}
+.streak-stats strong {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  display: block;
+}
+.quests-heading {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.quest {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.quest > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.quest.is-done {
+  border-color: var(--color-good);
+}
+.quest-legendary {
+  border-color: var(--gold);
+}
+.quest-tier {
+  align-self: flex-start;
+  font-style: normal;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 999px;
+  padding: 1px 10px;
+  border: 1px solid currentColor;
+}
+.tier-easy {
+  color: var(--color-good);
+}
+.tier-medium {
+  color: var(--color-info);
+}
+.tier-hard {
+  color: var(--color-bad);
+}
+.tier-legendary {
+  color: var(--gold);
+}
+.quest-reroll {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--gold);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.quest-reroll:disabled {
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+.quest-reward {
+  font-family: var(--font-display);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.shop-tokens {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.6rem;
+  margin: 0;
+}
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+.shop-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--surface-card);
+  border: 1px solid var(--night-line);
+}
+.shop-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.shop-item small {
+  color: var(--ink-soft);
+}
+.shop-item.is-equipped {
+  border-color: var(--gold);
+  box-shadow: var(--glow-gold);
+}
+.shop-icon {
+  font-size: 1.8rem;
+}
+.shop-price {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--gold);
+}
+.shop-buy {
+  font-size: 0.95rem;
+  padding: 6px 14px;
+  align-self: flex-start;
+}
+.shop-jerseys .shop-item {
+  align-items: center;
+  text-align: center;
+}
+.shop-jersey-figure {
+  height: 120px;
+}
+.shop-jersey-figure .player-figure {
+  height: 100%;
+  width: auto;
+}

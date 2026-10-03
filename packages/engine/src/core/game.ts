@@ -13,6 +13,7 @@ import { Rng } from './rng';
 import { FIRST_SEASON } from './season';
 import { SCHEMA_VERSION, type GameState } from './state';
 import type { Challenge } from '../modes/challenge';
+import { applyPerks, type PerkId } from '../modes/shop';
 
 export interface NewGameOptions {
   /** Choix du joueur à la création. */
@@ -27,6 +28,8 @@ export interface NewGameOptions {
   challenge?: Challenge;
   /** Événements déjà vécus dans les carrières précédentes (mémoire du profil). */
   familiarity?: Record<string, number>;
+  /** Avantages de carrière équipés (boutique) : jamais pour un défi. */
+  perks?: readonly PerkId[];
 }
 
 export function newGame({
@@ -36,6 +39,7 @@ export function newGame({
   now,
   challenge,
   familiarity,
+  perks,
 }: NewGameOptions): GameState {
   const validSetup = PlayerSetupSchema.parse(setup);
   if (!isPlayableNation(validSetup.nationality)) {
@@ -47,7 +51,7 @@ export function newGame({
   const rng = Rng.fromSeed(seed);
   const player = createPlayer(validSetup, rng, FIRST_SEASON);
   const academics = initialAcademics(player, rng);
-  return {
+  const state: GameState = {
     meta: {
       gameVersion,
       schemaVersion: SCHEMA_VERSION,
@@ -76,6 +80,9 @@ export function newGame({
     recruiting: { ...INITIAL_RECRUITING, offers: [] },
     log: [],
   };
+  // Les avantages de la boutique ne s'appliquent qu'aux carrières libres (le défi reste équitable).
+  if (perks && !challenge) applyPerks(state, perks);
+  return state;
 }
 
 /** Génère une graine lisible à partir d'une source aléatoire fournie par l'application. */

@@ -63,5 +63,17 @@ export function useProfile(storage: SaveStorage) {
     [storage],
   );
 
-  return { profile, record, remember };
+  /** Applique une transformation pure au profil (boutique, quêtes, série) et la sauvegarde. */
+  const update = useCallback(
+    async (transform: (profile: Profile) => Profile) => {
+      const next = transform(current.current);
+      if (next === current.current) return;
+      current.current = next;
+      setProfile(next);
+      await storage.write(PROFILE_SLOT, JSON.stringify(next));
+    },
+    [storage],
+  );
+
+  return { profile, record, remember, update };
 }

@@ -1,11 +1,11 @@
 {
   "name": "hardwood-destiny",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
   "description": "Simulateur de carrière de basketteur par choix successifs.",
   "hardwood": {
-    "codename": "Nam"
+    "codename": "Jackie Chun"
   },
   "packageManager": "pnpm@12.8.1",
   "engines": {

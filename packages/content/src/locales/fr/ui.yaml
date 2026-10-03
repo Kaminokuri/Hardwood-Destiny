@@ -13,6 +13,115 @@ home:
   badges: Badges
   gallery: Galerie des carrières
   back: Retour
+  quests: 'Quêtes · série {{streak}}'
+  shop: 'Boutique · {{tokens}}'
+
+quests:
+  title: Quêtes
+  daily: Quêtes du jour
+  weekly: Défi de la semaine
+  legendary: Défi légendaire
+  streakDays: jour(s) de série
+  best: record
+  tokens: jetons
+  jokers: '🧊 Jokers en réserve : {{count}} (un joker pardonne un jour manqué ; +1 tous les 7 jours)'
+  nextStep: 'prochain palier : {{days}} jours → +{{tokens}} jetons'
+  reroll: 'Re-tirer cette quête ({{cost}} jetons)'
+  hint: "Termine une carrière pour valider tes quêtes. Les quêtes changent chaque jour, les défis chaque lundi. Rien n'est perdu si tu ne joues pas : seule la série repart à zéro."
+  completedTitle: Quêtes validées
+  tiers:
+    easy: Facile
+    medium: Moyen
+    hard: Difficile
+    legendary: Légendaire
+  list:
+    three_stars: Devenir une recrue 3 étoiles ou plus
+    winning_hs_season: Gagner au moins 17 matchs dans une saison de lycée
+    coach_objectives: Atteindre 4 objectifs du coach dans une carrière
+    career_points_30: Terminer une carrière avec au moins 30 points
+    go_pro: Passer professionnel (G League ou NBA)
+    varsity_star: Être la star de ton équipe de lycée
+    march_madness: Jouer le tournoi NCAA (March Madness)
+    drafted: Être drafté
+    state_title: Remporter un titre de champion d'État
+    nba_starter: Devenir titulaire en NBA
+    youth_team_usa: Être sélectionné avec Team USA chez les jeunes
+    sponsor_deal: Signer un contrat de sponsoring
+    ten_million: Gagner 10 M$ au cours d'une carrière
+    five_stars: Devenir une recrue 5 étoiles
+    all_star: Être sélectionné au All-Star Game
+    nba_title: Remporter un titre NBA
+    lottery_pick: Être choisi dans le top 14 de la draft
+    senior_medal: Décrocher une médaille avec Team USA chez les seniors
+    rookie_of_year: Être élu Rookie de l'année
+    signature_shoe: Obtenir ta chaussure signature
+    ncaa_title: Remporter le titre NCAA
+    career_points_120: Terminer une carrière avec au moins 120 points
+    olympic_gold: Remporter l'or olympique
+    mvp: Être élu MVP
+    hall_of_fame: Entrer au Hall of Fame
+    first_pick: Être le premier choix de la draft
+    dynasty: Remporter trois titres NBA dans une carrière
+    all_star_five: Être All-Star cinq fois dans une carrière
+    weekly_drafted: 'Être drafté dans {{goal}} carrières cette semaine'
+    weekly_nba: 'Atteindre la NBA dans {{goal}} carrières cette semaine'
+    weekly_titles: 'Remporter un titre (toutes divisions) dans {{goal}} carrières cette semaine'
+    weekly_careers: 'Terminer {{goal}} carrières cette semaine'
+    weekly_team_usa: 'Jouer avec Team USA dans {{goal}} carrières cette semaine'
+
+shop:
+  title: Boutique
+  tokens: '{{count}} jeton(s)'
+  intro: "Gagne des jetons avec les quêtes et ta série de jours joués, puis débloque des avantages et des maillots. Le Défi du jour ignore les avantages : il reste identique pour tous."
+  perksTitle: Avantages de carrière
+  perksNote: "Un coup de pouce au départ de tes prochaines carrières libres. Équipés : {{count}}/{{max}}."
+  jerseysTitle: Maillots
+  jerseysNote: Pure personnalisation, sans effet sur le jeu.
+  upgradesTitle: Améliorations
+  unlock: Débloquer
+  buy: Acheter
+  equip: Équiper
+  unequip: Retirer
+  wear: Porter
+  worn: Porté
+  jokerStock: 'en réserve : {{count}}/{{max}}'
+  items:
+    scouted:
+      name: Déjà repéré
+      description: Les recruteurs te connaissent déjà (réputation de départ +15).
+    silver_spoon:
+      name: Cuillère d'argent
+      description: Tu commences avec 5 000 $ de plus.
+    early_talent:
+      name: Talent précoce
+      description: +2 à tous tes attributs au départ.
+    hidden_gem:
+      name: Pépite
+      description: Un potentiel caché plus élevé (+4).
+    iron_body:
+      name: Corps d'acier
+      description: Tu te blesses moins souvent.
+    born_leader:
+      name: Leader né
+      description: +8 en leadership au départ.
+    workhorse:
+      name: Bourreau de travail
+      description: +8 en éthique de travail au départ.
+    jersey_default:
+      name: Maillot violet (d'origine)
+    jersey_red:
+      name: Maillot rouge
+    jersey_green:
+      name: Maillot vert
+    jersey_black:
+      name: Maillot noir
+    jersey_white:
+      name: Maillot blanc
+    jersey_gold:
+      name: Maillot doré
+    streak_joker:
+      name: Joker de série
+      description: Pardonne un jour manqué sans perdre ta série.
 
 dialogs:
   cancel: Annuler

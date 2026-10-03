@@ -34,7 +34,13 @@
   },
   "recruiting": {
     "_aide": "Score de prospect (0-100) nécessaire pour 1 à 5 étoiles. Baisser les valeurs donne plus d'étoiles, donc de meilleures offres universitaires.",
-    "starThresholds": [50, 58, 65, 74, 82]
+    "starThresholds": [
+      50,
+      58,
+      65,
+      74,
+      82
+    ]
   },
   "draft": {
     "_aide": "Cote de draft nécessaire pour être projeté à la loterie, au premier tour, au second tour. Baisser les valeurs rend la draft plus accessible.",
@@ -80,6 +86,32 @@
     "u19Overall": 63,
     "u19OpenOverall": 71,
     "seniorScore": 87
+  },
+  "shop": {
+    "_aide": "Boutique : prix en jetons, force des avantages de carrière (appliqués au départ d'une carrière libre, jamais au Défi du jour) et récompenses. reputation : bonus de réputation de « Déjà repéré » ; cash : dollars de « Cuillère d'argent » ; allAttributes : bonus de « Talent précoce » sur chaque attribut ; potential : bonus de « Pépite » ; injuryProneness : baisse du risque de blessure de « Corps d'acier » ; mentalAttribute : bonus de « Leader né » et « Bourreau de travail ».",
+    "prices": {
+      "scouted": 200,
+      "silver_spoon": 250,
+      "early_talent": 400,
+      "hidden_gem": 600,
+      "iron_body": 500,
+      "born_leader": 500,
+      "workhorse": 500,
+      "jersey_red": 150,
+      "jersey_green": 150,
+      "jersey_black": 250,
+      "jersey_white": 250,
+      "jersey_gold": 400,
+      "streak_joker": 150
+    },
+    "perks": {
+      "reputation": 15,
+      "cash": 5000,
+      "allAttributes": 2,
+      "potential": 4,
+      "injuryProneness": 0.15,
+      "mentalAttribute": 8
+    }
   },
   "targets": {
     "_aide": "Cibles d'équilibre (% des carrières qui vivent le jalon au moins une fois), validées le 2026-10-03. « hasard » : un joueur qui choisit au hasard ; « bonJoueur » : un joueur qui fait de bons choix. Utilisées seulement par « pnpm balance » pour comparer.",

@@ -157,6 +157,19 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
         )}
       </section>
 
+      {profile.lastQuests?.careerId === careerId(state) &&
+        profile.lastQuests.completed.length > 0 && (
+          <section className="panel">
+            <h3 className="season-summary-title">{t('quests.completedTitle')}</h3>
+            <ul className="awards">
+              {profile.lastQuests.completed.map((q) => (
+                <li key={q.id}>
+                  ✅ {t(`quests.list.${q.id}`, { goal: '' })} · 🪙 +{q.tokens}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       <PalmaresPanel state={state} />
       <ProPanel state={state} />
       {state.college && <CollegePanel state={state} />}

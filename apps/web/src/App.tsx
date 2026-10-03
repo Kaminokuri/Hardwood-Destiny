@@ -1,4 +1,15 @@
-import { dailyChallenge, isCareerOver, type GameState, type PlayerSetup } from '@hd/engine';
+import {
+  buyItem,
+  dailyChallenge,
+  isCareerOver,
+  rerollQuest,
+  togglePerk,
+  touchStreak,
+  wearJersey,
+  type GameState,
+  type PerkId,
+  type PlayerSetup,
+} from '@hd/engine';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ConfirmDialog } from './components/ConfirmDialog';
@@ -7,12 +18,16 @@ import { BadgesScreen } from './screens/BadgesScreen';
 import { CreationScreen } from './screens/CreationScreen';
 import { GalleryScreen } from './screens/GalleryScreen';
 import { HomeScreen } from './screens/HomeScreen';
+import { QuestsScreen } from './screens/QuestsScreen';
+import { ShopScreen } from './screens/ShopScreen';
+import { JerseyContext } from './theme/JerseyContext';
+import { CAST_COLORS, JERSEY_COLORS } from './theme/cast';
 import { IndexedDbStorage } from './storage';
 import { useIronmanSave } from './useIronmanSave';
 import { useProfile } from './useProfile';
 import { APP_CODENAME, APP_VERSION } from './version';
 
-type Page = 'home' | 'career' | 'create' | 'daily' | 'badges' | 'gallery';
+type Page = 'home' | 'career' | 'create' | 'daily' | 'badges' | 'gallery' | 'quests' | 'shop';
 
 /** Date locale du joueur (AAAA-MM-JJ) : le Défi du jour change à minuit. */
 function localDate(): string {
@@ -25,7 +40,7 @@ export function App() {
   const storage = useMemo(() => new IndexedDbStorage(), []);
   const career = useIronmanSave(storage);
   const daily = useIronmanSave(storage, 'daily');
-  const { profile, record, remember } = useProfile(storage);
+  const { profile, record, remember, update } = useProfile(storage);
   const [page, setPage] = useState<Page>('home');
   /** Confirmation en attente avant une action irréversible. */
   const [dialog, setDialog] = useState<'overwrite' | 'abandonCareer' | 'abandonDaily' | null>(null);
@@ -36,16 +51,18 @@ export function App() {
   const commitCareer = useCallback(
     async (state: GameState) => {
       await career.commit(state);
+      await update((p) => touchStreak(p, today).profile);
       if (isCareerOver(state)) await record(state);
     },
-    [career, record],
+    [career, record, update, today],
   );
   const commitDaily = useCallback(
     async (state: GameState) => {
       await daily.commit(state);
+      await update((p) => touchStreak(p, today).profile);
       if (isCareerOver(state)) await record(state);
     },
-    [daily, record],
+    [daily, record, update, today],
   );
   useEffect(() => {
     if (career.status.kind === 'ready' && isCareerOver(career.status.state)) {
@@ -69,7 +86,10 @@ export function App() {
   const startNewCareer = async (setup: PlayerSetup, seed: string) => {
     let memory = profile;
     if (career.status.kind === 'ready') memory = await remember(career.status.state);
-    await career.startCareer(setup, seed, { familiarity: memory.eventMemory });
+    await career.startCareer(setup, seed, {
+      familiarity: memory.eventMemory,
+      perks: memory.equippedPerks as PerkId[],
+    });
     setPage('career');
   };
   const ongoingCareer =
@@ -80,7 +100,26 @@ export function App() {
   const newCareer = () => (ongoingCareer ? setDialog('overwrite') : setPage('create'));
 
   let screen;
-  if (page === 'badges') {
+  if (page === 'quests') {
+    screen = (
+      <QuestsScreen
+        profile={profile}
+        today={today}
+        onReroll={(slot) => void update((p) => rerollQuest(p, today, slot))}
+        onBack={home}
+      />
+    );
+  } else if (page === 'shop') {
+    screen = (
+      <ShopScreen
+        profile={profile}
+        onBuy={(item) => void update((p) => buyItem(p, item))}
+        onTogglePerk={(perk) => void update((p) => togglePerk(p, perk))}
+        onWear={(jersey) => void update((p) => wearJersey(p, jersey))}
+        onBack={home}
+      />
+    );
+  } else if (page === 'badges') {
     screen = <BadgesScreen profile={profile} onBack={home} />;
   } else if (page === 'gallery') {
     screen = <GalleryScreen profile={profile} onBack={home} />;
@@ -140,6 +179,8 @@ export function App() {
         }}
         onBadges={() => setPage('badges')}
         onGallery={() => setPage('gallery')}
+        onQuests={() => setPage('quests')}
+        onShop={() => setPage('shop')}
       />
     );
   }
@@ -149,31 +190,35 @@ export function App() {
     : '';
 
   return (
-    <div className="app">
-      <div className="stage">{screen}</div>
-      {dialog && (
-        <ConfirmDialog
-          title={t(`dialogs.${dialog}.title`)}
-          message={t(`dialogs.${dialog}.message`, { name: dialogName })}
-          confirmLabel={t(`dialogs.${dialog}.confirm`)}
-          cancelLabel={t('dialogs.cancel')}
-          onCancel={() => setDialog(null)}
-          onConfirm={() => {
-            const action = dialog;
-            setDialog(null);
-            if (action === 'overwrite') setPage('create');
-            else if (action === 'abandonCareer') {
-              const state = career.status.kind === 'ready' ? career.status.state : undefined;
-              void (state ? remember(state) : Promise.resolve())
-                .then(() => career.abandonCareer())
-                .then(home);
-            } else void daily.abandonCareer().then(home);
-          }}
-        />
-      )}
-      <footer className="version">
-        {t('app.version', { version: APP_VERSION, codename: APP_CODENAME })}
-      </footer>
-    </div>
+    <JerseyContext.Provider
+      value={(profile.jersey && JERSEY_COLORS[profile.jersey]) || CAST_COLORS.player}
+    >
+      <div className="app">
+        <div className="stage">{screen}</div>
+        {dialog && (
+          <ConfirmDialog
+            title={t(`dialogs.${dialog}.title`)}
+            message={t(`dialogs.${dialog}.message`, { name: dialogName })}
+            confirmLabel={t(`dialogs.${dialog}.confirm`)}
+            cancelLabel={t('dialogs.cancel')}
+            onCancel={() => setDialog(null)}
+            onConfirm={() => {
+              const action = dialog;
+              setDialog(null);
+              if (action === 'overwrite') setPage('create');
+              else if (action === 'abandonCareer') {
+                const state = career.status.kind === 'ready' ? career.status.state : undefined;
+                void (state ? remember(state) : Promise.resolve())
+                  .then(() => career.abandonCareer())
+                  .then(home);
+              } else void daily.abandonCareer().then(home);
+            }}
+          />
+        )}
+        <footer className="version">
+          {t('app.version', { version: APP_VERSION, codename: APP_CODENAME })}
+        </footer>
+      </div>
+    </JerseyContext.Provider>
   );
 }

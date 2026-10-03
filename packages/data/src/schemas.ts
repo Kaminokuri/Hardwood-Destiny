@@ -261,6 +261,18 @@ export const BalanceSchema = z.object({
     u19OpenOverall: z.number().min(0).max(99),
     seniorScore: z.number().min(0).max(150),
   }),
+  shop: z.object({
+    _aide: Aide,
+    prices: z.record(z.string(), z.number().int().min(0)),
+    perks: z.object({
+      reputation: z.number().min(0).max(50),
+      cash: z.number().min(0),
+      allAttributes: z.number().min(0).max(10),
+      potential: z.number().min(0).max(15),
+      injuryProneness: z.number().min(0).max(0.5),
+      mentalAttribute: z.number().min(0).max(20),
+    }),
+  }),
   /** Cibles d'équilibre, lues seulement par l'outil de simulation (pnpm balance). */
   targets: z
     .record(

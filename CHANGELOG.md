@@ -5,6 +5,19 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [1.3.0] « Jackie Chun » — 2026-10-03
+
+Quêtes, séries et boutique : des objectifs chaque jour, et des jetons pour personnaliser ses carrières.
+
+### Ajouté
+
+- Quêtes du jour, identiques pour tous : une facile, une moyenne, une difficile, validées en terminant une carrière ; re-tirage possible contre des jetons. 28 quêtes, calibrées par simulation (une facile réussie environ une carrière sur deux, une difficile environ une sur dix pour un bon joueur).
+- Défi de la semaine (un exploit à cumuler sur plusieurs carrières) et défi légendaire (MVP, Hall of Fame, premier choix de draft, dynastie, cinq All-Star), renouvelés chaque lundi.
+- Série de jours joués : paliers récompensés (3, 7, 14 et 30 jours), un joker gagné tous les 7 jours qui pardonne un jour manqué. Aucune pénalité ni rappel : ne pas jouer ne fait rien perdre d'autre que la série.
+- Boutique : avantages de carrière (Déjà repéré, Cuillère d'argent, Talent précoce, Pépite, Corps d'acier, Leader né, Bourreau de travail), 2 équipés au plus, appliqués aux carrières libres et jamais au Défi du jour ; maillots à collectionner, portés dans toutes les scènes ; jokers de série.
+- Écrans Quêtes et Boutique, série et jetons sur l'accueil, quêtes validées sur l'écran de fin de carrière.
+- Prix de la boutique et force des avantages réglables dans le fichier d'équilibre ; simulation de la fréquence des quêtes.
+
 ## [1.2.1] « Nam » — 2026-10-03
 
 Recalibrage complet : les moments forts deviennent accessibles à qui fait de bons choix, tout en restant mérités.

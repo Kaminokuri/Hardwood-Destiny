@@ -27,6 +27,8 @@ vraie chance de vivre une carrière exceptionnelle (environ une carrière sur tr
 sélection senior). Le hasard seul y mène rarement. Une carrière ratée reste agréable : G League, étranger,
 plan B et points de carrière à chaque étape.
 
+Fréquence de chaque quête : `BALANCE_FILE=packages/content/balance/quests.sim.ts pnpm balance`.
+
 ## Les leviers
 
 | Section         | Effet principal                                                                                          |
@@ -40,6 +42,7 @@ plan B et points de carrière à chaque étape.
 | `legacy`        | Score d'héritage du Hall of Fame                                                                         |
 | `gLeague`       | Intérêt des équipes NBA, niveau minimum pour un contrat NBA                                              |
 | `international` | Sélections Team USA (jeunes et seniors)                                                                  |
+| `shop`          | Prix de la boutique (jetons) et force des avantages de carrière                                          |
 | `targets`       | Cibles affichées par `pnpm balance` (n'agissent pas sur le jeu)                                          |
 
 Le levier le plus fort est `progression.potentialFromChoices` : chaque progression obtenue par un choix

@@ -73,19 +73,20 @@ n'est qu'un épisode.)
 
 ### Versions mineures (ordre d'apparition, à compléter au fil du projet)
 
-| Version | Nom         |     | Version | Nom     |
-| ------- | ----------- | --- | ------- | ------- |
-| 0.1     | Goku        |     | 0.8     | Chi-Chi |
-| 0.2     | Bulma       |     | 0.9     | Gyumao  |
-| 0.3     | Umigame     |     | 0.10    | Pilaf   |
-| 0.4     | Kame-Sennin |     | 0.11    | Shu     |
-| 0.5     | Oolong      |     | 0.12    | Mai     |
-| 0.6     | Yamcha      |     | 0.13    | Krillin |
-| 0.7     | Puar        |     | 1.1     | Lunch   |
-|         |             |     | 1.2     | Nam     |
+| Version | Nom         |     | Version | Nom         |
+| ------- | ----------- | --- | ------- | ----------- |
+| 0.1     | Goku        |     | 0.8     | Chi-Chi     |
+| 0.2     | Bulma       |     | 0.9     | Gyumao      |
+| 0.3     | Umigame     |     | 0.10    | Pilaf       |
+| 0.4     | Kame-Sennin |     | 0.11    | Shu         |
+| 0.5     | Oolong      |     | 0.12    | Mai         |
+| 0.6     | Yamcha      |     | 0.13    | Krillin     |
+| 0.7     | Puar        |     | 1.1     | Lunch       |
+|         |             |     | 1.2     | Nam         |
+|         |             |     | 1.3     | Jackie Chun |
 
 Les versions suivantes continueront la liste (ordre approximatif, à vérifier au moment de nommer) :
-Jackie Chun, Ranfan, Giran, Bacterian, Général Blue, Arale, Upa, Bora, Tao Pai Pai, Karin,
+Ranfan, Giran, Bacterian, Général Blue, Arale, Upa, Bora, Tao Pai Pai, Karin,
 Baba la voyante, Tenshinhan, Chaozu, Piccolo Daimaô, Tambourine, Yajirobe, Kami-sama, Mr. Popo, Piccolo,
 Raditz, Gohan, Nappa, Vegeta, Freezer, Trunks, C-18, Cell, Buu…
 

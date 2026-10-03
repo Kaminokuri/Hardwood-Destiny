@@ -16,6 +16,8 @@ interface HomeScreenProps {
   onDaily: () => void;
   onBadges: () => void;
   onGallery: () => void;
+  onQuests: () => void;
+  onShop: () => void;
 }
 
 const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(3 - n);
@@ -32,6 +34,8 @@ export function HomeScreen({
   onDaily,
   onBadges,
   onGallery,
+  onQuests,
+  onShop,
 }: HomeScreenProps) {
   const { t } = useTranslation();
   const stats = profileStats(profile);
@@ -128,6 +132,12 @@ export function HomeScreen({
       </div>
 
       <div className="actions actions-row">
+        <button className="button button-ghost" onClick={onQuests}>
+          🔥 {t('home.quests', { streak: profile.streak.current })}
+        </button>
+        <button className="button button-ghost" onClick={onShop}>
+          🪙 {t('home.shop', { tokens: profile.tokens })}
+        </button>
         <button className="button button-ghost" onClick={onBadges}>
           🏅 {t('home.badges')}
         </button>
