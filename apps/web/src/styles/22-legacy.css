@@ -1,0 +1,88 @@
+/* Points de carrière, palmarès, tableau de carrière, héritage */
+.score-lines {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.score-lines li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.score-record {
+  font-size: 1rem;
+  color: var(--accent-2);
+}
+
+.palmares-group h4 {
+  margin: 10px 0 4px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.palmares-group ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.wiki-table .wiki-team {
+  text-align: left;
+}
+
+.wiki-playoffs {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.wiki-total {
+  font-weight: 800;
+  border-top: 2px solid var(--line-bold);
+}
+
+.awards {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 8px 0 0;
+}
+
+.awards li {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  background: var(--accent-2-a15);
+  border: 1px solid var(--accent-2-a50);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+.season-awards {
+  display: block;
+  color: var(--accent-2);
+}
+
+.legacy-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2rem;
+  text-transform: uppercase;
+  margin: 4px 0;
+}
+
+.legacy-hall_of_fame .legacy-name {
+  color: var(--accent-2);
+}
+
+.palmares-years {
+  margin-left: 6px;
+  color: var(--ink-muted);
+}

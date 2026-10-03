@@ -5,6 +5,28 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [1.1.0] « Lunch » — 2026-10-03
+
+La refonte graphique : direction « Arena Night », une salle NBA de nuit sous les projecteurs.
+
+### Ajouté
+
+- Planche comparative de quatre directions graphiques (Arena Night, Playground, Retro Hardwood, Broadcast) et fiche de direction artistique (`docs/design/`).
+- Nouvelle palette « nuit de match » en jetons (nuits, parquet, rouge marquoir, or des trophées, lumières), rayons, ombres et surfaces de panneau.
+- Fond d'arène : foule dans la brume, faisceau de projecteur, reflet et cercle central sur le parquet.
+- Scènes éclairées : projecteur adapté au lieu, vignettage, ombre au sol des personnages, lumière d'ambiance selon l'humeur (dont une nouvelle ambiance « fun »).
+
+### Modifié
+
+- Tous les écrans redessinés : affiches de match pour les modes de l'accueil, marquoir « CHOIX », narration, options en cartes avec halo doré, bouton doré qui s'enfonce, onglets en pilule, jauges lumineuses, panneaux arrondis, pastilles de variations, fiche profil et note générale.
+- Feuilles de style réorganisées : chaque zone dans sa feuille (accueil, badges, palmarès et héritage séparés des décors).
+
+### Corrigé
+
+- Montants et grands nombres : le séparateur de milliers s'affiche enfin (« 1 020 150 $ »).
+- Pastilles neutres de l'écran de fin (gains, patrimoine, partenaires) devenues lisibles.
+- Espace manquante avant les années dans le palmarès ; pistes des jauges invisibles quand elles sont vides.
+
 ## [1.0.0] « Shenron » — 2026-10-03
 
 La sortie « carrière USA » : de 14 ans au lycée jusqu'à la retraite, une carrière complète, testée de bout en bout.

@@ -18,7 +18,7 @@ import { CareerStats } from '../components/CareerStats';
 import { CollegePanel } from '../components/CollegePanel';
 import { ProPanel } from '../components/ProPanel';
 import { brandName } from '@hd/data';
-import { formatMoney } from '../money';
+import { formatMoney, formatNumber } from '../money';
 import { perGame } from './format';
 
 interface EndScreenProps {
@@ -65,9 +65,9 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
             <p className="notice">
               {t('end.nbaSeasons', { count: epilogue.nbaSeasons })} ·{' '}
               {t('end.careerLine', {
-                pts: line.pts.toLocaleString('fr-FR'),
-                reb: line.reb.toLocaleString('fr-FR'),
-                ast: line.ast.toLocaleString('fr-FR'),
+                pts: formatNumber(line.pts),
+                reb: formatNumber(line.reb),
+                ast: formatNumber(line.ast),
                 games: line.games,
               })}
             </p>

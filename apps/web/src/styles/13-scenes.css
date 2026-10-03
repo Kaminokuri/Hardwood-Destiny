@@ -4,6 +4,7 @@
     linear-gradient(to bottom, transparent 62%, var(--court) 62%, var(--c-scene-hs-gym-1) 100%),
     linear-gradient(to bottom, var(--c-scene-hs-gym-2), var(--c-scene-hs-gym-3));
 }
+
 .scene-school {
   background:
     linear-gradient(
@@ -14,6 +15,7 @@
     ),
     linear-gradient(to bottom, var(--c-scene-school-3), var(--c-scene-school-4));
 }
+
 .scene-home {
   background:
     linear-gradient(
@@ -24,6 +26,7 @@
     ),
     linear-gradient(to bottom, var(--c-scene-home-3), var(--c-scene-home-4));
 }
+
 .scene-street_court {
   background:
     linear-gradient(
@@ -34,6 +37,7 @@
     ),
     linear-gradient(to bottom, var(--c-scene-street-court-3), var(--c-scene-street-court-4));
 }
+
 .scene-locker_room {
   background:
     linear-gradient(
@@ -48,6 +52,7 @@
       var(--c-scene-locker-room-4) 36px 40px
     );
 }
+
 .scene-coach_office {
   background:
     linear-gradient(
@@ -58,290 +63,7 @@
     ),
     linear-gradient(to bottom, var(--c-scene-coach-office-3), var(--c-scene-coach-office-4));
 }
-.home-menu {
-  width: 100%;
-  max-width: 980px;
-}
-.mode-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 14px;
-  width: 100%;
-}
-.mode-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 16px;
-  border-radius: 18px;
-  min-height: 280px;
-  justify-content: flex-end;
-  text-align: center;
-  color: var(--ink);
-  box-shadow: 0 10px 24px var(--scrim);
-}
-.mode-card p {
-  margin: 0;
-  font-weight: 600;
-}
-.mode-label {
-  position: absolute;
-  top: 12px;
-  left: 14px;
-  font-family: var(--font-display);
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.mode-art {
-  font-size: 4rem;
-  margin: auto 0 0;
-}
-.mode-career {
-  background: linear-gradient(180deg, var(--c-mode-career-1), var(--c-mode-career-2));
-}
-.mode-daily {
-  background: linear-gradient(180deg, var(--c-mode-daily-1), var(--c-mode-daily-2));
-}
-.mode-soon {
-  background: linear-gradient(180deg, var(--c-mode-soon-1), var(--c-mode-soon-2));
-  color: var(--ink-soft);
-}
-.mode-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  justify-content: center;
-  margin-top: 28px;
-}
-.mode-chips span {
-  background: var(--ink);
-  color: var(--ink-dark);
-  border-radius: 999px;
-  padding: 2px 10px;
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-.mode-objective {
-  background: var(--scrim);
-  border-radius: 12px;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.mode-objective small {
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  opacity: 0.8;
-}
-.mode-tiers {
-  display: flex;
-  gap: 6px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-.mode-tiers span {
-  background: var(--line);
-  border-radius: 999px;
-  padding: 1px 8px;
-  font-size: 0.75rem;
-  color: var(--accent-2);
-}
-.menu-button {
-  padding: 4px 10px;
-  font-size: 0.8rem;
-}
-.home-stats {
-  font-weight: 700;
-  text-align: center;
-}
-.actions-row {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-.objective-line {
-  margin: -4px 0 8px;
-  font-size: 0.85rem;
-  color: var(--accent-2);
-}
-.badges-screen {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-  max-width: 760px;
-  align-self: flex-start;
-}
-.back-button {
-  align-self: flex-start;
-}
-.progress-bar {
-  height: 14px;
-  border-radius: 7px;
-  background: var(--line-soft);
-  overflow: hidden;
-}
-.progress-bar span {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, var(--c-progress-bar-1), var(--accent-2));
-}
-.badge-category h3 {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-display);
-  text-transform: uppercase;
-}
-.badge-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 10px;
-}
-.badge-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 12px 8px;
-  border-radius: 12px;
-  text-align: center;
-  background: var(--surface-card);
-  border: 1px solid var(--c-badge-card-1);
-}
-.badge-card.is-unlocked {
-  background: var(--c-badge-card-is-unlocked-1);
-  border-color: var(--accent-2);
-}
-.badge-card.is-platinum.is-unlocked {
-  background: linear-gradient(
-    135deg,
-    var(--c-badge-card-is-platinum-is-unlocked-1),
-    var(--surface-card)
-  );
-  border-color: var(--c-badge-card-is-platinum-is-unlocked-2);
-}
-.badge-card.is-locked {
-  color: var(--c-badge-card-is-locked-1);
-}
-.badge-icon {
-  font-size: 1.8rem;
-}
-.badge-card em {
-  font-size: 0.75rem;
-  opacity: 0.85;
-}
-.badge-unlock {
-  font-size: 0.7rem;
-  color: var(--accent-2);
-  border-top: 1px dashed var(--accent-2-a40);
-  padding-top: 4px;
-}
-.gallery {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.gallery-card {
-  background: var(--surface-card);
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 4px 12px;
-}
-.gallery-card small {
-  display: block;
-  opacity: 0.8;
-}
-.gallery-legacy {
-  grid-column: 1;
-  font-size: 0.85rem;
-}
-.gallery-points {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: center;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 1.2rem;
-}
-.gallery-card.is-record {
-  border-color: var(--accent-2);
-}
-.score-lines {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 2px;
-}
-.score-lines li {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.85rem;
-}
-.score-record {
-  font-size: 1rem;
-  color: var(--accent-2);
-}
-.palmares-group h4 {
-  margin: 10px 0 4px;
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  opacity: 0.8;
-}
-.palmares-group ul {
-  margin: 0;
-  padding-left: 18px;
-}
-.wiki-table .wiki-team {
-  text-align: left;
-}
-.wiki-playoffs {
-  font-style: italic;
-  opacity: 0.8;
-}
-.wiki-total {
-  font-weight: 800;
-  border-top: 2px solid var(--line-bold);
-}
-.awards {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 0;
-  margin: 8px 0 0;
-}
-.awards li {
-  font-family: var(--font-display);
-  font-weight: 800;
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  background: var(--accent-2-a15);
-  border: 1px solid var(--accent-2-a50);
-  border-radius: 4px;
-  padding: 2px 8px;
-}
-.season-awards {
-  display: block;
-  color: var(--accent-2);
-}
-.legacy-name {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 2rem;
-  text-transform: uppercase;
-  margin: 4px 0;
-}
-.legacy-hall_of_fame .legacy-name {
-  color: var(--accent-2);
-}
+
 .scene-arena {
   background:
     linear-gradient(
@@ -357,6 +79,7 @@
       var(--c-scene-arena-5) 100%
     );
 }
+
 .scene-press_room {
   background:
     linear-gradient(
@@ -371,6 +94,7 @@
       var(--c-scene-press-room-4) 30px 60px
     );
 }
+
 .scene-hospital {
   background:
     linear-gradient(
@@ -382,43 +106,22 @@
     linear-gradient(to bottom, var(--c-scene-hospital-3), var(--c-scene-hospital-4));
 }
 
+/* Ambiances : une lumière par humeur de scène */
 .mood-tense {
-  box-shadow: inset 0 0 60px var(--accent-a35);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 70px var(--accent-a35);
 }
 .mood-sad {
-  filter: saturate(0.6) brightness(0.85);
+  filter: saturate(0.55) brightness(0.82);
 }
 .mood-celebration {
-  box-shadow: inset 0 0 60px var(--accent-2-a40);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 70px var(--accent-2-a40);
 }
-
-.choice-recall {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 800;
-  text-transform: uppercase;
-  font-size: 1.125rem;
-}
-
-.choice-key-inline {
-  background: var(--accent-2);
-  color: var(--ink-dark);
-  padding: 0 8px;
-}
-
-.verdict {
-  padding: 2px 10px;
-  font-size: 1rem;
-}
-
-.verdict-success {
-  background: var(--c-verdict-success-1);
-}
-
-.verdict-failure {
-  background: var(--accent);
+.mood-fun {
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 60px rgba(124, 196, 255, 0.25);
 }

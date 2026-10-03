@@ -1,0 +1,123 @@
+/* Badges, galerie des carrières */
+.badges-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 760px;
+  align-self: flex-start;
+}
+
+.back-button {
+  align-self: flex-start;
+}
+
+.progress-bar {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--c-progress-bar-1), var(--accent-2));
+}
+
+.badge-category h3 {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border-radius: 12px;
+  text-align: center;
+  background: var(--surface-card);
+  border: 1px solid var(--c-badge-card-1);
+}
+
+.badge-card.is-unlocked {
+  background: var(--c-badge-card-is-unlocked-1);
+  border-color: var(--accent-2);
+}
+
+.badge-card.is-platinum.is-unlocked {
+  background: linear-gradient(
+    135deg,
+    var(--c-badge-card-is-platinum-is-unlocked-1),
+    var(--surface-card)
+  );
+  border-color: var(--c-badge-card-is-platinum-is-unlocked-2);
+}
+
+.badge-card.is-locked {
+  color: var(--c-badge-card-is-locked-1);
+}
+
+.badge-icon {
+  font-size: 1.8rem;
+}
+
+.badge-card em {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.badge-unlock {
+  font-size: 0.7rem;
+  color: var(--accent-2);
+  border-top: 1px dashed var(--accent-2-a40);
+  padding-top: 4px;
+}
+
+.gallery {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gallery-card {
+  background: var(--surface-card);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+}
+
+.gallery-card small {
+  display: block;
+  opacity: 0.8;
+}
+
+.gallery-legacy {
+  grid-column: 1;
+  font-size: 0.85rem;
+}
+
+.gallery-points {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
+.gallery-card.is-record {
+  border-color: var(--accent-2);
+}

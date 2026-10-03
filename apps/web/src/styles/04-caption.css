@@ -1,9 +1,12 @@
-/* Bandeau de narration, en bas d'écran dans la vidéo */
+/* Bandeau de narration, comme le sous-titre de la vidéo */
 .caption {
   background: var(--overlay);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
   padding: 12px 16px;
   font-size: 1.0625rem;
-  line-height: 1.4;
+  line-height: 1.45;
+  box-shadow: var(--shadow-card);
 }
 
 .career {
@@ -23,17 +26,32 @@
 
 .screen-title {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 900;
   font-size: clamp(2rem, 7vw, 3rem);
   text-transform: uppercase;
   margin: 16px 0;
   line-height: 1;
+  text-shadow: 0 4px 0 var(--night-950);
 }
 
+/* Panneau : un écran de la salle, posé sur la nuit */
 .panel {
-  background: var(--overlay);
+  background: var(--surface-panel);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.panel h4 {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
 }

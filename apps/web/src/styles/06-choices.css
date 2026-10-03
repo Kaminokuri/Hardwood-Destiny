@@ -7,20 +7,31 @@
 
 .choice {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   gap: 12px;
   text-align: left;
   font: inherit;
   color: var(--ink);
-  background: var(--bg-raised);
-  border: 2px solid transparent;
-  padding: 0;
+  background: linear-gradient(180deg, var(--night-600), var(--night-700));
+  border: 1px solid var(--night-line);
+  border-radius: var(--radius);
+  padding: 8px;
   cursor: pointer;
-  transition: transform 0.08s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition:
+    transform 0.1s,
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 
-.choice:hover {
-  transform: translateX(4px);
+.choice:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--line-bold);
+}
+
+.choice:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .choice:focus-visible,
@@ -30,23 +41,26 @@
 }
 
 .choice.is-selected {
-  border-color: var(--accent-2);
+  border-color: var(--gold);
+  box-shadow: var(--glow-gold);
 }
 
 .choice-key {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
+  align-self: stretch;
+  min-width: 40px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 900;
   font-size: 1.5rem;
   background: var(--ink);
   color: var(--ink-dark);
 }
 
 .choice.is-selected .choice-key {
-  background: var(--accent-2);
+  background: var(--gold);
 }
 
 .choice-body {
@@ -55,13 +69,14 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 10px 12px 10px 0;
+  padding: 2px 4px 2px 0;
 }
 
 .choice-body strong {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 

@@ -8,13 +8,14 @@
 .context-line {
   margin: -4px 0 0;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   font-size: 0.875rem;
   color: var(--ink-soft);
 }
 
+/* La scène : un plateau éclairé par un projecteur */
 .scene {
   position: relative;
   height: 240px;
@@ -22,15 +23,51 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  border-bottom: 4px solid var(--scrim-medium);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-soft);
+  box-shadow: var(--shadow-card);
+  isolation: isolate;
+  /* Intensité du projecteur : forte dans les salles sombres, discrète dans les décors clairs */
+  --scene-spot: rgba(255, 244, 214, 0.22);
+}
+
+.scene-arena,
+.scene-hs_gym,
+.scene-locker_room,
+.scene-press_room,
+.scene-street_court {
+  --scene-spot: var(--spotlight);
+}
+
+.scene::before {
+  /* Projecteur au-dessus des personnages */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse 45% 75% at 50% -10%, var(--scene-spot), transparent 70%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.scene::after {
+  /* Vignettage : le regard va au centre */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(ellipse 80% 90% at 50% 45%, transparent 55%, rgba(7, 4, 15, 0.55));
+  pointer-events: none;
 }
 
 .scene-cast {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: flex-end;
-  gap: 24px;
+  gap: 28px;
   height: 100%;
-  padding-bottom: 8px;
+  padding-bottom: 10px;
 }
 
 .scene-actor {
@@ -40,19 +77,57 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
+  position: relative;
+}
+
+.scene-actor::before {
+  /* Ombre au sol */
+  content: '';
+  position: absolute;
+  bottom: 22px;
+  width: 70%;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  filter: blur(3px);
+  z-index: -1;
 }
 
 .scene-actor .player-figure {
-  height: 88%;
+  height: 86%;
   width: auto;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
 }
 
 .scene-actor figcaption {
   font-family: var(--font-display);
   font-weight: 800;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
   font-size: 0.75rem;
-  background: var(--scrim-strong);
-  padding: 2px 8px;
+  background: var(--night-900);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 10px;
   margin-top: -6px;
+}
+
+.seed {
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .scene {
+    height: 196px;
+  }
+}
+
+.tone-favorable {
+  color: var(--color-good);
+}
+.tone-uncertain {
+  color: var(--gold);
+}
+.tone-risky {
+  color: var(--color-bad);
 }

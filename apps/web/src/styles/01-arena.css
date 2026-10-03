@@ -1,23 +1,34 @@
-/* Arène : fond violet, parquet en bas, comme la vidéo de référence. Fixe pendant le défilement. */
+/* Arène « Arena Night » : la salle dans le noir, un projecteur sur le parquet, la foule dans la brume.
+   Fixe pendant le défilement. */
 .app::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
   background:
+    /* Cercle central du parquet */
     radial-gradient(
-      ellipse 60% 12% at 50% 92%,
+      ellipse 58% 11% at 50% 91%,
       transparent 70%,
-      var(--court-line) 71% 72%,
+      var(--court-line) 71% 72.2%,
       transparent 73%
     ),
-    linear-gradient(
-      to bottom,
-      var(--bg-deep) 0%,
-      var(--bg) 74%,
-      var(--court) 74.1%,
-      var(--c-app-before-1) 100%
-    );
+    /* Reflet du projecteur sur le parquet */
+    radial-gradient(ellipse 40% 10% at 50% 82%, rgba(255, 244, 214, 0.28), transparent 70%),
+    /* Parquet */
+    linear-gradient(to bottom, transparent 76%, var(--court) 76.1%, var(--court-dark) 100%),
+    /* Faisceau du projecteur */
+    conic-gradient(
+        from 168deg at 50% -8%,
+        transparent 0deg,
+        rgba(255, 244, 214, 0.1) 8deg,
+        rgba(255, 244, 214, 0.1) 16deg,
+        transparent 24deg
+      ),
+    /* Foule dans la brume */
+    radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1.6px) 0 0 / 14px 14px,
+    radial-gradient(ellipse 90% 40% at 50% 70%, var(--haze), transparent 70%),
+    linear-gradient(to bottom, var(--night-950) 0%, var(--night-800) 45%, var(--night-700) 76%);
 }
 
 .stage {

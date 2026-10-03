@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Badge';
 import { ChoiceList, type ChoiceOption } from '../components/ChoiceList';
 import { ProfileBars } from '../components/ProfileBars';
-import { formatMoney } from '../money';
+import { formatMoney, formatNumber } from '../money';
 import { useSchoolName } from './useSchoolName';
 import { brandName, names, teamDisplayName } from '@hd/data';
 import { useCollegeName } from './useCollegeName';
@@ -183,8 +183,8 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
                 o.school.tuition === 0
                   ? t('schools.free')
                   : o.scholarship
-                    ? `${t('schools.scholarship')} (${t('schools.tuition', { amount: o.school.tuition.toLocaleString('fr-FR') })})`
-                    : t('schools.tuition', { amount: o.school.tuition.toLocaleString('fr-FR') }),
+                    ? `${t('schools.scholarship')} (${t('schools.tuition', { amount: formatNumber(o.school.tuition) })})`
+                    : t('schools.tuition', { amount: formatNumber(o.school.tuition) }),
               ].join(' · '),
               extra: <ProfileBars profile={o.school.profile} />,
               disabled: !o.available,

@@ -73,8 +73,12 @@
   flex-wrap: wrap;
   gap: 4px 12px;
   margin: 0;
+  padding: 8px 12px;
   font-size: 0.875rem;
   color: var(--ink-soft);
+  background: var(--overlay);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
 }
 
 .progression strong {

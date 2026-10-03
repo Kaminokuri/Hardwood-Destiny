@@ -1,33 +1,76 @@
-/* Jetons de design : toutes les couleurs, typographies et teintes du jeu.
-   La refonte graphique se fait ici et dans les feuilles par zone, sans toucher au moteur. */
+/* Jetons de design — direction « Arena Night » (1.1 « Lunch ») : une salle NBA de nuit,
+   les projecteurs sur le parquet, l'or des trophées. Toutes les couleurs, typographies, rayons,
+   ombres et lumières du jeu sont ici : changer de direction graphique ne touche ni au moteur
+   ni aux composants. */
 :root {
-  --bg-deep: #150b29;
-  --bg: #1b1033;
-  --bg-raised: #2a1a4d;
-  --court: #c98a4b;
-  --court-line: #f4e3c7;
-  --accent: #e03a3e;
-  --accent-2: #ffc72c;
-  --ink: #ffffff;
-  --ink-soft: #cfc6e6;
-  --ink-dark: #150b29;
-  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --font-body: 'Barlow', system-ui, sans-serif;
   color-scheme: dark;
 
-  /* Teintes sémantiques */
-  --accent-2-dark: #b38714;
-  --color-good: #6fd67a;
-  --color-bad: #ff8a8d;
-  --surface-card: #1d1638;
-  --overlay: rgba(10, 5, 20, 0.85);
+  /* Nuit de match : du plus profond au plus clair */
+  --night-950: #07040f;
+  --night-900: #0d0820;
+  --night-800: #140c2c;
+  --night-700: #1d1440;
+  --night-600: #271c52;
+  --night-500: #352869;
+  --night-line: #3d3175;
+
+  /* Parquet en érable */
+  --court: #c98a4b;
+  --court-dark: #9c6634;
+  --court-line: #f4e3c7;
+
+  /* Couleurs de marque */
+  --red: #e03a3e;
+  --red-dark: #a3262a;
+  --gold: #ffc72c;
+  --gold-dark: #b38714;
+  --gold-light: #ffe08a;
+
+  /* Encre */
+  --ink: #ffffff;
+  --ink-soft: #d4cdeb;
+  --ink-muted: #9389b5;
+  --ink-dark: #140c2c;
+
+  /* États */
+  --color-good: #3ddc84;
+  --color-bad: #ff5a5f;
+  --color-info: #7cc4ff;
+
+  /* Typographie */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
+
+  /* Formes, ombres et lumières */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.4);
+  --shadow-press: 0 4px 0 var(--gold-dark);
+  --glow-gold: 0 0 0 2px var(--gold), 0 0 18px rgba(255, 199, 44, 0.35);
+  --spotlight: rgba(255, 244, 214, 0.55);
+  --haze: rgba(124, 92, 255, 0.18);
+
+  /* Surface des panneaux : un écran de la salle posé sur la nuit */
+  --surface-panel: linear-gradient(180deg, rgba(39, 28, 82, 0.92), rgba(13, 8, 32, 0.92));
+
+  /* Alias historiques (utilisés par les feuilles par zone) */
+  --bg-deep: var(--night-800);
+  --bg: var(--night-700);
+  --bg-raised: var(--night-600);
+  --accent: var(--red);
+  --accent-2: var(--gold);
+  --accent-2-dark: var(--gold-dark);
+  --surface-card: var(--night-700);
+  --overlay: rgba(13, 8, 32, 0.88);
   --scrim: rgba(0, 0, 0, 0.35);
-  --scrim-medium: rgba(0, 0, 0, 0.4);
-  --scrim-strong: rgba(0, 0, 0, 0.6);
-  --line-soft: rgba(255, 255, 255, 0.12);
+  --scrim-medium: rgba(0, 0, 0, 0.45);
+  --scrim-strong: rgba(0, 0, 0, 0.65);
+  --line-soft: rgba(255, 255, 255, 0.1);
   --line: rgba(255, 255, 255, 0.15);
-  --line-strong: rgba(255, 255, 255, 0.2);
-  --line-bold: rgba(255, 255, 255, 0.3);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --line-bold: rgba(255, 255, 255, 0.32);
   --accent-2-a08: rgba(255, 199, 44, 0.08);
   --accent-2-a15: rgba(255, 199, 44, 0.15);
   --accent-2-a40: rgba(255, 199, 44, 0.4);

@@ -10,7 +10,10 @@
   grid-template-columns: minmax(110px, 180px) 1fr;
   gap: 16px;
   align-items: end;
-  background: var(--overlay);
+  background: var(--surface-panel);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
   padding: 16px;
 }
 
@@ -51,8 +54,10 @@
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
-  background: var(--accent-2);
+  background: linear-gradient(180deg, var(--gold-light) -40%, var(--gold) 45%);
   color: var(--ink-dark);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-press);
   padding: 2px 12px;
   font-family: var(--font-display);
   text-transform: uppercase;
@@ -90,7 +95,10 @@
 }
 
 .attr-group {
-  background: var(--overlay);
+  background: var(--surface-panel);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
   padding: 12px;
 }
 
@@ -114,7 +122,9 @@
 
 .attr-track {
   height: 6px;
-  background: var(--bg-raised);
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .attr-fill {

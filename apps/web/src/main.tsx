@@ -1,5 +1,6 @@
 import '@fontsource/barlow-condensed/600.css';
 import '@fontsource/barlow-condensed/800.css';
+import '@fontsource/barlow-condensed/900.css';
 import '@fontsource/barlow/400.css';
 import '@fontsource/barlow/600.css';
 import './i18n';

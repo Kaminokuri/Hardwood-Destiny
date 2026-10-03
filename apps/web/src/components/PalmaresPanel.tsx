@@ -22,7 +22,7 @@ export function PalmaresPanel({ state }: { state: GameState }) {
         })
       : t(`honours.${id}`, detail);
   const years = (seasons: string[]) =>
-    seasons.length > 0 ? ` (${seasons.map((s) => s.slice(0, 4)).join(', ')})` : '';
+    seasons.length > 0 ? `(${seasons.map((s) => s.slice(0, 4)).join(', ')})` : '';
 
   return (
     <section className="panel palmares">
@@ -41,7 +41,9 @@ export function PalmaresPanel({ state }: { state: GameState }) {
                   <li key={g.id}>
                     {g.count > 1 && <strong>{t('honours.count', { count: g.count })} </strong>}
                     {label(g.id)}
-                    <small>{years(g.seasons)}</small>
+                    {g.seasons.length > 0 && (
+                      <small className="palmares-years">{years(g.seasons)}</small>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -56,7 +58,7 @@ export function PalmaresPanel({ state }: { state: GameState }) {
             {milestones.map((m, i) => (
               <li key={`${m.id}-${i}`}>
                 {milestoneLabel(m.id, m.detail)}
-                {m.season && <small> ({m.season})</small>}
+                {m.season && <small className="palmares-years">({m.season})</small>}
               </li>
             ))}
           </ul>

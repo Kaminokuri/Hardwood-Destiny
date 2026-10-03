@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Directions graphiques</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800;900&family=Barlow:wght@400;600&family=Bungee&family=Permanent+Marker&family=Work+Sans:wght@400;600;800&family=Alfa+Slab+One&family=Graduate&family=Libre+Franklin:wght@400;600;800&family=Saira+Condensed:wght@500;700;800&family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --page: #0f0f14;
+        --page-ink: #f2f2f5;
+        --page-soft: #a9a9b8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--page-ink);
+        font-family: Inter, system-ui, sans-serif;
+      }
+      header.page {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 32px 16px 8px;
+      }
+      header.page h1 {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 900;
+        font-size: 2.6rem;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+      header.page p {
+        color: var(--page-soft);
+        max-width: 760px;
+        line-height: 1.5;
+      }
+      .grid {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 16px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 20px;
+      }
+      .direction {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .direction h2 {
+        margin: 0;
+        font-size: 1.15rem;
+        font-weight: 800;
+      }
+      .direction h2 span {
+        display: inline-block;
+        min-width: 26px;
+        height: 26px;
+        line-height: 26px;
+        text-align: center;
+        border-radius: 50%;
+        background: var(--page-ink);
+        color: var(--page);
+        margin-right: 8px;
+        font-size: 0.85rem;
+      }
+      .pitch {
+        color: var(--page-soft);
+        font-size: 0.9rem;
+        line-height: 1.45;
+        margin: 0;
+      }
+      .swatches {
+        display: flex;
+        gap: 6px;
+      }
+      .swatches i {
+        flex: 1;
+        height: 26px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      dl.spec {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 10px;
+        font-size: 0.82rem;
+        margin: 0;
+      }
+      dl.spec dt {
+        color: var(--page-soft);
+      }
+      dl.spec dd {
+        margin: 0;
+      }
+
+      /* Maquette commune : un écran « CHOIX » de téléphone */
+      .phone {
+        border-radius: 26px;
+        overflow: hidden;
+        border: 6px solid #222;
+        aspect-ratio: 9 / 17;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+      .phone .gauges {
+        display: flex;
+        gap: 8px;
+        padding: 10px 12px 4px;
+        font-size: 0.62rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .phone .gauges b {
+        display: block;
+        height: 4px;
+        border-radius: 2px;
+        margin-top: 3px;
+      }
+      .phone .badge {
+        display: flex;
+        margin: 6px 12px 0;
+      }
+      .phone .badge .n,
+      .phone .badge .t {
+        padding: 5px 9px;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+      }
+      .phone .ctx {
+        margin: 6px 12px;
+        font-size: 0.62rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        opacity: 0.85;
+      }
+      .phone .scene {
+        margin: 0 12px;
+        height: 128px;
+        border-radius: 10px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 16px;
+        padding-bottom: 6px;
+      }
+      .phone .scene svg {
+        height: 104px;
+        position: relative;
+        z-index: 2;
+      }
+      .phone .caption {
+        margin: 8px 12px;
+        padding: 8px 10px;
+        font-size: 0.74rem;
+        line-height: 1.35;
+        border-radius: 8px;
+      }
+      .phone .opts {
+        margin: 0 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .phone .opt {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 8px;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        border-radius: 6px;
+      }
+      .phone .opt .k {
+        width: 20px;
+        height: 20px;
+        display: grid;
+        place-items: center;
+        border-radius: 4px;
+        font-weight: 800;
+        flex: none;
+      }
+      .phone .opt em {
+        margin-left: auto;
+        font-style: normal;
+        font-size: 0.58rem;
+        padding: 2px 6px;
+        border-radius: 99px;
+      }
+      .phone .cta {
+        margin: auto 12px 14px;
+        padding: 9px;
+        text-align: center;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        border-radius: 8px;
+      }
+
+      /* 1 — Arena Night */
+      .d1 .phone {
+        background: radial-gradient(ellipse at top, #2b2156 0%, #120b26 60%);
+        color: #fff;
+        font-family: Barlow, sans-serif;
+      }
+      .d1 .gauges b.m {
+        background: #3ddc84;
+      }
+      .d1 .gauges b.f {
+        background: #ff5a5f;
+      }
+      .d1 .gauges b.r {
+        background: #ffc72c;
+      }
+      .d1 .badge .n {
+        background: #e03a3e;
+        font-family: 'Barlow Condensed';
+        font-weight: 800;
+      }
+      .d1 .badge .t {
+        background: #fff;
+        color: #120b26;
+        font-family: 'Barlow Condensed';
+        font-weight: 800;
+      }
+      .d1 .scene {
+        background:
+          linear-gradient(to bottom, transparent 62%, #c98a4b 62%, #9c6634 100%),
+          radial-gradient(circle at 50% -20%, #fff7d6 0%, #3a2c75 35%, #120b26 75%);
+      }
+      .d1 .caption {
+        background: rgba(10, 5, 20, 0.85);
+        border-left: 3px solid #ffc72c;
+      }
+      .d1 .opt {
+        background: #241a49;
+        border: 1px solid #3a2f6a;
+        font-family: 'Barlow Condensed';
+        font-weight: 600;
+        font-size: 0.78rem;
+      }
+      .d1 .opt .k {
+        background: #fff;
+        color: #120b26;
+      }
+      .d1 .opt em {
+        background: rgba(61, 220, 132, 0.2);
+        color: #3ddc84;
+      }
+      .d1 .cta {
+        background: #ffc72c;
+        color: #120b26;
+        font-family: 'Barlow Condensed';
+        font-weight: 800;
+        box-shadow: 0 3px 0 #b38714;
+      }
+
+      /* 2 — Playground */
+      .d2 .phone {
+        background: linear-gradient(180deg, #ff9a5a 0%, #ff6b6b 38%, #2d3561 100%);
+        color: #fff;
+        font-family: 'Work Sans', sans-serif;
+      }
+      .d2 .gauges b.m {
+        background: #00d1b2;
+      }
+      .d2 .gauges b.f {
+        background: #ffdd57;
+      }
+      .d2 .gauges b.r {
+        background: #fff;
+      }
+      .d2 .badge .n {
+        background: #111;
+        color: #ffdd57;
+        font-family: Bungee;
+      }
+      .d2 .badge .t {
+        background: #ffdd57;
+        color: #111;
+        font-family: Bungee;
+        transform: rotate(-1.5deg);
+      }
+      .d2 .scene {
+        background:
+          repeating-linear-gradient(45deg, transparent 0 9px, rgba(255, 255, 255, 0.18) 9px 10px),
+          repeating-linear-gradient(-45deg, transparent 0 9px, rgba(255, 255, 255, 0.18) 9px 10px),
+          linear-gradient(to bottom, transparent 64%, #3f6fb5 64%, #2c5089 100%),
+          linear-gradient(180deg, #ffb26b, #ff7e5f);
+      }
+      .d2 .caption {
+        background: #111;
+        color: #fff;
+        font-family: 'Permanent Marker';
+        font-size: 0.8rem;
+        transform: rotate(-0.6deg);
+      }
+      .d2 .opt {
+        background: rgba(17, 17, 17, 0.75);
+        border: 2px solid #00d1b2;
+        font-weight: 800;
+      }
+      .d2 .opt .k {
+        background: #00d1b2;
+        color: #111;
+        font-family: Bungee;
+      }
+      .d2 .opt em {
+        background: #ffdd57;
+        color: #111;
+      }
+      .d2 .cta {
+        background: #00d1b2;
+        color: #111;
+        font-family: Bungee;
+        border: 3px solid #111;
+      }
+
+      /* 3 — Retro Hardwood */
+      .d3 .phone {
+        background: #f3e9d2;
+        color: #2a1d12;
+        font-family: 'Libre Franklin', sans-serif;
+        border-color: #5c3b1e;
+      }
+      .d3 .gauges b.m {
+        background: #2e6b3f;
+      }
+      .d3 .gauges b.f {
+        background: #b3261e;
+      }
+      .d3 .gauges b.r {
+        background: #1f3a68;
+      }
+      .d3 .badge .n {
+        background: #b3261e;
+        color: #f3e9d2;
+        font-family: Graduate;
+      }
+      .d3 .badge .t {
+        background: #1f3a68;
+        color: #f3e9d2;
+        font-family: 'Alfa Slab One';
+        letter-spacing: 0.03em;
+      }
+      .d3 .scene {
+        border: 3px solid #2a1d12;
+        background:
+          radial-gradient(circle, rgba(42, 29, 18, 0.18) 1px, transparent 1.4px) 0 0 / 6px 6px,
+          linear-gradient(to bottom, #e9d3a6 0 60%, transparent 60%),
+          repeating-linear-gradient(90deg, #d39b5b 0 18px, #c58a4a 18px 36px);
+      }
+      .d3 .caption {
+        background: #fffaf0;
+        border: 2px dashed #2a1d12;
+      }
+      .d3 .opt {
+        background: #fffaf0;
+        border: 2px solid #2a1d12;
+        font-family: Graduate;
+        font-size: 0.64rem;
+        box-shadow: 3px 3px 0 #2a1d12;
+      }
+      .d3 .opt .k {
+        background: #b3261e;
+        color: #f3e9d2;
+        font-family: 'Alfa Slab One';
+      }
+      .d3 .opt em {
+        background: #1f3a68;
+        color: #f3e9d2;
+      }
+      .d3 .cta {
+        background: #1f3a68;
+        color: #f3e9d2;
+        font-family: 'Alfa Slab One';
+        box-shadow: 3px 3px 0 #2a1d12;
+        border: 2px solid #2a1d12;
+      }
+
+      /* 4 — Broadcast */
+      .d4 .phone {
+        background: linear-gradient(160deg, #0b1220 0%, #121a2c 55%, #0b1220 100%);
+        color: #e8eefc;
+        font-family: Inter, sans-serif;
+        border-color: #1b2540;
+      }
+      .d4 .gauges b.m {
+        background: #22d3ee;
+      }
+      .d4 .gauges b.f {
+        background: #f43f5e;
+      }
+      .d4 .gauges b.r {
+        background: #a78bfa;
+      }
+      .d4 .badge .n {
+        background: #22d3ee;
+        color: #0b1220;
+        font-family: 'Saira Condensed';
+        font-weight: 800;
+        clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+        padding-right: 16px;
+      }
+      .d4 .badge .t {
+        background: #e8eefc;
+        color: #0b1220;
+        font-family: 'Saira Condensed';
+        font-weight: 800;
+      }
+      .d4 .scene {
+        background:
+          linear-gradient(to top, rgba(11, 18, 32, 0.9), transparent 40%),
+          linear-gradient(to bottom, transparent 60%, #b9874f 60%, #8e6334 100%),
+          radial-gradient(ellipse at 50% 0%, #4b5d8f 0%, #1a2440 55%, #0b1220 100%);
+      }
+      .d4 .scene::after {
+        content: 'LIVE · Q4 · 0:12';
+        position: absolute;
+        left: 8px;
+        top: 8px;
+        font: 700 0.55rem 'Saira Condensed';
+        background: #f43f5e;
+        color: #fff;
+        padding: 2px 6px;
+        letter-spacing: 0.08em;
+        z-index: 3;
+      }
+      .d4 .caption {
+        background: rgba(232, 238, 252, 0.06);
+        border-left: 3px solid #22d3ee;
+      }
+      .d4 .opt {
+        background: rgba(232, 238, 252, 0.05);
+        border: 1px solid rgba(232, 238, 252, 0.12);
+        font-family: 'Saira Condensed';
+        font-weight: 700;
+        font-size: 0.76rem;
+      }
+      .d4 .opt .k {
+        background: transparent;
+        border: 1px solid #22d3ee;
+        color: #22d3ee;
+      }
+      .d4 .opt em {
+        background: rgba(34, 211, 238, 0.15);
+        color: #22d3ee;
+      }
+      .d4 .cta {
+        background: linear-gradient(90deg, #22d3ee, #a78bfa);
+        color: #0b1220;
+        font-family: 'Saira Condensed';
+        font-weight: 800;
+        letter-spacing: 0.06em;
+      }
+
+      footer.page {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 8px 16px 40px;
+        color: var(--page-soft);
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="page">
+      <h1>Hardwood Destiny — directions graphiques</h1>
+      <p>
+        Quatre pistes pour la refonte 1.1 « Lunch ». Chaque maquette montre le même écran (un moment
+        décisif en match) avec la palette, les typographies et le style d'illustration de la
+        direction. Toutes sont pensées pour mener au rendu 3D : la dernière ligne indique comment.
+      </p>
+    </header>
+
+    <main class="grid">
+      <!-- Le personnage : une silhouette « jouet » réutilisée par toutes les maquettes -->
+      <svg width="0" height="0" style="position: absolute">
+        <defs>
+          <symbol id="fig" viewBox="0 0 60 120">
+            <circle cx="30" cy="14" r="10" fill="var(--skin)" />
+            <rect x="16" y="26" width="28" height="36" rx="6" fill="var(--jersey)" />
+            <rect x="18" y="29" width="24" height="3" fill="var(--trim)" />
+            <rect x="9" y="28" width="7" height="30" rx="3" fill="var(--skin)" />
+            <rect x="44" y="28" width="7" height="30" rx="3" fill="var(--skin)" />
+            <rect x="18" y="60" width="24" height="16" rx="3" fill="var(--jersey)" />
+            <rect x="20" y="76" width="8" height="34" rx="3" fill="var(--skin)" />
+            <rect x="32" y="76" width="8" height="34" rx="3" fill="var(--skin)" />
+            <rect x="18" y="108" width="12" height="7" rx="3" fill="var(--shoe)" />
+            <rect x="30" y="108" width="12" height="7" rx="3" fill="var(--shoe)" />
+          </symbol>
+        </defs>
+      </svg>
+
+      <section class="direction d1">
+        <h2><span>1</span>Arena Night</h2>
+        <p class="pitch">
+          L'évolution de l'identité actuelle : une salle NBA plongée dans le noir, les projecteurs
+          sur le parquet, l'or des trophées. Spectaculaire et lisible, fidèle à la vidéo de
+          référence.
+        </p>
+        <div class="phone">
+          <div class="gauges">
+            <span>Moral<b class="m" style="width: 70%"></b></span
+            ><span>Fatigue<b class="f" style="width: 30%"></b></span
+            ><span>Réputation<b class="r" style="width: 55%"></b></span>
+          </div>
+          <div class="badge"><span class="n">Choix 47</span><span class="t">Money time</span></div>
+          <div class="ctx">NBA · Titulaire · 24 ans</div>
+          <div class="scene">
+            <svg style="--skin: #b9794f; --jersey: #7b3fe4; --trim: #ffc72c; --shoe: #fff">
+              <use href="#fig" />
+            </svg>
+            <svg style="--skin: #8d5a3b; --jersey: #2f3542; --trim: #c9ced6; --shoe: #111">
+              <use href="#fig" />
+            </svg>
+          </div>
+          <div class="caption">
+            Égalité, 12 secondes à jouer. Le coach dessine l'action pour toi.
+          </div>
+          <div class="opts">
+            <div class="opt"><span class="k">A</span>Tir à mi-distance<em>Favorable</em></div>
+            <div class="opt"><span class="k">B</span>Attaquer le cercle<em>Incertain</em></div>
+            <div class="opt"><span class="k">C</span>Servir l'homme ouvert<em>Favorable</em></div>
+            <div class="opt"><span class="k">D</span>Tir à 3 points<em>Risqué</em></div>
+          </div>
+          <div class="cta">Valider ce choix</div>
+        </div>
+        <div class="swatches">
+          <i style="background: #120b26"></i><i style="background: #2b2156"></i
+          ><i style="background: #c98a4b"></i><i style="background: #e03a3e"></i
+          ><i style="background: #ffc72c"></i><i style="background: #fff"></i>
+        </div>
+        <dl class="spec">
+          <dt>Ambiance</dt>
+          <dd>Nuit de match, projecteurs, spectacle</dd>
+          <dt>Typographies</dt>
+          <dd>Barlow Condensed (titres) · Barlow (texte)</dd>
+          <dt>Illustration</dt>
+          <dd>Personnages « jouets » low-poly, éclairage dramatique</dd>
+          <dt>Vers la 3D</dt>
+          <dd>Le plus direct : salle low-poly éclairée, comme la vidéo de référence</dd>
+        </dl>
+      </section>
+
+      <section class="direction d2">
+        <h2><span>2</span>Playground</h2>
+        <p class="pitch">
+          Le basket de rue : terrain en béton au coucher du soleil, grillage, couleurs vives et
+          typographies graffiti. Énergique, jeune, très « réseaux sociaux ».
+        </p>
+        <div class="phone">
+          <div class="gauges">
+            <span>Moral<b class="m" style="width: 70%"></b></span
+            ><span>Fatigue<b class="f" style="width: 30%"></b></span
+            ><span>Réputation<b class="r" style="width: 55%"></b></span>
+          </div>
+          <div class="badge"><span class="n">#47</span><span class="t">Money time</span></div>
+          <div class="ctx">NBA · Titulaire · 24 ans</div>
+          <div class="scene">
+            <svg style="--skin: #b9794f; --jersey: #00d1b2; --trim: #111; --shoe: #ffdd57">
+              <use href="#fig" />
+            </svg>
+            <svg style="--skin: #8d5a3b; --jersey: #111; --trim: #ffdd57; --shoe: #fff">
+              <use href="#fig" />
+            </svg>
+          </div>
+          <div class="caption">
+            Égalité, 12 secondes à jouer. Le coach dessine l'action pour toi.
+          </div>
+          <div class="opts">
+            <div class="opt"><span class="k">A</span>Tir à mi-distance<em>Favorable</em></div>
+            <div class="opt"><span class="k">B</span>Attaquer le cercle<em>Incertain</em></div>
+            <div class="opt"><span class="k">C</span>Servir l'homme ouvert<em>Favorable</em></div>
+            <div class="opt"><span class="k">D</span>Tir à 3 points<em>Risqué</em></div>
+          </div>
+          <div class="cta">Valider</div>
+        </div>
+        <div class="swatches">
+          <i style="background: #2d3561"></i><i style="background: #ff6b6b"></i
+          ><i style="background: #ff9a5a"></i><i style="background: #00d1b2"></i
+          ><i style="background: #ffdd57"></i><i style="background: #111"></i>
+        </div>
+        <dl class="spec">
+          <dt>Ambiance</dt>
+          <dd>Coucher de soleil sur le playground, culture street</dd>
+          <dt>Typographies</dt>
+          <dd>Bungee (titres) · Permanent Marker (accents) · Work Sans (texte)</dd>
+          <dt>Illustration</dt>
+          <dd>Aplats vectoriels, grain, stickers et tags</dd>
+          <dt>Vers la 3D</dt>
+          <dd>Rendu « toon » (cel-shading), terrains extérieurs variés</dd>
+        </dl>
+      </section>
+
+      <section class="direction d3">
+        <h2><span>3</span>Retro Hardwood</h2>
+        <p class="pitch">
+          L'âge d'or du basket universitaire : papier crème, parquet en érable, couleurs varsity,
+          cartes à collectionner et trames d'imprimerie. Chaleureux et nostalgique.
+        </p>
+        <div class="phone">
+          <div class="gauges">
+            <span>Moral<b class="m" style="width: 70%"></b></span
+            ><span>Fatigue<b class="f" style="width: 30%"></b></span
+            ><span>Réputation<b class="r" style="width: 55%"></b></span>
+          </div>
+          <div class="badge"><span class="n">N° 47</span><span class="t">Money time</span></div>
+          <div class="ctx">NBA · Titulaire · 24 ans</div>
+          <div class="scene">
+            <svg style="--skin: #b9794f; --jersey: #b3261e; --trim: #f3e9d2; --shoe: #fffaf0">
+              <use href="#fig" />
+            </svg>
+            <svg style="--skin: #8d5a3b; --jersey: #1f3a68; --trim: #f3e9d2; --shoe: #2a1d12">
+              <use href="#fig" />
+            </svg>
+          </div>
+          <div class="caption">
+            Égalité, 12 secondes à jouer. Le coach dessine l'action pour toi.
+          </div>
+          <div class="opts">
+            <div class="opt"><span class="k">A</span>Tir à mi-distance<em>Favorable</em></div>
+            <div class="opt"><span class="k">B</span>Attaquer le cercle<em>Incertain</em></div>
+            <div class="opt"><span class="k">C</span>Servir l'homme ouvert<em>Favorable</em></div>
+            <div class="opt"><span class="k">D</span>Tir à 3 points<em>Risqué</em></div>
+          </div>
+          <div class="cta">Valider ce choix</div>
+        </div>
+        <div class="swatches">
+          <i style="background: #f3e9d2"></i><i style="background: #d39b5b"></i
+          ><i style="background: #b3261e"></i><i style="background: #1f3a68"></i
+          ><i style="background: #2e6b3f"></i><i style="background: #2a1d12"></i>
+        </div>
+        <dl class="spec">
+          <dt>Ambiance</dt>
+          <dd>Vintage années 80-90, maillots varsity, cartes de joueurs</dd>
+          <dt>Typographies</dt>
+          <dd>Alfa Slab One (titres) · Graduate (étiquettes) · Libre Franklin (texte)</dd>
+          <dt>Illustration</dt>
+          <dd>Trame d'imprimerie, cadres de carte, ombres portées nettes</dd>
+          <dt>Vers la 3D</dt>
+          <dd>Figurines en pâte à modeler ou en bois peint, lumière chaude</dd>
+        </dl>
+      </section>
+
+      <section class="direction d4">
+        <h2><span>4</span>Broadcast</h2>
+        <p class="pitch">
+          Comme une retransmission télévisée haut de gamme : ardoise sombre, bandeaux « en direct »,
+          accents néon et données omniprésentes. Moderne, premium, très « sport business ».
+        </p>
+        <div class="phone">
+          <div class="gauges">
+            <span>Moral<b class="m" style="width: 70%"></b></span
+            ><span>Fatigue<b class="f" style="width: 30%"></b></span
+            ><span>Réputation<b class="r" style="width: 55%"></b></span>
+          </div>
+          <div class="badge"><span class="n">Choix 47</span><span class="t">Money time</span></div>
+          <div class="ctx">NBA · Titulaire · 24 ans</div>
+          <div class="scene">
+            <svg style="--skin: #b9794f; --jersey: #e8eefc; --trim: #22d3ee; --shoe: #22d3ee">
+              <use href="#fig" />
+            </svg>
+            <svg style="--skin: #8d5a3b; --jersey: #1b2540; --trim: #a78bfa; --shoe: #e8eefc">
+              <use href="#fig" />
+            </svg>
+          </div>
+          <div class="caption">
+            Égalité, 12 secondes à jouer. Le coach dessine l'action pour toi.
+          </div>
+          <div class="opts">
+            <div class="opt"><span class="k">A</span>Tir à mi-distance<em>62 %</em></div>
+            <div class="opt"><span class="k">B</span>Attaquer le cercle<em>48 %</em></div>
+            <div class="opt"><span class="k">C</span>Servir l'homme ouvert<em>58 %</em></div>
+            <div class="opt"><span class="k">D</span>Tir à 3 points<em>31 %</em></div>
+          </div>
+          <div class="cta">Valider ce choix</div>
+        </div>
+        <div class="swatches">
+          <i style="background: #0b1220"></i><i style="background: #1b2540"></i
+          ><i style="background: #22d3ee"></i><i style="background: #a78bfa"></i
+          ><i style="background: #f43f5e"></i><i style="background: #e8eefc"></i>
+        </div>
+        <dl class="spec">
+          <dt>Ambiance</dt>
+          <dd>Retransmission TV, bandeaux « live », graphiques de stats</dd>
+          <dt>Typographies</dt>
+          <dd>Saira Condensed (titres, chiffres) · Inter (texte)</dd>
+          <dt>Illustration</dt>
+          <dd>Silhouettes semi-réalistes, incrustations et données</dd>
+          <dt>Vers la 3D</dt>
+          <dd>Rendu plus réaliste avec caméras « TV » et habillage d'antenne</dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="page">
+      Remarque sur la direction 4 : elle afficherait volontiers des pourcentages, alors que le jeu a
+      choisi des indications qualitatives (favorable / incertain / risqué). On garderait les mots,
+      habillés « broadcast ». Les directions peuvent aussi se combiner (par exemple Arena Night pour
+      la NBA, Playground pour le lycée).
+    </footer>
+  </body>
+</html>

@@ -97,7 +97,7 @@
 
 .choices-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
 }
 
 .choice:disabled {
@@ -107,13 +107,19 @@
 }
 
 .choice-badge {
+  align-self: flex-start;
+  margin-top: 4px;
   font-style: normal;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent-2);
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  border-radius: 999px;
+  padding: 1px 10px;
 }
 
 .panel-subtitle {
