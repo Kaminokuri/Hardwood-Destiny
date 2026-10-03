@@ -8,7 +8,9 @@ import usPlacesFile from '../nations/us/places.json';
 import usHighSchoolsFile from '../nations/us/high_schools.json';
 import usCollegesFile from '../nations/us/colleges.json';
 import brandsFile from '../brands/brands.json';
+import balanceFile from '../balance/balance.json';
 import {
+  BalanceSchema,
   BrandsFileSchema,
   NamePackSchema,
   TeamsFileSchema,
@@ -17,6 +19,7 @@ import {
   NamesFileSchema,
   NationsFileSchema,
   PlacesFileSchema,
+  type Balance,
   type Brand,
   type College,
   type HighSchool,
@@ -47,6 +50,9 @@ const gLeague = load(TeamsFileSchema, gLeagueFile, 'teams/g_league.json');
 
 /** Équipes professionnelles : NBA (30) et G League (31). */
 export const teams: readonly Team[] = [...nba.teams, ...gLeague.teams];
+
+/** Réglages d'équilibre (difficulté), dans balance/balance.json. */
+export const balance: Balance = load(BalanceSchema, balanceFile, 'balance/balance.json');
 
 /** Marques partenaires (sponsors). */
 export const brands: readonly Brand[] = load(

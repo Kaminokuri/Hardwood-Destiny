@@ -1,4 +1,4 @@
-import { teams } from '@hd/data';
+import { balance, teams } from '@hd/data';
 import { z } from 'zod';
 import { ageOn } from '../core/date';
 import type { Rng } from '../core/rng';
@@ -16,7 +16,7 @@ const CAP_GROWTH = 0.05;
 export const NBA_TEAM_MEAN = 72;
 const NBA_TEAM_SPREAD = 4;
 /** Niveau de l'effectif par rapport à la force de l'équipe : les rotations NBA sont profondes. */
-export const NBA_ROSTER_OFFSET = 3;
+export const NBA_ROSTER_OFFSET = balance.nba.rosterOffset;
 
 export function salaryCap(season: string): number {
   const years = Math.max(0, seasonStartYear(season) - 2026);
@@ -198,7 +198,10 @@ const per = (line: StatLine, key: keyof StatLine) => (line.games > 0 ? line[key]
 export function allStarSelection(state: GameState, line: StatLine, rng: Rng): boolean {
   const overall = overallRating(state.player.attributes, state.player.position.primary);
   const score = overall + per(line, 'pts') * 0.6 + state.status.reputation / 12;
-  return line.games >= 20 && rng.chance(Math.min(0.95, Math.max(0, (score - 98) / 12)));
+  return (
+    line.games >= 20 &&
+    rng.chance(Math.min(0.95, Math.max(0, (score - balance.awards.allStar) / 12)))
+  );
 }
 
 /**
@@ -233,17 +236,23 @@ export function seasonAwards(
   const ast = per(line, 'ast');
   const winPct = season.wins / Math.max(1, season.wins + season.losses);
   const impact = overall + pts * 0.5 + (reb + ast) * 0.25 + (winPct - 0.5) * 20;
-  if (impact >= 107 && rng.chance(Math.min(0.8, (impact - 107) / 10))) awards.push('mvp');
-  if (impact >= 97 && rng.chance(Math.min(0.95, (impact - 97) / 8))) awards.push('all_nba');
+  const { mvp, allNba, royPoints, dpoy, sixthManPoints } = balance.awards;
+  if (impact >= mvp && rng.chance(Math.min(0.8, (impact - mvp) / 10))) awards.push('mvp');
+  if (impact >= allNba && rng.chance(Math.min(0.95, (impact - allNba) / 8))) awards.push('all_nba');
   if (awards.includes('mvp') && !awards.includes('all_nba')) awards.push('all_nba');
-  if (rookie && pts >= 13 && rng.chance(Math.min(0.9, (pts - 12) / 8))) awards.push('roy');
+  if (rookie && pts >= royPoints && rng.chance(Math.min(0.9, (pts - royPoints + 1) / 8)))
+    awards.push('roy');
   const a = state.player.attributes;
   const defense =
     (a.perimeterD + a.interiorD + a.steal + a.block) / 4 +
     per(line, 'stl') * 3 +
     per(line, 'blk') * 3;
-  if (defense >= 90 && rng.chance(Math.min(0.5, (defense - 90) / 12))) awards.push('dpoy');
-  if ((season.role === 'rotation' || season.role === 'bench') && pts >= 11 && rng.chance(0.45)) {
+  if (defense >= dpoy && rng.chance(Math.min(0.5, (defense - dpoy) / 12))) awards.push('dpoy');
+  if (
+    (season.role === 'rotation' || season.role === 'bench') &&
+    pts >= sixthManPoints &&
+    rng.chance(0.45)
+  ) {
     awards.push('sixth_man');
   }
   return awards;

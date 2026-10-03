@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { balance } from '@hd/data';
 import type { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
 import { NO_PASS_NO_PLAY_GPA, QUALIFIER_GPA } from './academics';
@@ -34,7 +35,7 @@ export type CommitChoice = z.infer<typeof CommitChoiceSchema>;
 export const INITIAL_RECRUITING: Recruiting = { stars: 0, score: 0, offers: [] };
 
 /** Seuils de note de prospect pour 1 à 5 étoiles (calés par simulation : ~3 % de 5 étoiles en senior). */
-const STAR_THRESHOLDS = [50, 58, 65, 74, 82];
+const STAR_THRESHOLDS = balance.recruiting.starThresholds;
 
 export function starsFor(score: number): number {
   return STAR_THRESHOLDS.filter((t) => score >= t).length;

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { balance } from '@hd/data';
 import { ageOn } from '../core/date';
 import type { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
@@ -20,6 +21,8 @@ export const TournamentRecordSchema = z.object({
   /** Absent : pas de médaille. */
   medal: MedalSchema.optional(),
   games: z.array(GameRecordSchema),
+  /** Rôle du joueur dans la sélection. */
+  role: z.enum(['bench', 'rotation', 'starter', 'star']).optional(),
 });
 export type TournamentRecord = z.infer<typeof TournamentRecordSchema>;
 
@@ -67,19 +70,26 @@ export function nationalTeamInvite(state: GameState, year: number): TournamentId
   const age = ageOn(state.player.identity.birthDate, `${year}-07-01`);
   const overall = overallRating(state.player.attributes, state.player.position.primary);
   const stars = state.recruiting.stars;
+  const rules = balance.international;
   for (const id of tournamentsOf(year)) {
     if (id === 'u17_world_cup' && state.phase === 'high_school' && age <= 17) {
-      if (stars >= 5 || (stars >= 4 && overall >= 55)) return id;
+      if (stars >= 5 || (stars >= 4 && overall >= rules.u17Overall)) return id;
     }
     if (
       id === 'u19_world_cup' &&
       age <= 19 &&
       (state.phase === 'high_school' || state.phase === 'ncaa')
     ) {
-      if (stars >= 5 || (stars >= 4 && overall >= 63) || overall >= 69) return id;
+      if (
+        stars >= 5 ||
+        (stars >= 4 && overall >= rules.u19Overall) ||
+        overall >= rules.u19OpenOverall
+      ) {
+        return id;
+      }
     }
     if ((id === 'world_cup' || id === 'olympics') && state.phase === 'nba' && age <= 36) {
-      if (overall + recentAwardBonus(state) >= 87) return id;
+      if (overall + recentAwardBonus(state) >= rules.seniorScore) return id;
     }
   }
   return undefined;
@@ -144,6 +154,7 @@ export function playTournament(
     id: invite.id,
     year: invite.year,
     games,
+    role,
     ...(medal ? { medal } : {}),
   };
   state.international!.tournaments.push(record);

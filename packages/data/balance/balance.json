@@ -1,0 +1,182 @@
+{
+  "_aide": "Réglages de difficulté et d'équilibre du jeu. Modifier une valeur, puis lancer « pnpm balance » pour mesurer l'effet sur des milliers de carrières. Chaque section a son « _aide ».",
+  "progression": {
+    "_aide": "Vitesse de progression et potentiel caché. baseGain : progression naturelle à chaque tour. potentialMean/Spread/Max : potentiel caché (plafond naturel). choiceImpact : poids des choix sur les attributs (1 = valeurs du contenu ; plus haut = les bons choix font davantage la différence). coachingWeight : influence de la qualité d'encadrement du lycée ou de l'université (1 = valeur d'origine). ageCurve : vitesse de progression selon l'âge (jusqu'à maxAge ans, facteur appliqué ; au-delà du dernier palier, plus de progression naturelle). potentialFromChoices : part de chaque gain d'attribut obtenu par un choix qui relève aussi le potentiel caché (0 = potentiel figé ; plus haut = le travail repousse davantage les limites).",
+    "baseGain": 0.45,
+    "potentialMean": 64,
+    "potentialSpread": 10,
+    "potentialMax": 99,
+    "choiceImpact": 2,
+    "coachingWeight": 2,
+    "ageCurve": [
+      {
+        "maxAge": 17,
+        "factor": 1
+      },
+      {
+        "maxAge": 20,
+        "factor": 0.85
+      },
+      {
+        "maxAge": 23,
+        "factor": 0.7
+      },
+      {
+        "maxAge": 26,
+        "factor": 0.5
+      },
+      {
+        "maxAge": 29,
+        "factor": 0.25
+      }
+    ],
+    "potentialFromChoices": 0.12
+  },
+  "recruiting": {
+    "_aide": "Score de prospect (0-100) nécessaire pour 1 à 5 étoiles. Baisser les valeurs donne plus d'étoiles, donc de meilleures offres universitaires.",
+    "starThresholds": [50, 58, 65, 74, 82]
+  },
+  "draft": {
+    "_aide": "Cote de draft nécessaire pour être projeté à la loterie, au premier tour, au second tour. Baisser les valeurs rend la draft plus accessible.",
+    "lottery": 95,
+    "firstRound": 89,
+    "secondRound": 81
+  },
+  "roles": {
+    "_aide": "Écart de niveau (joueur moins effectif, plus la confiance du coach) pour être star, titulaire, rotation. Baisser les valeurs donne de meilleurs rôles.",
+    "star": 13,
+    "starter": 4,
+    "rotation": -5
+  },
+  "nba": {
+    "_aide": "rosterOffset : niveau des effectifs NBA par rapport à la force de l'équipe (plus haut = rôles plus durs). starImpact : poids d'un bon joueur sur les résultats de son équipe. playoffOpponentBase et playoffRoundStep : force des adversaires en playoffs (plus bas = titres plus accessibles).",
+    "rosterOffset": 3,
+    "starImpact": 0.5,
+    "playoffOpponentBase": 2.5,
+    "playoffRoundStep": 1.2
+  },
+  "awards": {
+    "_aide": "Seuils des distinctions NBA (plus bas = plus accessibles). allStar, allNba, mvp : score d'impact (niveau, points, rebonds, passes, victoires). royPoints et sixthManPoints : points par match. dpoy : score défensif.",
+    "allStar": 99,
+    "allNba": 98,
+    "mvp": 109,
+    "royPoints": 13,
+    "dpoy": 92,
+    "sixthManPoints": 11
+  },
+  "legacy": {
+    "_aide": "Score d'héritage nécessaire pour entrer au Hall of Fame.",
+    "hallOfFame": 70
+  },
+  "gLeague": {
+    "_aide": "Niveau ou points par match qui attirent l'intérêt des équipes NBA en fin de saison de G League ; nbaContractMinOverall : niveau minimum pour signer un contrat NBA depuis la G League.",
+    "nbaInterestOverall": 70,
+    "nbaInterestPpg": 20,
+    "nbaContractMinOverall": 68
+  },
+  "international": {
+    "_aide": "Sélections Team USA. u17Overall et u19Overall : niveau demandé à une recrue 4 étoiles (les 5 étoiles sont toujours appelées) ; u19OpenOverall : niveau qui suffit sans étoiles. seniorScore : niveau plus bonus des distinctions récentes pour la Coupe du monde et les Jeux olympiques.",
+    "u17Overall": 55,
+    "u19Overall": 63,
+    "u19OpenOverall": 71,
+    "seniorScore": 87
+  },
+  "targets": {
+    "_aide": "Cibles d'équilibre (% des carrières qui vivent le jalon au moins une fois), validées le 2026-10-03. « hasard » : un joueur qui choisit au hasard ; « bonJoueur » : un joueur qui fait de bons choix. Utilisées seulement par « pnpm balance » pour comparer.",
+    "five_star": {
+      "libelle": "Recrue 5 étoiles",
+      "hasard": 6,
+      "bonJoueur": 15
+    },
+    "power_college": {
+      "libelle": "Université d'une grande conférence",
+      "hasard": 25,
+      "bonJoueur": 55
+    },
+    "drafted": {
+      "libelle": "Drafté",
+      "hasard": 22,
+      "bonJoueur": 55
+    },
+    "first_round": {
+      "libelle": "Premier tour de draft",
+      "hasard": 10,
+      "bonJoueur": 35
+    },
+    "lottery": {
+      "libelle": "Loterie (top 14)",
+      "hasard": 5,
+      "bonJoueur": 20
+    },
+    "first_pick": {
+      "libelle": "Premier choix de la draft",
+      "hasard": 0.5,
+      "bonJoueur": 5
+    },
+    "nba": {
+      "libelle": "Joue en NBA",
+      "hasard": 28,
+      "bonJoueur": 80
+    },
+    "nba_starter": {
+      "libelle": "Titulaire en NBA",
+      "hasard": 18,
+      "bonJoueur": 60
+    },
+    "nba_star": {
+      "libelle": "Star de son équipe NBA",
+      "hasard": 9,
+      "bonJoueur": 40
+    },
+    "all_star": {
+      "libelle": "All-Star",
+      "hasard": 5,
+      "bonJoueur": 33
+    },
+    "all_nba": {
+      "libelle": "All-NBA",
+      "hasard": 2.5,
+      "bonJoueur": 20
+    },
+    "roy": {
+      "libelle": "Rookie de l'année",
+      "hasard": 1.5,
+      "bonJoueur": 10
+    },
+    "dpoy": {
+      "libelle": "Défenseur de l'année",
+      "hasard": 1,
+      "bonJoueur": 8
+    },
+    "mvp": {
+      "libelle": "MVP",
+      "hasard": 0.5,
+      "bonJoueur": 5
+    },
+    "nba_title": {
+      "libelle": "Titre NBA",
+      "hasard": 7,
+      "bonJoueur": 30
+    },
+    "hall_of_fame": {
+      "libelle": "Hall of Fame",
+      "hasard": 1,
+      "bonJoueur": 10
+    },
+    "youth_team": {
+      "libelle": "Sélection jeunes (U17 / U19)",
+      "hasard": 12,
+      "bonJoueur": 30
+    },
+    "senior_starter": {
+      "libelle": "Titulaire en sélection senior",
+      "hasard": 4,
+      "bonJoueur": 33
+    },
+    "senior_gold": {
+      "libelle": "Or avec la sélection senior",
+      "hasard": 3,
+      "bonJoueur": 20
+    }
+  }
+}

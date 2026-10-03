@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ContentPackSchema,
+  balance,
   acknowledgeOutcome,
   boardRank,
   choose,
@@ -73,11 +74,12 @@ const play = (s: GameState, id = 'a') => acknowledgeOutcome(choose(s, content, i
 
 describe('draft', () => {
   it('classe les joueurs sur un « big board » cohérent', () => {
-    expect(boardRank(100)).toBe(1);
-    expect(boardRank(90)).toBe(14);
-    expect(boardRank(86)).toBe(30);
-    expect(boardRank(81)).toBe(60);
-    expect(boardRank(70)).toBeGreaterThan(60);
+    const { lottery, firstRound, secondRound } = balance.draft;
+    expect(boardRank(lottery + 10)).toBe(1);
+    expect(boardRank(lottery)).toBe(14);
+    expect(boardRank(firstRound)).toBe(30);
+    expect(boardRank(secondRound)).toBe(60);
+    expect(boardRank(secondRound - 10)).toBeGreaterThan(60);
   });
 
   it('suit l’échelle des salaires rookies', () => {
@@ -133,8 +135,11 @@ describe('G League', () => {
     expect(s.finances.ledger.some((e) => e.label === 'ten_day')).toBe(true);
   });
 
-  it('signe en NBA à l’intersaison', () => {
+  it('signe en NBA à l’intersaison, avec le niveau requis', () => {
     let s = play(inGLeague(), 'a');
+    for (const id of Object.keys(s.player.attributes) as (keyof typeof s.player.attributes)[]) {
+      s.player.attributes[id] = balance.gLeague.nbaContractMinOverall + 5;
+    }
     s = play(s, 'c');
     expect(s.phase).toBe('nba');
     expect(s.pro.contract?.kind).toBe('standard');

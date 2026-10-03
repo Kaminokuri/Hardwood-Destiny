@@ -1,3 +1,4 @@
+import { balance } from '@hd/data';
 import type { Rng } from '../core/rng';
 import { nextSeason } from '../core/season';
 import type { GameState } from '../core/state';
@@ -215,7 +216,11 @@ function endGLeagueYear(state: GameState, rng: Rng): void {
   const has = (flag: string) => state.flags.includes(flag);
   state.pro.callUps = 0;
   state.pro.gLeagueSeasons += 1;
-  if (has('contract_nba')) {
+  // Un contrat NBA demande un niveau minimum : l'intérêt d'une équipe ne suffit pas.
+  const nbaReady =
+    overallRating(state.player.attributes, state.player.position.primary) >=
+    balance.gLeague.nbaContractMinOverall;
+  if (has('contract_nba') && nbaReady) {
     enterNba(state);
     state.pro.contract = signContract(state, rng, 'standard');
   } else if (has('contract_overseas')) exitCareer(state, 'overseas', 'choice');

@@ -203,3 +203,73 @@ export const CollegesFileSchema = z.object({
   conferences: z.array(z.object({ id: z.string(), tier: CollegeTierSchema })),
   colleges: z.array(CollegeSchema),
 });
+
+const Aide = z.string().optional();
+
+/** Réglages d'équilibre (difficulté) du jeu, éditables sans toucher au code. */
+export const BalanceSchema = z.object({
+  _aide: Aide,
+  progression: z.object({
+    _aide: Aide,
+    baseGain: z.number().min(0.1).max(2),
+    potentialMean: z.number().min(40).max(95),
+    potentialSpread: z.number().min(1).max(25),
+    potentialMax: z.number().min(60).max(99),
+    choiceImpact: z.number().min(0.5).max(4),
+    potentialFromChoices: z.number().min(0).max(2),
+    ageCurve: z.array(z.object({ maxAge: z.number(), factor: z.number().min(0).max(2) })).min(1),
+    coachingWeight: z.number().min(0).max(5),
+  }),
+  recruiting: z.object({
+    _aide: Aide,
+    starThresholds: z.array(z.number().min(0).max(100)).length(5),
+  }),
+  draft: z.object({
+    _aide: Aide,
+    lottery: z.number(),
+    firstRound: z.number(),
+    secondRound: z.number(),
+  }),
+  roles: z.object({ _aide: Aide, star: z.number(), starter: z.number(), rotation: z.number() }),
+  nba: z.object({
+    _aide: Aide,
+    rosterOffset: z.number().min(-10).max(15),
+    starImpact: z.number().min(0).max(2),
+    playoffOpponentBase: z.number().min(-10).max(10),
+    playoffRoundStep: z.number().min(0).max(5),
+  }),
+  awards: z.object({
+    _aide: Aide,
+    allStar: z.number(),
+    allNba: z.number(),
+    mvp: z.number(),
+    royPoints: z.number().min(0).max(40),
+    dpoy: z.number(),
+    sixthManPoints: z.number().min(0).max(40),
+  }),
+  legacy: z.object({ _aide: Aide, hallOfFame: z.number().min(1) }),
+  gLeague: z.object({
+    _aide: Aide,
+    nbaInterestOverall: z.number().min(30).max(99),
+    nbaInterestPpg: z.number().min(0).max(60),
+    nbaContractMinOverall: z.number().min(30).max(99),
+  }),
+  international: z.object({
+    _aide: Aide,
+    u17Overall: z.number().min(0).max(99),
+    u19Overall: z.number().min(0).max(99),
+    u19OpenOverall: z.number().min(0).max(99),
+    seniorScore: z.number().min(0).max(150),
+  }),
+  /** Cibles d'équilibre, lues seulement par l'outil de simulation (pnpm balance). */
+  targets: z
+    .record(
+      z.string(),
+      z.union([
+        z.string(),
+        z.object({ libelle: z.string(), hasard: z.number(), bonJoueur: z.number() }),
+      ]),
+    )
+    .optional(),
+});
+export type Balance = z.infer<typeof BalanceSchema>;

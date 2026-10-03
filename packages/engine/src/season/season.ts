@@ -1,4 +1,4 @@
-import { getNationData, teams } from '@hd/data';
+import { balance, getNationData, teams } from '@hd/data';
 import type { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
 import { NO_PASS_NO_PLAY_GPA } from '../player/academics';
@@ -200,7 +200,10 @@ function playerContext(state: GameState, season: SeasonState): PlayerContext {
 /** Force de l'équipe ce soir : base + apport du joueur selon son temps de jeu. */
 function effectiveTeamRating(state: GameState, season: SeasonState): number {
   const share = MINUTES_BY_ROLE[season.role] / 32;
-  return season.teamRating + (playerOverall(state) - season.rosterRating) * share * 0.5;
+  return (
+    season.teamRating +
+    (playerOverall(state) - season.rosterRating) * share * balance.nba.starImpact
+  );
 }
 
 function applyFeatured(games: GameRecord[], effects: MatchEffects): GameRecord[] {
@@ -343,7 +346,11 @@ export function playNbaPlayoffs(
     const opponent = {
       id: rng.pick(pool),
       // Les équipes qualifiées sont au-dessus de la moyenne, de plus en plus au fil des tours.
-      rating: NBA_TEAM_MEAN + 1 + round * 1.2 + rng.normal(0, 2.5),
+      rating:
+        NBA_TEAM_MEAN +
+        balance.nba.playoffOpponentBase +
+        round * balance.nba.playoffRoundStep +
+        rng.normal(0, 2.5),
     };
     let wins = 0;
     let losses = 0;

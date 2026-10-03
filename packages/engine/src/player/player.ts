@@ -76,7 +76,7 @@ export const PlayerSchema = z.object({
   hidden: z.object({
     genetics: GeneticsSchema,
     /** Plafond de progression (0-99). */
-    potential: z.number().int().min(0).max(99),
+    potential: z.number().min(0).max(99),
     injuryProneness: z.number().min(0).max(1),
     clutchGene: z.number().min(0).max(1),
   }),

@@ -1,3 +1,4 @@
+import { balance } from '@hd/data';
 import { successChance } from '../events/check';
 import { matches } from '../events/conditions';
 import { currentStep, phaseCalendar } from '../events/context';
@@ -426,7 +427,11 @@ function playSeason(
  */
 function markProInterest(state: GameState, summary: SeasonRecord): void {
   const ppg = summary.totals.games > 0 ? summary.totals.pts / summary.totals.games : 0;
-  if (playerOverall(state) >= 70 || ppg >= 20 || state.pro.callUps > 0)
+  if (
+    playerOverall(state) >= balance.gLeague.nbaInterestOverall ||
+    ppg >= balance.gLeague.nbaInterestPpg ||
+    state.pro.callUps > 0
+  )
     state.flags.push('nba_interest');
   const age = exactAgeOn(
     state.player.identity.birthDate,
@@ -716,7 +721,8 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   // Chez les pros, l'encadrement est celui d'une équipe professionnelle.
   const coachingLevel =
     next.phase === 'nba' ? 75 : next.phase === 'g_league' ? 62 : (program?.profile.coaching ?? 46);
-  const coaching = 0.8 + coachingLevel / 250;
+  // Encadrement : un grand programme fait progresser plus vite (poids réglable).
+  const coaching = 1 + ((coachingLevel - 50) / 250) * balance.progression.coachingWeight;
   const progression = develop(next.player, rng, {
     age,
     minutesShare,

@@ -1,4 +1,5 @@
 import type { Rng } from '../core/rng';
+import { balance } from '@hd/data';
 import { addDays, exactAgeOn, seasonStartDate } from '../core/date';
 import { seasonStartYear } from '../core/season';
 import {
@@ -157,7 +158,13 @@ export function createPlayer(setup: PlayerSetup, rng: Rng, season: string): Play
     attributes,
     hidden: {
       genetics,
-      potential: Math.round(clamp(rng.normal(68, 10), 40, 97)),
+      potential: Math.round(
+        clamp(
+          rng.normal(balance.progression.potentialMean, balance.progression.potentialSpread),
+          40,
+          balance.progression.potentialMax,
+        ),
+      ),
       injuryProneness: Math.round(clamp(rng.normal(0.3, 0.12), 0.05, 0.9) * 100) / 100,
       clutchGene: Math.round(clamp(rng.normal(0.5, 0.18), 0, 1) * 100) / 100,
     },

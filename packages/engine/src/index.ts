@@ -198,3 +198,6 @@ export {
   type TournamentId,
   type TournamentRecord,
 } from './career/international';
+
+/** Réglages d'équilibre (packages/data/balance/balance.json). */
+export { balance, type Balance } from '@hd/data';

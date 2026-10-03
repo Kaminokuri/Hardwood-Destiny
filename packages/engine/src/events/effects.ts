@@ -1,3 +1,4 @@
+import { balance } from '@hd/data';
 import type { Change, GameState } from '../core/state';
 import { applyGpa } from '../player/academics';
 import { clampRating } from '../player/attributes';
@@ -21,10 +22,21 @@ export function applyEffects(state: GameState, effects: readonly Effect[]): Chan
 
   for (const effect of effects) {
     if ('attribute' in effect) {
+      // Les choix pèsent plus ou moins sur la progression selon le réglage d'équilibre.
       const before = state.player.attributes[effect.attribute];
-      const after = clampRating(before + effect.delta);
+      const after = clampRating(
+        before + Math.round(effect.delta * balance.progression.choiceImpact),
+      );
       state.player.attributes[effect.attribute] = after;
       record('attribute', effect.attribute, after - before);
+      // Le potentiel se construit : chaque progression choisie repousse un peu le plafond du joueur.
+      if (after > before) {
+        const hidden = state.player.hidden;
+        hidden.potential = Math.min(
+          balance.progression.potentialMax,
+          hidden.potential + (after - before) * balance.progression.potentialFromChoices,
+        );
+      }
     } else if ('status' in effect) {
       const before = state.status[effect.status];
       const after = clamp(before + effect.delta, 0, 100);

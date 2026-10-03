@@ -1,20 +1,16 @@
 import type { Change } from '../core/state';
+import { balance } from '@hd/data';
 import type { Rng } from '../core/rng';
 import { ATTRIBUTE_GROUPS, ATTRIBUTE_IDS, clampRating, type AttributeId } from './attributes';
 import { overallRating } from './overall';
 import type { Player } from './player';
 
 /** Gain moyen par attribut et par tour, à 14-17 ans, pour un joueur « standard ». */
-const BASE_GAIN = 0.45;
+const BASE_GAIN = balance.progression.baseGain;
 
-/** Vitesse de progression selon l'âge. */
+/** Vitesse de progression selon l'âge (courbe réglable dans le fichier d'équilibre). */
 function ageFactor(age: number): number {
-  if (age <= 17) return 1;
-  if (age <= 20) return 0.8;
-  if (age <= 23) return 0.55;
-  if (age <= 26) return 0.3;
-  if (age <= 29) return 0.1;
-  return 0;
+  return balance.progression.ageCurve.find((step) => age <= step.maxAge)?.factor ?? 0;
 }
 
 const MENTAL = new Set<AttributeId>(ATTRIBUTE_GROUPS.mental);

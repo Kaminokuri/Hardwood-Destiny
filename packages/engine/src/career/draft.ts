@@ -1,4 +1,5 @@
 import type { GameState } from '../core/state';
+import { balance } from '@hd/data';
 import { overallRating } from '../player/overall';
 import { totals } from '../season/season';
 
@@ -24,9 +25,10 @@ export function draftScore(state: GameState, age: number): number {
 
 /** Seuils calés par simulation : ~2,5 % de loterie, ~6 % de premier tour, ~13 % de second tour. */
 export function draftProjection(score: number): DraftProjection {
-  if (score >= 90) return 'lottery';
-  if (score >= 86) return 'first_round';
-  if (score >= 81) return 'second_round';
+  const { lottery, firstRound, secondRound } = balance.draft;
+  if (score >= lottery) return 'lottery';
+  if (score >= firstRound) return 'first_round';
+  if (score >= secondRound) return 'second_round';
   return 'undrafted';
 }
 
@@ -35,11 +37,11 @@ export function draftProjection(score: number): DraftProjection {
  * 86 ≈ 30e (fin du 1er tour), 81 ≈ 60e (dernier choix). Au-delà : non drafté.
  */
 const BOARD: [score: number, rank: number][] = [
-  [100, 1],
-  [96, 4],
-  [90, 14],
-  [86, 30],
-  [81, 60],
+  [balance.draft.lottery + 10, 1],
+  [balance.draft.lottery + 6, 4],
+  [balance.draft.lottery, 14],
+  [balance.draft.firstRound, 30],
+  [balance.draft.secondRound, 60],
 ];
 
 export function boardRank(score: number): number {

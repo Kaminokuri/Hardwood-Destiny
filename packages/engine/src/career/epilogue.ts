@@ -1,4 +1,5 @@
 import type { GameState } from '../core/state';
+import { balance } from '@hd/data';
 import { addLines, EMPTY_LINE, type StatLine } from '../season/types';
 import { careerAwards, type Award } from './nba';
 
@@ -65,7 +66,7 @@ export function careerEpilogue(state: GameState): Epilogue {
   const legacy: Legacy =
     nba.length === 0
       ? 'never_made_it'
-      : legacyScore >= 45
+      : legacyScore >= balance.legacy.hallOfFame
         ? 'hall_of_fame'
         : awards.all_star > 0
           ? 'all_star'

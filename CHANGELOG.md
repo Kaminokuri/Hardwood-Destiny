@@ -5,6 +5,47 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [1.2.1] « Nam » — 2026-10-03
+
+Recalibrage complet : les moments forts deviennent accessibles à qui fait de bons choix, tout en restant mérités.
+
+### Ajouté
+
+- Fichier de réglages d'équilibre \`packages/data/balance/balance.json\`, commenté et vérifié au chargement : progression, recrutement, draft, rôles, NBA, distinctions, Hall of Fame, G League, sélections nationales, et les cibles validées. Guide : \`docs/BALANCE.md\`.
+- Simulation d'équilibre \`pnpm balance\` : des milliers de carrières avec deux profils (au hasard, et « bon joueur »), comparées aux cibles pour chaque grand jalon.
+- Le potentiel se construit : chaque progression obtenue par un choix relève un peu le potentiel caché du joueur.
+- Courbe de progression selon l'âge réglable (les joueurs progressent désormais jusque vers 29 ans).
+
+### Modifié
+
+- Équilibre recalibré selon les cibles validées (1 500 carrières par profil) :
+
+| Jalon                              | Joueur au hasard  | Bon joueur        |
+| ---------------------------------- | ----------------- | ----------------- |
+| Recrue 5 étoiles                   | 5,5 % (cible 6)   | 11,7 % (cible 15) |
+| Université d'une grande conférence | 16,7 % (cible 25) | 58,5 % (cible 55) |
+| Drafté                             | 21,7 % (cible 22) | 64,9 % (cible 55) |
+| Premier tour de draft              | 8,2 % (cible 10)  | 42,9 % (cible 35) |
+| Loterie (top 14)                   | 3,1 % (cible 5)   | 27,5 % (cible 20) |
+| Premier choix de la draft          | 0,3 % (cible 0,5) | 7,3 % (cible 5)   |
+| Joue en NBA                        | 18,3 % (cible 28) | 88,9 % (cible 80) |
+| Titulaire en NBA                   | 15,9 % (cible 18) | 76,1 % (cible 60) |
+| Star de son équipe NBA             | 9,4 % (cible 9)   | 49,9 % (cible 40) |
+| All-Star                           | 6,9 % (cible 5)   | 32,5 % (cible 33) |
+| All-NBA                            | 4,3 % (cible 2,5) | 22,9 % (cible 20) |
+| Rookie de l'année                  | 1,3 % (cible 1,5) | 8,6 % (cible 10)  |
+| Défenseur de l'année               | 1,7 % (cible 1)   | 8,0 % (cible 8)   |
+| MVP                                | 1,2 % (cible 0,5) | 6,3 % (cible 5)   |
+| Titre NBA                          | 4,9 % (cible 7)   | 27,7 % (cible 30) |
+| Hall of Fame                       | 2,1 % (cible 1)   | 13,4 % (cible 10) |
+| Sélection jeunes (U17 / U19)       | 12,5 % (cible 12) | 30,3 % (cible 30) |
+| Titulaire en sélection senior      | 4,7 % (cible 4)   | 26,5 % (cible 33) |
+| Or avec la sélection senior        | 4,3 % (cible 3)   | 24,9 % (cible 20) |
+
+- Les choix pèsent deux fois plus sur les attributs, et la qualité d'encadrement d'un programme compte davantage.
+- Un contrat NBA depuis la G League demande désormais un niveau minimum : l'intérêt d'une équipe ne suffit plus.
+- Seuils relevés pour la draft, le rôle de star, le MVP, le Défenseur de l'année et le Hall of Fame ; adversaires de playoffs un peu plus forts.
+
 ## [1.2.0] « Nam » — 2026-10-03
 
 Les compétitions internationales : porter le maillot de Team USA, des jeunes aux Jeux olympiques.

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ContentPackSchema,
+  balance,
   acknowledgeOutcome,
   choose,
   getTurnView,
@@ -103,8 +104,12 @@ describe('déroulé des tours', () => {
     const gained = after.player.attributes.threePoint - before.player.attributes.threePoint;
     const progressed =
       after.lastOutcome?.progression?.find((c) => c.id === 'threePoint')?.delta ?? 0;
-    expect(gained).toBe(3 + progressed);
-    expect(after.lastOutcome?.changes).toEqual([{ kind: 'attribute', id: 'threePoint', delta: 3 }]);
+    // Le poids des choix est réglable (fichier d'équilibre) : +3 dans le contenu.
+    const chosen = Math.round(3 * balance.progression.choiceImpact);
+    expect(gained).toBe(chosen + progressed);
+    expect(after.lastOutcome?.changes).toEqual([
+      { kind: 'attribute', id: 'threePoint', delta: chosen },
+    ]);
     expect(after.flags).toContain('started');
 
     const crushed = choose(start(), content, 'b');

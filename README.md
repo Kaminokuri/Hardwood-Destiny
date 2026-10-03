@@ -21,13 +21,14 @@ pnpm install
 pnpm dev        # lance le jeu sur http://localhost:5173
 ```
 
-| Commande      | Rôle                                         |
-| ------------- | -------------------------------------------- |
-| `pnpm dev`    | Jeu en développement                         |
-| `pnpm test`   | Tests automatiques                           |
-| `pnpm check`  | Lint + types + tests (ce que vérifie GitHub) |
-| `pnpm build`  | Version publiable dans `apps/web/dist`       |
-| `pnpm format` | Mise en forme du code                        |
+| Commande       | Rôle                                                 |
+| -------------- | ---------------------------------------------------- |
+| `pnpm dev`     | Jeu en développement                                 |
+| `pnpm test`    | Tests automatiques                                   |
+| `pnpm check`   | Lint + types + tests (ce que vérifie GitHub)         |
+| `pnpm build`   | Version publiable dans `apps/web/dist`               |
+| `pnpm format`  | Mise en forme du code                                |
+| `pnpm balance` | Simulation d'équilibre ([réglages](docs/BALANCE.md)) |
 
 ## Organisation
 

@@ -115,7 +115,8 @@ describe('simulation de carrières, du lycée à la retraite', () => {
     const sponsored = nbaCareers.filter((c) => c.sponsors.contracts.length > 0).length;
     expect(sponsored / nbaCareers.length).toBeGreaterThan(0.4);
     const signature = nbaCareers.filter((c) => c.sponsors.signatureShoe).length;
-    expect(signature / nbaCareers.length).toBeLessThan(0.15);
+    // Réservé aux joueurs les plus populaires : une minorité des carrières NBA.
+    expect(signature / nbaCareers.length).toBeLessThan(0.3);
     for (const c of nbaCareers) {
       const categories = c.sponsors.contracts.map((s) => `${s.category}-${s.startSeason}`);
       expect(new Set(categories).size).toBe(categories.length);

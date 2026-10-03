@@ -1,4 +1,5 @@
 import type { Role } from './types';
+import { balance } from '@hd/data';
 
 /** Minutes moyennes par match (32 minutes au lycée) selon le rôle. */
 export const MINUTES_BY_ROLE: Record<Role, number> = {
@@ -22,8 +23,8 @@ export const PRO_MINUTES_BY_ROLE: Record<Role, number> = {
  */
 export function computeRole(overall: number, rosterRating: number, coachRelation: number): Role {
   const gap = overall - rosterRating + coachRelation / 10;
-  if (gap >= 8) return 'star';
-  if (gap >= 2) return 'starter';
-  if (gap >= -5) return 'rotation';
+  if (gap >= balance.roles.star) return 'star';
+  if (gap >= balance.roles.starter) return 'starter';
+  if (gap >= balance.roles.rotation) return 'rotation';
   return 'bench';
 }
