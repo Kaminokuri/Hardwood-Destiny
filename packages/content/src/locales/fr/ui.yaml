@@ -61,6 +61,29 @@ objectives:
   met: Objectif atteint
   missed: Objectif manqué
 
+international:
+  noMedal: Pas de médaille cette fois
+  tournaments:
+    u17_world_cup: Coupe du monde U17
+    u19_world_cup: Coupe du monde U19
+    world_cup: Coupe du monde FIBA
+    olympics: Jeux olympiques
+  inText:
+    u17_world_cup: Coupe du monde U17
+    u19_world_cup: Coupe du monde U19
+    world_cup: la Coupe du monde FIBA
+    olympics: les Jeux olympiques
+  medals:
+    gold: Médaille d'or !
+    silver: Médaille d'argent
+    bronze: Médaille de bronze
+  rounds:
+    group: Poule
+    '1': Quart de finale
+    '2': Demi-finale
+    final: Finale
+    bronze: Match pour la 3e place
+
 honours:
   title: Palmarès
   titles: Titres
@@ -82,6 +105,22 @@ honours:
   drafted: 'Drafté : {{round}} tour, {{pick}} choix'
   nba_debut: Débuts en NBA
   signature_shoe: Chaussure signature
+  u17_world_cup_gold: "Médaille d'or · Coupe du monde U17"
+  u17_world_cup_silver: "Médaille d'argent · Coupe du monde U17"
+  u17_world_cup_bronze: 'Médaille de bronze · Coupe du monde U17'
+  u17_world_cup_selection: 'Sélection Team USA · Coupe du monde U17'
+  u19_world_cup_gold: "Médaille d'or · Coupe du monde U19"
+  u19_world_cup_silver: "Médaille d'argent · Coupe du monde U19"
+  u19_world_cup_bronze: 'Médaille de bronze · Coupe du monde U19'
+  u19_world_cup_selection: 'Sélection Team USA · Coupe du monde U19'
+  world_cup_gold: "Médaille d'or · Coupe du monde FIBA"
+  world_cup_silver: "Médaille d'argent · Coupe du monde FIBA"
+  world_cup_bronze: 'Médaille de bronze · Coupe du monde FIBA'
+  world_cup_selection: 'Sélection Team USA · Coupe du monde FIBA'
+  olympics_gold: "Médaille d'or · Jeux olympiques"
+  olympics_silver: "Médaille d'argent · Jeux olympiques"
+  olympics_bronze: 'Médaille de bronze · Jeux olympiques'
+  olympics_selection: 'Sélection Team USA · Jeux olympiques'
 
 score:
   title: Points de carrière
@@ -109,6 +148,7 @@ score:
   signature_shoe: Chaussure signature
   overseas: Carrière à l'étranger
   degree: Diplôme
+  team_usa: Team USA
 
 careerTable:
   tableTitle: Carrière saison par saison
@@ -137,6 +177,7 @@ badges:
     performance: Performances
     journey: Parcours
     business: Argent et image
+    national: Sélection nationale
   list:
     platinum:
       name: Platine
@@ -270,6 +311,26 @@ badges:
       name: Cœur sur la main
       description: Créer une grande fondation.
       hint: Rendre ce qu'on a reçu…
+    youth_team_usa:
+      name: Le maillot du pays
+      description: Être sélectionné avec Team USA chez les jeunes (U17 ou U19).
+      hint: Trois lettres sur la poitrine, si jeune…
+    youth_gold:
+      name: Or junior
+      description: Remporter une Coupe du monde jeunes avec Team USA.
+      hint: Champion du monde avant même d'être pro…
+    world_champion:
+      name: Champion du monde
+      description: Remporter la Coupe du monde FIBA avec Team USA.
+      hint: Le monde entier à tes pieds…
+    olympic_gold:
+      name: Or olympique
+      description: Remporter les Jeux olympiques avec Team USA.
+      hint: L'hymne, le podium, la médaille…
+    golden_triple:
+      name: Triplé doré
+      description: Gagner l'or chez les jeunes, à la Coupe du monde et aux Jeux olympiques.
+      hint: L'or, toujours l'or…
     broke:
       name: Tout claqué
       description: Finir sa carrière ruiné malgré des millions gagnés.

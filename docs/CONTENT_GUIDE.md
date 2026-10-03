@@ -70,6 +70,7 @@ Un événement = **une structure** (YAML, dans `packages/content/src/events/`) +
 | Prolongation de contrat NBA (part de la valeur sur le marché)                | `{ extension: 0.9 }`                                                              |
 | Transfert vers une autre équipe NBA                                          | `{ trade: true }`                                                                 |
 | Image auprès des marques (0-100)                                             | `{ image: -10 }`                                                                  |
+| Tournoi Team USA (apport du joueur, 0 à 4) / convocation déclinée            | `{ nationalTeam: 2 }` / `{ declineNationalTeam: true }`                           |
 | Revalorisation du principal sponsor / changement d'équipementier             | `{ sponsorRaise: 0.2 }` / `{ sponsorSwitch: true }`                               |
 | Blessure / retour anticipé (matchs d'absence en moins)                       | `{ injure: moderate }` (`minor`, `severe`) / `{ heal: 10 }`                       |
 
@@ -128,6 +129,14 @@ Drapeaux posés par le moteur : `sponsor_interest` (des marques veulent le joueu
 `signature_shoe`. `dynamic: sponsor_offer` génère jusqu'à trois offres et une négociation ; les textes ont
 `result`, `resultNegotiated` et `resultNoDeal`. Variables de texte : `{{brand}}` (principal sponsor),
 `{{signatureBrand}}`.
+
+### Sélections nationales
+
+L'été, le moteur convoque les meilleurs joueurs avec Team USA : Coupe du monde U17 (années paires, lycéens
+de 17 ans au plus), U19 (années impaires, 19 ans au plus), Coupe du monde FIBA et Jeux olympiques (stars
+NBA). Drapeaux : `intl_invite`, `intl_<compétition>` pendant la convocation, `gold_<compétition>` après un
+titre. L'effet `nationalTeam` joue le tournoi (poules, quart, demie, finale ou match pour la 3e place).
+Variables de texte : `{{tournament}}` (avec l'article pour les seniors), `{{year}}`.
 
 ### Anti-répétition et variantes
 

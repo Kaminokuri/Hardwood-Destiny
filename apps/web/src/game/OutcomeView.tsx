@@ -11,6 +11,7 @@ import { useSchoolName } from './useSchoolName';
 import { useCollegeName } from './useCollegeName';
 import { SeasonSummary } from './SeasonSummary';
 import { WeekRecap } from './WeekRecap';
+import { TournamentPanel } from './TournamentPanel';
 import { useEventText } from './useEventText';
 
 interface OutcomeViewProps {
@@ -166,6 +167,7 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
           {t('sponsors.dropped', { brand: brandName(outcome.sponsor.dropped) })}
         </p>
       )}
+      {outcome.tournament && <TournamentPanel state={state} record={outcome.tournament} />}
       {outcome.trade && (
         <p className="notice notice-highlight">
           {t('pro.traded', { team: teamDisplayName(outcome.trade) })}

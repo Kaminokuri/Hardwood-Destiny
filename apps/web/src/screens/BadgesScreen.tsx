@@ -36,6 +36,11 @@ const ICONS: Record<string, string> = {
   signature_shoe: '👟',
   philanthropist: '🤲',
   broke: '💸',
+  youth_team_usa: '🇺🇸',
+  youth_gold: '🏅',
+  world_champion: '🌍',
+  olympic_gold: '🥇',
+  golden_triple: '👑',
 };
 
 function BadgeCard({ id, unlock, secret }: { id: string; unlock?: BadgeUnlock; secret?: boolean }) {

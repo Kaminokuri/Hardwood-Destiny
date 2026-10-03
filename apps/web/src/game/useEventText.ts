@@ -21,6 +21,10 @@ export function useEventText(state: GameState) {
         : (names.colleges[teamId]?.name ?? '')
       : '',
     projection: t(`draft.${projection}`),
+    tournament: state.international?.invite
+      ? t(`international.inText.${state.international.invite.id}`)
+      : '',
+    year: state.international?.invite ? String(state.international.invite.year) : '',
     brand: brandName(
       [...activeContracts(state)].sort((a, b) => b.annual - a.annual)[0]?.brandId ??
         state.sponsors.contracts.at(-1)?.brandId ??

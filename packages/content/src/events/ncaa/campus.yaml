@@ -248,24 +248,6 @@
     - id: d
       effects: [{ relation: family, delta: 8 }]
 
-- id: c.usa_youth
-  phase: ncaa
-  when: { stage: [summer], stars: { min: 4 } }
-  cooldown: 20
-  weight: 10
-  scene: { location: hs_gym, with: coach, mood: celebration }
-  options:
-    - id: a
-      check: { attributes: { composure: 1, basketballIQ: 1 }, difficulty: 58 }
-      onSuccess: [{ status: reputation, delta: 10 }, { draftStock: 3 }]
-      onFailure: [{ status: reputation, delta: 3 }]
-    - id: b
-      effects: [{ relation: teammates, delta: 6 }, { status: fatigue, delta: 8 }]
-    - id: c
-      effects: [{ status: fatigue, delta: -15 }]
-    - id: d
-      effects: [{ attribute: leadership, delta: 1 }, { status: reputation, delta: 4 }]
-
 - id: c.preseason_trip
   phase: ncaa
   when: { stage: [preseason] }

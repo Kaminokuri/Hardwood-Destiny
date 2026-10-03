@@ -656,29 +656,6 @@
     - id: d
       effects: [{ status: reputation, delta: 4 }, { money: 40000 }]
 
-- id: n.team_usa
-  phase: nba
-  when: { stage: [summer], overall: { min: 82 } }
-  cooldown: 30
-  weight: 25
-  scene: { location: arena, with: coach, mood: celebration }
-  options:
-    - id: a
-      check: { attributes: { composure: 1, basketballIQ: 1 }, difficulty: 76 }
-      onSuccess:
-        [
-          { status: reputation, delta: 15 },
-          { attribute: leadership, delta: 2 },
-          { status: fatigue, delta: 15 },
-        ]
-      onFailure: [{ status: reputation, delta: 4 }, { status: fatigue, delta: 15 }]
-    - id: b
-      effects: [{ status: fatigue, delta: -20 }, { status: reputation, delta: -3 }]
-    - id: c
-      effects: [{ relation: teammates, delta: 8 }, { status: fatigue, delta: 10 }]
-    - id: d
-      effects: [{ relation: family, delta: 8 }]
-
 - id: n.youth_camp
   phase: nba
   when: { stage: [summer], status: { reputation: { min: 40 } } }

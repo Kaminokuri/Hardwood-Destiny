@@ -10,6 +10,7 @@ export const BADGE_CATEGORIES = [
   'performance',
   'journey',
   'business',
+  'national',
 ] as const;
 export type BadgeCategory = (typeof BADGE_CATEGORIES)[number];
 
@@ -31,6 +32,8 @@ export interface BadgeDefinition {
 const perGame = (s: SeasonRecord, key: 'pts' | 'reb' | 'ast') =>
   s.totals.games > 0 ? s.totals[key] / s.totals.games : 0;
 const phaseOf = (s: SeasonRecord) => s.phase ?? 'high_school';
+const tournaments = (c: BadgeContext, ...ids: string[]) =>
+  (c.state.international?.tournaments ?? []).filter((t) => ids.includes(t.id));
 const titles = (ctx: BadgeContext, phase: string) =>
   ctx.seasons.filter((s) => phaseOf(s) === phase && s.playoffs.champion).length;
 
@@ -127,6 +130,37 @@ export const BADGES: readonly BadgeDefinition[] = [
   // Argent et image
   { id: 'hundred_million', category: 'business', test: (c) => c.epilogue.earned >= 100_000_000 },
   { id: 'signature_shoe', category: 'business', test: (c) => !!c.state.sponsors.signatureShoe },
+
+  // Sélection nationale
+  {
+    id: 'youth_team_usa',
+    category: 'national',
+    test: (c) => tournaments(c, 'u17_world_cup', 'u19_world_cup').length > 0,
+  },
+  {
+    id: 'youth_gold',
+    category: 'national',
+    test: (c) => tournaments(c, 'u17_world_cup', 'u19_world_cup').some((t) => t.medal === 'gold'),
+  },
+  {
+    id: 'world_champion',
+    category: 'national',
+    test: (c) => tournaments(c, 'world_cup').some((t) => t.medal === 'gold'),
+  },
+  {
+    id: 'olympic_gold',
+    category: 'national',
+    test: (c) => tournaments(c, 'olympics').some((t) => t.medal === 'gold'),
+  },
+  {
+    id: 'golden_triple',
+    category: 'national',
+    secret: true,
+    test: (c) =>
+      tournaments(c, 'olympics').some((t) => t.medal === 'gold') &&
+      tournaments(c, 'world_cup').some((t) => t.medal === 'gold') &&
+      tournaments(c, 'u17_world_cup', 'u19_world_cup').some((t) => t.medal === 'gold'),
+  },
   {
     id: 'philanthropist',
     category: 'business',

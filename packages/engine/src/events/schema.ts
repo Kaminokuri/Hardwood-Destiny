@@ -127,6 +127,10 @@ export const EffectSchema = z.union([
   z.object({ injure: z.enum(['minor', 'moderate', 'severe']) }).strict(),
   /** Retour de blessure anticipé (matchs d'absence réduits). */
   z.object({ heal: z.number().int().min(1) }).strict(),
+  /** Joue le tournoi international de l'été, avec l'apport du joueur à l'équipe (0 à 4). */
+  z.object({ nationalTeam: z.number().min(0).max(4) }).strict(),
+  /** Décline la convocation en sélection nationale. */
+  z.object({ declineNationalTeam: z.literal(true) }).strict(),
   /** Image auprès des marques (0-100). */
   z.object({ image: z.number().int() }).strict(),
   /** Revalorisation du principal contrat de sponsoring (ex. 0.25 = +25 %). */

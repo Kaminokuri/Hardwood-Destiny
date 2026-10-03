@@ -6,6 +6,12 @@ import { afterStep, endOfYear, enterGLeague } from '../career/transitions';
 import { runDraft } from '../career/draftNight';
 import { healInjury, inflictInjury, rollInjury } from '../career/injury';
 import {
+  declineNationalTeam,
+  openNationalTeamInvite,
+  playTournament,
+  type TournamentRecord,
+} from '../career/international';
+import {
   ageNow,
   allStarSelection,
   extensionContract,
@@ -141,6 +147,11 @@ function syncDate(state: GameState, content: ContentPack): void {
 /** Tire le prochain événement et l'enregistre dans l'état (modifié en place). */
 function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
   refreshSponsorInterest(state);
+  // L'été : les sélections nationales convoquent les meilleurs joueurs de l'année.
+  const now = currentStep(state, content);
+  if (now?.stage === 'summer' && state.clock.date) {
+    openNationalTeamInvite(state, Number(state.clock.date.slice(0, 4)));
+  }
   const event = currentStep(state, content) ? selectEvent(state, content, rng) : undefined;
   if (!event) {
     state.pending = null;
@@ -545,6 +556,27 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
       }
     }
   }
+  // Sélection nationale : tournoi joué, ou convocation déclinée.
+  let tournament: TournamentRecord | undefined;
+  for (const effect of effects) {
+    if ('nationalTeam' in effect) {
+      tournament = playTournament(next, rng, effect.nationalTeam);
+      if (tournament) {
+        const fame = { gold: 8, silver: 5, bronze: 3 }[tournament.medal ?? 'gold'];
+        changes.push(
+          ...applyEffects(next, [
+            { status: 'reputation', delta: tournament.medal ? fame : 1 },
+            {
+              status: 'morale',
+              delta: tournament.medal === 'gold' ? 8 : tournament.medal ? 4 : -3,
+            },
+          ]),
+        );
+      }
+    } else if ('declineNationalTeam' in effect) {
+      declineNationalTeam(next);
+    }
+  }
   for (const effect of effects) {
     if ('sponsorRaise' in effect) {
       raiseMainContract(next, effect.sponsorRaise);
@@ -734,6 +766,7 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     ...(draft ? { draft } : {}),
     ...(contract ? { contract } : {}),
     ...(trade ? { trade } : {}),
+    ...(tournament ? { tournament } : {}),
     ...(sponsor ? { sponsor } : {}),
     ...(injury ? { injury } : {}),
     ...(seasonTurn.awards ? { awards: seasonTurn.awards } : {}),

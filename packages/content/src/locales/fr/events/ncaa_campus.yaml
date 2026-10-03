@@ -233,24 +233,6 @@ c:
         label: Rentrer passer l'été en famille
         result: Ta famille est ravie de te retrouver.
 
-  usa_youth:
-    title: Équipe nationale jeunes
-    text: "La fédération t'invite au camp de l'équipe nationale jeunes. Une vitrine face aux meilleurs de ta génération."
-    options:
-      a:
-        label: Tout donner pour décrocher une médaille
-        success: Médaille autour du cou, recruteurs NBA conquis.
-        failure: Une belle expérience, sans podium.
-      b:
-        label: Y aller pour l'esprit d'équipe
-        result: Tu te fais des amis parmi les meilleurs du pays.
-      c:
-        label: Décliner pour te reposer
-        result: Ton corps récupère avant la saison.
-      d:
-        label: Devenir le capitaine du groupe
-        result: Les entraîneurs remarquent ton leadership.
-
   preseason_trip:
     title: Tournée de présaison
     text: "L'équipe part en tournée de présaison à l'étranger : quelques matchs amicaux et beaucoup de temps ensemble."

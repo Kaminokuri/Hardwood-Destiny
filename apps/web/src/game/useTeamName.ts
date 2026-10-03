@@ -14,6 +14,7 @@ export function useTeamName(state: GameState) {
     if (opponentId.startsWith('ncaa.')) return names.colleges[opponentId]?.name ?? opponentId;
     if (opponentId.startsWith('gl.') || opponentId.startsWith('nba.'))
       return teamDisplayName(opponentId);
+    if (opponentId.startsWith('nat.')) return t(`geo:countries.${opponentId.slice(4)}`);
     if (opponentId.startsWith('cc.')) {
       return t('teams.communityCollege', { city: cityName(nation, opponentId.slice(3)) });
     }

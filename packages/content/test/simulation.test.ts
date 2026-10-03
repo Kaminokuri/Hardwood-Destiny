@@ -138,6 +138,17 @@ describe('simulation de carrières, du lycée à la retraite', () => {
     expect(withBadge).toBeGreaterThan(0.3);
   });
 
+  it('fait vivre les sélections nationales aux meilleurs, avec Team USA favorite', () => {
+    const tournaments = careers.flatMap((c) => c.international?.tournaments ?? []);
+    const youth = careers.filter((c) =>
+      (c.international?.tournaments ?? []).some((t) => t.id.startsWith('u1')),
+    ).length;
+    expect(youth / N).toBeGreaterThan(0.03);
+    expect(youth / N).toBeLessThan(0.25);
+    const medals = tournaments.filter((t) => t.medal).length / Math.max(1, tournaments.length);
+    expect(medals).toBeGreaterThan(0.5);
+  });
+
   it('propose des plans B variés', () => {
     const paths = new Set(careers.map((c) => careerEpilogue(c).reconversion));
     expect(paths.size).toBeGreaterThanOrEqual(4);
@@ -189,7 +200,6 @@ describe('simulation de carrières, du lycée à la retraite', () => {
       'g.last_shot',
       'g.summer',
       'p.rookie_contract',
-      'n.team_usa',
       'n.traded',
       'n.all_star_weekend',
       'n.conference_finals',

@@ -10,6 +10,7 @@ import { CollegeStateSchema, NcaaStateSchema } from '../career/college';
 import { ContractSchema, DraftResultSchema, ProStateSchema } from '../career/pro';
 import { FreeAgencyOfferSchema } from '../career/nba';
 import { ChallengeSchema } from '../modes/challenge';
+import { InternationalStateSchema, TournamentRecordSchema } from '../career/international';
 import { SponsorContractSchema, SponsorOfferSchema, SponsorsStateSchema } from '../career/sponsors';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
@@ -70,6 +71,8 @@ export const OutcomeSchema = z.object({
     .optional(),
   /** Transféré vers une autre équipe NBA pendant le tour. */
   trade: z.string().optional(),
+  /** Tournoi international joué pendant le tour (Team USA). */
+  tournament: TournamentRecordSchema.optional(),
   /** Sponsors : contrat signé, marque partie (clause morale), changement d'équipementier. */
   sponsor: z
     .object({
@@ -140,6 +143,8 @@ export const GameStateSchema = z.object({
   ncaa: NcaaStateSchema,
   pro: ProStateSchema,
   sponsors: SponsorsStateSchema,
+  /** Sélections nationales (absent dans les sauvegardes d'avant la 1.2 : aucune sélection). */
+  international: InternationalStateSchema.optional(),
   recruiting: RecruitingSchema,
   /** Événement en attente de choix. Absent : à préparer ; null : plus de contenu disponible. */
   pending: z

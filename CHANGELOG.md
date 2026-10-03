@@ -5,6 +5,22 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [1.2.0] « Nam » — 2026-10-03
+
+Les compétitions internationales : porter le maillot de Team USA, des jeunes aux Jeux olympiques.
+
+### Ajouté
+
+- Sélections nationales Team USA, l'été : Coupe du monde U17 (années paires) et U19 (années impaires) pour les meilleurs lycéens et universitaires, Coupe du monde FIBA (2027, 2031…) et Jeux olympiques (2028, 2032…) pour l'élite de la NBA.
+- Convocation : choisir son rôle (leader, scoreur, soldat) ou décliner pour se reposer ; le rôle influence la force de l'équipe et la place du joueur dans la rotation.
+- Tournois simulés : trois matchs de poule, quart de finale, demi-finale, puis finale ou match pour la 3e place, face aux grandes nations (France, Serbie, Espagne, Australie, Canada…) ; médaille, réputation et moral à la clé. Team USA reste favorite : environ deux fois sur trois en or chez les seniors.
+- Panneau du tournoi dans les résultats (tours, scores, statistiques, médaille).
+- Médailles au palmarès, nouvelle catégorie de badges « Sélection nationale » (Le maillot du pays, Or junior, Champion du monde, Or olympique, et un badge secret), points de carrière Team USA, or olympique et titre mondial dans l'héritage.
+
+### Modifié
+
+- Les deux anciens événements « Team USA » isolés (NBA et université) sont remplacés par ces vraies sélections.
+
 ## [1.1.1] « Lunch » — 2026-10-03
 
 Correctif complet : plus de variété, plus de rythme, rien d'injouable à l'écran, et une nouvelle carrière à tout moment.

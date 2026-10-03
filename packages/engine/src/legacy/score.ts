@@ -50,6 +50,20 @@ export function careerScore(state: GameState): { total: number; lines: ScoreLine
   for (const [award, n] of Object.entries(epilogue.awards))
     add(`award_${award}`, AWARD_POINTS[award as Award] * n);
   if (epilogue.legacy === 'hall_of_fame') add('hall_of_fame', 30);
+  // Team USA : jeunes, Coupe du monde, Jeux olympiques.
+  const MEDAL_POINTS: Record<string, Record<string, number>> = {
+    u17_world_cup: { gold: 4, silver: 2, bronze: 1, none: 1 },
+    u19_world_cup: { gold: 5, silver: 3, bronze: 2, none: 1 },
+    world_cup: { gold: 12, silver: 7, bronze: 5, none: 3 },
+    olympics: { gold: 15, silver: 9, bronze: 6, none: 3 },
+  };
+  add(
+    'team_usa',
+    (state.international?.tournaments ?? []).reduce(
+      (sum, t) => sum + (MEDAL_POINTS[t.id]?.[t.medal ?? 'none'] ?? 0),
+      0,
+    ),
+  );
   if (state.sponsors.signatureShoe) add('signature_shoe', 8);
   if (state.pro.exit?.kind === 'overseas') add('overseas', 4);
   if (epilogue.degree) add('degree', 4);

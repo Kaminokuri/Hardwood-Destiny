@@ -1,0 +1,100 @@
+# Sélections nationales : convocations de Team USA (jeunes et seniors) — 1.2.
+
+- id: i.youth_hs
+  phase: high_school
+  when: { stage: [summer], flags: [intl_invite] }
+  weight: 100000
+  cooldown: 3
+  scene: { location: arena, with: coach, mood: celebration }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 48 }
+      onSuccess:
+        [{ nationalTeam: 3 }, { attribute: leadership, delta: 1 }, { status: fatigue, delta: 8 }]
+      onFailure: [{ nationalTeam: 1 }, { status: fatigue, delta: 8 }]
+    - id: b
+      check: { attributes: { finishing: 1, threePoint: 1 }, difficulty: 50 }
+      onSuccess:
+        [{ nationalTeam: 2 }, { status: reputation, delta: 3 }, { status: fatigue, delta: 8 }]
+      onFailure: [{ nationalTeam: 0 }, { status: fatigue, delta: 8 }]
+    - id: c
+      effects:
+        [{ nationalTeam: 2 }, { attribute: composure, delta: 1 }, { status: fatigue, delta: 6 }]
+    - id: d
+      effects:
+        [
+          { declineNationalTeam: true },
+          { status: fatigue, delta: -12 },
+          { status: reputation, delta: -2 },
+        ]
+
+- id: i.youth_ncaa
+  phase: ncaa
+  when: { stage: [summer], flags: [intl_invite] }
+  weight: 100000
+  cooldown: 3
+  scene: { location: arena, with: coach, mood: celebration }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 56 }
+      onSuccess:
+        [
+          { nationalTeam: 3 },
+          { attribute: leadership, delta: 1 },
+          { draftStock: 2 },
+          { status: fatigue, delta: 8 },
+        ]
+      onFailure: [{ nationalTeam: 1 }, { status: fatigue, delta: 8 }]
+    - id: b
+      check: { attributes: { finishing: 1, threePoint: 1 }, difficulty: 58 }
+      onSuccess: [{ nationalTeam: 2 }, { draftStock: 3 }, { status: fatigue, delta: 8 }]
+      onFailure: [{ nationalTeam: 0 }, { status: fatigue, delta: 8 }]
+    - id: c
+      effects:
+        [{ nationalTeam: 2 }, { attribute: basketballIQ, delta: 1 }, { status: fatigue, delta: 6 }]
+    - id: d
+      effects:
+        [
+          { declineNationalTeam: true },
+          { status: fatigue, delta: -12 },
+          { status: reputation, delta: -2 },
+        ]
+
+- id: i.senior
+  phase: nba
+  when: { stage: [summer], flags: [intl_invite] }
+  weight: 100000
+  cooldown: 3
+  scene: { location: arena, with: coach, mood: celebration }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, composure: 1, basketballIQ: 1 }, difficulty: 76 }
+      onSuccess:
+        [
+          { nationalTeam: 3 },
+          { attribute: leadership, delta: 1 },
+          { image: 6 },
+          { status: fatigue, delta: 10 },
+        ]
+      onFailure: [{ nationalTeam: 1 }, { status: fatigue, delta: 10 }]
+    - id: b
+      check: { attributes: { finishing: 1, threePoint: 1, composure: 1 }, difficulty: 77 }
+      onSuccess:
+        [
+          { nationalTeam: 2 },
+          { status: reputation, delta: 4 },
+          { image: 4 },
+          { status: fatigue, delta: 10 },
+        ]
+      onFailure: [{ nationalTeam: 0 }, { status: fatigue, delta: 10 }]
+    - id: c
+      effects:
+        [{ nationalTeam: 2 }, { relation: teammates, delta: 6 }, { status: fatigue, delta: 8 }]
+    - id: d
+      effects:
+        [
+          { declineNationalTeam: true },
+          { status: fatigue, delta: -20 },
+          { status: reputation, delta: -3 },
+          { image: -2 },
+        ]

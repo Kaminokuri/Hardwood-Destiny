@@ -309,7 +309,11 @@ export function endOfYear(state: GameState, rng: Rng): void {
   state.clock.turnInStep = 0;
   delete state.season;
   state.flags = state.flags.filter(
-    (f) => !f.startsWith('playoffs_') && f !== 'march_madness' && f !== 'no_tournament',
+    (f) =>
+      !f.startsWith('playoffs_') &&
+      !f.startsWith('intl_') &&
+      f !== 'march_madness' &&
+      f !== 'no_tournament',
   );
   if (state.phase === 'high_school') {
     if (state.clock.yearIndex < SENIOR_INDEX) state.clock.yearIndex += 1;

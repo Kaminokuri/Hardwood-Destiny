@@ -577,24 +577,6 @@ n:
         label: Faire des matchs exhibition rémunérés
         result: Le public adore. Ton compte en banque aussi.
 
-  team_usa:
-    title: Team USA
-    text: 'La fédération américaine te sélectionne pour représenter ton pays cet été.'
-    options:
-      a:
-        label: Accepter et viser la médaille d'or
-        success: Médaille d'or autour du cou. Ton pays est fier.
-        failure: Une médaille, mais pas l'or. Une belle expérience quand même.
-      b:
-        label: Décliner pour te reposer
-        result: Ton corps te remercie. Certains fans un peu moins.
-      c:
-        label: Y aller pour le collectif
-        result: Tu tisses des liens avec les meilleurs joueurs du pays.
-      d:
-        label: Décliner pour ta famille
-        result: Un été en famille.
-
   youth_camp:
     title: Ton camp d'été
     text: "On te propose d'organiser un camp de basket pour les jeunes de ta ville."

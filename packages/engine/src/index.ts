@@ -191,3 +191,10 @@ export {
 } from './modes/daily';
 export { CHALLENGE_KINDS, type Challenge, type ChallengeKind } from './modes/challenge';
 export { describeScene, type SceneActor, type SceneDescriptor } from './events/scene';
+export {
+  TOURNAMENTS,
+  tournamentLine,
+  type Medal,
+  type TournamentId,
+  type TournamentRecord,
+} from './career/international';

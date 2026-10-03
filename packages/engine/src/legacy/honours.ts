@@ -71,6 +71,15 @@ export function careerHonours(state: GameState): Honour[] {
       detail: { round: draft.round, pick: draft.pick },
     });
   }
+  // Sélections nationales : un tournoi joué, avec sa médaille éventuelle.
+  for (const t of state.international?.tournaments ?? []) {
+    honours.push({
+      category: t.medal ? 'title' : 'selection',
+      id: t.medal ? `${t.id}_${t.medal}` : `${t.id}_selection`,
+      season: String(t.year),
+    });
+  }
+  // Sauvegardes d'avant la 1.2 : l'ancien événement « Team USA ».
   for (const entry of state.log.filter((l) => l.eventId === 'n.team_usa')) {
     if (entry.optionId === 'a' && entry.success)
       honours.push({ category: 'selection', id: 'olympic_gold' });

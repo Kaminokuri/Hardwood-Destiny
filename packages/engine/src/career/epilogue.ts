@@ -55,7 +55,13 @@ export function careerEpilogue(state: GameState): Epilogue {
   const legacyScore =
     Object.entries(awards).reduce((sum, [a, n]) => sum + WEIGHTS[a as Award] * n, 0) +
     nba.length * 0.6 +
-    nbaTotals.pts / 2500;
+    nbaTotals.pts / 2500 +
+    // Or olympique et titre mondial comptent dans l'héritage.
+    (state.international?.tournaments ?? []).reduce(
+      (sum, t) =>
+        sum + (t.medal === 'gold' ? (t.id === 'olympics' ? 4 : t.id === 'world_cup' ? 3 : 0) : 0),
+      0,
+    );
   const legacy: Legacy =
     nba.length === 0
       ? 'never_made_it'
