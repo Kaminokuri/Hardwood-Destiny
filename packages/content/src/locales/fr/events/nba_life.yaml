@@ -12,7 +12,7 @@ n:
         result: Tu récupères. Le coach note ton absence.
       c:
         label: Payer une séance de récupération complète
-        result: "Cryothérapie, massages, sommeil : tu revis."
+        result: 'Cryothérapie, massages, sommeil : tu revis.'
       d:
         label: Économiser ton énergie en jouant malin
         result: Tu choisis tes efforts. Une leçon de vétéran.
@@ -38,7 +38,7 @@ n:
 
   overtime:
     title: Prolongation
-    text: "Égalité au bout du temps réglementaire. Cinq minutes de plus, et les jambes sont vides des deux côtés."
+    text: 'Égalité au bout du temps réglementaire. Cinq minutes de plus, et les jambes sont vides des deux côtés.'
     options:
       a:
         label: Puiser dans tes réserves
@@ -76,7 +76,7 @@ n:
 
   coach_fired:
     title: Le coach est renvoyé
-    text: "La direction vient de renvoyer le coach en pleine saison. Les journalistes veulent ta réaction."
+    text: 'La direction vient de renvoyer le coach en pleine saison. Les journalistes veulent ta réaction.'
     options:
       a:
         label: Accueillir le nouveau coach et montrer l'exemple
@@ -93,7 +93,7 @@ n:
 
   losing_streak:
     title: Série noire
-    text: "Six défaites de suite. Le vestiaire est silencieux, les fans sifflent."
+    text: 'Six défaites de suite. Le vestiaire est silencieux, les fans sifflent.'
     options:
       a:
         label: Faire un discours pour réveiller l'équipe
@@ -128,7 +128,7 @@ n:
 
   referee:
     title: Coup de sifflet contesté
-    text: "Une faute imaginaire sifflée contre toi dans un moment clé. Tu bouillonnes."
+    text: 'Une faute imaginaire sifflée contre toi dans un moment clé. Tu bouillonnes.'
     options:
       a:
         label: Exploser contre l'arbitre
@@ -182,7 +182,7 @@ n:
 
   game_seven:
     title: Match décisif
-    text: "Tout se joue sur un match. Le vainqueur continue, le perdant part en vacances."
+    text: 'Tout se joue sur un match. Le vainqueur continue, le perdant part en vacances.'
     options:
       a:
         label: Prendre les tirs décisifs
@@ -203,7 +203,7 @@ n:
 
   finals_pressure:
     title: La pression des sommets
-    text: "Conférence de presse avant le match le plus important de ta carrière. Des centaines de journalistes du monde entier."
+    text: 'Conférence de presse avant le match le plus important de ta carrière. Des centaines de journalistes du monde entier.'
     options:
       a:
         label: Promettre la victoire
@@ -240,7 +240,7 @@ n:
 
   skills_coach:
     title: Le coach de skills
-    text: "Le coach de skills le plus demandé de la ligue a une place libre cet été. Il est cher, mais efficace."
+    text: 'Le coach de skills le plus demandé de la ligue a une place libre cet été. Il est cher, mais efficace.'
     options:
       a:
         label: Travailler le dribble et le tir à mi-distance
@@ -257,7 +257,7 @@ n:
 
   rookie_rival:
     title: Le rookie à ton poste
-    text: "Les {{team}} viennent de drafter un rookie très attendu, à ton poste. Les journalistes parlent déjà de succession."
+    text: 'Les {{team}} viennent de drafter un rookie très attendu, à ton poste. Les journalistes parlent déjà de succession.'
     options:
       a:
         label: Travailler deux fois plus cet été
@@ -274,7 +274,7 @@ n:
 
   vacation_choice:
     title: Vacances
-    text: "Quelques semaines de liberté avant de reprendre. Que faire de ce temps ?"
+    text: 'Quelques semaines de liberté avant de reprendre. Que faire de ce temps ?'
     options:
       a:
         label: Partir au bout du monde

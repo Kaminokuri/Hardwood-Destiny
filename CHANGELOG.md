@@ -5,6 +5,29 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [1.1.1] « Lunch » — 2026-10-03
+
+Correctif complet : plus de variété, plus de rythme, rien d'injouable à l'écran, et une nouvelle carrière à tout moment.
+
+### Ajouté
+
+- Nouvelle carrière à tout moment depuis l'accueil, même avec une partie en cours, après une confirmation explicite (la carrière en cours n'est écrasée qu'au lancement de la nouvelle ; Échap ou Annuler la conservent). Les abandons passent aussi par cette fenêtre de confirmation.
+- 51 nouveaux événements selon le contexte : 239 au total. Lycée : séries de victoires et de défaites, meneur, shooteur en panne, pivot en difficulté de fautes, étincelle du banc, prise à deux, JV, derby, senior night, bizutage, exposé, relation, entraîner les petits, cheville, journal local, vidéo virale, test physique, élection du capitaine, changement de poste, clubs, match amical, ligue d'été, vacances, moniteur de camp, banquet. Université : départ en trombe, passage à vide, meneur, shooteur, bataille dans la raquette, temps de jeu, top 10, professeur exigeant. G League : séries, duel d'intérieurs, show des arrières. NBA : prétendant au titre, saison perdue, main chaude, creux de la vague, chef d'orchestre, gardien du cercle, duel sur l'aile, rôle du vétéran, deuxième saison, arrivée d'une star, bataille pour la rotation, stages à l'étranger, matchs de l'été.
+- Conditions de contexte pour les événements : pourcentage de victoires de la saison et forme récente (5 derniers matchs).
+- Textes propres à chaque année pour les choix annuels de priorité (lycée et université).
+
+### Modifié
+
+- Anti-répétition renforcé : un événement narratif est bien plus pénalisé à chaque apparition et quand il est récent ; une mémoire du profil réduit les événements vécus dans les carrières précédentes (mémoire qui s'estompe d'une carrière à l'autre ; le Défi du jour n'en tient pas compte, pour rester identique pour tous). Mesuré par simulation : recouvrement d'une carrière à l'autre ramené de 52 % à 32 %, répétitions en saison régulière (par rapport à la 0.13) de 16 % à 4 % au lycée, de 24 % à 11 % en université, de 29 % à 24 % en G League et de 58 % à 41 % en NBA.
+- Saison NBA plus rythmée : 4 semaines de jeu au lieu de 5 (82 matchs, environ 20 par semaine) ; salaires, sponsors et frais restent annuels, répartis sur les tours réels de chaque phase (les joueurs de G League touchent désormais tout leur salaire).
+- Rien d'injouable n'est affiché : plus de modes « Bientôt » sur l'accueil, plus de nations grisées (l'étape Nationalité disparaît tant qu'une seule nation est jouable), plus de textes annonçant de futures versions.
+
+### Corrigé
+
+- La réputation gagnée en G League et en NBA dépendait encore de l'exposition du lycée du joueur.
+- Le premier jour au lycée pouvait, très rarement, être devancé par un autre événement.
+- Un tour sauvegardé au-delà d'une étape raccourcie passe proprement à l'étape suivante.
+
 ## [1.1.0] « Lunch » — 2026-10-03
 
 La refonte graphique : direction « Arena Night », une salle NBA de nuit sous les projecteurs.

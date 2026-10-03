@@ -8,7 +8,8 @@
   scene: { location: locker_room, with: coach, mood: calm }
   options:
     - id: a
-      effects: [{ setFlag: gl_arrived }, { attribute: workEthic, delta: 2 }, { relation: coach, delta: 5 }]
+      effects:
+        [{ setFlag: gl_arrived }, { attribute: workEthic, delta: 2 }, { relation: coach, delta: 5 }]
     - id: b
       effects: [{ setFlag: gl_arrived }, { relation: teammates, delta: 8 }]
     - id: c

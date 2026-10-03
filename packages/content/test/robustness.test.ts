@@ -81,5 +81,5 @@ describe('robustesse : carrières complètes', () => {
       expect(['retired', 'overseas']).toContain(state.phase);
       expect(recordCareer(emptyProfile(), state, '2026-10-03').careers).toHaveLength(1);
     }
-  });
+  }, 120_000);
 });

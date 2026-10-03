@@ -106,7 +106,13 @@ describe('dates des saisons', () => {
   it('place l’été à la fin de la saison, et la présaison à son début', async () => {
     const { turnDate } = await import('../src');
     const step = (from: string, to: string) => ({
-      stage: 'summer' as const, turns: 2, from, to, phase: 'nba' as const, schoolYear: 'pro' as const, yearIndex: 0,
+      stage: 'summer' as const,
+      turns: 2,
+      from,
+      to,
+      phase: 'nba' as const,
+      schoolYear: 'pro' as const,
+      yearIndex: 0,
     });
     expect(turnDate('2030-31', step('07-20', '08-15'), 0)).toBe('2031-07-20');
     expect(turnDate('2030-31', step('07-20', '08-15'), 1)).toBe('2031-08-02');

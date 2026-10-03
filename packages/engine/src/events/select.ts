@@ -58,11 +58,26 @@ export function selectEvent(
   }
   if (pool.length === 0) return undefined;
   return rng.weighted(
-    pool.map((event) => ({
-      value: event,
-      weight:
-        (event.weight * RARITY_FACTOR[event.rarity]) /
-        (1 + (state.story.seen[event.id]?.count ?? 0)),
-    })),
+    pool.map((event) => ({ value: event, weight: selectionWeight(event, state) })),
   );
+}
+
+/** Au-delà de ce poids, un événement est structurel (décision de calendrier : draft, free agency…). */
+const STRUCTURAL_WEIGHT = 500;
+
+/**
+ * Poids de tirage. Les événements structurels gardent une simple pénalité d'usure. Les événements
+ * narratifs sont pénalisés plus fortement à chaque apparition, davantage s'ils sont récents, et
+ * selon leur fréquence dans les carrières précédentes du joueur (mémoire du profil).
+ */
+export function selectionWeight(event: GameEvent, state: GameState): number {
+  const base = event.weight * RARITY_FACTOR[event.rarity];
+  const seen = state.story.seen[event.id];
+  const count = seen?.count ?? 0;
+  if (event.weight >= STRUCTURAL_WEIGHT) return base / (1 + count);
+  let weight = base / (1 + count) ** 1.6;
+  if (seen && state.clock.turnNumber - seen.lastTurn < Math.max(8, event.cooldown * 2))
+    weight *= 0.3;
+  const familiarity = state.story.familiarity?.[event.id] ?? 0;
+  return weight / (1 + 1.2 * familiarity);
 }

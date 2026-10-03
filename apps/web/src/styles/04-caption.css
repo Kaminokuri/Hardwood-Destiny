@@ -55,3 +55,34 @@
   font-size: 0.85rem;
   color: var(--ink-soft);
 }
+
+/* Fenêtre de confirmation */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(7, 4, 15, 0.75);
+  backdrop-filter: blur(3px);
+}
+
+.dialog {
+  max-width: 460px;
+  width: 100%;
+}
+
+.dialog-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 1.5rem;
+}
+
+.dialog p {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}

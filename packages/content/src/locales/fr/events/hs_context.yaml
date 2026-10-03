@@ -1,0 +1,466 @@
+# Lycée : situations selon le contexte (1.1.1).
+hc:
+  win_streak:
+    title: Série de victoires
+    text: "Quatre victoires de suite, et tout le lycée ne parle plus que de l'équipe. Les tribunes se remplissent."
+    options:
+      a:
+        label: Rester concentré, rien n'est gagné
+        result: Le coach apprécie ta maturité.
+      b:
+        label: Fêter ça avec l'équipe
+        result: Le groupe vit un super moment.
+      c:
+        label: Te mettre en avant sur les réseaux
+        result: On parle de toi. Tes coéquipiers grincent un peu des dents.
+      d:
+        label: Analyser ce qui marche si bien
+        result: Tu comprends mieux le jeu de ton équipe.
+
+  losing_streak:
+    title: Rien ne va plus
+    text: 'Défaite après défaite. Les visages sont fermés dans le vestiaire, le coach ne dit plus rien.'
+    options:
+      a:
+        label: Prendre la parole avant le prochain match
+        success: Tes mots réveillent l'équipe. Victoire, enfin.
+        failure: Ton discours tombe à plat.
+      b:
+        label: Rester plus tard à l'entraînement
+        result: Tu montres l'exemple, au prix de ta fraîcheur.
+      c:
+        label: Dire au coach que le problème vient de lui
+        result: Le coach n'apprécie pas du tout.
+      d:
+        label: En parler à ta famille
+        result: Ils t'aident à relativiser.
+
+  floor_general:
+    title: Le meneur
+    text: "Le match est serré et tout passe par toi. Le coach te laisse les clés de l'attaque."
+    options:
+      a:
+        label: Faire tourner le ballon jusqu'au tir parfait
+        success: Tes passes trouvent toujours le bon coéquipier. Victoire.
+        failure: Trop de passes, des ballons perdus. Défaite.
+      b:
+        label: Prendre le match à ton compte
+        success: Tu pénètres et tu conclus. Victoire.
+        failure: La défense t'attendait. Défaite.
+      c:
+        label: Accélérer le rythme
+        success: Contre-attaque sur contre-attaque. Victoire.
+        failure: Tu précipites tout. Défaite.
+      d:
+        label: Appliquer les systèmes du coach à la lettre
+        result: Discipliné. Le coach apprécie.
+
+  shooting_slump:
+    title: Le cercle s'est rétréci
+    text: 'Trois matchs que rien ne rentre. Ton tir, ton arme principale, te trahit.'
+    options:
+      a:
+        label: Tirer 500 fois par jour jusqu'à retrouver la sensation
+        result: La mécanique revient, à force de répétitions.
+      b:
+        label: Attaquer le cercle pour retrouver confiance
+        result: Des paniers faciles, et le moral remonte.
+      c:
+        label: Travailler le mental avec ton entourage
+        result: Tu relâches la pression.
+      d:
+        label: Ne rien changer et attendre
+        result: L'attente pèse sur ton moral.
+
+  foul_trouble:
+    title: Trois fautes à la mi-temps
+    text: "Trois fautes dès la deuxième période. Sans toi dans la raquette, l'équipe souffre."
+    options:
+      a:
+        label: Défendre sans faire de faute
+        success: Défense propre et efficace. Victoire.
+        failure: Prudent, tu laisses tout passer. Défaite.
+      b:
+        label: Te rattraper en attaque, dos au panier
+        success: Tu punis ton défenseur. Victoire.
+        failure: Le pivot adverse tient bon. Défaite.
+      c:
+        label: Accepter de rester sur le banc
+        result: Le coach apprécie ta discipline.
+      d:
+        label: Te concentrer sur le rebond
+        success: Tous les ballons sont pour toi. Victoire.
+        failure: Ils dominent les planches. Défaite.
+
+  bench_spark:
+    title: L'étincelle du banc
+    text: 'Le coach te fait entrer en fin de quart-temps. Quelques minutes pour changer le match.'
+    options:
+      a:
+        label: Tout donner, chaque seconde
+        success: Ton énergie transforme le match. Le coach est conquis.
+        failure: Tu t'agites sans peser sur le match.
+      b:
+        label: Faire la différence en défense
+        success: Deux interceptions qui changent tout.
+        failure: Tu manques ton entrée.
+      c:
+        label: Encourager les titulaires depuis le banc
+        result: Le banc devient le sixième homme.
+      d:
+        label: Accepter ton rôle et bosser
+        result: Tu ronges ton frein, mais tu travailles.
+
+  double_team:
+    title: Prise à deux
+    text: 'La défense adverse envoie deux joueurs sur toi à chaque possession. Ils ont fait de toi leur seule cible.'
+    options:
+      a:
+        label: Trouver le coéquipier démarqué
+        success: Tes passes punissent la prise à deux. Victoire.
+        failure: Tes coéquipiers ratent leurs tirs ouverts. Défaite.
+      b:
+        label: Forcer le passage quand même
+        success: Personne ne peut t'arrêter. Victoire.
+        failure: Pertes de balle en série. Défaite.
+      c:
+        label: Aller chercher les rebonds offensifs
+        success: Tu profites du chaos. Victoire.
+        failure: Rien ne tombe de ton côté. Défaite.
+      d:
+        label: Observer comment ils défendent
+        result: Tu sauras quoi faire la prochaine fois.
+
+  jv_dominance:
+    title: Trop fort pour la JV
+    text: 'En JV, tu domines tous les matchs. Tu te demandes ce que tu fais encore là.'
+    options:
+      a:
+        label: Continuer de dominer pour forcer la décision
+        success: Le coach varsity vient te voir jouer. Il est impressionné.
+        failure: Le coach varsity ne s'est pas déplacé.
+      b:
+        label: Réclamer ta place en varsity
+        result: Le coach n'aime pas qu'on lui force la main.
+      c:
+        label: Devenir le leader de la JV
+        result: Les jeunes te suivent.
+      d:
+        label: Travailler ce qui te manque encore
+        result: Tu progresses en lecture du jeu.
+
+  crosstown_rival:
+    title: Le derby de la ville
+    text: "Le derby contre le lycée d'à côté. Toute la ville est là, et les rancunes remontent à plusieurs générations."
+    options:
+      a:
+        label: Prendre feu dès l'entre-deux
+        success: Tu mets le feu à la salle. Victoire au derby.
+        failure: L'enjeu te paralyse. Défaite au derby.
+      b:
+        label: Jouer le match le plus intelligent de ta vie
+        success: Tu lis tout. Victoire.
+        failure: Ils ont mieux préparé le match. Défaite.
+      c:
+        label: Chambrer les adversaires avant le match
+        result: Le public adore. Le coach beaucoup moins.
+      d:
+        label: Souder le groupe avant le derby
+        result: L'équipe fait bloc.
+
+  senior_night:
+    title: Senior night
+    text: "Dernier match à domicile. Ton nom résonne dans la salle, ta famille t'attend au milieu du terrain."
+    options:
+      a:
+        label: Offrir un dernier grand match
+        success: Un match parfait pour tes adieux. Victoire.
+        failure: L'émotion te submerge un peu.
+      b:
+        label: Remercier tes coéquipiers
+        result: Un moment de partage inoubliable.
+      c:
+        label: Dédier la soirée à ta famille
+        result: Ta famille est en larmes, de fierté.
+      d:
+        label: Remercier ton coach
+        result: Ton coach est très touché.
+
+  freshman_prank:
+    title: Bizutage
+    text: "Les seniors préparent une blague pour les nouveaux de l'équipe. Tu es leur cible."
+    options:
+      a:
+        label: En rire et jouer le jeu
+        result: Les seniors t'adoptent.
+      b:
+        label: Refuser sèchement
+        result: Tu te fais respecter, mais on te trouve distant.
+      c:
+        label: Prévenir le coach
+        result: Le coach intervient. Le vestiaire t'en veut un peu.
+      d:
+        label: Préparer une contre-blague
+        result: Le vestiaire est mort de rire.
+
+  class_project:
+    title: L'exposé
+    text: 'Un gros exposé à rendre cette semaine, en plein milieu de la saison.'
+    options:
+      a:
+        label: Y passer tes soirées
+        result: Excellente note. Tes professeurs sont impressionnés.
+      b:
+        label: Le bâcler pour garder du temps au gymnase
+        result: Ton dribble progresse. Ta note, beaucoup moins.
+      c:
+        label: Le faire avec des coéquipiers
+        result: Un bon travail d'équipe, sur le terrain comme en classe.
+      d:
+        label: Prendre la tête du groupe
+        result: Tu mènes le projet. Ça te ressemble.
+
+  relationship:
+    title: Quelqu'un dans ta vie
+    text: "Tu passes de plus en plus de temps avec quelqu'un. Entre le basket, les cours et ton cœur, il faut trouver l'équilibre."
+    options:
+      a:
+        label: Profiter de chaque moment
+        result: Tu es heureux. Tes nuits sont plus courtes.
+      b:
+        label: Garder le basket comme priorité
+        result: Tu restes focalisé. Ce n'est pas facile.
+      c:
+        label: Laisser filer un peu les cours
+        result: Tu es heureux, tes notes un peu moins.
+      d:
+        label: Présenter cette personne à ta famille
+        result: Ta famille est ravie.
+
+  youth_clinic:
+    title: Entraîner les petits
+    text: "Le centre de loisirs du quartier cherche quelqu'un pour entraîner les enfants le samedi."
+    options:
+      a:
+        label: Accepter bénévolement
+        result: Les enfants t'adorent. Le quartier aussi.
+      b:
+        label: Accepter contre un petit salaire
+        result: Un peu d'argent et beaucoup de sourires.
+      c:
+        label: Garder tes samedis pour récupérer
+        result: Tu te reposes.
+      d:
+        label: Y emmener ton petit cousin
+        result: Ta famille apprécie le geste.
+
+  ankle_sprain:
+    title: La cheville
+    text: "Un mauvais appui à l'entraînement. Ta cheville gonfle à vue d'œil."
+    options:
+      a:
+        label: Jouer quand même ce week-end
+        success: Ta cheville tient. Le coach salue ton courage.
+        failure: Tu compenses mal et tu perds de la vitesse.
+      b:
+        label: Te reposer une semaine
+        result: Tu guéris complètement.
+      c:
+        label: Consulter un kiné
+        result: Des soins efficaces, une guérison rapide.
+      d:
+        label: Étudier les matchs en vidéo pendant ta convalescence
+        result: Tu reviens reposé et plus malin.
+
+  local_paper:
+    title: Le journal local
+    text: 'Le journal de la ville veut faire un portrait de toi pour son édition du week-end.'
+    options:
+      a:
+        label: Parler surtout de l'équipe
+        result: Un bel article. Tes coéquipiers apprécient.
+      b:
+        label: Parler de tes ambitions personnelles
+        result: Le titre fait du bruit. Le vestiaire beaucoup moins.
+      c:
+        label: Remercier ton coach
+        result: Le coach découpe l'article.
+      d:
+        label: Raconter l'histoire de ta famille
+        result: Ta famille encadre l'article.
+
+  viral_highlight:
+    title: Ta vidéo fait le tour du web
+    text: 'Une action spectaculaire filmée depuis les tribunes : la vidéo dépasse le million de vues.'
+    options:
+      a:
+        label: Profiter du buzz
+        result: Les recruteurs ont vu la vidéo.
+      b:
+        label: Rester humble et retourner bosser
+        result: Tu gardes la tête froide.
+      c:
+        label: Lancer ta chaîne de vidéos
+        result: Tes abonnés explosent. Le coach trouve ça distrayant.
+      d:
+        label: Partager la lumière avec tes coéquipiers
+        result: Le groupe en profite.
+
+  conditioning_test:
+    title: Le test physique
+    text: "Premier jour de présaison : le coach fait passer les tests physiques. Personne n'aime cette journée."
+    options:
+      a:
+        label: Viser le meilleur temps au sprint
+        success: Meilleur temps de l'équipe. Le coach note ton nom.
+        failure: Tu termines à bout de souffle.
+      b:
+        label: Briller aux tests de force et de détente
+        success: Tes chiffres impressionnent.
+        failure: Résultats moyens.
+      c:
+        label: Encourager les plus lents
+        result: Le groupe se soude dans l'effort.
+      d:
+        label: En faire le minimum
+        result: Le coach n'est pas dupe.
+
+  captain_vote:
+    title: L'élection du capitaine
+    text: "L'équipe vote pour son capitaine. Ton nom circule."
+    options:
+      a:
+        label: Te présenter et convaincre
+        success: Tu es élu capitaine.
+        failure: Un autre est élu, de peu.
+      b:
+        label: Soutenir un coéquipier
+        result: Tes coéquipiers apprécient le geste.
+      c:
+        label: Laisser le coach décider
+        result: Le coach apprécie ta confiance.
+      d:
+        label: Montrer l'exemple sans titre
+        result: Tu mènes par l'exemple.
+
+  position_switch:
+    title: Changer de poste ?
+    text: "Le coach te demande d'essayer un autre poste pour aider l'équipe cette saison."
+    options:
+      a:
+        label: Accepter le défi
+        result: Tu découvres le jeu sous un autre angle.
+      b:
+        label: Refuser et garder ton poste
+        result: Le coach n'est pas ravi.
+      c:
+        label: Proposer de jouer les deux postes
+        result: Tu gagnes en polyvalence.
+      d:
+        label: Demander conseil à ton mentor
+        result: Ses conseils t'aident à décider sereinement.
+
+  school_club:
+    title: La vie du lycée
+    text: 'Des clubs recrutent : débat, musique, robotique… Une occasion de sortir du gymnase.'
+    options:
+      a:
+        label: Rejoindre un club scientifique
+        result: Tes professeurs te voient autrement.
+      b:
+        label: Rejoindre le club de musique
+        result: Tu te fais plaisir.
+      c:
+        label: Te présenter au conseil des élèves
+        result: Tu deviens une figure du lycée.
+      d:
+        label: Rester concentré sur le basket
+        result: Rien ne te détourne de ton objectif.
+
+  scrimmage:
+    title: Le match amical
+    text: "Match d'entraînement contre un lycée voisin. Le coach observe avant de fixer sa rotation."
+    options:
+      a:
+        label: Montrer ton jeu offensif
+        success: Tu marques à volonté. Le coach est convaincu.
+        failure: Rien ne rentre aujourd'hui.
+      b:
+        label: Montrer ta défense
+        success: Défense de fer. Le coach adore.
+        failure: Ton adversaire te fait souffrir.
+      c:
+        label: Faire jouer les autres
+        result: Le collectif tourne bien.
+      d:
+        label: Observer les adversaires
+        result: Tu apprends des autres.
+
+  summer_league:
+    title: La ligue d'été
+    text: "Une ligue d'été réunit les meilleurs lycéens de la région sur les playgrounds."
+    options:
+      a:
+        label: Montrer ce que tu vaux
+        success: Tu termines meilleur marqueur de la ligue.
+        failure: Un été en demi-teinte.
+      b:
+        label: Jouer avec tes coéquipiers
+        result: L'équipe se soude avant la saison.
+      c:
+        label: Travailler ton jeu collectif
+        result: Tu vois le terrain autrement.
+      d:
+        label: Te reposer
+        result: Tu reprendras en pleine forme.
+
+  family_trip:
+    title: Vacances en famille
+    text: 'Ta famille organise quelques jours de vacances. Le gymnase sera fermé de toute façon.'
+    options:
+      a:
+        label: Partir et décrocher complètement
+        result: Des souvenirs en famille, et un vrai repos.
+      b:
+        label: Rester t'entraîner seul
+        result: Ta famille est déçue, mais tu progresses.
+      c:
+        label: Partir, en courant chaque matin
+        result: Le meilleur des deux mondes.
+      d:
+        label: Partir avec un ami
+        result: Une super semaine.
+
+  camp_counselor:
+    title: Moniteur de camp
+    text: "Un camp de basket pour enfants cherche des moniteurs pour l'été."
+    options:
+      a:
+        label: Encadrer toute la semaine
+        result: Fatigant, mais formateur et payé.
+      b:
+        label: T'occuper des ateliers techniques
+        result: Expliquer le jeu t'aide à le comprendre.
+      c:
+        label: Refuser pour te reposer
+        result: Tu profites de l'été.
+      d:
+        label: Travailler aux côtés de ton coach
+        result: Ton coach apprécie ton implication.
+
+  banquet:
+    title: Le banquet de fin de saison
+    text: "Le banquet annuel de l'équipe : discours, trophées, et un bilan de la saison."
+    options:
+      a:
+        label: Remercier le coach dans ton discours
+        result: Le coach est touché.
+      b:
+        label: Rendre hommage à l'équipe
+        result: Tes coéquipiers applaudissent.
+      c:
+        label: Remercier ta famille
+        result: Ta famille est fière.
+      d:
+        label: Promettre une saison encore meilleure
+        result: Le travail reprend dès demain.

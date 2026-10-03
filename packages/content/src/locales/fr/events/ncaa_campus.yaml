@@ -22,7 +22,7 @@ c:
 
   big_man_duel:
     title: Duel de pivots
-    text: "Le meilleur intérieur de la conférence se dresse face à toi. Le match se jouera dans la raquette."
+    text: 'Le meilleur intérieur de la conférence se dresse face à toi. Le match se jouera dans la raquette.'
     options:
       a:
         label: Le travailler dos au panier
@@ -59,7 +59,7 @@ c:
 
   exam_week:
     title: Semaine d'examens
-    text: "Les partiels tombent en pleine saison, entre deux déplacements. Tes professeurs ne feront pas de cadeau."
+    text: 'Les partiels tombent en pleine saison, entre deux déplacements. Tes professeurs ne feront pas de cadeau.'
     options:
       a:
         label: Réviser tard chaque soir
@@ -76,7 +76,7 @@ c:
 
   national_tv:
     title: Match télévisé
-    text: "Ce soir, {{college}} joue sur une chaîne nationale. Des millions de téléspectateurs, des recruteurs NBA devant leur écran."
+    text: 'Ce soir, {{college}} joue sur une chaîne nationale. Des millions de téléspectateurs, des recruteurs NBA devant leur écran.'
     options:
       a:
         label: Chercher l'action spectaculaire
@@ -95,7 +95,7 @@ c:
 
   locker_conflict:
     title: Tension dans le vestiaire
-    text: "Deux coéquipiers en viennent presque aux mains après une défaite. Tout le monde te regarde."
+    text: 'Deux coéquipiers en viennent presque aux mains après une défaite. Tout le monde te regarde.'
     options:
       a:
         label: Prendre la parole pour recadrer le groupe
@@ -113,7 +113,7 @@ c:
 
   campus_party:
     title: Soirée sur le campus
-    text: "Une grande fête est organisée sur le campus ce soir. Tout le monde y sera."
+    text: 'Une grande fête est organisée sur le campus ce soir. Tout le monde y sera.'
     options:
       a:
         label: Y aller et rentrer à l'aube

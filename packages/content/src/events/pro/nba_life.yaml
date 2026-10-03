@@ -26,7 +26,8 @@
   options:
     - id: a
       check: { attributes: { composure: 2, finishing: 1 }, difficulty: 74 }
-      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 8 }, { status: reputation, delta: 6 }]
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 8 }, { status: reputation, delta: 6 }]
       onFailure: [{ gameResult: loss }, { status: morale, delta: -5 }]
     - id: b
       check: { attributes: { composure: 1 }, difficulty: 70 }
@@ -68,7 +69,12 @@
   options:
     - id: a
       check: { attributes: { composure: 1, finishing: 1 }, difficulty: 72 }
-      onSuccess: [{ gameStat: pts, delta: 8 }, { status: reputation, delta: 5 }, { relation: family, delta: 8 }]
+      onSuccess:
+        [
+          { gameStat: pts, delta: 8 },
+          { status: reputation, delta: 5 },
+          { relation: family, delta: 8 },
+        ]
       onFailure: [{ status: morale, delta: -4 }]
     - id: b
       effects: [{ money: -40000 }, { relation: family, delta: 12 }, { image: 4 }]
@@ -103,7 +109,12 @@
   options:
     - id: a
       check: { attributes: { leadership: 2, composure: 1 }, difficulty: 70 }
-      onSuccess: [{ gameResult: win }, { relation: teammates, delta: 10 }, { attribute: leadership, delta: 1 }]
+      onSuccess:
+        [
+          { gameResult: win },
+          { relation: teammates, delta: 10 },
+          { attribute: leadership, delta: 1 },
+        ]
       onFailure: [{ relation: teammates, delta: -4 }]
     - id: b
       effects: [{ attribute: workEthic, delta: 1 }, { status: fatigue, delta: 6 }]
@@ -155,7 +166,8 @@
   options:
     - id: a
       check: { attributes: { basketballIQ: 2, midRange: 1 }, difficulty: 72 }
-      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 6 }, { status: reputation, delta: 5 }]
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 6 }, { status: reputation, delta: 5 }]
       onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]
     - id: b
       check: { attributes: { perimeterD: 1, basketballIQ: 1 }, difficulty: 72 }
@@ -184,14 +196,16 @@
 
 - id: n.game_seven
   phase: nba
-  when: { stage: [postseason], flags: [playoffs_qualified], notFlags: [playoffs_deep, playoffs_out] }
+  when:
+    { stage: [postseason], flags: [playoffs_qualified], notFlags: [playoffs_deep, playoffs_out] }
   weight: 700
   cooldown: 3
   scene: { location: arena, with: teammate, mood: tense }
   options:
     - id: a
       check: { attributes: { composure: 2, threePoint: 1 }, difficulty: 75 }
-      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 9 }, { status: reputation, delta: 8 }]
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 9 }, { status: reputation, delta: 8 }]
       onFailure: [{ gameResult: loss }, { status: morale, delta: -5 }]
     - id: b
       check: { attributes: { finishing: 1, strength: 1 }, difficulty: 74 }
@@ -199,7 +213,8 @@
       onFailure: [{ gameResult: loss }]
     - id: c
       check: { attributes: { leadership: 1, passing: 1 }, difficulty: 72 }
-      onSuccess: [{ gameResult: win }, { gameStat: ast, delta: 4 }, { relation: teammates, delta: 6 }]
+      onSuccess:
+        [{ gameResult: win }, { gameStat: ast, delta: 4 }, { relation: teammates, delta: 6 }]
       onFailure: [{ gameResult: loss }]
     - id: d
       check: { attributes: { perimeterD: 1, steal: 1 }, difficulty: 73 }
@@ -215,7 +230,8 @@
   options:
     - id: a
       check: { attributes: { composure: 2, leadership: 1 }, difficulty: 76 }
-      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 8 }, { status: reputation, delta: 8 }]
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 8 }, { status: reputation, delta: 8 }]
       onFailure: [{ gameResult: loss }, { status: morale, delta: -6 }]
     - id: b
       check: { attributes: { basketballIQ: 2, passing: 1 }, difficulty: 75 }

@@ -3,6 +3,7 @@ import {
   ProfileSchema,
   emptyProfile,
   recordCareer,
+  rememberEvents,
   type GameState,
   type Profile,
   type SaveStorage,
@@ -48,5 +49,19 @@ export function useProfile(storage: SaveStorage) {
     [storage],
   );
 
-  return { profile, record };
+  /** Mémorise les événements d'une carrière qui disparaît sans être terminée (écrasée, abandonnée). */
+  const remember = useCallback(
+    async (state: GameState): Promise<Profile> => {
+      const next = rememberEvents(current.current, state);
+      if (next !== current.current) {
+        current.current = next;
+        setProfile(next);
+        await storage.write(PROFILE_SLOT, JSON.stringify(next));
+      }
+      return next;
+    },
+    [storage],
+  );
+
+  return { profile, record, remember };
 }

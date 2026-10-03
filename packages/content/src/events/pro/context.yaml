@@ -1,0 +1,315 @@
+# G League et NBA : situations selon le contexte (1.1.1).
+
+- id: gx.hot_streak
+  phase: g_league
+  when: { stage: [regular_season], recentWins: { min: 4 } }
+  weight: 10
+  cooldown: 8
+  scene: { location: locker_room, with: teammate, mood: celebration }
+  options:
+    - id: a
+      effects: [{ setFlag: nba_interest }, { status: reputation, delta: 3 }]
+    - id: b
+      effects: [{ relation: teammates, delta: 7 }]
+    - id: c
+      effects: [{ attribute: workEthic, delta: 1 }]
+    - id: d
+      effects: [{ status: morale, delta: 6 }]
+
+- id: gx.cold_streak
+  phase: g_league
+  when: { stage: [regular_season], recentWins: { max: 1 } }
+  weight: 10
+  cooldown: 8
+  scene: { location: locker_room, with: coach, mood: sad }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 60 }
+      onSuccess: [{ gameResult: win }, { relation: teammates, delta: 7 }]
+      onFailure: [{ relation: teammates, delta: -3 }]
+    - id: b
+      effects: [{ attribute: workEthic, delta: 1 }, { status: fatigue, delta: 5 }]
+    - id: c
+      effects: [{ status: morale, delta: -3 }, { status: fatigue, delta: -8 }]
+    - id: d
+      effects: [{ relation: family, delta: 5 }]
+
+- id: gx.big_man
+  phase: g_league
+  when: { stage: [regular_season], position: [PF, C], role: [rotation, starter, star] }
+  weight: 9
+  cooldown: 5
+  scene: { location: hs_gym, with: rival, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { postMoves: 1, strength: 1 }, difficulty: 62 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 6 }]
+      onFailure: [{ gameResult: loss }]
+    - id: b
+      check: { attributes: { defReb: 1, block: 1 }, difficulty: 61 }
+      onSuccess: [{ gameResult: win }, { gameStat: reb, delta: 6 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { threePoint: 1, composure: 1 }, difficulty: 64 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 6 }, { setFlag: nba_interest }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      effects: [{ attribute: basketballIQ, delta: 1 }]
+
+- id: gx.guard_show
+  phase: g_league
+  when: { stage: [regular_season], position: [PG, SG], role: [rotation, starter, star] }
+  weight: 9
+  cooldown: 5
+  scene: { location: hs_gym, with: rival, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { ballHandling: 1, finishing: 1 }, difficulty: 62 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 7 }]
+      onFailure: [{ gameResult: loss }]
+    - id: b
+      check: { attributes: { passing: 1, basketballIQ: 1 }, difficulty: 61 }
+      onSuccess: [{ gameResult: win }, { gameStat: ast, delta: 4 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { threePoint: 1, composure: 1 }, difficulty: 63 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 6 }, { setFlag: nba_interest }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      effects: [{ relation: coach, delta: 4 }]
+
+- id: nx.contender
+  phase: nba
+  when: { stage: [regular_season], winPct: { min: 0.62 } }
+  weight: 9
+  cooldown: 9
+  scene: { location: press_room, with: reporter, mood: tense }
+  options:
+    - id: a
+      effects: [{ relation: coach, delta: 6 }, { attribute: composure, delta: 1 }]
+    - id: b
+      effects: [{ status: reputation, delta: 5 }, { image: -3 }]
+    - id: c
+      effects: [{ relation: teammates, delta: 6 }]
+    - id: d
+      effects: [{ status: fatigue, delta: -10 }, { relation: coach, delta: 2 }]
+
+- id: nx.lost_season
+  phase: nba
+  when: { stage: [regular_season], winPct: { max: 0.35 } }
+  weight: 9
+  cooldown: 9
+  scene: { location: locker_room, with: coach, mood: sad }
+  options:
+    - id: a
+      effects: [{ attribute: leadership, delta: 2 }, { relation: teammates, delta: 5 }]
+    - id: b
+      effects: [{ trade: true }, { status: morale, delta: 4 }]
+    - id: c
+      effects: [{ attribute: workEthic, delta: 1 }, { status: reputation, delta: 2 }]
+    - id: d
+      effects: [{ status: morale, delta: -4 }, { status: fatigue, delta: -10 }]
+
+- id: nx.hot_hand
+  phase: nba
+  when: { stage: [regular_season], recentWins: { min: 4 }, role: [rotation, starter, star] }
+  weight: 8
+  cooldown: 6
+  scene: { location: arena, with: teammate, mood: celebration }
+  options:
+    - id: a
+      check: { attributes: { threePoint: 1, composure: 1 }, difficulty: 72 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 8 }, { status: reputation, delta: 4 }]
+      onFailure: [{ gameResult: loss }]
+    - id: b
+      effects: [{ gameStat: ast, delta: 3 }, { relation: teammates, delta: 5 }]
+    - id: c
+      effects: [{ attribute: composure, delta: 1 }]
+    - id: d
+      effects: [{ status: fatigue, delta: -6 }]
+
+- id: nx.cold_streak
+  phase: nba
+  when: { stage: [regular_season], recentWins: { max: 1 } }
+  weight: 8
+  cooldown: 6
+  scene: { location: locker_room, with: teammate, mood: sad }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 71 }
+      onSuccess: [{ gameResult: win }, { relation: teammates, delta: 7 }]
+      onFailure: [{ relation: teammates, delta: -3 }]
+    - id: b
+      effects: [{ attribute: workEthic, delta: 1 }, { status: fatigue, delta: 5 }]
+    - id: c
+      effects: [{ relation: coach, delta: -5 }, { status: morale, delta: 3 }]
+    - id: d
+      effects: [{ status: fatigue, delta: -12 }]
+
+- id: nx.playcaller
+  phase: nba
+  when: { stage: [regular_season], position: [PG], role: [rotation, starter, star] }
+  weight: 8
+  cooldown: 5
+  scene: { location: arena, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { passing: 1, basketballIQ: 1 }, difficulty: 72 }
+      onSuccess: [{ gameResult: win }, { gameStat: ast, delta: 5 }]
+      onFailure: [{ gameResult: loss }, { gameStat: tov, delta: 2 }]
+    - id: b
+      check: { attributes: { ballHandling: 1, midRange: 1 }, difficulty: 73 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 6 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { speed: 1, finishing: 1 }, difficulty: 72 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 4 }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      effects: [{ relation: coach, delta: 4 }]
+
+- id: nx.rim_protector
+  phase: nba
+  when: { stage: [regular_season], position: [PF, C], role: [rotation, starter, star] }
+  weight: 8
+  cooldown: 5
+  scene: { location: arena, with: rival, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { block: 1, vertical: 1 }, difficulty: 73 }
+      onSuccess: [{ gameResult: win }, { gameStat: blk, delta: 3 }]
+      onFailure: [{ gameResult: loss }]
+    - id: b
+      check: { attributes: { defReb: 1, strength: 1 }, difficulty: 72 }
+      onSuccess: [{ gameResult: win }, { gameStat: reb, delta: 6 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { postMoves: 1, finishing: 1 }, difficulty: 73 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 6 }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      effects: [{ attribute: basketballIQ, delta: 1 }]
+
+- id: nx.wing_stopper
+  phase: nba
+  when: { stage: [regular_season], position: [SG, SF], role: [rotation, starter, star] }
+  weight: 8
+  cooldown: 5
+  scene: { location: arena, with: rival, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { perimeterD: 1, speed: 1 }, difficulty: 73 }
+      onSuccess: [{ gameResult: win }, { gameStat: stl, delta: 2 }, { relation: coach, delta: 5 }]
+      onFailure: [{ gameResult: loss }]
+    - id: b
+      check: { attributes: { threePoint: 1, composure: 1 }, difficulty: 74 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 7 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { finishing: 1, dunk: 1 }, difficulty: 73 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 5 }, { status: reputation, delta: 3 }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      effects: [{ relation: teammates, delta: 4 }]
+
+- id: nx.veteran_minutes
+  phase: nba
+  when: { stage: [regular_season], age: { min: 33 } }
+  weight: 9
+  cooldown: 8
+  scene: { location: coach_office, with: coach, mood: calm }
+  options:
+    - id: a
+      effects: [{ attribute: leadership, delta: 2 }, { relation: coach, delta: 6 }]
+    - id: b
+      effects: [{ relation: coach, delta: -6 }, { status: morale, delta: 3 }]
+    - id: c
+      effects: [{ status: fatigue, delta: -15 }]
+    - id: d
+      effects: [{ attribute: basketballIQ, delta: 1 }, { relation: teammates, delta: 4 }]
+
+- id: nx.sophomore
+  phase: nba
+  when: { stage: [preseason, regular_season], nbaSeasons: { min: 1, max: 1 } }
+  once: true
+  weight: 12
+  scene: { location: press_room, with: reporter, mood: tense }
+  options:
+    - id: a
+      effects: [{ attribute: workEthic, delta: 2 }]
+    - id: b
+      effects: [{ status: reputation, delta: 4 }, { status: morale, delta: 3 }]
+    - id: c
+      effects: [{ relation: mentor, delta: 8 }, { attribute: basketballIQ, delta: 1 }]
+    - id: d
+      effects: [{ status: morale, delta: -3 }, { attribute: composure, delta: 1 }]
+
+- id: nx.new_star
+  phase: nba
+  when: { stage: [preseason], nbaSeasons: { min: 1 } }
+  weight: 6
+  cooldown: 18
+  scene: { location: locker_room, with: teammate, mood: calm }
+  options:
+    - id: a
+      effects: [{ relation: teammates, delta: 8 }]
+    - id: b
+      effects: [{ attribute: workEthic, delta: 1 }, { status: morale, delta: -2 }]
+    - id: c
+      effects: [{ relation: coach, delta: 5 }]
+    - id: d
+      effects: [{ status: reputation, delta: 3 }, { relation: teammates, delta: -4 }]
+
+- id: nx.camp_battle
+  phase: nba
+  when: { stage: [preseason], nbaSeasons: { max: 3 } }
+  weight: 8
+  cooldown: 8
+  scene: { location: arena, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { workEthic: 1, stamina: 1 }, difficulty: 70 }
+      onSuccess: [{ relation: coach, delta: 12 }]
+      onFailure: [{ status: fatigue, delta: 10 }]
+    - id: b
+      check: { attributes: { threePoint: 1, perimeterD: 1 }, difficulty: 71 }
+      onSuccess: [{ relation: coach, delta: 10 }, { status: reputation, delta: 2 }]
+      onFailure: [{ relation: coach, delta: -2 }]
+    - id: c
+      effects: [{ relation: teammates, delta: 6 }]
+    - id: d
+      effects: [{ status: morale, delta: -3 }, { status: fatigue, delta: -6 }]
+
+- id: nx.clinic_abroad
+  phase: nba
+  when: { stage: [summer], status: { reputation: { min: 45 } } }
+  weight: 6
+  cooldown: 14
+  scene: { location: street_court, with: friend, mood: fun }
+  options:
+    - id: a
+      effects: [{ status: reputation, delta: 5 }, { image: 4 }, { status: fatigue, delta: 4 }]
+    - id: b
+      effects: [{ money: 80000 }, { status: reputation, delta: 2 }]
+    - id: c
+      effects: [{ relation: family, delta: 6 }]
+    - id: d
+      effects: [{ status: fatigue, delta: -10 }]
+
+- id: nx.offseason_pickup
+  phase: nba
+  when: { stage: [summer] }
+  weight: 7
+  cooldown: 6
+  scene: { location: hs_gym, with: rival, mood: fun }
+  options:
+    - id: a
+      effects: [{ attribute: composure, delta: 1 }, { attribute: basketballIQ, delta: 1 }]
+    - id: b
+      effects: [{ relation: teammates, delta: 6 }]
+    - id: c
+      effects: [{ status: fatigue, delta: -10 }]
+    - id: d
+      effects: [{ status: reputation, delta: 3 }]

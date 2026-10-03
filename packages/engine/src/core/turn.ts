@@ -171,6 +171,12 @@ function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
 function settleClock(state: GameState, content: ContentPack, rng: Rng): void {
   // Ancienne voie pro (0.8) : elle passe désormais par la G League.
   if (state.phase === 'pro_pending') enterGLeague(state, rng, 'g_league');
+  // Calendrier raccourci depuis la sauvegarde : un tour au-delà de son étape passe à la suivante.
+  const step = phaseCalendar(state, content)?.season[state.clock.stepIndex];
+  if (step && state.clock.turnInStep >= step.turns) {
+    state.clock.stepIndex += 1;
+    state.clock.turnInStep = 0;
+  }
   for (let guard = 0; guard < 4; guard++) {
     const calendar = phaseCalendar(state, content);
     if (!calendar || state.clock.stepIndex < calendar.season.length) return;
@@ -284,8 +290,15 @@ function weekAftermath(state: GameState, games: readonly GameRecord[]): Effect[]
   const levelFactor = state.season?.level === 'varsity' ? 1 : 0.5;
   // Bien jouer fait grandir la réputation ; un rôle modeste ne la fait pas baisser.
   // Un lycée exposé amplifie la réputation acquise sur le terrain.
+  // Exposition médiatique : celle du programme au lycée et à l'université, celle de la ligue chez les pros.
   const program = state.phase === 'ncaa' ? state.college : state.school;
-  const exposure = 0.6 + (program?.profile.exposure ?? 45) / 125;
+  const exposureLevel =
+    state.phase === 'nba'
+      ? 80
+      : state.phase === 'g_league'
+        ? 45
+        : (program?.profile.exposure ?? 45);
+  const exposure = 0.6 + exposureLevel / 125;
   const reputation = Math.round(Math.max(0, Math.min(5, (ppg - 8) / 4)) * levelFactor * exposure);
   const minutes = games.reduce((s, g) => s + g.line.min, 0);
   return [
@@ -635,7 +648,9 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     else changes.push(change);
   }
   // Argent du tour : argent de poche, petit boulot, services ; effets du job et du kiné.
-  const flow = cashFlow(next, next.clock.turnNumber + 1);
+  const yearTurns =
+    phaseCalendar(next, content)?.season.reduce((sum, step) => sum + step.turns, 0) ?? undefined;
+  const flow = cashFlow(next, next.clock.turnNumber + 1, yearTurns);
   if (next.finances.job)
     next.status.fatigue = Math.min(100, next.status.fatigue + JOB_FATIGUE[next.finances.job]);
   if (next.phase === 'nba') {

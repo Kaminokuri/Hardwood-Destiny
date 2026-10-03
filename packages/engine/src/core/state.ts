@@ -125,6 +125,8 @@ export const GameStateSchema = z.object({
   story: z.object({
     seen: z.record(z.string(), z.object({ count: z.number().int(), lastTurn: z.number().int() })),
     queue: z.array(z.object({ eventId: z.string(), dueTurn: z.number().int() })),
+    /** Familiarité avec chaque événement, héritée des carrières précédentes (anti-répétition). */
+    familiarity: z.record(z.string(), z.number()).optional(),
   }),
   /** Saison en cours (créée au début de la saison régulière). */
   season: SeasonStateSchema.optional(),

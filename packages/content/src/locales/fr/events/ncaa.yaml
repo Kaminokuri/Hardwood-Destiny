@@ -88,6 +88,12 @@ c:
   focus:
     title: Ton semestre
     text: 'Nouveau semestre. Entre les entraînements, les déplacements et les cours, il faut choisir ta priorité.'
+    variants:
+      freshman: "Ton premier semestre à {{college}}. Le rythme universitaire n'a rien à voir avec le lycée : il faut choisir ta priorité."
+      sophomore: 'Deuxième année à {{college}}. Tu as trouvé tes repères ; cette fois, où mets-tu ton énergie ?'
+      junior: "Troisième année. Les recruteurs NBA t'observent, ton diplôme se rapproche. Ta priorité ce semestre ?"
+      senior: 'Dernière saison universitaire. La NBA ou le diplôme : il est temps de choisir où mettre ton énergie.'
+      graduate: 'Une cinquième année à {{college}}, la dernière chance de briller avant le monde professionnel. Ta priorité ?'
     options:
       a:
         label: Le basket avant tout

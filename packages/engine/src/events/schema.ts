@@ -64,6 +64,10 @@ export const ConditionSchema = z
     age: Range.optional(),
     /** Saisons NBA terminées. */
     nbaSeasons: Range.optional(),
+    /** Part de victoires de la saison en cours (0 à 1, après 4 matchs au moins). */
+    winPct: Range.optional(),
+    /** Victoires sur les 5 derniers matchs de la saison en cours. */
+    recentWins: Range.optional(),
     /** Rôle dans l'équipe pendant la saison. */
     role: z.array(z.enum(['bench', 'rotation', 'starter', 'star'])).optional(),
     /** Niveau de l'université actuelle. */

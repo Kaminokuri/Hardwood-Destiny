@@ -4,7 +4,7 @@
 - id: hs.first_day
   phase: high_school
   when: { stage: [preseason], schoolYear: [freshman], flags: [school_chosen] }
-  weight: 1000
+  weight: 100000
   once: true
   scene: { location: school, with: friend, mood: fun }
   options:

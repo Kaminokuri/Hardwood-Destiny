@@ -9,6 +9,12 @@ a:
   focus:
     title: Ta priorité cette saison
     text: 'Nouvelle année scolaire. Entre les entraînements, les matchs et les cours, tu ne pourras pas tout faire à fond. Où mets-tu ton énergie ?'
+    variants:
+      freshman: 'Premier jour au lycée, et déjà un choix : entre les entraînements, les matchs et les cours, tu ne pourras pas tout faire à fond. Où mets-tu ton énergie ?'
+      sophomore: 'Deuxième année. Tu connais la maison, les attentes montent. Cette saison, où mets-tu ton énergie ?'
+      junior: "L'année junior, celle que regardent les recruteurs universitaires. Basket, études : où mets-tu ton énergie ?"
+      senior: "Dernière année de lycée. L'université se décide maintenant, sur le terrain comme dans tes bulletins. Ta priorité ?"
+      postgrad: 'Une année de plus en prep school pour te faire remarquer. Sur quoi mises-tu ?'
     options:
       a:
         label: Le basket avant tout

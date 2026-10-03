@@ -9,6 +9,8 @@ interface HomeScreenProps {
   challenge: DailyChallenge;
   /** Commencer ou reprendre la carrière. */
   onCareer: () => void;
+  /** Lancer une nouvelle carrière (avec confirmation si une partie est en cours). */
+  onNewCareer: () => void;
   /** Supprime une sauvegarde irrécupérable (sans confirmation : elle est déjà perdue). */
   onAbandonBroken: () => void;
   onDaily: () => void;
@@ -25,6 +27,7 @@ export function HomeScreen({
   profile,
   challenge,
   onCareer,
+  onNewCareer,
   onAbandonBroken,
   onDaily,
   onBadges,
@@ -82,6 +85,11 @@ export function HomeScreen({
                 : t('modes.career.start')}
             </button>
           )}
+          {ongoing && (
+            <button className="button button-ghost mode-secondary" onClick={onNewCareer}>
+              {t('home.newCareer')}
+            </button>
+          )}
         </article>
 
         <article className="mode-card mode-daily">
@@ -117,19 +125,6 @@ export function HomeScreen({
                 : t('modes.daily.play')}
           </button>
         </article>
-
-        {(['story', 'duel', 'manager'] as const).map((mode) => (
-          <article key={mode} className={`mode-card mode-soon mode-${mode}`}>
-            <span className="mode-label">{t(`modes.${mode}.label`)}</span>
-            <span className="mode-art" aria-hidden>
-              {mode === 'story' ? '📜' : mode === 'duel' ? '🤝' : '📋'}
-            </span>
-            <p>{t(`modes.${mode}.pitch`)}</p>
-            <button className="button" disabled>
-              {t('modes.soon')}
-            </button>
-          </article>
-        ))}
       </div>
 
       <div className="actions actions-row">

@@ -42,6 +42,24 @@ export function matches(condition: Condition, state: GameState, step: CalendarSt
   ) {
     return false;
   }
+  if (condition.winPct || condition.recentWins) {
+    const games = (state.season?.games ?? []).filter(
+      (g) => !g.playoffRound && !g.conferenceTournament,
+    );
+    const wins = (list: typeof games) => list.filter((g) => g.win).length;
+    if (
+      condition.winPct &&
+      (games.length < 4 || !inRange(wins(games) / games.length, condition.winPct))
+    ) {
+      return false;
+    }
+    if (
+      condition.recentWins &&
+      (games.length < 5 || !inRange(wins(games.slice(-5)), condition.recentWins))
+    ) {
+      return false;
+    }
+  }
   if (condition.role && !oneOf(condition.role, state.season?.role)) return false;
   if (condition.gpa && !inRange(state.academics.gpa, condition.gpa)) return false;
   if (condition.stars && !inRange(state.recruiting.stars, condition.stars)) return false;

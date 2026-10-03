@@ -53,13 +53,17 @@ export const ProfileSchema = z.object({
   badges: z.record(z.string(), BadgeUnlockSchema),
   /** Défis du jour terminés, par date (un seul essai compté par jour). */
   daily: z.record(z.string(), DailyResultSchema).default({}),
+  /** Mémoire des événements vécus (anti-répétition d'une carrière à l'autre), qui s'estompe. */
+  eventMemory: z.record(z.string(), z.number()).default({}),
+  /** Carrières déjà prises en compte dans la mémoire. */
+  memoryIds: z.array(z.string()).default([]),
 });
 export type Profile = z.infer<typeof ProfileSchema>;
 
 export const PROFILE_SLOT = 'profile';
 
 export function emptyProfile(): Profile {
-  return { version: 1, careers: [], badges: {}, daily: {} };
+  return { version: 1, careers: [], badges: {}, daily: {}, eventMemory: {}, memoryIds: [] };
 }
 
 /** Identifiant stable d'une carrière (graine + date de création). */
@@ -76,6 +80,25 @@ function careerYears(state: GameState): string {
   const first = state.career.seasons[0]?.season ?? state.clock.season;
   const last = state.pro.exit?.season ?? state.clock.season;
   return `${seasonStartYear(first)}-${seasonStartYear(last)}`;
+}
+
+/** Rétention de la mémoire à chaque nouvelle carrière : un événement oublié revient peu à peu. */
+const MEMORY_DECAY = 0.6;
+
+/**
+ * Ajoute les événements d'une carrière (terminée, abandonnée ou écrasée) à la mémoire du profil.
+ * Sans effet pour un défi du jour ou une carrière déjà prise en compte.
+ */
+export function rememberEvents(profile: Profile, state: GameState): Profile {
+  const id = careerId(state);
+  if (state.meta.challenge || profile.memoryIds.includes(id)) return profile;
+  const memory: Record<string, number> = {};
+  for (const [event, value] of Object.entries(profile.eventMemory)) {
+    const decayed = value * MEMORY_DECAY;
+    if (decayed >= 0.05) memory[event] = Math.round(decayed * 100) / 100;
+  }
+  for (const event of Object.keys(state.story.seen)) memory[event] = (memory[event] ?? 0) + 1;
+  return { ...profile, eventMemory: memory, memoryIds: [...profile.memoryIds, id].slice(-30) };
 }
 
 /** Record de points et nombre de carrières. */
@@ -144,5 +167,5 @@ export function recordCareer(profile: Profile, state: GameState, today: string):
     newBadges,
     endedAt: today,
   };
-  return { ...profile, careers: [...profile.careers, entry], badges };
+  return rememberEvents({ ...profile, careers: [...profile.careers, entry], badges }, state);
 }

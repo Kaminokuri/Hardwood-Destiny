@@ -57,7 +57,8 @@ export const TUTOR_GPA = 0.03;
 export const PHYSIO_RECOVERY = 4;
 
 /** Tours par année scolaire : les frais annuels sont répartis sur chaque tour. */
-const TURNS_PER_YEAR = 10;
+/** Tours par an par défaut (le calendrier de chaque phase peut en compter moins). */
+export const DEFAULT_TURNS_PER_YEAR = 10;
 const LEDGER_SIZE = 40;
 
 export function initialFinances(background: FamilyBackground): Finances {
@@ -74,9 +75,9 @@ export function record(finances: Finances, turn: number, label: string, amount: 
 }
 
 /** Part des frais de scolarité payée par la famille à chaque tour (déduite de l'argent de poche). */
-export function tuitionShare(state: GameState): number {
+export function tuitionShare(state: GameState, turnsPerYear = DEFAULT_TURNS_PER_YEAR): number {
   if (!state.school || state.finances.scholarship) return 0;
-  return Math.round(state.school.tuition / TURNS_PER_YEAR);
+  return Math.round(state.school.tuition / turnsPerYear);
 }
 
 /**
@@ -86,13 +87,20 @@ export function tuitionShare(state: GameState): number {
 export function cashFlow(
   state: GameState,
   turn: number,
+  /** Tours de l'année dans la phase en cours : les montants annuels sont répartis dessus. */
+  turnsPerYear = DEFAULT_TURNS_PER_YEAR,
 ): { delta: number; cancelled: ServiceId[] } {
   const f = state.finances;
   const before = f.cash;
   const background = state.player.identity.background;
   // L'argent de poche s'arrête à la sortie du lycée ; le petit boulot, à l'arrivée chez les pros.
   if (state.phase === 'high_school') {
-    record(f, turn, 'allowance', Math.max(0, ALLOWANCE[background] - tuitionShare(state)));
+    record(
+      f,
+      turn,
+      'allowance',
+      Math.max(0, ALLOWANCE[background] - tuitionShare(state, turnsPerYear)),
+    );
   }
   if (f.job && (state.phase === 'high_school' || state.phase === 'ncaa')) {
     record(f, turn, `job.${f.job}`, JOB_INCOME[f.job]);
@@ -108,21 +116,16 @@ export function cashFlow(
       f,
       turn,
       'salary',
-      Math.round((contract.salary * NET_RATE[contract.kind]) / TURNS_PER_YEAR),
+      Math.round((contract.salary * NET_RATE[contract.kind]) / turnsPerYear),
     );
   }
   if (state.phase === 'nba') {
     // Sponsors : contrats de marques, et royalties d'un modèle signature.
     const income = sponsorIncome(state);
-    record(f, turn, 'sponsors', Math.round((income.contracts * SPONSOR_NET_RATE) / TURNS_PER_YEAR));
-    record(
-      f,
-      turn,
-      'royalties',
-      Math.round((income.royalties * SPONSOR_NET_RATE) / TURNS_PER_YEAR),
-    );
+    record(f, turn, 'sponsors', Math.round((income.contracts * SPONSOR_NET_RATE) / turnsPerYear));
+    record(f, turn, 'royalties', Math.round((income.royalties * SPONSOR_NET_RATE) / turnsPerYear));
     // Train de vie : maison, voitures, entourage… selon le style de vie du joueur.
-    const net = contract ? (contract.salary * NET_RATE[contract.kind]) / TURNS_PER_YEAR : 0;
+    const net = contract ? (contract.salary * NET_RATE[contract.kind]) / turnsPerYear : 0;
     const spending = Math.min(
       f.cash,
       Math.round(net * LIFESTYLE_SPENDING[state.player.identity.lifestyle]),

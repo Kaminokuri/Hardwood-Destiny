@@ -292,7 +292,8 @@
   options:
     - id: a
       check: { attributes: { composure: 1, midRange: 1 }, difficulty: 50, vsProgram: true }
-      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 5 }, { status: reputation, delta: 5 }]
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 5 }, { status: reputation, delta: 5 }]
       onFailure: [{ gameResult: loss }]
     - id: b
       check: { attributes: { perimeterD: 1, stamina: 1 }, difficulty: 48, vsProgram: true }
@@ -300,7 +301,8 @@
       onFailure: [{ gameResult: loss }]
     - id: c
       check: { attributes: { passing: 1, leadership: 1 }, difficulty: 48, vsProgram: true }
-      onSuccess: [{ gameResult: win }, { gameStat: ast, delta: 3 }, { relation: teammates, delta: 5 }]
+      onSuccess:
+        [{ gameResult: win }, { gameStat: ast, delta: 3 }, { relation: teammates, delta: 5 }]
       onFailure: [{ gameResult: loss }]
     - id: d
       effects: [{ status: morale, delta: 3 }]

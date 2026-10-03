@@ -1,0 +1,459 @@
+# Université, G League et NBA : situations selon le contexte (1.1.1). Variables : {{college}}, {{team}}.
+cx:
+  hot_start:
+    title: Départ en trombe
+    text: "{{college}} enchaîne les victoires. Les journalistes commencent à parler de l'équipe à l'échelle du pays."
+    options:
+      a:
+        label: Garder les pieds sur terre
+        result: Le coach apprécie ta maturité.
+      b:
+        label: Profiter de la lumière
+        result: On parle de toi dans tout le pays.
+      c:
+        label: Mettre en avant le collectif
+        result: Le vestiaire n'a jamais été aussi uni.
+      d:
+        label: Travailler encore plus
+        result: Tu refuses de te relâcher.
+
+  cold_spell:
+    title: Passage à vide
+    text: "Plusieurs défaites d'affilée. Les supporters sont inquiets, la presse étudiante s'agace."
+    options:
+      a:
+        label: Réunir l'équipe sans le coach
+        success: La réunion fait du bien. Victoire au match suivant.
+        failure: Personne n'est d'accord sur rien.
+      b:
+        label: Rester plus tard à l'entraînement
+        result: Tu montres l'exemple.
+      c:
+        label: Remettre en cause le coach
+        result: Le coach n'apprécie pas.
+      d:
+        label: Souffler un peu pour revenir frais
+        result: Tu reviens reposé.
+
+  point_guard:
+    title: Le maître du tempo
+    text: 'Fin de match tendue. Le coach te confie la gestion des dernières possessions.'
+    options:
+      a:
+        label: Trouver le meilleur tir pour un coéquipier
+        success: Passe décisive, victoire.
+        failure: La passe est lue. Défaite.
+      b:
+        label: Attaquer toi-même
+        success: Tu perces la défense. Victoire.
+        failure: Ils ferment la porte. Défaite.
+      c:
+        label: Faire la différence en défense
+        success: Interception décisive. Victoire.
+        failure: Ils trouvent la faille. Défaite.
+      d:
+        label: Suivre les consignes du coach
+        result: Le coach apprécie ta discipline.
+
+  catch_and_shoot:
+    title: Le shooteur
+    text: "La défense te laisse un mètre. Une erreur qu'ils pourraient regretter."
+    options:
+      a:
+        label: Dégainer à 3 points
+        success: Trois tirs primés d'affilée. Victoire.
+        failure: Le cercle ne veut rien savoir. Défaite.
+      b:
+        label: Feinter et tirer à mi-distance
+        success: Le défenseur saute, tu conclus. Victoire.
+        failure: Raté. Défaite.
+      c:
+        label: Te concentrer sur la défense
+        success: Tu éteins ton adversaire direct. Victoire.
+        failure: Ton adversaire te fait souffrir. Défaite.
+      d:
+        label: Servir les autres
+        result: Tes coéquipiers apprécient.
+
+  paint_battle:
+    title: Bataille dans la raquette
+    text: "Le match se joue sous les panneaux, à coups d'épaule et de rebonds."
+    options:
+      a:
+        label: Finir au contact
+        success: Panier et faute. Victoire.
+        failure: Tu ne conclus pas. Défaite.
+      b:
+        label: Dominer le rebond
+        success: Tous les ballons sont pour toi. Victoire.
+        failure: Ils gagnent la bataille des planches. Défaite.
+      c:
+        label: Protéger le cercle
+        success: Trois contres qui changent tout. Victoire.
+        failure: Fautes à répétition. Défaite.
+      d:
+        label: Observer l'intérieur adverse
+        result: Tu prends des notes pour le prochain duel.
+
+  earn_minutes:
+    title: Gagner du temps de jeu
+    text: "Tu joues peu. Le coach t'attend dans son bureau pour faire le point."
+    options:
+      a:
+        label: Montrer que tu as compris ce qu'il attend
+        success: Le coach te promet plus de minutes.
+        failure: Il reste prudent.
+      b:
+        label: Exprimer ta frustration
+        result: Le coach se braque.
+      c:
+        label: Proposer d'être un spécialiste défensif
+        result: Tu travailles ta défense et ton endurance.
+      d:
+        label: Te mettre au service de l'équipe
+        result: Le vestiaire apprécie ton état d'esprit.
+
+  ranked_opponent:
+    title: Contre un top 10
+    text: "{{college}} affronte l'une des meilleures équipes du pays. Les recruteurs NBA sont dans la salle."
+    options:
+      a:
+        label: Jouer le match de ta vie
+        success: Exploit ! Les recruteurs ne parlent que de toi.
+        failure: Le favori était trop fort. Défaite.
+      b:
+        label: Les éteindre en défense
+        success: Victoire surprise grâce à ta défense.
+        failure: Ils sont trop forts. Défaite.
+      c:
+        label: Mobiliser l'équipe
+        result: Le groupe donne tout.
+      d:
+        label: Rester calme quoi qu'il arrive
+        result: Tu gagnes en sang-froid.
+
+  professor:
+    title: Le professeur exigeant
+    text: "Un professeur refuse de faire le moindre cadeau aux sportifs. Ton prochain examen s'annonce compliqué."
+    options:
+      a:
+        label: Aller le voir et lui montrer ton sérieux
+        result: Il change de regard sur toi.
+      b:
+        label: Ne pas t'en soucier
+        result: Tes notes en pâtissent.
+      c:
+        label: Prendre un tuteur
+        result: Tu t'en sors honorablement.
+      d:
+        label: Travailler en silence
+        result: Tu restes serein.
+gx:
+  hot_streak:
+    title: Une équipe en feu
+    text: "Ton équipe de G League ne perd plus. L'équipe NBA affiliée suit ça de près."
+    options:
+      a:
+        label: Te montrer devant le staff NBA
+        result: Le staff NBA note ton nom.
+      b:
+        label: Savourer avec le groupe
+        result: Le vestiaire est uni.
+      c:
+        label: Travailler encore plus
+        result: Tu restes affamé.
+      d:
+        label: Profiter du moment
+        result: Le moral est au beau fixe.
+
+  cold_streak:
+    title: La série noire
+    text: 'Défaite sur défaite. En G League, une mauvaise série peut faire oublier un joueur.'
+    options:
+      a:
+        label: Remobiliser le groupe
+        success: L'équipe se relève. Victoire.
+        failure: Le message ne passe pas.
+      b:
+        label: Bosser seul, encore et encore
+        result: Tu ne lâches rien.
+      c:
+        label: Souffler un peu
+        result: Tu te reposes, sans grand entrain.
+      d:
+        label: Appeler ta famille
+        result: Ils te remontent le moral.
+
+  big_man:
+    title: Le duel des intérieurs
+    text: 'Un intérieur passé par la NBA se dresse face à toi. Une belle occasion de te montrer.'
+    options:
+      a:
+        label: Le travailler dos au panier
+        success: Il ne peut rien faire. Victoire.
+        failure: Il tient bon. Défaite.
+      b:
+        label: Dominer le rebond et la protection
+        success: Tu tiens la raquette. Victoire.
+        failure: Il te domine. Défaite.
+      c:
+        label: L'écarter avec un tir à 3 points
+        success: 'Un intérieur qui shoote : les recruteurs adorent.'
+        failure: Raté. Défaite.
+      d:
+        label: L'étudier
+        result: Tu apprends son jeu.
+
+  guard_show:
+    title: Le show des arrières
+    text: "Duel d'arrières électrique. La salle n'a d'yeux que pour vous deux."
+    options:
+      a:
+        label: Attaquer balle en main
+        success: Ton dribble fait des ravages. Victoire.
+        failure: Il te contre. Défaite.
+      b:
+        label: Organiser le jeu
+        success: Tes passes font gagner l'équipe.
+        failure: Pertes de balle. Défaite.
+      c:
+        label: Dégainer de loin
+        success: Pluie de 3 points. Un recruteur NBA prend des notes.
+        failure: Rien ne rentre. Défaite.
+      d:
+        label: Jouer simple
+        result: Le coach apprécie.
+nx:
+  contender:
+    title: Prétendant au titre
+    text: 'Les {{team}} font partie des favoris. Chaque défaite fait désormais la une.'
+    options:
+      a:
+        label: Rester concentré sur chaque match
+        result: Le coach sait qu'il peut compter sur toi.
+      b:
+        label: Annoncer le titre aux journalistes
+        result: La déclaration fait le tour du pays.
+      c:
+        label: Protéger le vestiaire de la pression
+        result: Le groupe reste serein.
+      d:
+        label: Gérer ton corps pour les playoffs
+        result: Tu te préserves pour le printemps.
+
+  lost_season:
+    title: Saison perdue
+    text: 'Les {{team}} sont parmi les pires équipes de la ligue. La direction parle déjà de reconstruction.'
+    options:
+      a:
+        label: Rester et guider les jeunes
+        result: Tu deviens le leader d'une équipe en construction.
+      b:
+        label: Demander à rejoindre un prétendant
+        result: Ton agent trouve une équipe ambitieuse.
+      c:
+        label: Profiter des minutes pour progresser
+        result: Tu travailles ton jeu.
+      d:
+        label: Subir la fin de saison
+        result: Les semaines sont longues.
+
+  hot_hand:
+    title: La main chaude
+    text: 'Tout te réussit ces derniers temps. Les défenses adverses commencent à paniquer.'
+    options:
+      a:
+        label: Continuer à tirer sans réfléchir
+        success: Encore une soirée de feu. Victoire.
+        failure: La série s'arrête. Défaite.
+      b:
+        label: Profiter des prises à deux pour servir les autres
+        result: Tes coéquipiers se régalent.
+      c:
+        label: Rester humble
+        result: Tu gardes la tête froide.
+      d:
+        label: Te reposer entre les matchs
+        result: Ton corps récupère.
+
+  cold_streak:
+    title: Le creux de la vague
+    text: "L'équipe a perdu ses cinq derniers matchs. Les fans s'impatientent."
+    options:
+      a:
+        label: Parler dans le vestiaire
+        success: Le message passe. Victoire au match suivant.
+        failure: Le groupe reste abattu.
+      b:
+        label: Arriver le premier à l'entraînement
+        result: Tu montres l'exemple.
+      c:
+        label: Critiquer le plan de jeu
+        result: Le coach le prend mal.
+      d:
+        label: Couper complètement un soir
+        result: Tu recharges les batteries.
+
+  playcaller:
+    title: Le chef d'orchestre
+    text: 'Le coach te laisse appeler les systèmes en fin de match. La victoire passe par tes choix.'
+    options:
+      a:
+        label: Lancer le système pour le tir ouvert
+        success: Le système fonctionne à merveille. Victoire.
+        failure: La défense avait tout lu. Défaite.
+      b:
+        label: Isolation et tir à mi-distance
+        success: Ficelle. Victoire.
+        failure: Raté. Défaite.
+      c:
+        label: Accélérer en transition
+        success: Panier facile en contre-attaque. Victoire.
+        failure: Perte de balle. Défaite.
+      d:
+        label: Laisser le coach décider
+        result: Le coach apprécie ta confiance.
+
+  rim_protector:
+    title: Le gardien du cercle
+    text: "L'équipe adverse attaque le cercle sans relâche. C'est ton territoire."
+    options:
+      a:
+        label: Contrer tout ce qui passe
+        success: Trois contres décisifs. Victoire.
+        failure: Fautes à répétition. Défaite.
+      b:
+        label: Verrouiller le rebond
+        success: Pas une seconde chance pour eux. Victoire.
+        failure: Ils gagnent les rebonds. Défaite.
+      c:
+        label: Répondre en attaque
+        success: Tu punis ton vis-à-vis. Victoire.
+        failure: Il tient bon. Défaite.
+      d:
+        label: Étudier leurs attaques
+        result: Tu lis mieux le jeu adverse.
+
+  wing_stopper:
+    title: Duel sur l'aile
+    text: 'Le meilleur ailier adverse est en feu. Le coach te regarde.'
+    options:
+      a:
+        label: Le défendre toi-même
+        success: Tu l'éteins. Victoire.
+        failure: Il continue de marquer. Défaite.
+      b:
+        label: Lui répondre à 3 points
+        success: Tu lui rends coup pour coup. Victoire.
+        failure: Raté. Défaite.
+      c:
+        label: Attaquer le cercle
+        success: Dunk rageur. Victoire.
+        failure: Contré. Défaite.
+      d:
+        label: Laisser faire les autres
+        result: Tu restes en retrait.
+
+  veteran_minutes:
+    title: Le rôle du vétéran
+    text: 'Le coach veut réduire ton temps de jeu pour faire jouer les jeunes. Il attend ta réaction.'
+    options:
+      a:
+        label: Accepter et encadrer les jeunes
+        result: Ton expérience devient précieuse.
+      b:
+        label: Exiger tes minutes
+        result: Le coach n'apprécie pas.
+      c:
+        label: En profiter pour ménager ton corps
+        result: Tes jambes te remercient.
+      d:
+        label: Devenir le coach sur le terrain
+        result: Les jeunes boivent tes paroles.
+
+  sophomore:
+    title: La deuxième saison
+    text: 'On parle de la « malédiction de la deuxième année ». Les journalistes attendent de voir si tu vas confirmer.'
+    options:
+      a:
+        label: Travailler comme un forcené
+        result: Tu arrives encore plus fort.
+      b:
+        label: Afficher ta confiance
+        result: Ton assurance plaît aux médias.
+      c:
+        label: Demander conseil à un vétéran
+        result: Ses conseils t'aident à voir clair.
+      d:
+        label: Te mettre la pression
+        result: La pression te pèse, mais tu apprends à la gérer.
+
+  new_star:
+    title: Une star arrive
+    text: 'La direction a recruté une star cet été. Les rôles vont changer dans le vestiaire.'
+    options:
+      a:
+        label: L'accueillir à bras ouverts
+        result: Une belle entente se crée.
+      b:
+        label: Travailler pour ne pas perdre ta place
+        result: Tu acceptes le défi.
+      c:
+        label: Te ranger derrière le plan du coach
+        result: Le coach apprécie.
+      d:
+        label: Faire comprendre que c'est ton équipe
+        result: L'ambiance se tend.
+
+  camp_battle:
+    title: Bataille pour la rotation
+    text: 'Plusieurs joueurs se disputent les dernières places de la rotation. Le camp va trancher.'
+    options:
+      a:
+        label: Gagner chaque exercice
+        success: Tu t'imposes. Le coach te garde dans la rotation.
+        failure: Tu t'épuises.
+      b:
+        label: Montrer que tu tires et défends
+        success: Le profil que cherche le coach.
+        failure: Tu manques ton camp.
+      c:
+        label: Être le coéquipier idéal
+        result: Le vestiaire t'adore.
+      d:
+        label: Baisser les bras
+        result: Tu te reposes, sans conviction.
+
+  clinic_abroad:
+    title: Tournée à l'étranger
+    text: "La ligue te propose d'animer des stages de basket à l'étranger cet été."
+    options:
+      a:
+        label: Accepter avec enthousiasme
+        result: Des fans sur un nouveau continent.
+      b:
+        label: Accepter contre un cachet
+        result: Un été bien payé.
+      c:
+        label: Emmener ta famille
+        result: Des vacances inoubliables.
+      d:
+        label: Décliner pour te reposer
+        result: Tu profites de l'été chez toi.
+
+  offseason_pickup:
+    title: Les matchs de l'été
+    text: "Des joueurs NBA se retrouvent tout l'été dans une salle privée pour des matchs intenses."
+    options:
+      a:
+        label: Y aller chaque jour
+        result: Le niveau est élevé. Tu progresses.
+      b:
+        label: Y emmener tes coéquipiers
+        result: L'équipe se soude avant la saison.
+      c:
+        label: Te reposer
+        result: Tu arrives frais au camp.
+      d:
+        label: Publier les vidéos sur les réseaux
+        result: Tes fans adorent.

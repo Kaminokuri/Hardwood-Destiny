@@ -9,7 +9,8 @@
   options:
     - id: a
       check: { attributes: { composure: 2, threePoint: 1 }, difficulty: 57 }
-      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 3 }, { status: reputation, delta: 5 }]
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 3 }, { status: reputation, delta: 5 }]
       onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]
     - id: b
       check: { attributes: { ballHandling: 1, basketballIQ: 1 }, difficulty: 55 }
@@ -31,7 +32,8 @@
   options:
     - id: a
       check: { attributes: { postMoves: 1, strength: 1 }, difficulty: 57 }
-      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 6 }, { status: reputation, delta: 5 }]
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 6 }, { status: reputation, delta: 5 }]
       onFailure: [{ gameResult: loss }]
     - id: b
       check: { attributes: { block: 1, vertical: 1 }, difficulty: 56 }
@@ -58,7 +60,12 @@
     - id: c
       effects: [{ attribute: passing, delta: 1 }, { relation: teammates, delta: 6 }]
     - id: d
-      effects: [{ status: fatigue, delta: 6 }, { attribute: workEthic, delta: 1 }, { relation: coach, delta: 3 }]
+      effects:
+        [
+          { status: fatigue, delta: 6 },
+          { attribute: workEthic, delta: 1 },
+          { relation: coach, delta: 3 },
+        ]
 
 - id: c.exam_week
   phase: ncaa
@@ -123,7 +130,12 @@
   scene: { location: home, with: friend, mood: fun }
   options:
     - id: a
-      effects: [{ status: morale, delta: 8 }, { status: fatigue, delta: 10 }, { relation: coach, delta: -4 }]
+      effects:
+        [
+          { status: morale, delta: 8 },
+          { status: fatigue, delta: 10 },
+          { relation: coach, delta: -4 },
+        ]
     - id: b
       effects: [{ status: fatigue, delta: -10 }]
     - id: c

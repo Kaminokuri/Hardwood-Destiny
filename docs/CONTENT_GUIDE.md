@@ -47,6 +47,8 @@ Un événement = **une structure** (YAML, dans `packages/content/src/events/`) +
 | `draft` (projection à la draft)                               | `draft: [lottery, first_round]` (`second_round`, `undrafted`) |
 | `job` (petit boulot) / `services` (abonnements)               | `job: [none]`, `services: [trainer]`                          |
 | `age` (âge du joueur) / `nbaSeasons` (saisons NBA terminées)  | `age: { min: 34 }`, `nbaSeasons: { max: 0 }`                  |
+| `winPct` (victoires de la saison, 0 à 1, dès 4 matchs)        | `winPct: { min: 0.7 }`                                        |
+| `recentWins` (victoires sur les 5 derniers matchs)            | `recentWins: { max: 1 }`                                      |
 
 ### Effets
 
@@ -126,6 +128,17 @@ Drapeaux posés par le moteur : `sponsor_interest` (des marques veulent le joueu
 `signature_shoe`. `dynamic: sponsor_offer` génère jusqu'à trois offres et une négociation ; les textes ont
 `result`, `resultNegotiated` et `resultNoDeal`. Variables de texte : `{{brand}}` (principal sponsor),
 `{{signatureBrand}}`.
+
+### Anti-répétition et variantes
+
+Un événement de poids **500 ou plus** est structurel (décision de calendrier : choix du lycée, draft, free
+agency…) : il ne subit qu'une légère usure. En dessous, l'événement est narratif : son poids baisse fortement à
+chaque apparition, encore plus s'il est récent, et selon sa fréquence dans les carrières précédentes du joueur
+(mémoire du profil). Pour varier, préférer des conditions de contexte (poste, rôle, âge, `winPct`,
+`recentWins`, `schoolYear`) à un poids élevé.
+
+Un événement qui revient chaque année peut avoir des textes par année : `variants.<année>` (ex.
+`variants.junior`) remplace `text` quand il existe.
 
 ### Événements dynamiques
 

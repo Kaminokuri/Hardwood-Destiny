@@ -175,6 +175,7 @@ export {
   isCareerOver,
   profileStats,
   recordCareer,
+  rememberEvents,
   type BadgeUnlock,
   type CareerEntry,
   type DailyResult,

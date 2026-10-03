@@ -1,0 +1,161 @@
+# NCAA : situations selon le contexte (1.1.1).
+
+- id: cx.hot_start
+  phase: ncaa
+  when: { stage: [regular_season], winPct: { min: 0.7 } }
+  weight: 12
+  cooldown: 10
+  scene: { location: press_room, with: reporter, mood: celebration }
+  options:
+    - id: a
+      effects: [{ relation: coach, delta: 6 }, { attribute: composure, delta: 1 }]
+    - id: b
+      effects: [{ status: reputation, delta: 5 }, { relation: teammates, delta: -2 }]
+    - id: c
+      effects: [{ relation: teammates, delta: 7 }]
+    - id: d
+      effects: [{ attribute: workEthic, delta: 1 }, { status: fatigue, delta: 4 }]
+
+- id: cx.cold_spell
+  phase: ncaa
+  when: { stage: [regular_season], recentWins: { max: 1 } }
+  weight: 12
+  cooldown: 10
+  scene: { location: locker_room, with: coach, mood: sad }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 55 }
+      onSuccess: [{ gameResult: win }, { relation: teammates, delta: 8 }]
+      onFailure: [{ relation: teammates, delta: -3 }]
+    - id: b
+      effects: [{ attribute: workEthic, delta: 1 }, { status: fatigue, delta: 5 }]
+    - id: c
+      effects: [{ relation: coach, delta: -5 }, { status: morale, delta: 2 }]
+    - id: d
+      effects: [{ status: fatigue, delta: -10 }, { status: morale, delta: 3 }]
+
+- id: cx.point_guard
+  phase: ncaa
+  when: { stage: [regular_season], position: [PG], role: [rotation, starter, star] }
+  weight: 10
+  cooldown: 5
+  scene: { location: hs_gym, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { passing: 1, basketballIQ: 1 }, difficulty: 56 }
+      onSuccess: [{ gameResult: win }, { gameStat: ast, delta: 4 }]
+      onFailure: [{ gameResult: loss }, { gameStat: tov, delta: 2 }]
+    - id: b
+      check: { attributes: { ballHandling: 1, speed: 1 }, difficulty: 57 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 6 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { perimeterD: 1, steal: 1 }, difficulty: 56 }
+      onSuccess: [{ gameResult: win }, { gameStat: stl, delta: 2 }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      effects: [{ relation: coach, delta: 4 }]
+
+- id: cx.catch_and_shoot
+  phase: ncaa
+  when: { stage: [regular_season], position: [SG, SF], role: [rotation, starter, star] }
+  weight: 10
+  cooldown: 5
+  scene: { location: hs_gym, with: teammate, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { threePoint: 2, composure: 1 }, difficulty: 57 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 9 }]
+      onFailure: [{ gameResult: loss }]
+    - id: b
+      check: { attributes: { midRange: 1, ballHandling: 1 }, difficulty: 56 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 6 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { perimeterD: 1, stamina: 1 }, difficulty: 55 }
+      onSuccess: [{ gameResult: win }, { relation: coach, delta: 5 }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      effects: [{ relation: teammates, delta: 4 }]
+
+- id: cx.paint_battle
+  phase: ncaa
+  when: { stage: [regular_season], position: [PF, C], role: [rotation, starter, star] }
+  weight: 10
+  cooldown: 5
+  scene: { location: hs_gym, with: rival, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { strength: 1, finishing: 1 }, difficulty: 57 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 6 }]
+      onFailure: [{ gameResult: loss }]
+    - id: b
+      check: { attributes: { defReb: 1, offReb: 1 }, difficulty: 55 }
+      onSuccess: [{ gameResult: win }, { gameStat: reb, delta: 6 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { block: 1, interiorD: 1 }, difficulty: 56 }
+      onSuccess: [{ gameResult: win }, { gameStat: blk, delta: 3 }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      effects: [{ attribute: basketballIQ, delta: 1 }]
+
+- id: cx.earn_minutes
+  phase: ncaa
+  when: { stage: [regular_season], role: [bench, rotation] }
+  weight: 12
+  cooldown: 6
+  scene: { location: coach_office, with: coach, mood: calm }
+  options:
+    - id: a
+      check: { attributes: { workEthic: 1, basketballIQ: 1 }, difficulty: 54 }
+      onSuccess: [{ relation: coach, delta: 12 }]
+      onFailure: [{ relation: coach, delta: 3 }]
+    - id: b
+      effects: [{ relation: coach, delta: -8 }, { status: morale, delta: 3 }]
+    - id: c
+      effects: [{ attribute: perimeterD, delta: 1 }, { attribute: stamina, delta: 1 }]
+    - id: d
+      effects: [{ relation: teammates, delta: 6 }]
+
+- id: cx.ranked_opponent
+  phase: ncaa
+  when: { stage: [regular_season], role: [rotation, starter, star] }
+  weight: 7
+  cooldown: 10
+  scene: { location: hs_gym, with: rival, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { composure: 2, finishing: 1 }, difficulty: 59 }
+      onSuccess:
+        [
+          { gameResult: win },
+          { gameStat: pts, delta: 6 },
+          { status: reputation, delta: 8 },
+          { draftStock: 2 },
+        ]
+      onFailure: [{ gameResult: loss }]
+    - id: b
+      check: { attributes: { perimeterD: 1, basketballIQ: 1 }, difficulty: 58 }
+      onSuccess: [{ gameResult: win }, { status: reputation, delta: 5 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      effects: [{ relation: teammates, delta: 6 }]
+    - id: d
+      effects: [{ attribute: composure, delta: 1 }]
+
+- id: cx.professor
+  phase: ncaa
+  when: { stage: [regular_season, preseason] }
+  weight: 6
+  cooldown: 12
+  scene: { location: school, with: teacher, mood: calm }
+  options:
+    - id: a
+      effects: [{ gpa: 0.15 }, { relation: teachers, delta: 8 }]
+    - id: b
+      effects: [{ gpa: -0.1 }, { status: fatigue, delta: -6 }]
+    - id: c
+      effects: [{ gpa: 0.08 }, { relation: teachers, delta: 4 }]
+    - id: d
+      effects: [{ gpa: 0.05 }, { attribute: composure, delta: 1 }]

@@ -33,6 +33,7 @@ export function useEventText(state: GameState) {
       ? teamDisplayName(state.pro.contract.teamId)
       : '',
   };
-  return (key: string, extra: Record<string, string> = {}) =>
+  const text = (key: string, extra: Record<string, string> = {}) =>
     frenchTypography(t(`events:${key}`, { ...params, ...extra }));
+  return text;
 }

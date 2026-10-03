@@ -32,6 +32,9 @@ const BACKGROUNDS = FamilyBackgroundSchema.options;
 const LIFESTYLES = LifestyleSchema.options;
 const ENTOURAGES = EntourageSchema.options;
 const PLAYABLE = nations.filter((n) => n.playable).map((n) => n.code);
+/** Une seule nation jouable : l'étape « Nationalité » n'a pas lieu d'être (rien d'injouable n'est montré). */
+const ACTIVE_STEPS: readonly Step[] =
+  PLAYABLE.length > 1 ? STEPS : STEPS.filter((s) => s !== 'nationality');
 
 interface Choices {
   nationality: string;
@@ -49,7 +52,7 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
   const [step, setStep] = useState(0);
   const [seed, setSeed] = useState(() => randomSeed(Math.random));
   const [nameAttempt, setNameAttempt] = useState(0);
-  const [choices, setChoices] = useState<Choices>({ nationality: 'US' });
+  const [choices, setChoices] = useState<Choices>({ nationality: PLAYABLE[0] ?? 'US' });
 
   const identity = useMemo(
     () => rollIdentity(choices.nationality, seed, nameAttempt),
@@ -58,7 +61,7 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
   const birthCity = cityName(choices.nationality, identity.birthPlace.cityId);
   const birthRegion = t(`geo:usStates.${identity.birthPlace.region}`);
 
-  const current: Step = STEPS[step]!;
+  const current: Step = ACTIVE_STEPS[step]!;
   const set = <K extends keyof Choices>(key: K, value: Choices[K]) =>
     setChoices((c) => ({ ...c, [key]: value }));
 
@@ -81,7 +84,7 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
       lifestyle: pick(LIFESTYLES),
       entourage: pick(ENTOURAGES),
     });
-    setStep(STEPS.length - 1);
+    setStep(ACTIVE_STEPS.length - 1);
   };
 
   const complete: Record<Step, boolean> = {
@@ -119,7 +122,7 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
         <DiceButton label={t('creation.allRandom')} onClick={allRandom} />
       </div>
       <Stepper
-        steps={STEPS.map((s) => t(`creation.steps.${s}`))}
+        steps={ACTIVE_STEPS.map((s) => t(`creation.steps.${s}`))}
         current={step}
         onSelect={setStep}
       />
@@ -138,18 +141,17 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
       >
         {current === 'nationality' && (
           <>
-            <p className="notice">{t('creation.nationality.intro')}</p>
             <ChoiceList
               columns
               value={choices.nationality}
               onChange={(code) => set('nationality', code)}
-              options={nations.map((n) => ({
-                id: n.code,
-                prefix: flagEmoji(n.code),
-                title: t(`geo:countries.${n.code}`),
-                disabled: !n.playable,
-                badge: n.playable ? undefined : t('creation.nationality.comingSoon'),
-              }))}
+              options={nations
+                .filter((n) => n.playable)
+                .map((n) => ({
+                  id: n.code,
+                  prefix: flagEmoji(n.code),
+                  title: t(`geo:countries.${n.code}`),
+                }))}
             />
           </>
         )}

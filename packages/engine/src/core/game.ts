@@ -25,9 +25,18 @@ export interface NewGameOptions {
   now: string;
   /** Défi associé à la partie (Défi du jour). */
   challenge?: Challenge;
+  /** Événements déjà vécus dans les carrières précédentes (mémoire du profil). */
+  familiarity?: Record<string, number>;
 }
 
-export function newGame({ setup, seed, gameVersion, now, challenge }: NewGameOptions): GameState {
+export function newGame({
+  setup,
+  seed,
+  gameVersion,
+  now,
+  challenge,
+  familiarity,
+}: NewGameOptions): GameState {
   const validSetup = PlayerSetupSchema.parse(setup);
   if (!isPlayableNation(validSetup.nationality)) {
     throw new RangeError(`Nation non jouable : ${validSetup.nationality}`);
@@ -53,7 +62,11 @@ export function newGame({ setup, seed, gameVersion, now, challenge }: NewGameOpt
     status: { ...INITIAL_STATUS },
     relations: initialRelations(validSetup.entourage),
     flags: [],
-    story: { seen: {}, queue: [] },
+    story: {
+      seen: {},
+      queue: [],
+      ...(familiarity && Object.keys(familiarity).length > 0 ? { familiarity } : {}),
+    },
     career: { seasons: [] },
     academics,
     finances: initialFinances(validSetup.background),

@@ -162,7 +162,7 @@ m:
 
   playoff_upset:
     title: L'exploit en vue
-    text: "Playoffs. En face, une équipe bien plus forte sur le papier. Personne ne vous donne la moindre chance."
+    text: 'Playoffs. En face, une équipe bien plus forte sur le papier. Personne ne vous donne la moindre chance.'
     options:
       a:
         label: Prendre le match à ton compte
@@ -234,4 +234,3 @@ s:
       d:
         label: Rester te reposer
         result: Tu passes ton tour. Le repos aussi fait partie du métier.
-

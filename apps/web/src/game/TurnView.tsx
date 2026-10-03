@@ -129,7 +129,7 @@ function sponsorOption(
 
 /** Écran « CHOIX n » : bandeau, contexte, scène, narration et options A–D. */
 export function TurnView({ state, view, onChoose }: TurnViewProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const text = useEventText(state);
   const schoolName = useSchoolName(state);
   const collegeName = useCollegeName();
@@ -165,7 +165,11 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
         </p>
       )}
       <Scene scene={describeScene(state, event.scene)} />
-      <p className="caption">{text(`${event.id}.text`)}</p>
+      <p className="caption">
+        {i18n.exists(`events:${event.id}.variants.${view.step.schoolYear}`)
+          ? text(`${event.id}.variants.${view.step.schoolYear}`)
+          : text(`${event.id}.text`)}
+      </p>
       {event.dynamic === 'free_agency' && !view.options.some((o) => o.offer?.contract) && (
         <p className="notice notice-error">{t('pro.noOffer')}</p>
       )}

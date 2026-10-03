@@ -12,7 +12,7 @@ g:
         result: Tu arrives reposé.
       c:
         label: Animer le fond du bus
-        result: "Cartes, musique, fous rires : le groupe se soude."
+        result: 'Cartes, musique, fous rires : le groupe se soude.'
       d:
         label: Appeler ta famille
         result: Leur voix te rappelle pourquoi tu t'accroches.
@@ -38,7 +38,7 @@ g:
 
   veteran:
     title: Le vétéran
-    text: "Un coéquipier a joué huit saisons en NBA avant de redescendre. Il a vu passer des dizaines de jeunes comme toi."
+    text: 'Un coéquipier a joué huit saisons en NBA avant de redescendre. Il a vu passer des dizaines de jeunes comme toi.'
     options:
       a:
         label: Lui demander de te prendre sous son aile
@@ -55,7 +55,7 @@ g:
 
   side_hustle:
     title: Fins de mois difficiles
-    text: "Le salaire de G League ne suffit pas à payer le loyer, la voiture et les factures. Il faut trouver une solution."
+    text: 'Le salaire de G League ne suffit pas à payer le loyer, la voiture et les factures. Il faut trouver une solution.'
     options:
       a:
         label: Donner des cours de basket le week-end

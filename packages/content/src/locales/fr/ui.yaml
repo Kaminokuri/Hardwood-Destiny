@@ -7,7 +7,6 @@ app:
 home:
   newCareer: Nouvelle carrière
   abandon: Abandonner la carrière
-  abandonConfirm: 'Mode Ironman : ta carrière sera définitivement perdue. Continuer ?'
   ironmanNotice: Mode Ironman — une seule sauvegarde, aucun retour en arrière.
   stats: '{{careers}} carrière(s) vécue(s) · record : {{record}} pts · {{badges}}/{{total}} badges'
   noStats: Aucune carrière terminée pour l'instant.
@@ -15,12 +14,26 @@ home:
   gallery: Galerie des carrières
   back: Retour
 
+dialogs:
+  cancel: Annuler
+  overwrite:
+    title: Écraser ta carrière en cours ?
+    message: "Mode Ironman : une seule carrière à la fois. La carrière de {{name}} sera définitivement effacée au lancement de la nouvelle carrière. Tant que tu n'as pas lancé la nouvelle, tu peux encore revenir en arrière."
+    confirm: Oui, créer une nouvelle carrière
+  abandonCareer:
+    title: Abandonner ta carrière ?
+    message: 'Mode Ironman : ta carrière sera définitivement perdue. Cette action est irréversible.'
+    confirm: Oui, abandonner
+  abandonDaily:
+    title: Abandonner le défi du jour ?
+    message: Le défi en cours sera perdu, sans résultat pour aujourd'hui. Cette action est irréversible.
+    confirm: Oui, abandonner
+
 modes:
-  soon: Bientôt
   menu: Menu
   career:
     label: Carrière
-    pitch: "De 14 ans à la retraite, écris ta carrière de basketteur, saison après saison. Chaque choix compte."
+    pitch: 'De 14 ans à la retraite, écris ta carrière de basketteur, saison après saison. Chaque choix compte.'
     start: Commencer ma carrière
     continue: 'Reprendre : {{name}}'
   daily:
@@ -38,15 +51,6 @@ modes:
       honours: Lignes au palmarès
       badges: Badges obtenus
       nba_seasons: Saisons en NBA
-  story:
-    label: Mode Histoire
-    pitch: Revis la carrière d'une légende, et essaie de faire mieux qu'elle.
-  duel:
-    label: Duel entre amis
-    pitch: "Même joueur, même départ : le meilleur score gagne."
-  manager:
-    label: Mode Manager
-    pitch: "Après la retraite, prends les commandes d'une équipe."
 
 objectives:
   title: Objectif du coach
@@ -294,8 +298,6 @@ creation:
     recap: Récapitulatif
   nationality:
     title: Ta nationalité
-    intro: Les autres nations arriveront dans de prochaines mises à jour.
-    comingSoon: Bientôt disponible
   position:
     title: Ton poste
     intro: Tu choisis ton poste, mais ta croissance décidera si tu pourras le garder.
@@ -454,7 +456,7 @@ game:
   featured: Match décisif
   progression: Progression
   overall: 'Note {{before}} → {{after}}'
-  endText: "Tes quatre années de lycée sont terminées. L'université arrive dans la version 0.8 « Chi-Chi »."
+  endText: Cette partie est terminée.
   record: 'Bilan {{wins}}-{{losses}}'
 
 teams:
@@ -553,7 +555,7 @@ pro:
     retire: Raccrocher les baskets et passer à la suite.
   noOffer: "Aucune équipe NBA ne t'a fait d'offre."
   awardsTitle: Palmarès
-  endOverseas: "Tu pars jouer à l'étranger. Les championnats étrangers arriveront avec la version 2.0 « Kaio »."
+  endOverseas: "Tu pars jouer à l'étranger : une nouvelle vie de basketteur commence loin de la NBA."
   endRetired: Tu raccroches les baskets.
 
 sponsors:
@@ -756,7 +758,6 @@ recruiting:
   committed: 'Engagé : {{target}}'
   newOffer: 'Nouvelle offre : {{tier}}'
   starsUp: 'Recrutement : {{before}} → {{after}} étoiles'
-  commitNote: Les universités réelles arriveront avec la NCAA (version 0.8).
 
 academicsPanel:
   title: Scolarité et recrutement
@@ -840,7 +841,6 @@ relations:
 
 career:
   season: 'Saison {{season}}'
-  comingSoon: Tes premiers choix de carrière arrivent dans la version 0.4 « Kame-Sennin ».
   seed: 'Graine : {{seed}}'
 
 dev:

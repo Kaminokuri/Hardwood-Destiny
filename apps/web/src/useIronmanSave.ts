@@ -62,13 +62,18 @@ export function useIronmanSave(storage: SaveStorage, slot: string = IRONMAN_SLOT
   }, [storage, slot, commit]);
 
   const startCareer = useCallback(
-    async (setup: PlayerSetup, seed: string, challenge?: Challenge) => {
+    async (
+      setup: PlayerSetup,
+      seed: string,
+      options: { challenge?: Challenge; familiarity?: Record<string, number> } = {},
+    ) => {
       const state = newGame({
         setup,
         seed,
         gameVersion: APP_VERSION,
         now: new Date().toISOString(),
-        ...(challenge ? { challenge } : {}),
+        ...(options.challenge ? { challenge: options.challenge } : {}),
+        ...(options.familiarity ? { familiarity: options.familiarity } : {}),
       });
       await commit(prepareTurn(state, content));
     },

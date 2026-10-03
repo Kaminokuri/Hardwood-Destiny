@@ -47,12 +47,12 @@ Ordre d'intégration proposé ; les dépendances sont indiquées entre parenthè
 
 ## Refonte graphique (idée du 2026-10-02)
 
-| Statut | Idée                                      | Version visée    | Notes                                                                                                                                                                                 |
-| ------ | ----------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ✅     | Refonte graphique totale                  | 1.1 « Lunch » ✅ | Une fois le cœur du jeu stable (après la 1.0), pour ne pas refaire le design deux fois ; plusieurs directions graphiques proposées avant de commencer, pensées pour mener au rendu 3D |
-| ✅     | Préparation : jetons de design            | 0.13 → 1.0       | Toutes les couleurs, typographies, espacements et rayons en variables (`--color-*`, `--space-*`…), y compris les couleurs des personnages de la scène 2D                              |
-| ✅     | Préparation : découpage des styles        | 1.0              | Une feuille de style par composant au lieu d'un fichier unique                                                                                                                        |
-| ✅     | Préparation : interface de rendu de scène | 1.0              | La scène reçoit un descripteur (lieu, ambiance, personnages, morphologie) ; le rendu 2D actuel et le futur rendu 3D en sont deux implémentations interchangeables                     |
+| Statut | Idée                                      | Version visée | Notes                                                                                                                                                                                |
+| ------ | ----------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 🚧     | Refonte graphique totale                  | à revoir      | Première proposition « Arena Night » livrée en 1.1 mais pas retenue : nouvelle direction à définir quand le jeu sera plus complet (plusieurs pistes, pensées pour mener au rendu 3D) |
+| ✅     | Préparation : jetons de design            | 0.13 → 1.0    | Toutes les couleurs, typographies, espacements et rayons en variables (`--color-*`, `--space-*`…), y compris les couleurs des personnages de la scène 2D                             |
+| ✅     | Préparation : découpage des styles        | 1.0           | Une feuille de style par composant au lieu d'un fichier unique                                                                                                                       |
+| ✅     | Préparation : interface de rendu de scène | 1.0           | La scène reçoit un descripteur (lieu, ambiance, personnages, morphologie) ; le rendu 2D actuel et le futur rendu 3D en sont deux implémentations interchangeables                    |
 
 ## Futures mises à jour
 
