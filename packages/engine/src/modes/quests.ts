@@ -3,6 +3,7 @@ import type { GameState } from '../core/state';
 import { careerEpilogue } from '../career/epilogue';
 import { careerScore } from '../legacy/score';
 import type { SeasonRecord } from '../season/types';
+import { isYouthTournament } from '../career/international';
 
 /** Quêtes : des objectifs à remplir au cours d'une carrière, validés quand elle se termine. */
 export type QuestTier = 'easy' | 'medium' | 'hard' | 'legendary';
@@ -21,6 +22,11 @@ const award = (c: GameState, a: string) => nba(c).some((s) => s.awards?.includes
 const titles = (c: GameState, phase: string) =>
   seasons(c, phase).filter((s) => s.playoffs.champion).length;
 const tournaments = (c: GameState) => c.international?.tournaments ?? [];
+const youth = (c: GameState) => tournaments(c).filter((t) => isYouthTournament(t.id));
+const flag = (c: GameState, f: string) => c.flags.includes(f);
+const winPct = (s: SeasonRecord) => s.wins / Math.max(1, s.wins + s.losses);
+/** Saisons pros en Europe (équipe première d'un club). */
+const euroPro = (c: GameState) => seasons(c, 'euro_pro').filter((s) => s.rank !== undefined);
 
 /**
  * Banque de quêtes. Fréquences visées (bon joueur / joueur au hasard) : facile ≈ 60 % / 30 %,
@@ -28,11 +34,17 @@ const tournaments = (c: GameState) => c.international?.tournaments ?? [];
  */
 export const QUESTS: readonly QuestDefinition[] = [
   // Faciles
-  { id: 'three_stars', tier: 'easy', test: (c) => c.recruiting.stars >= 3 },
+  {
+    id: 'three_stars',
+    tier: 'easy',
+    test: (c) => c.recruiting.stars >= 3 || flag(c, 'joined_academy') || flag(c, 'joined_insep'),
+  },
   {
     id: 'winning_hs_season',
     tier: 'easy',
-    test: (c) => seasons(c, 'high_school').some((s) => s.wins >= 17),
+    test: (c) =>
+      seasons(c, 'high_school').some((s) => s.wins >= 17) ||
+      seasons(c, 'fr_youth').some((s) => winPct(s) >= 0.68),
   },
   {
     id: 'coach_objectives',
@@ -43,21 +55,28 @@ export const QUESTS: readonly QuestDefinition[] = [
   {
     id: 'go_pro',
     tier: 'easy',
-    test: (c) => seasons(c, 'g_league').length > 0 || nba(c).length > 0,
+    test: (c) => seasons(c, 'g_league').length > 0 || nba(c).length > 0 || euroPro(c).length > 0,
   },
   {
     id: 'varsity_star',
     tier: 'easy',
-    test: (c) => seasons(c, 'high_school').some((s) => s.role === 'star'),
+    test: (c) =>
+      [...seasons(c, 'high_school'), ...seasons(c, 'fr_youth')].some((s) => s.role === 'star'),
   },
 
   // Moyennes
   { id: 'drafted', tier: 'medium', test: (c) => !!c.pro.draft },
-  { id: 'state_title', tier: 'medium', test: (c) => titles(c, 'high_school') > 0 },
+  {
+    id: 'state_title',
+    tier: 'medium',
+    test: (c) => titles(c, 'high_school') > 0 || titles(c, 'fr_youth') > 0,
+  },
   {
     id: 'march_madness',
     tier: 'easy',
-    test: (c) => seasons(c, 'ncaa').some((s) => s.playoffs.qualified),
+    test: (c) =>
+      seasons(c, 'ncaa').some((s) => s.playoffs.qualified) ||
+      seasons(c, 'euro_pro').some((s) => s.league === 'fr.espoirs' && s.playoffs.qualified),
   },
   {
     id: 'nba_starter',
@@ -67,11 +86,15 @@ export const QUESTS: readonly QuestDefinition[] = [
   {
     id: 'youth_team_usa',
     tier: 'medium',
-    test: (c) => tournaments(c).some((t) => t.id.startsWith('u1')),
+    test: (c) => youth(c).length > 0,
   },
   { id: 'sponsor_deal', tier: 'medium', test: (c) => c.sponsors.contracts.length > 0 },
   { id: 'ten_million', tier: 'medium', test: (c) => c.finances.earned >= 10_000_000 },
-  { id: 'five_stars', tier: 'hard', test: (c) => c.recruiting.stars >= 5 },
+  {
+    id: 'five_stars',
+    tier: 'hard',
+    test: (c) => c.recruiting.stars >= 5 || flag(c, 'joined_insep'),
+  },
 
   // Difficiles
   { id: 'all_star', tier: 'hard', test: (c) => award(c, 'all_star') },
@@ -80,11 +103,17 @@ export const QUESTS: readonly QuestDefinition[] = [
   {
     id: 'senior_medal',
     tier: 'hard',
-    test: (c) => tournaments(c).some((t) => !t.id.startsWith('u1') && !!t.medal),
+    test: (c) => tournaments(c).some((t) => !isYouthTournament(t.id) && !!t.medal),
   },
   { id: 'rookie_of_year', tier: 'hard', test: (c) => award(c, 'roy') },
   { id: 'signature_shoe', tier: 'hard', test: (c) => !!c.sponsors.signatureShoe },
-  { id: 'ncaa_title', tier: 'hard', test: (c) => titles(c, 'ncaa') > 0 },
+  {
+    id: 'ncaa_title',
+    tier: 'hard',
+    test: (c) =>
+      titles(c, 'ncaa') > 0 ||
+      seasons(c, 'euro_pro').some((s) => s.league === 'fr.espoirs' && s.playoffs.champion),
+  },
   { id: 'career_points_120', tier: 'hard', test: (c) => careerScore(c).total >= 120 },
 
   // Légendaires

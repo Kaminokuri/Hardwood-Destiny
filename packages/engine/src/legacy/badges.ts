@@ -1,4 +1,6 @@
+import { isPlayableNation } from '@hd/data';
 import { ageOn } from '../core/date';
+import { isYouthTournament } from '../career/international';
 import type { GameState } from '../core/state';
 import { careerEpilogue, type Epilogue } from '../career/epilogue';
 import type { SeasonRecord } from '../season/types';
@@ -26,6 +28,8 @@ export interface BadgeDefinition {
   category: BadgeCategory;
   /** Badge secret : sa condition n'est pas montrée avant de l'obtenir. */
   secret?: boolean;
+  /** Badge propre au parcours d'une nation : proposé seulement quand elle est jouable. */
+  nation?: string;
   test: (ctx: BadgeContext) => boolean;
 }
 
@@ -36,12 +40,22 @@ const tournaments = (c: BadgeContext, ...ids: string[]) =>
   (c.state.international?.tournaments ?? []).filter((t) => ids.includes(t.id));
 const titles = (ctx: BadgeContext, phase: string) =>
   ctx.seasons.filter((s) => phaseOf(s) === phase && s.playoffs.champion).length;
+const youth = (c: BadgeContext) =>
+  (c.state.international?.tournaments ?? []).filter((t) => isYouthTournament(t.id));
+const leagueTitles = (c: BadgeContext, league: string) =>
+  c.seasons.filter((s) => s.league === league && s.playoffs.champion).length;
+const euroAward = (c: BadgeContext, award: string) =>
+  c.seasons.some((s) => s.phase === 'euro_pro' && s.awards?.includes(award));
 
 /** Les badges : des défis de carrière, regroupés par catégorie. Le Platine les réunit tous. */
 export const BADGES: readonly BadgeDefinition[] = [
   // Précocité
   { id: 'prodigy', category: 'precocity', test: (c) => c.seasons[0]?.level === 'varsity' },
-  { id: 'five_star', category: 'precocity', test: (c) => c.state.recruiting.stars >= 5 },
+  {
+    id: 'five_star',
+    category: 'precocity',
+    test: (c) => c.state.recruiting.stars >= 5 || c.state.flags.includes('joined_insep'),
+  },
   {
     id: 'one_and_done',
     category: 'precocity',
@@ -67,7 +81,11 @@ export const BADGES: readonly BadgeDefinition[] = [
   { id: 'finals_mvp', category: 'awards', test: (c) => c.epilogue.awards.finals_mvp > 0 },
 
   // Titres
-  { id: 'state_champion', category: 'titles', test: (c) => titles(c, 'high_school') > 0 },
+  {
+    id: 'state_champion',
+    category: 'titles',
+    test: (c) => titles(c, 'high_school') > 0 || titles(c, 'fr_youth') > 0,
+  },
   { id: 'ncaa_champion', category: 'titles', test: (c) => titles(c, 'ncaa') > 0 },
   { id: 'nba_champion', category: 'titles', test: (c) => titles(c, 'nba') > 0 },
   { id: 'dynasty', category: 'titles', test: (c) => titles(c, 'nba') >= 3 },
@@ -135,12 +153,12 @@ export const BADGES: readonly BadgeDefinition[] = [
   {
     id: 'youth_team_usa',
     category: 'national',
-    test: (c) => tournaments(c, 'u17_world_cup', 'u19_world_cup').length > 0,
+    test: (c) => youth(c).length > 0,
   },
   {
     id: 'youth_gold',
     category: 'national',
-    test: (c) => tournaments(c, 'u17_world_cup', 'u19_world_cup').some((t) => t.medal === 'gold'),
+    test: (c) => youth(c).some((t) => t.medal === 'gold'),
   },
   {
     id: 'world_champion',
@@ -159,7 +177,40 @@ export const BADGES: readonly BadgeDefinition[] = [
     test: (c) =>
       tournaments(c, 'olympics').some((t) => t.medal === 'gold') &&
       tournaments(c, 'world_cup').some((t) => t.medal === 'gold') &&
-      tournaments(c, 'u17_world_cup', 'u19_world_cup').some((t) => t.medal === 'gold'),
+      youth(c).some((t) => t.medal === 'gold'),
+  },
+
+  // Parcours européen
+  {
+    id: 'insep',
+    category: 'journey',
+    nation: 'FR',
+    test: (c) => c.state.flags.includes('joined_insep'),
+  },
+  {
+    id: 'french_champion',
+    category: 'titles',
+    nation: 'FR',
+    test: (c) => leagueTitles(c, 'fr.betclic') > 0,
+  },
+  {
+    id: 'euroleague_winner',
+    category: 'titles',
+    nation: 'FR',
+    test: (c) => euroAward(c, 'euroleague_champion'),
+  },
+  { id: 'euro_mvp', category: 'awards', nation: 'FR', test: (c) => euroAward(c, 'euro_mvp') },
+  {
+    id: 'eurobasket_gold',
+    category: 'national',
+    nation: 'FR',
+    test: (c) => tournaments(c, 'eurobasket').some((t) => t.medal === 'gold'),
+  },
+  {
+    id: 'europe_to_nba',
+    category: 'journey',
+    nation: 'FR',
+    test: (c) => c.state.flags.includes('europe_to_nba'),
   },
   {
     id: 'philanthropist',
@@ -177,6 +228,11 @@ export const BADGES: readonly BadgeDefinition[] = [
 /** Badge ultime : tous les autres. */
 export const PLATINUM = 'platinum';
 
+/** Badges proposés aux joueurs : ceux des nations jouables. */
+export function availableBadges(): BadgeDefinition[] {
+  return BADGES.filter((b) => !b.nation || isPlayableNation(b.nation));
+}
+
 /** Badges obtenus au cours d'une carrière terminée. */
 export function earnedBadges(state: GameState): string[] {
   const ctx: BadgeContext = {
@@ -185,5 +241,7 @@ export function earnedBadges(state: GameState): string[] {
     seasons: state.career.seasons,
     nba: state.career.seasons.filter((s) => s.phase === 'nba'),
   };
-  return BADGES.filter((b) => b.test(ctx)).map((b) => b.id);
+  return availableBadges()
+    .filter((b) => b.test(ctx))
+    .map((b) => b.id);
 }

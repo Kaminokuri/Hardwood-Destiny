@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { seasonStartYear } from '../core/season';
 import type { GameState } from '../core/state';
 import { careerEpilogue } from '../career/epilogue';
-import { BADGES, PLATINUM, earnedBadges } from './badges';
+import { PLATINUM, availableBadges, earnedBadges } from './badges';
 import { careerScore } from './score';
 import {
   QUEST_REWARDS,
@@ -210,7 +210,7 @@ function recordCareerOnly(profile: Profile, state: GameState, today: string): Pr
     badges[badge] = { careerId: id, ...who, unlockedAt: today };
     newBadges.push(badge);
   }
-  if (!badges[PLATINUM] && BADGES.every((b) => badges[b.id])) {
+  if (!badges[PLATINUM] && availableBadges().every((b) => badges[b.id])) {
     badges[PLATINUM] = { careerId: id, ...who, unlockedAt: today };
     newBadges.push(PLATINUM);
   }

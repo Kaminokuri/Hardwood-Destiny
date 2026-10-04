@@ -203,6 +203,7 @@ export {
   BADGES,
   BADGE_CATEGORIES,
   PLATINUM,
+  availableBadges,
   earnedBadges,
   type BadgeCategory,
   type BadgeDefinition,

@@ -50,19 +50,66 @@ export function careerScore(state: GameState): { total: number; lines: ScoreLine
   for (const [award, n] of Object.entries(epilogue.awards))
     add(`award_${award}`, AWARD_POINTS[award as Award] * n);
   if (epilogue.legacy === 'hall_of_fame') add('hall_of_fame', 30);
-  // Team USA : jeunes, Coupe du monde, Jeux olympiques.
+  // Europe : formation, saisons pros (selon le niveau), titres, coupes et distinctions.
+  if (state.flags.includes('joined_insep')) add('formation', 6);
+  else if (state.flags.includes('joined_academy')) add('formation', 3);
+  const LEAGUE_WEIGHT: Record<string, number> = { 'fr.betclic': 2, 'fr.elite2': 1, 'fr.nm1': 0.5 };
+  const euroPro = seasons.filter((s) => s.phase === 'euro_pro' && s.rank !== undefined);
+  add(
+    'euro_seasons',
+    euroPro.reduce((sum, s) => sum + (LEAGUE_WEIGHT[s.league ?? ''] ?? 3), 0),
+  );
+  add(
+    'euro_titles',
+    euroPro
+      .filter((s) => s.playoffs.champion)
+      .reduce(
+        (sum, s) =>
+          sum +
+          (s.league === 'fr.betclic'
+            ? 10
+            : s.league === 'fr.elite2'
+              ? 4
+              : s.league === 'fr.nm1'
+                ? 2
+                : 12),
+        0,
+      ),
+  );
+  const EURO_AWARD_POINTS: Record<string, number> = {
+    euro_mvp: 10,
+    euro_all_league: 4,
+    euro_young: 3,
+    euro_dpoy: 4,
+    euroleague_champion: 15,
+    eurocup_champion: 6,
+    bcl_champion: 6,
+    fiba_europe_cup_champion: 4,
+  };
+  add(
+    'euro_awards',
+    euroPro.reduce(
+      (sum, s) => sum + (s.awards ?? []).reduce((a, id) => a + (EURO_AWARD_POINTS[id] ?? 0), 0),
+      0,
+    ),
+  );
+  // Sélections nationales : jeunes, EuroBasket, Coupe du monde, Jeux olympiques.
   const MEDAL_POINTS: Record<string, Record<string, number>> = {
+    u16_eurobasket: { gold: 3, silver: 2, bronze: 1, none: 1 },
     u17_world_cup: { gold: 4, silver: 2, bronze: 1, none: 1 },
+    u18_eurobasket: { gold: 4, silver: 2, bronze: 1, none: 1 },
     u19_world_cup: { gold: 5, silver: 3, bronze: 2, none: 1 },
+    u20_eurobasket: { gold: 4, silver: 2, bronze: 1, none: 1 },
+    eurobasket: { gold: 10, silver: 6, bronze: 4, none: 3 },
     world_cup: { gold: 12, silver: 7, bronze: 5, none: 3 },
     olympics: { gold: 15, silver: 9, bronze: 6, none: 3 },
   };
   add(
-    'team_usa',
+    'national_team',
     (state.international?.tournaments ?? []).reduce(
       (sum, t) => sum + (MEDAL_POINTS[t.id]?.[t.medal ?? 'none'] ?? 0),
       0,
-    ),
+    ) + (state.flags.includes('fr_capped') ? 2 : 0),
   );
   if (state.sponsors.signatureShoe) add('signature_shoe', 8);
   if (state.pro.exit?.kind === 'overseas') add('overseas', 4);

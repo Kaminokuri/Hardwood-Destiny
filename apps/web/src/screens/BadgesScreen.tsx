@@ -1,4 +1,10 @@
-import { BADGES, BADGE_CATEGORIES, PLATINUM, type BadgeUnlock, type Profile } from '@hd/engine';
+import {
+  BADGE_CATEGORIES,
+  PLATINUM,
+  availableBadges,
+  type BadgeUnlock,
+  type Profile,
+} from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 
 const ICONS: Record<string, string> = {
@@ -36,7 +42,13 @@ const ICONS: Record<string, string> = {
   signature_shoe: '👟',
   philanthropist: '🤲',
   broke: '💸',
-  youth_team_usa: '🇺🇸',
+  youth_team_usa: '🎽',
+  insep: '🎓',
+  french_champion: '🐓',
+  euroleague_winner: '🏆',
+  euro_mvp: '⭐',
+  eurobasket_gold: '🇪🇺',
+  europe_to_nba: '✈️',
   youth_gold: '🏅',
   world_champion: '🌍',
   olympic_gold: '🥇',
@@ -77,7 +89,7 @@ function BadgeCard({ id, unlock, secret }: { id: string; unlock?: BadgeUnlock; s
 /** Badges façon trophées : par catégorie, jusqu'au Platine. */
 export function BadgesScreen({ profile, onBack }: { profile: Profile; onBack: () => void }) {
   const { t } = useTranslation();
-  const total = BADGES.length + 1;
+  const total = availableBadges().length + 1;
   const count = Object.keys(profile.badges).length;
   return (
     <main className="badges-screen">
@@ -93,7 +105,7 @@ export function BadgesScreen({ profile, onBack }: { profile: Profile; onBack: ()
         <BadgeCard id={PLATINUM} unlock={profile.badges[PLATINUM]} />
       </div>
       {BADGE_CATEGORIES.map((category) => {
-        const list = BADGES.filter((b) => b.category === category);
+        const list = availableBadges().filter((b) => b.category === category);
         const unlocked = list.filter((b) => profile.badges[b.id]).length;
         return (
           <section key={category} className="badge-category">

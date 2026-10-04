@@ -35,27 +35,27 @@ quests:
     hard: Difficile
     legendary: Légendaire
   list:
-    three_stars: Devenir une recrue 3 étoiles ou plus
-    winning_hs_season: Gagner au moins 17 matchs dans une saison de lycée
+    three_stars: Être repéré parmi les meilleurs jeunes (3 étoiles ou plus, centre de formation, INSEP)
+    winning_hs_season: Gagner au moins deux tiers de tes matchs dans une saison chez les jeunes
     coach_objectives: Atteindre 4 objectifs du coach dans une carrière
     career_points_30: Terminer une carrière avec au moins 30 points
-    go_pro: Passer professionnel (G League ou NBA)
-    varsity_star: Être la star de ton équipe de lycée
-    march_madness: Jouer le tournoi NCAA (March Madness)
+    go_pro: Passer professionnel (NBA, G League ou équipe première d'un club européen)
+    varsity_star: Être la star de ton équipe chez les jeunes
+    march_madness: Jouer le tournoi NCAA (March Madness) ou les playoffs Espoirs
     drafted: Être drafté
-    state_title: Remporter un titre de champion d'État
+    state_title: Remporter un titre chez les jeunes
     nba_starter: Devenir titulaire en NBA
-    youth_team_usa: Être sélectionné avec Team USA chez les jeunes
+    youth_team_usa: Être sélectionné en équipe nationale chez les jeunes
     sponsor_deal: Signer un contrat de sponsoring
     ten_million: Gagner 10 M$ au cours d'une carrière
-    five_stars: Devenir une recrue 5 étoiles
+    five_stars: Devenir une recrue 5 étoiles ou intégrer l'INSEP
     all_star: Être sélectionné au All-Star Game
     nba_title: Remporter un titre NBA
     lottery_pick: Être choisi dans le top 14 de la draft
-    senior_medal: Décrocher une médaille avec Team USA chez les seniors
+    senior_medal: Décrocher une médaille avec ta sélection chez les seniors
     rookie_of_year: Être élu Rookie de l'année
     signature_shoe: Obtenir ta chaussure signature
-    ncaa_title: Remporter le titre NCAA
+    ncaa_title: Remporter le titre NCAA ou le championnat Espoirs
     career_points_120: Terminer une carrière avec au moins 120 points
     olympic_gold: Remporter l'or olympique
     mvp: Être élu MVP
@@ -67,7 +67,7 @@ quests:
     weekly_nba: 'Atteindre la NBA dans {{goal}} carrières cette semaine'
     weekly_titles: 'Remporter un titre (toutes divisions) dans {{goal}} carrières cette semaine'
     weekly_careers: 'Terminer {{goal}} carrières cette semaine'
-    weekly_team_usa: 'Jouer avec Team USA dans {{goal}} carrières cette semaine'
+    weekly_team_usa: 'Jouer en sélection nationale dans {{goal}} carrières cette semaine'
 
 shop:
   title: Boutique
@@ -292,6 +292,11 @@ score:
   overseas: Carrière à l'étranger
   degree: Diplôme
   team_usa: Team USA
+  national_team: Sélection nationale
+  formation: Formation (centre, INSEP)
+  euro_seasons: Saisons pros en Europe
+  euro_titles: Titres en Europe
+  euro_awards: Distinctions et coupes d'Europe
 
 careerTable:
   tableTitle: Carrière saison par saison
@@ -334,7 +339,7 @@ badges:
       hint: Les grands avant l'heure…
     five_star:
       name: Cinq étoiles
-      description: Devenir une recrue 5 étoiles.
+      description: Devenir une recrue 5 étoiles ou intégrer l'INSEP.
       hint: Le pays entier te regarde…
     one_and_done:
       name: One and done
@@ -374,7 +379,7 @@ badges:
       hint: Quand tout se joue, c'est toi…
     state_champion:
       name: Roi de l'État
-      description: Remporter le titre de champion d'État au lycée.
+      description: Remporter un titre chez les jeunes (champion d'État, championnat de France).
       hint: Le gymnase entier chante ton nom…
     ncaa_champion:
       name: One Shining Moment
@@ -456,21 +461,45 @@ badges:
       name: Cœur sur la main
       description: Créer une grande fondation.
       hint: Rendre ce qu'on a reçu…
+    insep:
+      name: Pôle France
+      description: Être formé à l'INSEP.
+      hint: Le bois de Vincennes, l'élite du pays…
+    french_champion:
+      name: Champion de France
+      description: Remporter la Betclic ÉLITE.
+      hint: Le bouclier au bout des playoffs…
+    euroleague_winner:
+      name: Roi d'Europe
+      description: Remporter l'EuroLeague.
+      hint: Le Final Four, tout en haut du continent…
+    euro_mvp:
+      name: MVP européen
+      description: Être élu MVP d'un championnat européen.
+      hint: Le meilleur joueur de sa ligue…
+    eurobasket_gold:
+      name: Champion d'Europe
+      description: Remporter l'EuroBasket avec sa sélection.
+      hint: Tout un continent battu…
+    europe_to_nba:
+      name: Le grand saut
+      description: Rejoindre la NBA depuis un club européen.
+      hint: Traverser l'Atlantique par la grande porte…
     youth_team_usa:
       name: Le maillot du pays
-      description: Être sélectionné avec Team USA chez les jeunes (U17 ou U19).
+      description: Être sélectionné en équipe nationale chez les jeunes.
       hint: Trois lettres sur la poitrine, si jeune…
     youth_gold:
       name: Or junior
-      description: Remporter une Coupe du monde jeunes avec Team USA.
+      description: Remporter un tournoi international de jeunes avec sa sélection.
       hint: Champion du monde avant même d'être pro…
     world_champion:
       name: Champion du monde
-      description: Remporter la Coupe du monde FIBA avec Team USA.
+      description: Remporter la Coupe du monde FIBA avec sa sélection.
       hint: Le monde entier à tes pieds…
     olympic_gold:
       name: Or olympique
-      description: Remporter les Jeux olympiques avec Team USA.
+      description: Remporter les Jeux olympiques avec sa sélection.
       hint: L'hymne, le podium, la médaille…
     golden_triple:
       name: Triplé doré
@@ -906,6 +935,9 @@ end:
     starter: Titulaire respecté
     journeyman: Globe-trotter de la ligue
     cup_of_coffee: Passage éclair
+    euro_legend: Légende européenne
+    euro_star: Star en Europe
+    euro_pro: Pro reconnu en Europe
     never_made_it: Le rêve inachevé
   legacyText:
     hall_of_fame: "Ton maillot est retiré, ton nom entre au Hall of Fame de Springfield. Tu fais partie de l'histoire du jeu."
@@ -913,6 +945,9 @@ end:
     starter: 'Une longue carrière, respectée par tous les vestiaires où tu es passé.'
     journeyman: 'Plusieurs saisons en NBA, plusieurs maillots. Tu as fait ta place dans la meilleure ligue du monde.'
     cup_of_coffee: "Un passage rapide en NBA. Peu de joueurs peuvent dire qu'ils l'ont fait."
+    euro_legend: "Ton nom résonne dans toutes les salles d'Europe. Les plus grands clubs du continent se souviendront de toi."
+    euro_star: 'Titres, distinctions, salles pleines : tu as été une star des parquets européens.'
+    euro_pro: 'De longues saisons au plus haut niveau européen. Une carrière solide, respectée partout.'
     never_made_it: "La NBA ne t'a jamais ouvert ses portes. Mais ton parcours t'a construit."
   reconversion:
     overseas: "Tu deviens une star à l'étranger : contrats confortables, salles pleines, et une autre vie de basketteur."

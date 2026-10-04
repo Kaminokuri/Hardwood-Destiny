@@ -5,7 +5,15 @@ import { careerAwards, type Award } from './nba';
 
 /** Héritage sportif, du Hall of Fame au rêve inachevé. */
 export type Legacy =
-  'hall_of_fame' | 'all_star' | 'starter' | 'journeyman' | 'cup_of_coffee' | 'never_made_it';
+  | 'hall_of_fame'
+  | 'all_star'
+  | 'starter'
+  | 'journeyman'
+  | 'cup_of_coffee'
+  | 'euro_legend'
+  | 'euro_star'
+  | 'euro_pro'
+  | 'never_made_it';
 
 /** Plan B : ce que devient le joueur après sa carrière américaine. */
 export type Reconversion =
@@ -48,6 +56,30 @@ const WEIGHTS: Record<Award, number> = {
   sixth_man: 1,
 };
 
+/**
+ * Héritage d'une carrière sans NBA : légende européenne (EuroLeague, MVP), star d'une grande ligue
+ * (titre, distinctions), pro reconnu (plusieurs saisons au plus haut niveau), sinon rêve inachevé.
+ */
+function europeanLegacy(state: GameState): Legacy {
+  const euro = state.career.seasons.filter((s) => s.phase === 'euro_pro' && s.rank !== undefined);
+  const awards = euro.flatMap((s) => s.awards ?? []);
+  const top = euro.filter((s) => s.league && s.league !== 'fr.elite2' && s.league !== 'fr.nm1');
+  if (
+    awards.includes('euroleague_champion') ||
+    awards.filter((a) => a === 'euro_mvp').length >= 2
+  ) {
+    return 'euro_legend';
+  }
+  if (
+    awards.includes('euro_mvp') ||
+    awards.includes('euro_all_league') ||
+    top.some((s) => s.playoffs.champion)
+  ) {
+    return 'euro_star';
+  }
+  return top.length >= 5 ? 'euro_pro' : 'never_made_it';
+}
+
 /** Bilan de fin de carrière : héritage, plan B, argent, diplôme. */
 export function careerEpilogue(state: GameState): Epilogue {
   const nba = state.career.seasons.filter((s) => s.phase === 'nba');
@@ -65,7 +97,7 @@ export function careerEpilogue(state: GameState): Epilogue {
     );
   const legacy: Legacy =
     nba.length === 0
-      ? 'never_made_it'
+      ? europeanLegacy(state)
       : legacyScore >= balance.legacy.hallOfFame
         ? 'hall_of_fame'
         : awards.all_star > 0

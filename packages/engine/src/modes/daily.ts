@@ -1,3 +1,4 @@
+import { nations } from '@hd/data';
 import { CHALLENGE_KINDS, type Challenge, type ChallengeKind } from './challenge';
 import { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
@@ -44,15 +45,20 @@ export interface DailyChallenge {
 export function dailyChallenge(date: string): DailyChallenge {
   const seed = `DAILY-${date}`;
   const rng = Rng.fromSeed(`${seed}:setup`);
+  // La nation du jour, parmi les nations publiées (les États-Unis tant qu'elles sont seules).
+  const playable = nations.filter((n) => n.playable).map((n) => n.code);
+  const nationality = playable.length > 1 ? Rng.fromSeed(`${seed}:nation`).pick(playable) : 'US';
+  // Un objectif de saisons NBA ne convient qu'à un parcours américain.
+  const kinds = CHALLENGE_KINDS.filter((k) => nationality === 'US' || k !== 'nba_seasons');
   const objective = rng.weighted(
-    CHALLENGE_KINDS.map((kind) => ({ value: kind, weight: CHALLENGE_WEIGHTS[kind] })),
+    kinds.map((kind) => ({ value: kind, weight: CHALLENGE_WEIGHTS[kind] })),
   );
-  const identity = rollIdentity('US', seed);
+  const identity = rollIdentity(nationality, seed);
   return {
     challenge: { kind: 'daily', date, objective },
     seed,
     setup: {
-      nationality: 'US',
+      nationality,
       position: rng.pick(POSITIONS),
       background: rng.pick(FamilyBackgroundSchema.options),
       lifestyle: rng.pick(LifestyleSchema.options),
