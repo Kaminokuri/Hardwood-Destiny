@@ -13,7 +13,8 @@ import { prospectScore, starsFor } from '../player/recruiting';
 import { transferTarget } from '../player/school';
 import { INITIAL_NCAA, collegeFor, tierForStars } from './college';
 import { amateurClubId, ensureWorld, isAmateurClub } from './europe';
-import { needsContractDecision } from './contracts';
+import { euroSalary, euroYearsLeft, needsContractDecision, proRequirement } from './contracts';
+import { clubRating } from './leagues';
 import { advanceWorld, type ClubResult } from './leagues';
 import { currencyOf, switchCurrency } from '../player/finances';
 import { phaseCurrency } from '../core/nation';
@@ -119,6 +120,14 @@ function closeCollegeYear(state: GameState): void {
 }
 
 /** Entrée dans la phase de draft (même année civile : la draft a lieu en juin). */
+/** Inscription à la draft depuis l'Europe : on saute la combine, direction les séances d'essai. */
+function toDraftFromEurope(state: GameState): void {
+  toDraft(state);
+  state.clock.stepIndex = 1;
+  addFlag(state, 'from_europe');
+  removeFlags(state, 'contract_decision');
+}
+
 function toDraft(state: GameState): void {
   delete state.finances.job;
   state.phase = 'draft';
@@ -134,7 +143,17 @@ function toDraft(state: GameState): void {
  * éligibilité) quitte l'université dès la fin de l'intersaison, sans attendre l'été.
  */
 export function afterStep(state: GameState, stage: string): void {
-  // Europe : à l'intersaison, propositions de contrat si la saison suivante n'est pas réglée.
+  // Europe : un joueur inscrit à la draft part pour les séances d'essai NBA ; sinon, à l'intersaison,
+  // propositions de contrat si la saison suivante n'est pas réglée.
+  if (
+    stage === 'postseason' &&
+    state.phase === 'euro_pro' &&
+    state.flags.includes('declared_draft')
+  ) {
+    toDraftFromEurope(state);
+    syncCurrency(state);
+    return;
+  }
   if (stage === 'postseason' && needsContractDecision(state)) addFlag(state, 'contract_decision');
   if (stage === 'postseason' && state.phase === 'nba') {
     markContractStatus(state);
@@ -168,12 +187,75 @@ function ageAtSeasonStart(state: GameState): number {
 type ExitReason = NonNullable<GameState['pro']['exit']>['reason'];
 
 /** Fin de carrière américaine : retraite ou départ à l'étranger. */
-function exitCareer(state: GameState, kind: 'retired' | 'overseas', reason: ExitReason): void {
+function exitCareer(
+  state: GameState,
+  kind: 'retired' | 'overseas',
+  reason: ExitReason,
+  rng?: Rng,
+): void {
+  // Depuis la 2.0, partir à l'étranger, c'est continuer sa carrière en Europe (jusqu'à 36 ans).
+  if (kind === 'overseas' && rng && ageAtSeasonStart(state) < 37) {
+    continueInEurope(state, rng);
+    return;
+  }
   state.phase = kind;
   state.pro.exit = { season: state.clock.season, age: ageAtSeasonStart(state), kind, reason };
   endSponsorships(state);
   delete state.pro.injury;
   delete state.season;
+}
+
+/**
+ * Carrière en Europe après la NBA, la G League, la draft ou l'université : retour dans son club
+ * s'il est encore sous contrat, sinon le meilleur club européen qui veut du joueur.
+ */
+function continueInEurope(state: GameState, rng: Rng): void {
+  ensureWorld(state);
+  endSponsorships(state);
+  delete state.pro.injury;
+  delete state.season;
+  delete state.finances.job;
+  const europe = state.europe;
+  const underContract =
+    europe?.contract?.kind === 'pro' && euroYearsLeft(europe.contract, state.clock.season) > 0;
+  if (!europe || !underContract) {
+    const clubId = bestEuropeanClub(state, rng);
+    state.europe = {
+      ...(europe ?? { proSeasons: 0 }),
+      clubId,
+      level: 'pro',
+      contract: {
+        kind: 'pro',
+        clubId,
+        startSeason: state.clock.season,
+        years: 2,
+        salary: euroSalary(state, clubId),
+      },
+    };
+  } else {
+    europe.level = 'pro';
+  }
+  if (state.phase === 'nba' || state.phase === 'g_league') addFlag(state, 'back_from_us');
+  removeFlags(state, 'from_europe', 'withdrew_draft');
+  state.phase = 'euro_pro';
+  state.clock.yearIndex = 0;
+  freshStart(state);
+  addFlag(state, 'new_club');
+}
+
+/** Le meilleur club européen qui veut du joueur (ou le meilleur club de NM1, à défaut). */
+function bestEuropeanClub(state: GameState, rng: Rng): string {
+  const world = ensureWorld(state);
+  const overall = overallRating(state.player.attributes, state.player.position.primary);
+  const clubs = Object.values(world.leagues)
+    .flat()
+    .filter((id) => !id.startsWith('am.') && id !== 'eu.cfbb');
+  const wanting = clubs
+    .filter((id) => overall >= proRequirement(state, id, ageAtSeasonStart(state)))
+    .sort((a, b) => clubRating(world, b) - clubRating(world, a));
+  if (wanting.length > 0) return rng.pick(wanting.slice(0, 3));
+  const nm1 = [...(world.leagues['fr.nm1'] ?? [])].filter((id) => id !== 'eu.cfbb');
+  return nm1.sort((a, b) => clubRating(world, b) - clubRating(world, a))[0] ?? clubs[0]!;
 }
 
 /** Entrée en NBA : nouvelle équipe, nouveau départ. */
@@ -213,7 +295,16 @@ export function enterGLeague(state: GameState, rng: Rng, kind: ContractKind): vo
 function leaveDraft(state: GameState, rng: Rng): void {
   const has = (flag: string) => state.flags.includes(flag);
   const drafted = state.pro.draft;
-  if (has('contract_overseas')) exitCareer(state, 'overseas', 'choice');
+  // Européen qui reste en Europe (retrait de la draft, draft-and-stash, retour au club) : il garde
+  // ses droits NBA s'il a été drafté.
+  if (
+    has('from_europe') &&
+    (has('contract_stash') || has('contract_overseas') || has('withdrew_draft'))
+  ) {
+    if (drafted) addFlag(state, 'nba_rights');
+    if (has('withdrew_draft')) state.pro.draftStock = 0;
+    continueInEurope(state, rng);
+  } else if (has('contract_overseas')) exitCareer(state, 'overseas', 'choice', rng);
   else if (has('retire')) exitCareer(state, 'retired', 'choice');
   else if (has('contract_nba') || (drafted?.round === 1 && !has('contract_two_way'))) {
     enterNba(state);
@@ -232,6 +323,7 @@ function leaveDraft(state: GameState, rng: Rng): void {
     'contract_exhibit10',
     'contract_gleague',
     'contract_overseas',
+    'contract_stash',
     'drafted_r1',
     'drafted_r2',
     'drafted_early_r2',
@@ -251,11 +343,11 @@ function endGLeagueYear(state: GameState, rng: Rng): void {
   if (has('contract_nba') && nbaReady) {
     enterNba(state);
     state.pro.contract = signContract(state, rng, 'standard');
-  } else if (has('contract_overseas')) exitCareer(state, 'overseas', 'choice');
+  } else if (has('contract_overseas')) exitCareer(state, 'overseas', 'choice', rng);
   else if (has('retire')) exitCareer(state, 'retired', 'choice');
   else if (state.pro.gLeagueSeasons >= MAX_G_LEAGUE_SEASONS) {
     addFlag(state, 'gleague_exhausted');
-    exitCareer(state, 'overseas', 'g_league');
+    exitCareer(state, 'overseas', 'g_league', rng);
   } else {
     state.clock.yearIndex = Math.min(state.clock.yearIndex + 1, 4);
     const kind = state.pro.contract?.kind === 'two_way' ? 'two_way' : 'g_league';
@@ -268,16 +360,16 @@ function endGLeagueYear(state: GameState, rng: Rng): void {
  * Fin d'une saison NBA : retraite (choisie, ou à 42 ans), départ à l'étranger, ou fin de contrat
  * sans nouvelle équipe ; sinon la carrière continue. Une blessure guérit en partie pendant l'été.
  */
-function endNbaYear(state: GameState): void {
+function endNbaYear(state: GameState, rng: Rng): void {
   const has = (flag: string) => state.flags.includes(flag);
   const contract = state.pro.contract;
   const signed = contract !== undefined && contractYearsLeft(contract, state.clock.season) > 0;
   const reason = has('no_offers') ? 'no_offers' : 'choice';
   if (ageAtSeasonStart(state) >= MAX_CAREER_AGE) exitCareer(state, 'retired', 'age');
   else if (has('retire')) exitCareer(state, 'retired', reason);
-  else if (has('contract_overseas')) exitCareer(state, 'overseas', reason);
+  else if (has('contract_overseas')) exitCareer(state, 'overseas', reason, rng);
   else if (!signed) {
-    exitCareer(state, ageAtSeasonStart(state) >= 33 ? 'retired' : 'overseas', 'no_offers');
+    exitCareer(state, ageAtSeasonStart(state) >= 33 ? 'retired' : 'overseas', 'no_offers', rng);
   } else {
     state.clock.yearIndex = 0;
     const injury = state.pro.injury;
@@ -362,6 +454,23 @@ function applyEuroMove(state: GameState, rng: Rng): boolean {
   removeFlags(state, 'contract_decision');
   if (!move) return false;
   delete europe.next;
+  if (move.nbaTeamId) {
+    // Contrat NBA : les droits de draft (contrat rookie) ou un contrat d'agent libre.
+    const draft = state.pro.draft;
+    const kind =
+      draft && !state.pro.contract
+        ? draft.round === 1
+          ? 'rookie_scale'
+          : 'second_round'
+        : 'standard';
+    removeFlags(state, 'nba_rights');
+    addFlag(state, 'europe_to_nba');
+    endSponsorships(state);
+    enterNba(state);
+    state.pro.contract = signContract(state, rng, kind);
+    state.pro.contract.teamId = move.nbaTeamId;
+    return true;
+  }
   if (move.ncaa) {
     removeFlags(state, 'fr_to_ncaa');
     addFlag(state, 'moved_to_us');
@@ -475,7 +584,7 @@ export function endOfYear(state: GameState, rng: Rng): void {
   } else if (state.phase === 'g_league') {
     endGLeagueYear(state, rng);
   } else if (state.phase === 'nba') {
-    endNbaYear(state);
+    endNbaYear(state, rng);
   } else if (state.phase === 'fr_youth') {
     endYouthYear(state, rng);
   } else if (state.phase === 'euro_pro') {

@@ -279,6 +279,9 @@ export const BalanceSchema = z.object({
     proContractMargin: z.number().min(-10).max(20),
     youthBonusPerYear: z.number().min(0).max(5),
     ncaaOverall: z.number().min(0).max(99),
+    rightsOverall: z.number().min(0).max(99),
+    freeAgentOverall: z.number().min(0).max(99),
+    freeAgentMaxAge: z.number().int().min(20).max(40),
   }),
   gLeague: z.object({
     _aide: Aide,

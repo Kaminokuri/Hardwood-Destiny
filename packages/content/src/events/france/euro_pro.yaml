@@ -370,3 +370,49 @@
       effects: [{ status: fatigue, delta: -8 }, { relation: coach, delta: 3 }]
     - id: d
       effects: [{ status: reputation, delta: 4 }, { relation: coach, delta: -2 }]
+
+# --- Vers la NBA ---
+
+- id: ep.draft_declare
+  phase: euro_pro
+  when:
+    {
+      stage: [regular_season],
+      euroLevel: [pro, espoirs],
+      age: { min: 18, max: 22 },
+      notFlags: [declared_draft, went_through_draft, nba_rights],
+      draft: [lottery, first_round, second_round],
+    }
+  weight: 40
+  cooldown: 9
+  scene: { location: home, with: agent, mood: tense }
+  options:
+    - id: a
+      effects: [{ setFlag: declared_draft }, { status: reputation, delta: 3 }]
+    - id: b
+      effects: [{ attribute: workEthic, delta: 1 }, { relation: coach, delta: 4 }]
+    - id: c
+      effects: [{ setFlag: declared_draft }, { attribute: composure, delta: 1 }]
+    - id: d
+      effects: [{ relation: family, delta: 6 }]
+
+- id: ep.back_from_us
+  phase: euro_pro
+  when: { stage: [preseason], flags: [back_from_us] }
+  weight: 400
+  cooldown: 9
+  scene: { location: press_room, with: reporter, mood: calm }
+  options:
+    - id: a
+      effects:
+        [
+          { clearFlag: back_from_us },
+          { status: reputation, delta: 5 },
+          { relation: teammates, delta: 4 },
+        ]
+    - id: b
+      effects: [{ clearFlag: back_from_us }, { status: morale, delta: 6 }]
+    - id: c
+      effects: [{ clearFlag: back_from_us }, { attribute: leadership, delta: 2 }]
+    - id: d
+      effects: [{ clearFlag: back_from_us }, { setFlag: wants_out }, { status: morale, delta: -2 }]

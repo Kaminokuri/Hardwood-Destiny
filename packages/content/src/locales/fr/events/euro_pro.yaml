@@ -353,3 +353,37 @@ ep:
       d:
         label: Annoncer que vous serez champions
         result: Les médias adorent. {{coach}} beaucoup moins.
+
+  draft_declare:
+    title: La draft NBA
+    text: "Les recruteurs NBA viennent te voir de plus en plus souvent. Ton agent pose la question : t'inscris-tu à la draft cette année ? Tu pourras te retirer jusqu'à mi-juin."
+    options:
+      a:
+        label: T'inscrire à la draft
+        result: Ton nom est sur la liste des candidats. L'été sera américain.
+      b:
+        label: Attendre une saison de plus
+        result: Tu préfères progresser encore. {{coach}} approuve.
+      c:
+        label: T'inscrire pour tester ta cote
+        result: Inscrit, avec la possibilité de te retirer si les retours sont mauvais.
+      d:
+        label: En parler à ta famille
+        result: Long conseil de famille. Tu ne prends pas de décision cette fois.
+
+  back_from_us:
+    title: Retour en Europe
+    text: "L'aventure américaine est terminée, pour l'instant. Te voilà à {{club}}, avec des souvenirs plein la tête et des choses à prouver."
+    options:
+      a:
+        label: Partager ton expérience avec le vestiaire
+        result: Tes coéquipiers boivent tes histoires. Tu deviens une référence.
+      b:
+        label: Prendre plaisir à jouer, simplement
+        result: Libéré de la pression, tu retrouves le sourire.
+      c:
+        label: Devenir le leader de l'équipe
+        result: Ton expérience fait de toi un patron.
+      d:
+        label: Ne penser qu'à repartir en NBA
+        result: Tu gardes la NBA en tête. Ton agent le sait.

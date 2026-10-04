@@ -7,6 +7,7 @@ import type { GameState } from '../core/state';
 import { overallRating } from '../player/overall';
 import { prospectScore, starsFor } from '../player/recruiting';
 import { CollegeTierSchema, pickCollege, tierForStars } from './college';
+import { randomNbaTeam } from './pro';
 import {
   amateurClubId,
   ensureWorld,
@@ -27,7 +28,7 @@ import { clubRating, leagueOf } from './leagues';
 
 export const EuroOfferSchema = z.object({
   id: z.enum(['a', 'b', 'c', 'd']),
-  kind: z.enum(['pro', 'stagiaire', 'ncaa', 'amateur', 'stay', 'retire']),
+  kind: z.enum(['pro', 'stagiaire', 'ncaa', 'amateur', 'stay', 'retire', 'nba']),
   clubId: z.string().optional(),
   level: EuroLevelSchema.optional(),
   contract: EuroContractSchema.optional(),
@@ -243,6 +244,26 @@ export function euroOffers(state: GameState, rng: Rng): EuroOffer[] {
         : undefined;
     offers.push({ kind: 'ncaa', tier, ...(college ? { teamId: college.id } : {}) });
   }
+  // NBA : l'équipe qui détient ses droits de draft, ou une équipe qui recrute un agent libre
+  // confirmé en Europe. Le club européen touche la clause de sortie.
+  const { rightsOverall, freeAgentOverall, freeAgentMaxAge } = balance.france;
+  const lastSeason = state.career.seasons.at(-1);
+  // Les équipes NBA recrutent en Europe les joueurs d'EuroLeague et les stars des grandes ligues.
+  const topLeague = ladderOf(leagueOf(ensureWorld(state), europe.clubId)) >= 3;
+  const proven =
+    ensureWorld(state).cups[europe.clubId] === 'euroleague' ||
+    (lastSeason?.role === 'star' && topLeague);
+  const withRights = state.flags.includes('nba_rights') && overall >= rightsOverall && age <= 31;
+  const freeAgent =
+    !state.pro.draft &&
+    age >= 22 &&
+    age <= freeAgentMaxAge &&
+    overall >= freeAgentOverall &&
+    proven;
+  if (withRights || freeAgent) {
+    const teamId = state.pro.draft?.teamId ?? randomNbaTeam(rng);
+    offers.unshift({ kind: 'nba', teamId });
+  }
   // En fin de carrière, on peut choisir de raccrocher.
   if (age >= 32) offers.splice(Math.min(offers.length, 2), 0, { kind: 'retire' });
   const kept = offers.slice(0, 3);
@@ -286,6 +307,10 @@ export function acceptEuroOffer(state: GameState, offer: EuroOffer): void {
     state.flags.push('retire');
     return;
   }
+  if (offer.kind === 'nba' && offer.teamId) {
+    europe.next = { clubId: europe.clubId, level: europe.level, nbaTeamId: offer.teamId };
+    return;
+  }
   if (offer.kind === 'ncaa' && offer.tier) {
     europe.next = {
       clubId: europe.clubId,
@@ -324,5 +349,11 @@ export function needsContractDecision(state: GameState): boolean {
   // demande à partir écoute les propositions.
   const last = state.career.seasons.at(-1);
   const cup = ensureWorld(state).cups[europe.clubId];
-  return state.flags.includes('wants_out') || (last?.role === 'star' && cup !== 'euroleague');
+  const nbaCalling =
+    state.flags.includes('nba_rights') && overallOf(state) >= balance.gLeague.nbaContractMinOverall;
+  return (
+    nbaCalling ||
+    state.flags.includes('wants_out') ||
+    (last?.role === 'star' && cup !== 'euroleague')
+  );
 }

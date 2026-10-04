@@ -287,6 +287,14 @@ function euroOption(
           league: labels.leagueName(`fr.${offer.level ?? 'nm2'}`),
         }),
       };
+    case 'nba':
+      return {
+        ...base,
+        title: labels.clubName(offer.teamId),
+        description: t('formation.euro.nbaDetail'),
+        badge: '⭐ NBA',
+        badgeTone: 'favorable',
+      };
     case 'retire':
       return {
         ...base,

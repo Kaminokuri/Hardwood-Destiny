@@ -112,8 +112,11 @@ describe('draft', () => {
     const twoWay = play(play(atDraft(), 'a'), 'b');
     expect(twoWay.pro.contract?.kind).toBe('two_way');
     expect(twoWay.pro.contract?.teamId).toMatch(/^nba\./);
+    // Partir à l'étranger : la carrière continue dans un club européen, en euros.
     const abroad = play(play(atDraft(), 'a'), 'c');
-    expect(abroad.phase).toBe('overseas');
+    expect(abroad.phase).toBe('euro_pro');
+    expect(abroad.europe?.clubId).toMatch(/^eu\./);
+    expect(abroad.finances.currency).toBe('EUR');
   });
 });
 
@@ -145,10 +148,10 @@ describe('G League', () => {
     expect(s.pro.contract?.kind).toBe('standard');
   });
 
-  it('part à l’étranger après cinq saisons sans contrat NBA', () => {
+  it('part en Europe après cinq saisons sans contrat NBA', () => {
     let s = inGLeague();
     for (let i = 0; i < 10 && s.phase === 'g_league'; i++) s = play(s, 'a');
-    expect(s.phase).toBe('overseas');
+    expect(s.phase).toBe('euro_pro');
     expect(s.pro.gLeagueSeasons).toBe(5);
     expect(s.flags).toContain('gleague_exhausted');
   });

@@ -696,6 +696,7 @@ formation:
     formationClub: Club formateur
     retire: Prendre ta retraite
     retireDetail: Raccrocher les baskets à la fin de la saison
+    nbaDetail: Contrat NBA · ton club touche sa clause de sortie
   context: '{{club}} · {{league}} · {{role}} · {{age}} ans'
   contextPreseason: '{{club}} · saison {{season}} · {{age}} ans'
 

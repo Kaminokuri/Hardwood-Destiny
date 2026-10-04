@@ -24,7 +24,7 @@
 
 - id: p.interviews
   phase: draft
-  when: { stage: [workouts] }
+  when: { stage: [workouts], notFlags: [from_europe] }
   weight: 100000
   cooldown: 8
   scene: { location: coach_office, with: coach, mood: tense }
@@ -45,7 +45,7 @@
 
 - id: p.draft_night
   phase: draft
-  when: { stage: [draft_night] }
+  when: { stage: [draft_night], notFlags: [withdrew_draft] }
   weight: 100000
   cooldown: 8
   scene: { location: home, with: parent, mood: tense }
@@ -62,7 +62,7 @@
 
 - id: p.rookie_contract
   phase: draft
-  when: { stage: [summer_league], flags: [drafted_r1] }
+  when: { stage: [summer_league], flags: [drafted_r1], notFlags: [from_europe] }
   weight: 100000
   cooldown: 8
   scene: { location: coach_office, with: coach, mood: celebration }
@@ -78,7 +78,7 @@
 
 - id: p.r2_contract
   phase: draft
-  when: { stage: [summer_league], flags: [drafted_r2] }
+  when: { stage: [summer_league], flags: [drafted_r2], notFlags: [from_europe] }
   weight: 100000
   cooldown: 8
   scene: { location: coach_office, with: coach, mood: tense }
@@ -95,7 +95,7 @@
 
 - id: p.undrafted
   phase: draft
-  when: { stage: [summer_league], flags: [undrafted] }
+  when: { stage: [summer_league], flags: [undrafted], notFlags: [from_europe] }
   weight: 100000
   cooldown: 8
   scene: { location: home, with: parent, mood: sad }
@@ -110,3 +110,108 @@
       effects: [{ setFlag: contract_gleague }, { attribute: workEthic, delta: 2 }]
     - id: d
       effects: [{ setFlag: contract_overseas }, { money: 80000 }]
+
+# --- Draft depuis l'Europe (joueurs inscrits depuis un club européen) ---
+
+- id: p.euro_workouts
+  phase: draft
+  when: { stage: [workouts], flags: [from_europe] }
+  weight: 100000
+  cooldown: 8
+  scene: { location: hs_gym, with: agent, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { vertical: 1, speed: 1, threePoint: 1 }, difficulty: 62 }
+      onSuccess: [{ draftStock: 3 }, { status: reputation, delta: 3 }]
+      onFailure: [{ draftStock: -2 }]
+    - id: b
+      check: { attributes: { composure: 1, basketballIQ: 1 }, difficulty: 56 }
+      onSuccess: [{ draftStock: 2 }]
+      onFailure: [{ draftStock: -1 }]
+    - id: c
+      effects: [{ setFlag: withdrew_draft }, { relation: coach, delta: 6 }]
+    - id: d
+      requires: { draft: [lottery, first_round] }
+      effects: [{ draftStock: 1 }, { status: morale, delta: 4 }]
+
+- id: p.euro_draft_watch
+  phase: draft
+  when: { stage: [draft_night], flags: [withdrew_draft] }
+  weight: 100000
+  cooldown: 8
+  scene: { location: home, with: parent, mood: calm }
+  options:
+    - id: a
+      effects: [{ attribute: workEthic, delta: 2 }]
+    - id: b
+      effects: [{ relation: family, delta: 6 }]
+    - id: c
+      effects: [{ status: morale, delta: 3 }]
+    - id: d
+      effects: [{ relation: coach, delta: 4 }]
+
+- id: p.euro_r1
+  phase: draft
+  when: { stage: [summer_league], flags: [drafted_r1, from_europe] }
+  weight: 100000
+  cooldown: 8
+  scene: { location: coach_office, with: agent, mood: celebration }
+  options:
+    - id: a
+      effects: [{ setFlag: contract_nba }, { status: morale, delta: 8 }]
+    - id: b
+      effects: [{ setFlag: contract_stash }, { relation: coach, delta: 8 }]
+    - id: c
+      effects: [{ setFlag: contract_nba }, { relation: family, delta: 10 }]
+    - id: d
+      effects: [{ setFlag: contract_stash }, { attribute: workEthic, delta: 2 }]
+
+- id: p.euro_r2
+  phase: draft
+  when: { stage: [summer_league], flags: [drafted_r2, from_europe] }
+  weight: 100000
+  cooldown: 8
+  scene: { location: coach_office, with: agent, mood: tense }
+  options:
+    - id: a
+      requires: { flags: [drafted_early_r2] }
+      effects: [{ setFlag: contract_nba }, { status: morale, delta: 6 }]
+    - id: b
+      effects: [{ setFlag: contract_two_way }]
+    - id: c
+      effects: [{ setFlag: contract_stash }, { relation: coach, delta: 5 }]
+    - id: d
+      effects: [{ setFlag: contract_gleague }, { attribute: workEthic, delta: 1 }]
+
+- id: p.euro_undrafted
+  phase: draft
+  when: { stage: [summer_league], flags: [undrafted, from_europe] }
+  weight: 100000
+  cooldown: 8
+  scene: { location: home, with: agent, mood: sad }
+  options:
+    - id: a
+      requires: { status: { reputation: { min: 40 } } }
+      effects: [{ setFlag: contract_exhibit10 }]
+    - id: b
+      effects: [{ setFlag: contract_gleague }, { attribute: workEthic, delta: 2 }]
+    - id: c
+      effects: [{ setFlag: contract_overseas }, { status: morale, delta: 2 }]
+    - id: d
+      effects: [{ setFlag: contract_overseas }, { attribute: workEthic, delta: 2 }]
+
+- id: p.euro_back
+  phase: draft
+  when: { stage: [summer_league], flags: [withdrew_draft] }
+  weight: 100000
+  cooldown: 8
+  scene: { location: locker_room, with: coach, mood: calm }
+  options:
+    - id: a
+      effects: [{ relation: coach, delta: 6 }]
+    - id: b
+      effects: [{ attribute: workEthic, delta: 2 }]
+    - id: c
+      effects: [{ relation: teammates, delta: 6 }]
+    - id: d
+      effects: [{ status: morale, delta: 4 }]

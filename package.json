@@ -1,6 +1,6 @@
 {
   "name": "hardwood-destiny",
-  "version": "2.0.0-broly.4",
+  "version": "2.0.0-broly.5",
   "private": true,
   "type": "module",
   "description": "Simulateur de carrière de basketteur par choix successifs.",

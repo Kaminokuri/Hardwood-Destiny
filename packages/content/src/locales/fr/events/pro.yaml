@@ -107,6 +107,111 @@ p:
         label: Partir jouer en Europe
         result: Un club européen t'offre un vrai salaire. Nouveau départ.
 
+  # --- Draft depuis l'Europe ---
+  euro_workouts:
+    title: Les séances d'essai NBA
+    text: "Tu traverses l'Atlantique pour enchaîner les séances d'essai : une ville par jour, des tests, des entretiens. La date limite de retrait approche : tu peux encore retirer ton nom et rentrer en Europe."
+    options:
+      a:
+        label: Tout donner sur le terrain
+        success: Tu impressionnes. Plusieurs équipes remontent ton nom sur leur liste.
+        failure: Le jet lag te rattrape. Séances décevantes.
+      b:
+        label: Briller en entretien
+        success: Ta maturité séduit les dirigeants.
+        failure: La barrière de la langue te joue des tours.
+      c:
+        label: Retirer ton nom et rentrer en Europe
+        result: Pas cette année. Ton club t'accueille à bras ouverts.
+      d:
+        label: Demander une garantie à une équipe
+        result: Une équipe du premier tour promet de te choisir.
+
+  euro_draft_watch:
+    title: La draft, de loin
+    text: "Cette nuit, c'est la draft. Toi, tu la regardes depuis chez toi, en Europe. L'an prochain, peut-être."
+    options:
+      a:
+        label: Éteindre la télé et aller à la salle
+        result: Tu t'entraînes pendant que d'autres réalisent leur rêve. Ton tour viendra.
+      b:
+        label: La regarder en famille
+        result: Vous commentez chaque choix. Ta famille croit en toi.
+      c:
+        label: Célébrer les choix de tes amis
+        result: Tu envoies des messages de félicitations. Belle mentalité.
+      d:
+        label: En parler avec ton coach le lendemain
+        result: Il te trace le chemin pour y arriver l'an prochain.
+
+  euro_r1:
+    title: Drafté au premier tour
+    text: "Ton nom a été appelé au premier tour ! L'équipe NBA veut te voir au plus vite. Mais tu peux aussi rester une saison de plus en Europe pour t'aguerrir : elle gardera tes droits."
+    options:
+      a:
+        label: Partir tout de suite en NBA
+        result: Valises bouclées. Ton club touche sa clause de sortie, toi tu touches ton rêve.
+      b:
+        label: Rester une saison en Europe (draft-and-stash)
+        result: L'équipe NBA garde tes droits. Une saison de plus pour arriver prêt.
+      c:
+        label: Partir en NBA avec ta famille
+        result: Toute la famille te suit. Une nouvelle vie commence.
+      d:
+        label: Rester en Europe et travailler comme jamais
+        result: Tu reviendras plus fort. L'équipe NBA surveille chacun de tes matchs.
+
+  euro_r2:
+    title: Drafté au second tour
+    text: "Second tour : l'équipe NBA détient tes droits, mais rien n'est garanti. Les options se discutent avec ton agent."
+    options:
+      a:
+        label: Signer un contrat NBA
+        result: Un vrai contrat NBA. Ton club européen touche sa clause.
+      b:
+        label: Accepter un contrat two-way
+        result: Entre la NBA et la G League. Il faudra s'imposer.
+      c:
+        label: Rester en Europe, droits conservés
+        result: Tu restes dans ton club. L'équipe NBA te suivra de près.
+      d:
+        label: Tenter ta chance en G League
+        result: Le chemin le plus long vers la NBA, mais en Amérique.
+
+  euro_undrafted:
+    title: Non drafté
+    text: 'Soixante noms appelés, pas le tien. La nuit est longue. Au réveil, ton agent a quelques propositions.'
+    options:
+      a:
+        label: Signer un contrat Exhibit 10
+        result: Un camp d'entraînement en NBA, et une chance de convaincre.
+      b:
+        label: Rester aux États-Unis en G League
+        result: Tu restes en Amérique pour te montrer.
+      c:
+        label: Rentrer en Europe la tête haute
+        result: Tu rentres dans ton club. Ce n'est qu'un au revoir à la NBA.
+      d:
+        label: Rentrer et prouver qu'ils avaient tort
+        result: La rage au ventre, tu reprends le chemin de l'Europe.
+
+  euro_back:
+    title: Retour au club
+    text: "Tu as retiré ton nom de la draft. Retour au club, où tout le monde t'attendait."
+    options:
+      a:
+        label: Remercier le coach pour sa patience
+        result: Il apprécie. Il t'avait conseillé d'attendre.
+      b:
+        label: Te remettre au travail dès le lendemain
+        result: Le prochain été sera le bon.
+      c:
+        label: Retrouver tes coéquipiers
+        result: Ils sont heureux de te garder une saison de plus.
+      d:
+        label: Profiter de l'été
+        result: Repos bien mérité.
+
 g:
   arrival:
     title: La G League

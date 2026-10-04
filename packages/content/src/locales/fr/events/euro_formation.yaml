@@ -228,6 +228,7 @@ fe:
       amateur: 'Tu joueras en seniors avec {{target}}. Le basket continue.'
       stay: 'Tu restes à {{target}}.'
       retire: "C'est décidé : cette saison sera ta dernière. Une page se tourne."
+      nba: 'Tu signes en NBA avec {{target}} ! Ton club touche sa clause de sortie : le rêve américain commence.'
 
   offseason:
     title: Le bilan de saison

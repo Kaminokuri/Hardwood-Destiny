@@ -18,7 +18,13 @@ export function draftScore(state: GameState, age: number): number {
       : state.career.seasons[state.career.seasons.length - 1]?.totals;
   const ppg = last && last.games > 0 ? last.pts / last.games : 0;
   const production = Math.max(0, Math.min(6, (ppg - 8) / 2.5));
-  const exposure = state.college ? (state.college.profile.exposure - 60) / 10 : 0;
+  // Exposition : le programme universitaire, ou le niveau du club européen (EuroLeague en tête).
+  const cup = state.europe && state.world ? state.world.cups[state.europe.clubId] : undefined;
+  const european =
+    state.phase === 'euro_pro' || state.flags.includes('from_europe')
+      ? (cup === 'euroleague' ? 2 : cup ? 1 : 0) + (state.flags.includes('ngt_star') ? 1 : 0)
+      : undefined;
+  const exposure = european ?? (state.college ? (state.college.profile.exposure - 60) / 10 : 0);
   const reputation = state.status.reputation / 20;
   return Math.round((overall + youth + production + exposure + reputation) * 10) / 10;
 }

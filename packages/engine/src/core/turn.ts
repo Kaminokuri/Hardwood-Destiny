@@ -623,7 +623,7 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     const offer = next.pending?.euroOffers?.find((c) => c.id === optionId);
     if (offer) {
       acceptEuroOffer(next, offer);
-      club = offer.kind === 'ncaa' ? offer.teamId : offer.clubId;
+      club = offer.kind === 'ncaa' || offer.kind === 'nba' ? offer.teamId : offer.clubId;
       formation = offer.kind;
     }
   } else if (view.event.dynamic === 'academy_offers') {
@@ -810,7 +810,13 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
 
   // Soirée de draft : la cote du joueur (après ce choix) décide de son rang et de son équipe.
   let draft: Outcome['draft'];
-  if (view.step.stage === 'draft_night' && !next.pro.draft && !next.pro.undrafted) {
+  if (
+    view.step.stage === 'draft_night' &&
+    !next.pro.draft &&
+    !next.pro.undrafted &&
+    !next.flags.includes('withdrew_draft')
+  ) {
+    next.flags.push('went_through_draft');
     const result = runDraft(next, rng);
     if (result) {
       next.pro.draft = result;

@@ -51,6 +51,8 @@ export const EuroMoveSchema = z.object({
   level: EuroLevelSchema,
   track: YouthTrackSchema.optional(),
   contract: EuroContractSchema.optional(),
+  /** Contrat NBA signé depuis l'Europe (équipe). */
+  nbaTeamId: z.string().optional(),
   ncaa: z
     .object({
       tier: z.enum(['power', 'mid_major', 'low_major', 'd2', 'juco']),

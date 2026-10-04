@@ -215,7 +215,12 @@ describe('simulation de carrières, du lycée à la retraite', () => {
       'sp.gala',
     ]);
     // Carrières américaines : les événements de la filière européenne ont leurs propres tests.
-    const american = content.events.filter((e) => e.phase !== 'fr_youth' && e.phase !== 'euro_pro');
+    const american = content.events.filter(
+      (e) =>
+        e.phase !== 'fr_youth' &&
+        e.phase !== 'euro_pro' &&
+        !e.when.flags?.some((f) => f === 'from_europe' || f === 'withdrew_draft'),
+    );
     for (const event of american) {
       if (!rare.has(event.id)) expect(seen.has(event.id), event.id).toBe(true);
     }
@@ -271,7 +276,7 @@ describe('simulation de carrières, du lycée à la retraite', () => {
             (l) =>
               l.eventId.startsWith('m.') ||
               /^c\.(last_shot|defensive_stop|rivalry|march|conf_tourney)$/.test(l.eventId),
-          ).length / Math.max(1, c.career.seasons.length),
+          ).length / Math.max(1, c.career.seasons.filter((s) => s.phase !== 'euro_pro').length),
       ),
     );
     expect(perSeason).toBeGreaterThanOrEqual(1);

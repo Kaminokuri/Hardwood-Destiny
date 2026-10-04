@@ -33,6 +33,12 @@ Développement de la 2.0.0 « Kaio » : la France, deuxième nation jouable (enc
 - Vraies personnes : les entraîneurs confirmés pour 2026-27 (ASVEL, JL Bourg, Paris, Saint-Quentin) dans un fichier séparé, noms dans le pack ; les autres clubs ont des entraîneurs générés, qui changent au fil des saisons. Salles des clubs de Betclic ÉLITE. Nouvelles variables de texte {{coach}} et {{arena}}.
 - Profil : panneau « Carrière en Europe » (club, ligue, coupe d'Europe, contrat en euros) ; bilan de saison européen (rang, playoffs, coupe d'Europe).
 
+- Draft NBA depuis l'Europe : inscription possible de 18 à 22 ans selon la projection, séances d'essai et entretiens (sans la combine), retrait avant la date limite pour rentrer au club, cote liée au niveau du club (EuroLeague) et au tournoi Next Generation.
+- Après la draft : partir tout de suite en NBA, rester en Europe en gardant ses droits (draft-and-stash), contrat two-way, G League, ou retour au club si non drafté. L'équipe qui détient les droits revient à la charge quand le joueur a le niveau.
+- Contrats NBA pour les joueurs d'Europe : l'équipe qui détient les droits, ou une équipe qui recrute un joueur jamais drafté devenu star d'une grande ligue ou joueur d'EuroLeague ; le club européen touche sa clause de sortie.
+- Après la NBA ou la G League, partir à l'étranger ne termine plus la carrière : elle continue dans un club européen (retour dans son club s'il est encore sous contrat), pour les Français comme pour les Américains, jusqu'à la retraite.
+- 8 événements : séances d'essai NBA, draft vue de loin, drafté au premier ou au second tour, non drafté, retour au club, inscription à la draft, retour en Europe.
+
 ### Corrigé
 
 - Le recrutement universitaire américain n'apparaît plus dans le profil d'un joueur français resté en Europe.
