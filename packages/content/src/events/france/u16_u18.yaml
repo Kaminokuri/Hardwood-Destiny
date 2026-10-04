@@ -270,7 +270,7 @@
   when: { stage: [regular_season, summer], schoolYear: [u17, u18], overall: { min: 52 } }
   weight: 18
   once: true
-  scene: { location: arena, with: reporter, mood: calm }
+  scene: { location: arena, with: coach, mood: calm }
   options:
     - id: a
       effects: [{ setFlag: ncaa_interest }, { status: reputation, delta: 4 }]

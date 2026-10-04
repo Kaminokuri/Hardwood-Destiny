@@ -2,7 +2,7 @@
   "meta": {
     "season": "2026-27",
     "sources": ["FIBA World Ranking"],
-    "updatedAt": "2026-09-30",
+    "updatedAt": "2026-10-04",
     "notes": "Nations affichées à la création. Seules les nations jouables ont un dossier de données."
   },
   "nations": [
@@ -12,7 +12,7 @@
     },
     {
       "code": "FR",
-      "playable": false
+      "playable": true
     },
     {
       "code": "CA",

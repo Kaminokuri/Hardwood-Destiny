@@ -67,20 +67,22 @@ export function proRequirement(
   );
 }
 
-/** Salaire de référence d'une ligue (EUR brut annuel) pour un joueur du niveau de la ligue. */
-const LEAGUE_PAY: Record<string, { base: number; ref: number }> = {
-  'fr.betclic': { base: 70_000, ref: 63 },
-  'fr.elite2': { base: 32_000, ref: 57 },
-  'fr.nm1': { base: 18_000, ref: 51 },
-};
-const FOREIGN_PAY = { base: 260_000, ref: 69 };
+/**
+ * Moyens de chaque ligue par rapport à la Betclic ÉLITE : à niveau égal, un grand club étranger
+ * paie davantage, un club d'ÉLITE 2 ou de NM1 beaucoup moins.
+ */
+const LEAGUE_PAY: Record<string, number> = { 'fr.betclic': 1, 'fr.elite2': 0.4, 'fr.nm1': 0.22 };
+const FOREIGN_PAY = 2.2;
+/** Salaire d'un joueur de 63 de note en Betclic ÉLITE (EUR brut annuel). */
+const PAY_BASE = 70_000;
 
-/** Salaire proposé par un club (EUR brut annuel), selon le niveau du joueur. */
+/** Salaire proposé par un club (EUR brut annuel), selon le niveau du joueur et les moyens du club. */
 export function euroSalary(state: GameState, clubId: string): number {
   const league = leagueOf(ensureWorld(state), clubId) ?? 'fr.nm1';
-  const pay = LEAGUE_PAY[league] ?? FOREIGN_PAY;
-  const raw = pay.base * Math.exp((overallOf(state) - pay.ref) / 5);
-  return Math.round(Math.min(4_000_000, Math.max(pay.base * 0.4, raw)) / 1_000) * 1_000;
+  const factor = LEAGUE_PAY[league] ?? FOREIGN_PAY;
+  const raw = PAY_BASE * factor * Math.exp((overallOf(state) - 63) / 5);
+  const floor = PAY_BASE * factor * 0.4;
+  return Math.round(Math.min(4_000_000, Math.max(floor, raw)) / 1_000) * 1_000;
 }
 
 function proContract(state: GameState, clubId: string, years: number): EuroContract {

@@ -5,7 +5,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
-Développement de la 2.0.0 « Kaio » : la France, deuxième nation jouable (encore cachée dans le jeu tant que son parcours n'est pas complet).
+## [2.0.0] « Kaio » — 2026-10-04
+
+La France, deuxième nation jouable : de la saison des 14 ans au club de sa ville jusqu'à l'EuroLeague, la NBA et l'équipe de France, avec des chances de grande carrière comparables à celles d'un Américain.
 
 ### Ajouté
 
@@ -52,8 +54,12 @@ Développement de la 2.0.0 « Kaio » : la France, deuxième nation jouable (enc
 - Recalibrage du parcours européen selon les cibles validées le 2026-10-04 (un bon joueur européen a désormais des chances comparables à un Américain de vivre une grande carrière) : les clubs européens font jouer leurs jeunes talents jusqu'à 23 ans, une star pèse davantage sur les résultats de son club, les grands espoirs européens sont mieux cotés à la draft et la NBA recrute plus volontiers les stars d'Europe, l'équipe de France convoque plus largement, distinctions et légendes européennes sont un peu plus rares, et l'or international (Team USA comprise) est plus difficile à aller chercher.
 - Simulation comparée des nations (`BALANCE_FILE=packages/content/balance/nations.sim.ts pnpm balance`), avec les cibles dans le fichier d'équilibre.
 
+- La France est proposée à la création (étape « Nationalité ») ; le défi du jour peut tomber sur un joueur français (drapeau sur la carte du défi).
+- Salaires européens cohérents : à niveau égal, un club de Betclic ÉLITE paie davantage qu'un club d'ÉLITE 2, et un grand club étranger encore plus.
+
 ### Corrigé
 
+- L'événement des recruteurs universitaires américains montre bien un entraîneur.
 - Un joueur sous contrat en Europe recevait les offres NBA seulement en fin de contrat : l'équipe qui détient ses droits, ou qui le recrute, se manifeste désormais dès qu'il a le niveau.
 - Le recrutement universitaire américain n'apparaît plus dans le profil d'un joueur français resté en Europe.
 - Un joueur venu d'Europe qui rejoint une université américaine de second niveau s'installe dans une région des États-Unis (il n'avait plus d'adversaires).

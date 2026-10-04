@@ -10,12 +10,11 @@ import {
 } from '../src';
 
 describe('nations', () => {
-  it('ne propose que les nations publiées, même si leurs données existent', () => {
-    expect(isPlayableNation('US')).toBe(true);
-    expect(nations.filter((n) => n.playable).map((n) => n.code)).toEqual(['US']);
-    // France : données présentes, pas encore publiée.
-    expect(hasNationData('FR')).toBe(true);
-    expect(isPlayableNation('FR')).toBe(false);
+  it('propose les États-Unis et la France, et seulement les nations dont les données existent', () => {
+    expect(nations.filter((n) => n.playable).map((n) => n.code)).toEqual(['US', 'FR']);
+    expect(isPlayableNation('FR')).toBe(true);
+    expect(hasNationData('DE')).toBe(false);
+    expect(isPlayableNation('DE')).toBe(false);
     expect(() => getNationData('DE')).toThrow();
   });
 });

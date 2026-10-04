@@ -1,5 +1,6 @@
 import { BADGES, profileStats, type DailyChallenge, type Profile } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
+import { flagEmoji } from '../flags';
 import type { SaveStatus } from '../useIronmanSave';
 
 interface HomeScreenProps {
@@ -99,6 +100,9 @@ export function HomeScreen({
         <article className="mode-card mode-daily">
           <span className="mode-label">{t('modes.daily.label')}</span>
           <div className="mode-chips">
+            <span title={t(`geo:countries.${setup.nationality}`)}>
+              {flagEmoji(setup.nationality)}
+            </span>
             <span>{t(`positions.${setup.position}.short`)}</span>
             <span>{t(`backgrounds.${setup.background}.label`)}</span>
             <span>{t(`lifestyles.${setup.lifestyle}.label`)}</span>

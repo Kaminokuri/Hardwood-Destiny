@@ -24,7 +24,7 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 | ✅     | Objectifs de saison, palmarès, points de carrière, badges et Platine, galerie des carrières, Hall of Fame — 0.10 et 0.12                                                                  |
 | ✅     | Sauvegarde unique en mode Ironman — 0.4                                                                                                                                                   |
 
-## Version 2 — International (2.0 « Kaio », en cours)
+## Version 2 — International (2.0 « Kaio », livrée)
 
 Plan validé le 2026-10-04 : la France, deuxième nation jouable, aussi riche que le parcours américain.
 
@@ -34,9 +34,9 @@ Plan validé le 2026-10-04 : la France, deuxième nation jouable, aussi riche qu
 | ✅     | Création française et formation : club amateur, Pôle Espoirs, carrefour des 15 ans (INSEP, centre de formation, amateur, prep school US) | broly.2 |
 | ✅     | Formation 15-20 ans : U18 Élite, NM1 avec l'INSEP, Espoirs, contrats aspirant et stagiaire, premier contrat pro                          | broly.3 |
 | ✅     | Pro en France et en Europe : Betclic ÉLITE, ÉLITE 2, coupes d'Europe, transferts, clubs étrangers, vraies personnes (packs)              | broly.4 |
-| 📋     | Voies vers la NBA : draft depuis l'Europe, draft-and-stash, NCAA, G League, retour en Europe (aussi pour les Américains)                 | broly.5 |
-| 📋     | Équipe de France : EuroBasket U16, U18, U20, Coupes du monde U17 et U19, fenêtres FIBA, Coupe du monde, JO, EuroBasket                   | broly.6 |
-| 📋     | Quêtes, badges et défi du jour valables pour les deux nations, équilibrage France, France jouable                                        | broly.7 |
+| ✅     | Voies vers la NBA : draft depuis l'Europe, draft-and-stash, NCAA, G League, retour en Europe (aussi pour les Américains)                 | broly.5 |
+| ✅     | Équipe de France : EuroBasket U16, U18, U20, Coupes du monde U17 et U19, fenêtres FIBA, Coupe du monde, JO, EuroBasket                   | broly.6 |
+| ✅     | Quêtes, badges et défi du jour valables pour les deux nations, équilibrage France, France jouable                                        | broly.7 |
 
 Idées notées pendant le développement de la France :
 
@@ -45,27 +45,30 @@ Idées notées pendant le développement de la France :
 - Prêts de jeunes joueurs en ÉLITE 2 ou NM1 (le club formateur garde la main).
 - Compléter les vraies personnes (entraîneurs des 12 autres clubs de Betclic ÉLITE, agents, dirigeants, coéquipiers) dès que des sources fiables les confirment.
 - Statistiques individuelles en coupe d'Europe (aujourd'hui, seul le parcours de l'équipe est simulé).
+- Temps forts européens en cours de saison : All-Star Game de Betclic ÉLITE, cérémonie des trophées (proposés le 2026-10-04).
+- Sponsors pour les joueurs évoluant en Europe (aujourd'hui réservés à la NBA).
+- Autres nations européennes (Espagne, Serbie, Allemagne…) sur le modèle de la France.
 
 ## Méta-jeu, modes et compétitions (idées du 2026-10-02)
 
 Ordre d'intégration proposé ; les dépendances sont indiquées entre parenthèses.
 
-| Statut | Idée                              | Version visée | Notes                                                                                                                                                      |
-| ------ | --------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🚧     | Difficulté maîtrisée              | en continu    | Principe de design (voir GAME_DESIGN.md) vérifié à chaque mécanique ; calibrage dédié en 0.13                                                              |
-| ✅     | Palmarès complet                  | 0.12 ✅       | Titres collectifs, distinctions et sélections, du lycée aux pros (s'appuie sur les récompenses 0.10)                                                       |
-| ✅     | Tableau de carrière « Wikipédia » | 0.12 ✅       | Saison, équipe, niveau (lycée, NCAA, G League, NBA), stats principales, lignes de playoffs                                                                 |
-| ✅     | Profil global multi-carrières     | 0.12 ✅       | Stockage persistant hors sauvegarde Ironman : « 24 carrières vécues · record 282 pts » (prérequis des points, badges, quêtes)                              |
-| ✅     | Points de carrière                | 0.12 ✅       | Score de fin de carrière selon les performances (dérivé du legacy score ; dépend du profil global)                                                         |
-| ✅     | Badges et trophées, Platine       | 0.12 ✅       | Catégories (précocité, distinctions, titres, performances, sélection, parcours), badges secrets, joueur et carrière du déblocage (dépend du profil global) |
-| ✅     | Menu d'accueil par modes          | 0.13 ✅       | Cartes : Carrière, Défi du jour, puis les autres modes au fil de leur arrivée                                                                              |
-| ✅     | Défi du jour                      | 0.13 ✅       | Profil et graine imposés par la date, objectif à paliers, identique pour tous ; aucun bonus de boutique (dépend du menu et des points)                     |
-| ✅     | Compétitions internationales FIBA | 1.2 ✅        | Team USA : Coupes du monde U17 et U19, Coupe du monde FIBA, Jeux olympiques ; EuroBasket et EuroLeague avec les nations européennes (2.0)                  |
-| ✅     | Quêtes et séries                  | 1.3 ✅        | Quêtes du jour (facile, moyenne, difficile), défi de la semaine, défi légendaire, série de jours joués avec jokers et paliers                              |
-| ✅     | Boutique                          | 1.3 ✅        | Avantages de carrière (2 équipés au plus, jamais au Défi du jour), maillots, jokers de série ; prix et force réglables dans balance.json                   |
-| 💡     | Mode Histoire                     | 1.x           | Revivre la carrière d'une légende NBA et faire mieux qu'elle ; données dans les packs de noms (dépend des points pour comparer les scores)                 |
-| 💡     | Duel entre amis                   | 1.x           | Même graine et même départ, le meilleur score gagne, via un code de partie à partager (dépend des points)                                                  |
-| 💡     | Mode Manager                      | après 2.0     | Après la carrière, diriger une équipe : presque un jeu à part entière (dépend d'une ligue NBA simulée)                                                     |
+| Statut | Idée                              | Version visée | Notes                                                                                                                                                        |
+| ------ | --------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 🚧     | Difficulté maîtrisée              | en continu    | Principe de design (voir GAME_DESIGN.md) vérifié à chaque mécanique ; calibrage dédié en 0.13                                                                |
+| ✅     | Palmarès complet                  | 0.12 ✅       | Titres collectifs, distinctions et sélections, du lycée aux pros (s'appuie sur les récompenses 0.10)                                                         |
+| ✅     | Tableau de carrière « Wikipédia » | 0.12 ✅       | Saison, équipe, niveau (lycée, NCAA, G League, NBA), stats principales, lignes de playoffs                                                                   |
+| ✅     | Profil global multi-carrières     | 0.12 ✅       | Stockage persistant hors sauvegarde Ironman : « 24 carrières vécues · record 282 pts » (prérequis des points, badges, quêtes)                                |
+| ✅     | Points de carrière                | 0.12 ✅       | Score de fin de carrière selon les performances (dérivé du legacy score ; dépend du profil global)                                                           |
+| ✅     | Badges et trophées, Platine       | 0.12 ✅       | Catégories (précocité, distinctions, titres, performances, sélection, parcours), badges secrets, joueur et carrière du déblocage (dépend du profil global)   |
+| ✅     | Menu d'accueil par modes          | 0.13 ✅       | Cartes : Carrière, Défi du jour, puis les autres modes au fil de leur arrivée                                                                                |
+| ✅     | Défi du jour                      | 0.13 ✅       | Profil et graine imposés par la date, objectif à paliers, identique pour tous ; aucun bonus de boutique (dépend du menu et des points)                       |
+| ✅     | Compétitions internationales FIBA | 1.2 ✅ 2.0 ✅ | Team USA : Coupes du monde U17 et U19, Coupe du monde FIBA, Jeux olympiques ; équipe de France : EuroBasket jeunes et A, EuroLeague et coupes d'Europe (2.0) |
+| ✅     | Quêtes et séries                  | 1.3 ✅        | Quêtes du jour (facile, moyenne, difficile), défi de la semaine, défi légendaire, série de jours joués avec jokers et paliers                                |
+| ✅     | Boutique                          | 1.3 ✅        | Avantages de carrière (2 équipés au plus, jamais au Défi du jour), maillots, jokers de série ; prix et force réglables dans balance.json                     |
+| 💡     | Mode Histoire                     | 1.x           | Revivre la carrière d'une légende NBA et faire mieux qu'elle ; données dans les packs de noms (dépend des points pour comparer les scores)                   |
+| 💡     | Duel entre amis                   | 1.x           | Même graine et même départ, le meilleur score gagne, via un code de partie à partager (dépend des points)                                                    |
+| 💡     | Mode Manager                      | après 2.0     | Après la carrière, diriger une équipe : presque un jeu à part entière (dépend d'une ligue NBA simulée)                                                       |
 
 ## Refonte graphique (idée du 2026-10-02)
 
