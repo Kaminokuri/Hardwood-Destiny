@@ -3,11 +3,19 @@
  * deux profils (au hasard, « bon joueur »). Lancer :
  * BALANCE_FILE=packages/content/balance/nations.sim.ts pnpm balance
  */
-import { ageOn, careerEpilogue, careerHonours, earnedBadges, type GameState } from '@hd/engine';
+import {
+  ageOn,
+  balance,
+  careerEpilogue,
+  careerHonours,
+  earnedBadges,
+  type GameState,
+} from '@hd/engine';
 import { it } from 'vitest';
 import { play } from './players';
 
 const N = Number(process.env.BALANCE_N ?? 1000);
+const NATIONS = (process.env.BALANCE_NATIONS ?? 'FR,US').split(',');
 
 const nba = (c: GameState) => c.career.seasons.filter((s) => s.phase === 'nba');
 const euroPro = (c: GameState) =>
@@ -34,63 +42,81 @@ const bigRole = (s: GameState['career']['seasons'][number]) =>
       s.league !== 'fr.nm1'));
 
 /** Les grands jalons, communs aux deux nations. */
-const MILESTONES: [string, (c: GameState) => boolean][] = [
+const MILESTONES: [string, string, (c: GameState) => boolean][] = [
   [
+    'pro_before_21',
     'Contrat pro avant 21 ans',
     (c) => c.career.seasons.some((s) => proSeason(s) && ageIn(c, s.season) <= 20),
   ],
   [
+    'early_big_role',
     'Titulaire au plus haut niveau (NBA, ÉLITE, grand club) avant 24 ans',
     (c) => c.career.seasons.some((s) => bigRole(s) && ageIn(c, s.season) <= 23),
   ],
   [
+    'pro_any',
     'Contrat pro (NBA, G League, ÉLITE 2 ou mieux)',
     (c) =>
       nba(c).length > 0 ||
       c.career.seasons.some((s) => s.phase === 'g_league') ||
       euroPro(c).some((s) => s.league !== 'fr.nm1'),
   ],
-  ['Titulaire en Europe (Betclic ÉLITE ou grand club étranger)', (c) => topEuro(c).some(starter)],
-  ['Titulaire en NBA', (c) => nba(c).some(starter)],
   [
+    'euro_starter',
+    'Titulaire en Europe (Betclic ÉLITE ou grand club étranger)',
+    (c) => topEuro(c).some(starter),
+  ],
+  ['nba_starter', 'Titulaire en NBA', (c) => nba(c).some(starter)],
+  [
+    'euro_title',
     'Titre européen (championnat majeur ou coupe d’Europe)',
     (c) =>
       topEuro(c).some((s) => s.playoffs.champion) ||
       euroPro(c).some((s) => (s.awards ?? []).some((a) => a.endsWith('_champion'))),
   ],
   [
+    'pro_title',
     'Titre pro, toutes ligues (NBA, Europe)',
     (c) =>
       nba(c).some((s) => s.playoffs.champion) ||
       topEuro(c).some((s) => s.playoffs.champion) ||
       euroPro(c).some((s) => (s.awards ?? []).some((a) => a.endsWith('_champion'))),
   ],
-  ['Drafté', (c) => !!c.pro.draft],
-  ['Joue en NBA', (c) => nba(c).length > 0],
-  ['Vraie carrière NBA (5 saisons ou plus)', (c) => nba(c).length >= 5],
-  ['All-Star NBA', (c) => nba(c).some((s) => s.awards?.includes('all_star'))],
+  ['drafted', 'Drafté', (c) => !!c.pro.draft],
+  ['nba', 'Joue en NBA', (c) => nba(c).length > 0],
+  ['nba_career', 'Vraie carrière NBA (5 saisons ou plus)', (c) => nba(c).length >= 5],
+  ['all_star', 'All-Star NBA', (c) => nba(c).some((s) => s.awards?.includes('all_star'))],
   [
+    'individual_award',
     'Distinction individuelle (All-Star, MVP, cinq majeur…)',
     (c) =>
       nba(c).some((s) => (s.awards ?? []).some((a) => a !== 'champion')) ||
       euroPro(c).some((s) => (s.awards ?? []).some((a) => !a.endsWith('_champion'))),
   ],
-  ['Sélection nationale jeunes', (c) => tournaments(c).some((t) => /^u\d/.test(t.id))],
-  ['Sélection nationale A (grand tournoi)', (c) => senior(c).length > 0],
   [
+    'youth_team',
+    'Sélection nationale jeunes',
+    (c) => tournaments(c).some((t) => /^u\d/.test(t.id)),
+  ],
+  ['senior_team', 'Sélection nationale A (grand tournoi)', (c) => senior(c).length > 0],
+  [
+    'senior_starter',
     'Titulaire en sélection A',
     (c) => senior(c).some((t) => t.role === 'starter' || t.role === 'star'),
   ],
-  ['Médaille internationale A', (c) => senior(c).some((t) => !!t.medal)],
+  ['senior_medal', 'Médaille internationale A', (c) => senior(c).some((t) => !!t.medal)],
   [
+    'senior_gold',
     'Or international A (JO, Mondial, EuroBasket)',
     (c) => senior(c).some((t) => t.medal === 'gold'),
   ],
   [
+    'legend',
     'Statut de légende (Hall of Fame, légende européenne)',
     (c) => ['hall_of_fame', 'euro_legend'].includes(careerEpilogue(c).legacy),
   ],
   [
+    'memorable',
     'Carrière marquante (All-Star, star européenne ou mieux)',
     (c) =>
       ['hall_of_fame', 'euro_legend', 'all_star', 'euro_star'].includes(careerEpilogue(c).legacy),
@@ -100,14 +126,25 @@ const MILESTONES: [string, (c: GameState) => boolean][] = [
 it(`nations : ${N} carrières par profil et par nation`, () => {
   const runs: Record<string, GameState[]> = {};
   for (const nation of ['FR', 'US']) {
+    if (!NATIONS.includes(nation)) {
+      runs[`${nation}-hasard`] = [];
+      runs[`${nation}-bon`] = [];
+      continue;
+    }
     runs[`${nation}-hasard`] = Array.from({ length: N }, (_, i) => play(`N${i}`, false, nation));
     runs[`${nation}-bon`] = Array.from({ length: N }, (_, i) => play(`N${i}`, true, nation));
   }
   const pct = (list: GameState[], test: (c: GameState) => boolean) =>
-    `${((list.filter(test).length / list.length) * 100).toFixed(1)} %`;
+    list.length === 0 ? '—' : `${((list.filter(test).length / list.length) * 100).toFixed(1)} %`;
+  const target = (nation: string, key: string) => {
+    const goal = balance.targets?.[`nation_${nation}_${key}`];
+    return goal && typeof goal !== 'string' ? goal : undefined;
+  };
+  const cell = (list: GameState[], test: (c: GameState) => boolean, goal?: number) =>
+    goal === undefined || goal === 0 ? pct(list, test) : `${pct(list, test)} (${goal})`;
   const rows = MILESTONES.map(
-    ([label, test]) =>
-      `| ${label} | ${pct(runs['FR-hasard']!, test)} | ${pct(runs['FR-bon']!, test)} | ${pct(runs['US-hasard']!, test)} | ${pct(runs['US-bon']!, test)} |`,
+    ([key, label, test]) =>
+      `| ${label} | ${cell(runs['FR-hasard']!, test, target('fr', key)?.hasard)} | ${cell(runs['FR-bon']!, test, target('fr', key)?.bonJoueur)} | ${pct(runs['US-hasard']!, test)} | ${cell(runs['US-bon']!, test, target('us', key)?.bonJoueur)} |`,
   );
   // Badges : moyenne par carrière, et badges distincts sur une série de 24 carrières.
   const badges = (list: GameState[]) => {

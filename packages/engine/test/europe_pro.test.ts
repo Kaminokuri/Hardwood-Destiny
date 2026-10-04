@@ -43,7 +43,7 @@ describe('coupes d’Europe', () => {
 
 describe('distinctions européennes', () => {
   it('récompense un joueur dominant plus facilement dans une ligue plus faible', () => {
-    const s = pro(80);
+    const s = pro(90);
     const season = {
       totals: {
         games: 30,

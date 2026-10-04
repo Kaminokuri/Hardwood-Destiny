@@ -1,5 +1,6 @@
 import { balance, getNationData, teams } from '@hd/data';
 import type { Rng } from '../core/rng';
+import { ageOn } from '../core/date';
 import type { GameState } from '../core/state';
 import { NO_PASS_NO_PLAY_GPA } from '../player/academics';
 import { isInjured, passInjuryGame } from '../career/injury';
@@ -55,6 +56,17 @@ function levelsFor(state: GameState, level: 'varsity' | 'jv'): { team: number; r
   const roster = team - 3 + ((profile?.depth ?? programLevel) - programLevel) * 0.1;
   const offset = level === 'jv' ? 10 : 0;
   return { team: team - offset, roster: roster - offset };
+}
+
+/**
+ * Confiance du coach (relation, de -100 à +100). En Europe, les clubs font jouer leurs jeunes
+ * talents : un joueur de 23 ans ou moins reçoit un bonus de confiance.
+ */
+function coachTrust(state: GameState): number {
+  if (state.phase !== 'euro_pro') return state.relations.coach;
+  const date = state.clock.date ?? `${state.clock.season.slice(0, 4)}-10-01`;
+  const young = ageOn(state.player.identity.birthDate, date) <= 23;
+  return state.relations.coach + (young ? balance.france.youthTrust * 10 : 0);
 }
 
 /** Le joueur regarde les matchs : moyenne sous 2,0 ou année de redshirt. */
@@ -177,7 +189,7 @@ export function startSeason(state: GameState, rng: Rng, games: number, yearIndex
     level,
     teamRating,
     rosterRating,
-    role: computeRole(playerOverall(state), rosterRating, state.relations.coach),
+    role: computeRole(playerOverall(state), rosterRating, coachTrust(state)),
     schedule,
     games: [],
   };
@@ -207,7 +219,7 @@ function startEuroSeason(state: GameState, rng: Rng, games: number): SeasonState
     level: 'varsity',
     teamRating,
     rosterRating,
-    role: computeRole(playerOverall(state), rosterRating, state.relations.coach),
+    role: computeRole(playerOverall(state), rosterRating, coachTrust(state)),
     schedule,
     games: [],
     league: setup.league,
@@ -238,7 +250,9 @@ function effectiveTeamRating(state: GameState, season: SeasonState): number {
   const share = MINUTES_BY_ROLE[season.role] / 32;
   return (
     season.teamRating +
-    (playerOverall(state) - season.rosterRating) * share * balance.nba.starImpact
+    (playerOverall(state) - season.rosterRating) *
+      share *
+      (state.phase === 'euro_pro' ? balance.france.starImpact : balance.nba.starImpact)
   );
 }
 
@@ -287,7 +301,7 @@ export function playRegularGames(
   const season = state.season!;
   if (season.level === 'jv' && state.flags.includes('varsity')) promote(state, season, rng);
   const ineligible = sitsOut(state);
-  season.role = computeRole(playerOverall(state), season.rosterRating, state.relations.coach);
+  season.role = computeRole(playerOverall(state), season.rosterRating, coachTrust(state));
   const upcoming = season.schedule.slice(season.games.length, season.games.length + count);
   // Un joueur blessé manque les matchs à venir jusqu'à sa guérison.
   let sittingLast = ineligible;

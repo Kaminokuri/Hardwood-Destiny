@@ -48,3 +48,18 @@ Fréquence de chaque quête : `BALANCE_FILE=packages/content/balance/quests.sim.
 Le levier le plus fort est `progression.potentialFromChoices` : chaque progression obtenue par un choix
 relève aussi le potentiel caché du joueur. C'est lui qui sépare un joueur qui travaille bien d'un joueur
 qui laisse faire le hasard.
+
+## Comparer les nations (2.0)
+
+`BALANCE_FILE=packages/content/balance/nations.sim.ts pnpm balance` joue des carrières françaises et
+américaines (profils « au hasard » et « bon joueur ») et compare les grands jalons communs : contrat pro,
+titulaire au plus haut niveau, titres, draft, NBA, sélections, médailles, légende, carrière marquante,
+moments forts et badges. Les cibles validées sont les entrées `nation_fr_…` et `nation_us_…` de `targets`.
+`BALANCE_NATIONS=FR` limite la simulation à une nation ; `BALANCE_NATION=FR pnpm balance` mesure les jalons
+propres au parcours français.
+
+Leviers du parcours européen (section `france`) : `youthTrust` et `youthBonusPerYear` (place des jeunes
+jusqu'à 23 ans), `rosterOffset` et `proContractMargin` (exigence des clubs), `starImpact` (poids d'une star
+sur les résultats), `awardMargin` et `cupDifficulty` (distinctions et coupes d'Europe), `draftExposure`,
+`rightsOverall`, `freeAgentOverall` et `freeAgentMaxAge` (voies vers la NBA) ; section `international.fr`
+pour l'équipe de France.

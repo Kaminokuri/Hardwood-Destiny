@@ -63,7 +63,7 @@ export function proRequirement(
   const { proContractMargin, youthBonusPerYear } = balance.france;
   const roster = clubRating(ensureWorld(state), clubId) + EURO_ROSTER_OFFSET;
   return (
-    roster + balance.roles.rotation + proContractMargin - Math.max(0, 21 - age) * youthBonusPerYear
+    roster + balance.roles.rotation + proContractMargin - Math.max(0, 23 - age) * youthBonusPerYear
   );
 }
 

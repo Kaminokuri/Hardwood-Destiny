@@ -64,21 +64,42 @@ function europeanLegacy(state: GameState): Legacy {
   const euro = state.career.seasons.filter((s) => s.phase === 'euro_pro' && s.rank !== undefined);
   const awards = euro.flatMap((s) => s.awards ?? []);
   const top = euro.filter((s) => s.league && s.league !== 'fr.elite2' && s.league !== 'fr.nm1');
-  if (
-    awards.includes('euroleague_champion') ||
-    awards.filter((a) => a === 'euro_mvp').length >= 2
-  ) {
-    return 'euro_legend';
-  }
+  const count = (id: string) => awards.filter((a) => a === id).length;
+  const gold = (state.international?.tournaments ?? []).some(
+    (t) => t.medal === 'gold' && !/^u\d/.test(t.id),
+  );
+  // Légende : au moins deux sommets parmi l'EuroLeague, plusieurs MVP, l'or avec sa sélection et
+  // une présence régulière dans le cinq majeur.
+  const peaks =
+    (awards.includes('euroleague_champion') ? 1 : 0) +
+    (count('euro_mvp') >= 2 ? 1 : 0) +
+    (gold ? 1 : 0) +
+    (count('euro_all_league') >= 3 ? 1 : 0) +
+    (top.filter((s) => s.playoffs.champion).length >= 2 ? 1 : 0);
+  if (peaks >= 2 || count('euro_mvp') >= 3) return 'euro_legend';
   if (
     awards.includes('euro_mvp') ||
-    awards.includes('euro_all_league') ||
-    top.some((s) => s.playoffs.champion)
+    count('euro_all_league') >= 2 ||
+    awards.includes('euroleague_champion') ||
+    top.some((s) => s.playoffs.champion && (s.role === 'starter' || s.role === 'star'))
   ) {
     return 'euro_star';
   }
   return top.length >= 5 ? 'euro_pro' : 'never_made_it';
 }
+
+/** Héritages du plus prestigieux au plus modeste (la meilleure des deux carrières l'emporte). */
+const LEGACY_RANK: Legacy[] = [
+  'hall_of_fame',
+  'euro_legend',
+  'all_star',
+  'euro_star',
+  'starter',
+  'euro_pro',
+  'journeyman',
+  'cup_of_coffee',
+  'never_made_it',
+];
 
 /** Bilan de fin de carrière : héritage, plan B, argent, diplôme. */
 export function careerEpilogue(state: GameState): Epilogue {
@@ -95,9 +116,9 @@ export function careerEpilogue(state: GameState): Epilogue {
         sum + (t.medal === 'gold' ? (t.id === 'olympics' ? 4 : t.id === 'world_cup' ? 3 : 0) : 0),
       0,
     );
-  const legacy: Legacy =
+  const nbaLegacy: Legacy =
     nba.length === 0
-      ? europeanLegacy(state)
+      ? 'never_made_it'
       : legacyScore >= balance.legacy.hallOfFame
         ? 'hall_of_fame'
         : awards.all_star > 0
@@ -107,6 +128,10 @@ export function careerEpilogue(state: GameState): Epilogue {
             : nba.length >= 3
               ? 'journeyman'
               : 'cup_of_coffee';
+  // Carrière en NBA et carrière en Europe : on retient la plus marquante.
+  const euroLegacy = europeanLegacy(state);
+  const legacy =
+    LEGACY_RANK.indexOf(euroLegacy) < LEGACY_RANK.indexOf(nbaLegacy) ? euroLegacy : nbaLegacy;
   const degree = state.ncaa.yearsEnrolled >= 4 && state.academics.gpa >= 2;
   const { cash, earned } = state.finances;
   const a = state.player.attributes;

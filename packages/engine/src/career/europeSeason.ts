@@ -88,7 +88,7 @@ export function playoffOpponent(
  * de l'équipe (avec l'apport du joueur) face au niveau de la coupe.
  */
 export function simulateCup(cup: Cup, teamRating: number, rng: Rng): CupResult {
-  const field = CUP_FIELD[cup];
+  const field = CUP_FIELD[cup] + balance.france.cupDifficulty;
   let round = 0;
   for (let step = 0; step < CUP_ROUNDS.length - 1; step++) {
     const chance = 1 / (1 + Math.exp(-(teamRating - field - step * 1.5) / 2.5));
@@ -122,7 +122,7 @@ export function euroAwards(
   const impact =
     overall + pts * 0.5 + (per(line, 'reb') + per(line, 'ast')) * 0.25 + (winPct - 0.5) * 20;
   // Décalage par rapport à la NBA (effectif moyen de 72 + rosterOffset).
-  const shift = 72 + balance.nba.rosterOffset - leagueRoster;
+  const shift = 72 + balance.nba.rosterOffset - leagueRoster - balance.france.awardMargin;
   const { mvp, allNba, dpoy } = balance.awards;
   const awards: EuroAward[] = [];
   if (impact + shift >= mvp && rng.chance(Math.min(0.8, (impact + shift - mvp) / 10))) {

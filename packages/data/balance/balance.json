@@ -66,27 +66,32 @@
   },
   "legacy": {
     "_aide": "Score d'héritage nécessaire pour entrer au Hall of Fame.",
-    "hallOfFame": 70
+    "hallOfFame": 67
   },
   "economy": {
     "_aide": "eurUsd : valeur d'un euro en dollars, pour convertir l'argent quand le joueur change de continent (Europe ↔ États-Unis) et additionner les gains de carrière.",
     "eurUsd": 1.15
   },
   "france": {
-    "_aide": "Filière française des jeunes (note générale nécessaire). poleOverall : Pôle Espoirs à 14 ans ; u15EliteOverall : équipe U15 Élite d'un club pro à 14 ans. À 15 ans : un centre de formation demande academyBase + (qualité du centre − 50) × academySlope (les meilleurs centres sont les plus sélectifs) ; insepOverall : Pôle France (INSEP) ; prepSchoolOverall : bourse d'une prep school américaine. Baisser une valeur rend la voie plus accessible. Contrats (à 18 ans et à chaque fin de contrat) : un club propose un contrat pro si le joueur peut tenir un rôle de rotation dans son effectif (force + rosterOffset + seuil de rotation), plus proContractMargin, moins youthBonusPerYear par année sous 21 ans ; il ne recrute un joueur de la division inférieure que s'il y était titulaire (star deux divisions en dessous) ; ncaaOverall : bourse d'une université américaine (sans contrat pro signé). rosterOffset : niveau des effectifs européens par rapport à la force du club (plus haut = rôles plus durs, comme rosterOffset en NBA). NBA depuis l'Europe : rightsOverall pour que l'équipe qui détient les droits de draft fasse signer le joueur ; freeAgentOverall (et un statut de star ou l'EuroLeague, jusqu'à freeAgentMaxAge ans) pour qu'un joueur jamais drafté soit recruté.",
+    "_aide": "Filière française des jeunes (note générale nécessaire). poleOverall : Pôle Espoirs à 14 ans ; u15EliteOverall : équipe U15 Élite d'un club pro à 14 ans. À 15 ans : un centre de formation demande academyBase + (qualité du centre − 50) × academySlope (les meilleurs centres sont les plus sélectifs) ; insepOverall : Pôle France (INSEP) ; prepSchoolOverall : bourse d'une prep school américaine. Baisser une valeur rend la voie plus accessible. Contrats (à 18 ans et à chaque fin de contrat) : un club propose un contrat pro si le joueur peut tenir un rôle de rotation dans son effectif (force + rosterOffset + seuil de rotation), plus proContractMargin, moins youthBonusPerYear par année sous 21 ans ; il ne recrute un joueur de la division inférieure que s'il y était titulaire (star deux divisions en dessous) ; ncaaOverall : bourse d'une université américaine (sans contrat pro signé). rosterOffset : niveau des effectifs européens par rapport à la force du club (plus haut = rôles plus durs, comme rosterOffset en NBA). NBA depuis l'Europe : rightsOverall pour que l'équipe qui détient les droits de draft fasse signer le joueur ; freeAgentOverall (et un statut de star ou l'EuroLeague, jusqu'à freeAgentMaxAge ans) pour qu'un joueur jamais drafté soit recruté. starImpact : poids d'un bon joueur sur les résultats de son club en Europe (comme nba.starImpact) ; awardMargin : distinctions européennes plus difficiles (points de seuil ajoutés) ; cupDifficulty : niveau des coupes d'Europe (plus haut = titres plus rares) ; draftExposure : bonus de cote de draft d'un joueur d'un grand club européen (doublé en EuroLeague). La marge de progression des jeunes (youthBonusPerYear) compte jusqu'à 23 ans. youthTrust : confiance accordée par les coachs européens aux joueurs de 23 ans ou moins (points de rôle).",
     "poleOverall": 45,
     "u15EliteOverall": 47,
     "academyBase": 45.5,
     "academySlope": 0.11,
     "insepOverall": 53,
     "prepSchoolOverall": 52,
-    "rosterOffset": 4,
-    "proContractMargin": 4,
+    "rosterOffset": 5,
+    "proContractMargin": 5,
     "youthBonusPerYear": 1.5,
     "ncaaOverall": 52,
-    "rightsOverall": 71,
-    "freeAgentOverall": 78,
-    "freeAgentMaxAge": 29
+    "rightsOverall": 67,
+    "freeAgentOverall": 76,
+    "freeAgentMaxAge": 30,
+    "starImpact": 1.6,
+    "awardMargin": 8,
+    "cupDifficulty": 0,
+    "draftExposure": 4,
+    "youthTrust": 4
   },
   "gLeague": {
     "_aide": "Niveau ou points par match qui attirent l'intérêt des équipes NBA en fin de saison de G League ; nbaContractMinOverall : niveau minimum pour signer un contrat NBA depuis la G League.",
@@ -96,18 +101,18 @@
   },
   "international": {
     "_aide": "Sélections Team USA. u17Overall et u19Overall : niveau demandé à une recrue 4 étoiles (les 5 étoiles sont toujours appelées) ; u19OpenOverall : niveau qui suffit sans étoiles. seniorScore : niveau plus bonus des distinctions récentes pour la Coupe du monde et les Jeux olympiques. fr : Équipe de France. u16Overall à u20Overall : niveau demandé pour l'EuroBasket U16, la Coupe du monde U17, l'EuroBasket U18, la Coupe du monde U19 et l'EuroBasket U20 (la détection, l'INSEP et le tournoi Next Generation aident) ; seniorScore : niveau plus bonus des distinctions pour l'EuroBasket, la Coupe du monde et les Jeux ; cappedBonus : bonus d'un joueur déjà appelé lors des fenêtres internationales. Le niveau des fenêtres internationales est fixé dans l'événement if.window (note 77).",
-    "u17Overall": 55,
-    "u19Overall": 63,
+    "u17Overall": 54,
+    "u19Overall": 61,
     "u19OpenOverall": 71,
-    "seniorScore": 87,
+    "seniorScore": 84,
     "fr": {
-      "u16Overall": 56,
-      "u17Overall": 59,
-      "u18Overall": 62,
-      "u19Overall": 65,
-      "u20Overall": 68,
-      "seniorScore": 90,
-      "cappedBonus": 2
+      "u16Overall": 55,
+      "u17Overall": 58,
+      "u18Overall": 61,
+      "u19Overall": 64,
+      "u20Overall": 67,
+      "seniorScore": 86,
+      "cappedBonus": 6
     }
   },
   "shop": {
@@ -232,6 +237,127 @@
       "libelle": "Or avec la sélection senior",
       "hasard": 3,
       "bonJoueur": 20
+    },
+    "_aideNations": "Cibles « nation_fr_… » et « nation_us_… » validées le 2026-10-04 : comparaison des nations (BALANCE_FILE=packages/content/balance/nations.sim.ts pnpm balance). Une carrière marquante doit arriver régulièrement, avec des chances comparables entre nations.",
+    "nation_fr_pro_before_21": {
+      "libelle": "Contrat pro avant 21 ans",
+      "hasard": 40,
+      "bonJoueur": 70
+    },
+    "nation_fr_early_big_role": {
+      "libelle": "Titulaire au plus haut niveau avant 24 ans",
+      "hasard": 25,
+      "bonJoueur": 70
+    },
+    "nation_fr_euro_starter": {
+      "libelle": "Titulaire en Europe (Betclic ÉLITE, grand club)",
+      "hasard": 50,
+      "bonJoueur": 70
+    },
+    "nation_fr_euro_title": {
+      "libelle": "Titre européen (championnat majeur ou coupe d'Europe)",
+      "hasard": 30,
+      "bonJoueur": 50
+    },
+    "nation_fr_pro_title": {
+      "libelle": "Titre pro, toutes ligues",
+      "hasard": 40,
+      "bonJoueur": 65
+    },
+    "nation_us_pro_title": {
+      "libelle": "Titre pro, toutes ligues",
+      "hasard": 0,
+      "bonJoueur": 55
+    },
+    "nation_fr_individual_award": {
+      "libelle": "Distinction individuelle",
+      "hasard": 35,
+      "bonJoueur": 75
+    },
+    "nation_us_individual_award": {
+      "libelle": "Distinction individuelle",
+      "hasard": 0,
+      "bonJoueur": 55
+    },
+    "nation_fr_drafted": {
+      "libelle": "Drafté",
+      "hasard": 15,
+      "bonJoueur": 60
+    },
+    "nation_fr_nba": {
+      "libelle": "Joue en NBA",
+      "hasard": 20,
+      "bonJoueur": 75
+    },
+    "nation_fr_nba_career": {
+      "libelle": "Vraie carrière NBA (5 saisons ou plus)",
+      "hasard": 18,
+      "bonJoueur": 65
+    },
+    "nation_fr_all_star": {
+      "libelle": "All-Star NBA",
+      "hasard": 9,
+      "bonJoueur": 33
+    },
+    "nation_fr_youth_team": {
+      "libelle": "Sélection nationale jeunes",
+      "hasard": 25,
+      "bonJoueur": 60
+    },
+    "nation_us_youth_team": {
+      "libelle": "Sélection nationale jeunes",
+      "hasard": 0,
+      "bonJoueur": 35
+    },
+    "nation_fr_senior_team": {
+      "libelle": "Sélection A (EuroBasket, Mondial, JO)",
+      "hasard": 10,
+      "bonJoueur": 40
+    },
+    "nation_us_senior_team": {
+      "libelle": "Sélection A (EuroBasket, Mondial, JO)",
+      "hasard": 0,
+      "bonJoueur": 35
+    },
+    "nation_fr_senior_medal": {
+      "libelle": "Médaille internationale A",
+      "hasard": 8,
+      "bonJoueur": 30
+    },
+    "nation_us_senior_medal": {
+      "libelle": "Médaille internationale A",
+      "hasard": 0,
+      "bonJoueur": 30
+    },
+    "nation_fr_senior_gold": {
+      "libelle": "Or international A",
+      "hasard": 4,
+      "bonJoueur": 15
+    },
+    "nation_us_senior_gold": {
+      "libelle": "Or international A",
+      "hasard": 0,
+      "bonJoueur": 18
+    },
+    "nation_fr_legend": {
+      "libelle": "Statut de légende (Hall of Fame, légende européenne)",
+      "hasard": 5,
+      "bonJoueur": 18
+    },
+    "nation_us_legend": {
+      "libelle": "Statut de légende (Hall of Fame, légende européenne)",
+      "hasard": 0,
+      "bonJoueur": 15
+    },
+    "nation_fr_memorable": {
+      "libelle": "Carrière marquante (All-Star, star européenne ou mieux)",
+      "hasard": 35,
+      "bonJoueur": 60
+    },
+    "nation_us_memorable": {
+      "libelle": "Carrière marquante (All-Star, star européenne ou mieux)",
+      "hasard": 0,
+      "bonJoueur": 55
     }
   }
 }

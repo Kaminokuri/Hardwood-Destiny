@@ -47,9 +47,14 @@ Développement de la 2.0.0 « Kaio » : la France, deuxième nation jouable (enc
 ### Modifié
 
 - Palmarès : les sélections sont désormais nommées « Sélection nationale » (Team USA ou équipe de France selon le joueur).
+- Quêtes, badges, score de carrière et défi du jour valables pour les deux nations (un titre chez les jeunes, une sélection nationale, l'INSEP… comptent comme leurs équivalents américains) ; six badges du parcours européen (Pôle France, Champion de France, Roi d'Europe, MVP européen, Champion d'Europe, Le grand saut), proposés seulement quand la France est jouable.
+- Héritage de fin de carrière : légende européenne, star en Europe, pro reconnu en Europe ; la plus marquante des carrières (NBA ou Europe) l'emporte.
+- Recalibrage du parcours européen selon les cibles validées le 2026-10-04 (un bon joueur européen a désormais des chances comparables à un Américain de vivre une grande carrière) : les clubs européens font jouer leurs jeunes talents jusqu'à 23 ans, une star pèse davantage sur les résultats de son club, les grands espoirs européens sont mieux cotés à la draft et la NBA recrute plus volontiers les stars d'Europe, l'équipe de France convoque plus largement, distinctions et légendes européennes sont un peu plus rares, et l'or international (Team USA comprise) est plus difficile à aller chercher.
+- Simulation comparée des nations (`BALANCE_FILE=packages/content/balance/nations.sim.ts pnpm balance`), avec les cibles dans le fichier d'équilibre.
 
 ### Corrigé
 
+- Un joueur sous contrat en Europe recevait les offres NBA seulement en fin de contrat : l'équipe qui détient ses droits, ou qui le recrute, se manifeste désormais dès qu'il a le niveau.
 - Le recrutement universitaire américain n'apparaît plus dans le profil d'un joueur français resté en Europe.
 - Un joueur venu d'Europe qui rejoint une université américaine de second niveau s'installe dans une région des États-Unis (il n'avait plus d'adversaires).
 - Une suite d'événement programmée ne peut plus prendre la place d'une décision de calendrier (draft, choix du lycée, carrefour des 15 ans…) : elle attend le tour suivant.

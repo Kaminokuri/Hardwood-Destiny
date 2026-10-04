@@ -73,8 +73,8 @@ const LEVELS: Record<string, Partial<Record<TournamentId, { usa: number; field: 
   US: {
     u17_world_cup: { usa: 59, field: 52 },
     u19_world_cup: { usa: 66, field: 58 },
-    world_cup: { usa: 83, field: 74 },
-    olympics: { usa: 85, field: 75 },
+    world_cup: { usa: 79, field: 75 },
+    olympics: { usa: 80, field: 76 },
   },
   FR: {
     u16_eurobasket: { usa: 55, field: 53 },
@@ -267,7 +267,7 @@ export function playTournament(
   for (let i = 0; i < 3; i++) if (play(draw(-2 + i * 1.5))) groupWins++;
   let medal: Medal | undefined;
   if (groupWins >= 2 && play(draw(1), 1)) {
-    if (play(draw(2.5), 2)) medal = play(draw(3.5), 3) ? 'gold' : 'silver';
+    if (play(draw(2.5), 2)) medal = play(draw(8), 3) ? 'gold' : 'silver';
     else medal = play(draw(2), 3) ? 'bronze' : undefined;
   }
   const record: TournamentRecord = {
