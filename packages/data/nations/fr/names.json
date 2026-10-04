@@ -1,0 +1,2851 @@
+{
+  "meta": {
+    "season": "2026-27",
+    "updatedAt": "2026-10-04",
+    "sources": [
+      "INSEE — Fichier des prénoms (naissances 2010-2014)",
+      "INSEE — noms de famille les plus portés en France",
+      "Études démographiques INSEE / INED sur la diversité des origines (Trajectoires et Origines 2)"
+    ],
+    "notes": "Poids relatifs approximatifs, choisis pour refléter la diversité de la France et de ses viviers de basketteurs (Île-de-France, Outre-mer). L'origine ne sert qu'à garder des combinaisons prénom + nom plausibles : elle n'est ni stockée ni affichée."
+  },
+  "originWeightsByRegion": {
+    "idf": {
+      "french": 30,
+      "maghreb": 17,
+      "west_africa": 19,
+      "central_africa": 13,
+      "antilles": 9,
+      "portuguese": 4,
+      "italian_spanish": 2,
+      "asian": 5,
+      "reunion": 1
+    },
+    "north": {
+      "french": 58,
+      "maghreb": 15,
+      "west_africa": 10,
+      "central_africa": 7,
+      "antilles": 4,
+      "portuguese": 2,
+      "italian_spanish": 2,
+      "asian": 2
+    },
+    "east": {
+      "french": 55,
+      "maghreb": 17,
+      "west_africa": 10,
+      "central_africa": 7,
+      "antilles": 4,
+      "portuguese": 3,
+      "italian_spanish": 2,
+      "asian": 2
+    },
+    "center_east": {
+      "french": 48,
+      "maghreb": 19,
+      "west_africa": 11,
+      "central_africa": 8,
+      "antilles": 4,
+      "portuguese": 4,
+      "italian_spanish": 4,
+      "asian": 2
+    },
+    "west": {
+      "french": 64,
+      "maghreb": 9,
+      "west_africa": 9,
+      "central_africa": 6,
+      "antilles": 4,
+      "portuguese": 4,
+      "italian_spanish": 2,
+      "asian": 2
+    },
+    "south": {
+      "french": 44,
+      "maghreb": 20,
+      "west_africa": 9,
+      "central_africa": 7,
+      "antilles": 5,
+      "portuguese": 3,
+      "italian_spanish": 10,
+      "asian": 2
+    },
+    "antilles": {
+      "antilles": 84,
+      "french": 10,
+      "west_africa": 2,
+      "maghreb": 1,
+      "asian": 3
+    },
+    "reunion": {
+      "reunion": 82,
+      "french": 12,
+      "comorian": 4,
+      "asian": 2
+    },
+    "mayotte": {
+      "comorian": 92,
+      "french": 6,
+      "reunion": 2
+    }
+  },
+  "origins": {
+    "french": {
+      "firstNames": [
+        {
+          "name": "Lucas",
+          "weight": 10.0
+        },
+        {
+          "name": "Nathan",
+          "weight": 10.0
+        },
+        {
+          "name": "Enzo",
+          "weight": 10.0
+        },
+        {
+          "name": "Louis",
+          "weight": 9.9
+        },
+        {
+          "name": "Gabriel",
+          "weight": 9.9
+        },
+        {
+          "name": "Jules",
+          "weight": 9.9
+        },
+        {
+          "name": "Hugo",
+          "weight": 9.9
+        },
+        {
+          "name": "Raphaël",
+          "weight": 9.9
+        },
+        {
+          "name": "Arthur",
+          "weight": 9.8
+        },
+        {
+          "name": "Léo",
+          "weight": 9.8
+        },
+        {
+          "name": "Mathis",
+          "weight": 9.8
+        },
+        {
+          "name": "Tom",
+          "weight": 9.8
+        },
+        {
+          "name": "Théo",
+          "weight": 9.7
+        },
+        {
+          "name": "Noah",
+          "weight": 9.7
+        },
+        {
+          "name": "Ethan",
+          "weight": 9.7
+        },
+        {
+          "name": "Timéo",
+          "weight": 9.7
+        },
+        {
+          "name": "Maël",
+          "weight": 9.7
+        },
+        {
+          "name": "Sacha",
+          "weight": 9.6
+        },
+        {
+          "name": "Paul",
+          "weight": 9.6
+        },
+        {
+          "name": "Clément",
+          "weight": 9.6
+        },
+        {
+          "name": "Baptiste",
+          "weight": 9.6
+        },
+        {
+          "name": "Maxime",
+          "weight": 9.6
+        },
+        {
+          "name": "Thomas",
+          "weight": 9.5
+        },
+        {
+          "name": "Alexandre",
+          "weight": 9.5
+        },
+        {
+          "name": "Antoine",
+          "weight": 9.5
+        },
+        {
+          "name": "Valentin",
+          "weight": 9.5
+        },
+        {
+          "name": "Romain",
+          "weight": 9.4
+        },
+        {
+          "name": "Quentin",
+          "weight": 9.4
+        },
+        {
+          "name": "Mathéo",
+          "weight": 9.4
+        },
+        {
+          "name": "Evan",
+          "weight": 9.4
+        },
+        {
+          "name": "Nolan",
+          "weight": 9.4
+        },
+        {
+          "name": "Axel",
+          "weight": 9.3
+        },
+        {
+          "name": "Samuel",
+          "weight": 9.3
+        },
+        {
+          "name": "Victor",
+          "weight": 9.3
+        },
+        {
+          "name": "Martin",
+          "weight": 9.3
+        },
+        {
+          "name": "Robin",
+          "weight": 9.3
+        },
+        {
+          "name": "Lenny",
+          "weight": 9.2
+        },
+        {
+          "name": "Kylian",
+          "weight": 9.2
+        },
+        {
+          "name": "Noé",
+          "weight": 9.2
+        },
+        {
+          "name": "Aaron",
+          "weight": 9.2
+        },
+        {
+          "name": "Liam",
+          "weight": 9.2
+        },
+        {
+          "name": "Matteo",
+          "weight": 9.1
+        },
+        {
+          "name": "Lilian",
+          "weight": 9.1
+        },
+        {
+          "name": "Tristan",
+          "weight": 9.1
+        },
+        {
+          "name": "Corentin",
+          "weight": 9.1
+        },
+        {
+          "name": "Florian",
+          "weight": 9.0
+        },
+        {
+          "name": "Bastien",
+          "weight": 9.0
+        },
+        {
+          "name": "Esteban",
+          "weight": 9.0
+        },
+        {
+          "name": "Malo",
+          "weight": 9.0
+        },
+        {
+          "name": "Gaspard",
+          "weight": 9.0
+        }
+      ],
+      "lastNames": [
+        {
+          "name": "Martin",
+          "weight": 10.0
+        },
+        {
+          "name": "Bernard",
+          "weight": 10.0
+        },
+        {
+          "name": "Dubois",
+          "weight": 10.0
+        },
+        {
+          "name": "Thomas",
+          "weight": 10.0
+        },
+        {
+          "name": "Robert",
+          "weight": 10.0
+        },
+        {
+          "name": "Richard",
+          "weight": 10.0
+        },
+        {
+          "name": "Petit",
+          "weight": 10.0
+        },
+        {
+          "name": "Durand",
+          "weight": 9.9
+        },
+        {
+          "name": "Leroy",
+          "weight": 9.9
+        },
+        {
+          "name": "Moreau",
+          "weight": 9.9
+        },
+        {
+          "name": "Simon",
+          "weight": 9.9
+        },
+        {
+          "name": "Laurent",
+          "weight": 9.9
+        },
+        {
+          "name": "Lefebvre",
+          "weight": 9.9
+        },
+        {
+          "name": "Michel",
+          "weight": 9.9
+        },
+        {
+          "name": "David",
+          "weight": 9.9
+        },
+        {
+          "name": "Bertrand",
+          "weight": 9.9
+        },
+        {
+          "name": "Roux",
+          "weight": 9.9
+        },
+        {
+          "name": "Vincent",
+          "weight": 9.9
+        },
+        {
+          "name": "Fournier",
+          "weight": 9.9
+        },
+        {
+          "name": "Morel",
+          "weight": 9.8
+        },
+        {
+          "name": "Girard",
+          "weight": 9.8
+        },
+        {
+          "name": "André",
+          "weight": 9.8
+        },
+        {
+          "name": "Mercier",
+          "weight": 9.8
+        },
+        {
+          "name": "Dupont",
+          "weight": 9.8
+        },
+        {
+          "name": "Lambert",
+          "weight": 9.8
+        },
+        {
+          "name": "Bonnet",
+          "weight": 9.8
+        },
+        {
+          "name": "François",
+          "weight": 9.8
+        },
+        {
+          "name": "Legrand",
+          "weight": 9.8
+        },
+        {
+          "name": "Garnier",
+          "weight": 9.8
+        },
+        {
+          "name": "Faure",
+          "weight": 9.8
+        },
+        {
+          "name": "Rousseau",
+          "weight": 9.8
+        },
+        {
+          "name": "Blanc",
+          "weight": 9.8
+        },
+        {
+          "name": "Guérin",
+          "weight": 9.7
+        },
+        {
+          "name": "Muller",
+          "weight": 9.7
+        },
+        {
+          "name": "Henry",
+          "weight": 9.7
+        },
+        {
+          "name": "Roussel",
+          "weight": 9.7
+        },
+        {
+          "name": "Nicolas",
+          "weight": 9.7
+        },
+        {
+          "name": "Perrin",
+          "weight": 9.7
+        },
+        {
+          "name": "Morin",
+          "weight": 9.7
+        },
+        {
+          "name": "Mathieu",
+          "weight": 9.7
+        },
+        {
+          "name": "Clément",
+          "weight": 9.7
+        },
+        {
+          "name": "Gauthier",
+          "weight": 9.7
+        },
+        {
+          "name": "Dumont",
+          "weight": 9.7
+        },
+        {
+          "name": "Fontaine",
+          "weight": 9.7
+        },
+        {
+          "name": "Chevalier",
+          "weight": 9.6
+        },
+        {
+          "name": "Robin",
+          "weight": 9.6
+        },
+        {
+          "name": "Masson",
+          "weight": 9.6
+        },
+        {
+          "name": "Gérard",
+          "weight": 9.6
+        },
+        {
+          "name": "Boyer",
+          "weight": 9.6
+        },
+        {
+          "name": "Denis",
+          "weight": 9.6
+        },
+        {
+          "name": "Lemaire",
+          "weight": 9.6
+        },
+        {
+          "name": "Duval",
+          "weight": 9.6
+        },
+        {
+          "name": "Joly",
+          "weight": 9.6
+        },
+        {
+          "name": "Roger",
+          "weight": 9.6
+        },
+        {
+          "name": "Roche",
+          "weight": 9.6
+        },
+        {
+          "name": "Roy",
+          "weight": 9.6
+        },
+        {
+          "name": "Noël",
+          "weight": 9.6
+        },
+        {
+          "name": "Meyer",
+          "weight": 9.5
+        },
+        {
+          "name": "Lucas",
+          "weight": 9.5
+        },
+        {
+          "name": "Meunier",
+          "weight": 9.5
+        },
+        {
+          "name": "Marchand",
+          "weight": 9.5
+        },
+        {
+          "name": "Dufour",
+          "weight": 9.5
+        },
+        {
+          "name": "Blanchard",
+          "weight": 9.5
+        },
+        {
+          "name": "Barbier",
+          "weight": 9.5
+        },
+        {
+          "name": "Brun",
+          "weight": 9.5
+        },
+        {
+          "name": "Dumas",
+          "weight": 9.5
+        },
+        {
+          "name": "Brunet",
+          "weight": 9.5
+        },
+        {
+          "name": "Schmitt",
+          "weight": 9.5
+        },
+        {
+          "name": "Leroux",
+          "weight": 9.5
+        },
+        {
+          "name": "Colin",
+          "weight": 9.4
+        },
+        {
+          "name": "Renard",
+          "weight": 9.4
+        },
+        {
+          "name": "Arnaud",
+          "weight": 9.4
+        },
+        {
+          "name": "Rolland",
+          "weight": 9.4
+        },
+        {
+          "name": "Caron",
+          "weight": 9.4
+        },
+        {
+          "name": "Aubert",
+          "weight": 9.4
+        },
+        {
+          "name": "Giraud",
+          "weight": 9.4
+        },
+        {
+          "name": "Leclerc",
+          "weight": 9.4
+        },
+        {
+          "name": "Vidal",
+          "weight": 9.4
+        },
+        {
+          "name": "Bourgeois",
+          "weight": 9.4
+        },
+        {
+          "name": "Renaud",
+          "weight": 9.4
+        },
+        {
+          "name": "Lemoine",
+          "weight": 9.4
+        },
+        {
+          "name": "Picard",
+          "weight": 9.4
+        },
+        {
+          "name": "Gaillard",
+          "weight": 9.3
+        },
+        {
+          "name": "Lacroix",
+          "weight": 9.3
+        },
+        {
+          "name": "Fabre",
+          "weight": 9.3
+        },
+        {
+          "name": "Dupuis",
+          "weight": 9.3
+        },
+        {
+          "name": "Olivier",
+          "weight": 9.3
+        },
+        {
+          "name": "Hubert",
+          "weight": 9.3
+        },
+        {
+          "name": "Charles",
+          "weight": 9.3
+        },
+        {
+          "name": "Rivière",
+          "weight": 9.3
+        },
+        {
+          "name": "Le Gall",
+          "weight": 9.3
+        },
+        {
+          "name": "Guillaume",
+          "weight": 9.3
+        },
+        {
+          "name": "Moulin",
+          "weight": 9.3
+        },
+        {
+          "name": "Berger",
+          "weight": 9.3
+        },
+        {
+          "name": "Lecomte",
+          "weight": 9.2
+        },
+        {
+          "name": "Fleury",
+          "weight": 9.2
+        },
+        {
+          "name": "Carpentier",
+          "weight": 9.2
+        },
+        {
+          "name": "Benoit",
+          "weight": 9.2
+        },
+        {
+          "name": "Maillard",
+          "weight": 9.2
+        },
+        {
+          "name": "Aubry",
+          "weight": 9.2
+        },
+        {
+          "name": "Vasseur",
+          "weight": 9.2
+        },
+        {
+          "name": "Le Roux",
+          "weight": 9.2
+        },
+        {
+          "name": "Renault",
+          "weight": 9.2
+        },
+        {
+          "name": "Jacquet",
+          "weight": 9.2
+        },
+        {
+          "name": "Prévost",
+          "weight": 9.2
+        },
+        {
+          "name": "Poirier",
+          "weight": 9.2
+        },
+        {
+          "name": "Charpentier",
+          "weight": 9.2
+        },
+        {
+          "name": "Royer",
+          "weight": 9.1
+        },
+        {
+          "name": "Huet",
+          "weight": 9.1
+        },
+        {
+          "name": "Baron",
+          "weight": 9.1
+        },
+        {
+          "name": "Dupuy",
+          "weight": 9.1
+        },
+        {
+          "name": "Pons",
+          "weight": 9.1
+        },
+        {
+          "name": "Lainé",
+          "weight": 9.1
+        },
+        {
+          "name": "Carré",
+          "weight": 9.1
+        },
+        {
+          "name": "Breton",
+          "weight": 9.1
+        },
+        {
+          "name": "Rémy",
+          "weight": 9.1
+        },
+        {
+          "name": "Schneider",
+          "weight": 9.1
+        },
+        {
+          "name": "Perrot",
+          "weight": 9.1
+        },
+        {
+          "name": "Guyot",
+          "weight": 9.1
+        },
+        {
+          "name": "Barre",
+          "weight": 9.0
+        },
+        {
+          "name": "Marty",
+          "weight": 9.0
+        },
+        {
+          "name": "Cousin",
+          "weight": 9.0
+        }
+      ]
+    },
+    "maghreb": {
+      "firstNames": [
+        {
+          "name": "Adam",
+          "weight": 10.0
+        },
+        {
+          "name": "Yanis",
+          "weight": 10.0
+        },
+        {
+          "name": "Rayan",
+          "weight": 9.9
+        },
+        {
+          "name": "Ilyes",
+          "weight": 9.9
+        },
+        {
+          "name": "Amine",
+          "weight": 9.8
+        },
+        {
+          "name": "Mehdi",
+          "weight": 9.8
+        },
+        {
+          "name": "Sofiane",
+          "weight": 9.8
+        },
+        {
+          "name": "Bilal",
+          "weight": 9.7
+        },
+        {
+          "name": "Nassim",
+          "weight": 9.7
+        },
+        {
+          "name": "Walid",
+          "weight": 9.6
+        },
+        {
+          "name": "Yacine",
+          "weight": 9.6
+        },
+        {
+          "name": "Anis",
+          "weight": 9.6
+        },
+        {
+          "name": "Hamza",
+          "weight": 9.5
+        },
+        {
+          "name": "Ayoub",
+          "weight": 9.5
+        },
+        {
+          "name": "Ismaël",
+          "weight": 9.4
+        },
+        {
+          "name": "Zakaria",
+          "weight": 9.4
+        },
+        {
+          "name": "Idris",
+          "weight": 9.4
+        },
+        {
+          "name": "Mohamed",
+          "weight": 9.3
+        },
+        {
+          "name": "Younes",
+          "weight": 9.3
+        },
+        {
+          "name": "Ryad",
+          "weight": 9.2
+        },
+        {
+          "name": "Nabil",
+          "weight": 9.2
+        },
+        {
+          "name": "Malik",
+          "weight": 9.1
+        },
+        {
+          "name": "Karim",
+          "weight": 9.1
+        },
+        {
+          "name": "Samir",
+          "weight": 9.1
+        },
+        {
+          "name": "Ilan",
+          "weight": 9.0
+        },
+        {
+          "name": "Imran",
+          "weight": 9.0
+        },
+        {
+          "name": "Naïm",
+          "weight": 8.9
+        },
+        {
+          "name": "Sami",
+          "weight": 8.9
+        }
+      ],
+      "lastNames": [
+        {
+          "name": "Benali",
+          "weight": 10.0
+        },
+        {
+          "name": "Haddad",
+          "weight": 10.0
+        },
+        {
+          "name": "Mansouri",
+          "weight": 10.0
+        },
+        {
+          "name": "Belkacem",
+          "weight": 9.9
+        },
+        {
+          "name": "Bouzid",
+          "weight": 9.9
+        },
+        {
+          "name": "Cherif",
+          "weight": 9.9
+        },
+        {
+          "name": "Amrani",
+          "weight": 9.9
+        },
+        {
+          "name": "Hamidi",
+          "weight": 9.8
+        },
+        {
+          "name": "Brahimi",
+          "weight": 9.8
+        },
+        {
+          "name": "Saïdi",
+          "weight": 9.8
+        },
+        {
+          "name": "Meziane",
+          "weight": 9.8
+        },
+        {
+          "name": "Benyahia",
+          "weight": 9.7
+        },
+        {
+          "name": "Kaci",
+          "weight": 9.7
+        },
+        {
+          "name": "Ziani",
+          "weight": 9.7
+        },
+        {
+          "name": "Aït Ali",
+          "weight": 9.7
+        },
+        {
+          "name": "Bensalem",
+          "weight": 9.6
+        },
+        {
+          "name": "Boudjema",
+          "weight": 9.6
+        },
+        {
+          "name": "Rahmani",
+          "weight": 9.6
+        },
+        {
+          "name": "Djebbar",
+          "weight": 9.6
+        },
+        {
+          "name": "Lahlou",
+          "weight": 9.6
+        },
+        {
+          "name": "Toumi",
+          "weight": 9.5
+        },
+        {
+          "name": "Bakkali",
+          "weight": 9.5
+        },
+        {
+          "name": "El Amrani",
+          "weight": 9.5
+        },
+        {
+          "name": "Chaouch",
+          "weight": 9.5
+        },
+        {
+          "name": "Ferhat",
+          "weight": 9.4
+        },
+        {
+          "name": "Kaddour",
+          "weight": 9.4
+        },
+        {
+          "name": "Laroussi",
+          "weight": 9.4
+        },
+        {
+          "name": "Mekki",
+          "weight": 9.4
+        },
+        {
+          "name": "Ouali",
+          "weight": 9.3
+        },
+        {
+          "name": "Slimani",
+          "weight": 9.3
+        },
+        {
+          "name": "Tahiri",
+          "weight": 9.3
+        },
+        {
+          "name": "Hadj",
+          "weight": 9.3
+        },
+        {
+          "name": "Belaïd",
+          "weight": 9.2
+        },
+        {
+          "name": "Messaoudi",
+          "weight": 9.2
+        },
+        {
+          "name": "Aouad",
+          "weight": 9.2
+        },
+        {
+          "name": "Zerrouki",
+          "weight": 9.2
+        },
+        {
+          "name": "Guerfi",
+          "weight": 9.2
+        },
+        {
+          "name": "Boukhari",
+          "weight": 9.1
+        },
+        {
+          "name": "Idrissi",
+          "weight": 9.1
+        },
+        {
+          "name": "Hammoudi",
+          "weight": 9.1
+        }
+      ]
+    },
+    "west_africa": {
+      "firstNames": [
+        {
+          "name": "Moussa",
+          "weight": 10.0
+        },
+        {
+          "name": "Mamadou",
+          "weight": 10.0
+        },
+        {
+          "name": "Ibrahima",
+          "weight": 9.9
+        },
+        {
+          "name": "Ousmane",
+          "weight": 9.9
+        },
+        {
+          "name": "Abdoulaye",
+          "weight": 9.9
+        },
+        {
+          "name": "Cheick",
+          "weight": 9.8
+        },
+        {
+          "name": "Sekou",
+          "weight": 9.8
+        },
+        {
+          "name": "Souleymane",
+          "weight": 9.8
+        },
+        {
+          "name": "Bakary",
+          "weight": 9.8
+        },
+        {
+          "name": "Lamine",
+          "weight": 9.7
+        },
+        {
+          "name": "Alassane",
+          "weight": 9.7
+        },
+        {
+          "name": "Boubacar",
+          "weight": 9.7
+        },
+        {
+          "name": "Amadou",
+          "weight": 9.6
+        },
+        {
+          "name": "Yaya",
+          "weight": 9.6
+        },
+        {
+          "name": "Issa",
+          "weight": 9.6
+        },
+        {
+          "name": "Kylian",
+          "weight": 9.5
+        },
+        {
+          "name": "Ethan",
+          "weight": 9.5
+        },
+        {
+          "name": "Nathan",
+          "weight": 9.5
+        },
+        {
+          "name": "Noah",
+          "weight": 9.4
+        },
+        {
+          "name": "Ilan",
+          "weight": 9.4
+        },
+        {
+          "name": "Elijah",
+          "weight": 9.4
+        },
+        {
+          "name": "Ryan",
+          "weight": 9.3
+        },
+        {
+          "name": "Isaac",
+          "weight": 9.3
+        },
+        {
+          "name": "Mohamed",
+          "weight": 9.3
+        },
+        {
+          "name": "Adama",
+          "weight": 9.3
+        },
+        {
+          "name": "Seydou",
+          "weight": 9.2
+        },
+        {
+          "name": "Malick",
+          "weight": 9.2
+        },
+        {
+          "name": "Samba",
+          "weight": 9.2
+        },
+        {
+          "name": "Djibril",
+          "weight": 9.1
+        },
+        {
+          "name": "Aboubacar",
+          "weight": 9.1
+        },
+        {
+          "name": "Elhadji",
+          "weight": 9.1
+        },
+        {
+          "name": "Fodé",
+          "weight": 9.0
+        }
+      ],
+      "lastNames": [
+        {
+          "name": "Diallo",
+          "weight": 10.0
+        },
+        {
+          "name": "Traoré",
+          "weight": 10.0
+        },
+        {
+          "name": "Koné",
+          "weight": 10.0
+        },
+        {
+          "name": "Coulibaly",
+          "weight": 9.9
+        },
+        {
+          "name": "Diarra",
+          "weight": 9.9
+        },
+        {
+          "name": "Camara",
+          "weight": 9.9
+        },
+        {
+          "name": "Cissé",
+          "weight": 9.9
+        },
+        {
+          "name": "Sow",
+          "weight": 9.8
+        },
+        {
+          "name": "Bah",
+          "weight": 9.8
+        },
+        {
+          "name": "Keita",
+          "weight": 9.8
+        },
+        {
+          "name": "Touré",
+          "weight": 9.8
+        },
+        {
+          "name": "Fofana",
+          "weight": 9.8
+        },
+        {
+          "name": "Sylla",
+          "weight": 9.7
+        },
+        {
+          "name": "Konaté",
+          "weight": 9.7
+        },
+        {
+          "name": "Diop",
+          "weight": 9.7
+        },
+        {
+          "name": "Ndiaye",
+          "weight": 9.7
+        },
+        {
+          "name": "Fall",
+          "weight": 9.7
+        },
+        {
+          "name": "Sarr",
+          "weight": 9.6
+        },
+        {
+          "name": "Gueye",
+          "weight": 9.6
+        },
+        {
+          "name": "Faye",
+          "weight": 9.6
+        },
+        {
+          "name": "Diakité",
+          "weight": 9.6
+        },
+        {
+          "name": "Doumbia",
+          "weight": 9.5
+        },
+        {
+          "name": "Sangaré",
+          "weight": 9.5
+        },
+        {
+          "name": "Sacko",
+          "weight": 9.5
+        },
+        {
+          "name": "Soumaré",
+          "weight": 9.5
+        },
+        {
+          "name": "Barry",
+          "weight": 9.5
+        },
+        {
+          "name": "Baldé",
+          "weight": 9.4
+        },
+        {
+          "name": "Kouassi",
+          "weight": 9.4
+        },
+        {
+          "name": "Kouamé",
+          "weight": 9.4
+        },
+        {
+          "name": "Yao",
+          "weight": 9.4
+        },
+        {
+          "name": "Bamba",
+          "weight": 9.3
+        },
+        {
+          "name": "Ouattara",
+          "weight": 9.3
+        },
+        {
+          "name": "Diabaté",
+          "weight": 9.3
+        },
+        {
+          "name": "Tall",
+          "weight": 9.3
+        },
+        {
+          "name": "Mbaye",
+          "weight": 9.3
+        },
+        {
+          "name": "Seck",
+          "weight": 9.2
+        },
+        {
+          "name": "Niang",
+          "weight": 9.2
+        },
+        {
+          "name": "Wade",
+          "weight": 9.2
+        },
+        {
+          "name": "Sy",
+          "weight": 9.2
+        },
+        {
+          "name": "Ba",
+          "weight": 9.2
+        },
+        {
+          "name": "Dramé",
+          "weight": 9.1
+        },
+        {
+          "name": "Dieng",
+          "weight": 9.1
+        },
+        {
+          "name": "Magassa",
+          "weight": 9.1
+        },
+        {
+          "name": "Tounkara",
+          "weight": 9.1
+        },
+        {
+          "name": "Sissoko",
+          "weight": 9.0
+        },
+        {
+          "name": "Konté",
+          "weight": 9.0
+        },
+        {
+          "name": "Gassama",
+          "weight": 9.0
+        },
+        {
+          "name": "Doucouré",
+          "weight": 9.0
+        },
+        {
+          "name": "Bathily",
+          "weight": 9.0
+        },
+        {
+          "name": "Kamara",
+          "weight": 8.9
+        }
+      ]
+    },
+    "central_africa": {
+      "firstNames": [
+        {
+          "name": "Christ",
+          "weight": 10.0
+        },
+        {
+          "name": "Grâce",
+          "weight": 10.0
+        },
+        {
+          "name": "Exaucé",
+          "weight": 9.9
+        },
+        {
+          "name": "Bryan",
+          "weight": 9.9
+        },
+        {
+          "name": "Dylan",
+          "weight": 9.8
+        },
+        {
+          "name": "Jordan",
+          "weight": 9.8
+        },
+        {
+          "name": "Ryan",
+          "weight": 9.8
+        },
+        {
+          "name": "Brandon",
+          "weight": 9.7
+        },
+        {
+          "name": "Kevin",
+          "weight": 9.7
+        },
+        {
+          "name": "Joël",
+          "weight": 9.7
+        },
+        {
+          "name": "Patrick",
+          "weight": 9.6
+        },
+        {
+          "name": "Junior",
+          "weight": 9.6
+        },
+        {
+          "name": "Steve",
+          "weight": 9.5
+        },
+        {
+          "name": "Yohan",
+          "weight": 9.5
+        },
+        {
+          "name": "Jason",
+          "weight": 9.5
+        },
+        {
+          "name": "Ethan",
+          "weight": 9.4
+        },
+        {
+          "name": "Noah",
+          "weight": 9.4
+        },
+        {
+          "name": "Élie",
+          "weight": 9.3
+        },
+        {
+          "name": "Merveil",
+          "weight": 9.3
+        },
+        {
+          "name": "Prince",
+          "weight": 9.3
+        },
+        {
+          "name": "Daniel",
+          "weight": 9.2
+        },
+        {
+          "name": "Samuel",
+          "weight": 9.2
+        },
+        {
+          "name": "Emmanuel",
+          "weight": 9.1
+        },
+        {
+          "name": "Josué",
+          "weight": 9.1
+        },
+        {
+          "name": "Lévi",
+          "weight": 9.1
+        },
+        {
+          "name": "Jérémie",
+          "weight": 9.0
+        },
+        {
+          "name": "Gloire",
+          "weight": 9.0
+        },
+        {
+          "name": "Divin",
+          "weight": 9.0
+        }
+      ],
+      "lastNames": [
+        {
+          "name": "Mbemba",
+          "weight": 10.0
+        },
+        {
+          "name": "Kabongo",
+          "weight": 10.0
+        },
+        {
+          "name": "Ilunga",
+          "weight": 10.0
+        },
+        {
+          "name": "Tshibangu",
+          "weight": 9.9
+        },
+        {
+          "name": "Mukendi",
+          "weight": 9.9
+        },
+        {
+          "name": "Kalonji",
+          "weight": 9.9
+        },
+        {
+          "name": "Ngoma",
+          "weight": 9.9
+        },
+        {
+          "name": "Malonga",
+          "weight": 9.8
+        },
+        {
+          "name": "Makiadi",
+          "weight": 9.8
+        },
+        {
+          "name": "Nzinga",
+          "weight": 9.8
+        },
+        {
+          "name": "Essomba",
+          "weight": 9.8
+        },
+        {
+          "name": "Mbarga",
+          "weight": 9.7
+        },
+        {
+          "name": "Atangana",
+          "weight": 9.7
+        },
+        {
+          "name": "Manga",
+          "weight": 9.7
+        },
+        {
+          "name": "Owona",
+          "weight": 9.7
+        },
+        {
+          "name": "Ebanda",
+          "weight": 9.6
+        },
+        {
+          "name": "Ndongo",
+          "weight": 9.6
+        },
+        {
+          "name": "Mvondo",
+          "weight": 9.6
+        },
+        {
+          "name": "Fokou",
+          "weight": 9.6
+        },
+        {
+          "name": "Nana",
+          "weight": 9.5
+        },
+        {
+          "name": "Kamga",
+          "weight": 9.5
+        },
+        {
+          "name": "Wamba",
+          "weight": 9.5
+        },
+        {
+          "name": "Ngassa",
+          "weight": 9.5
+        },
+        {
+          "name": "Mavinga",
+          "weight": 9.4
+        },
+        {
+          "name": "Mbala",
+          "weight": 9.4
+        },
+        {
+          "name": "Nsimba",
+          "weight": 9.4
+        },
+        {
+          "name": "Kiala",
+          "weight": 9.4
+        },
+        {
+          "name": "Mabiala",
+          "weight": 9.3
+        },
+        {
+          "name": "Lumbala",
+          "weight": 9.3
+        },
+        {
+          "name": "Tshimanga",
+          "weight": 9.3
+        },
+        {
+          "name": "Bokanga",
+          "weight": 9.3
+        },
+        {
+          "name": "Mayala",
+          "weight": 9.2
+        },
+        {
+          "name": "Nkounkou",
+          "weight": 9.2
+        },
+        {
+          "name": "Moukoko",
+          "weight": 9.2
+        },
+        {
+          "name": "Bikoro",
+          "weight": 9.2
+        },
+        {
+          "name": "Abessolo",
+          "weight": 9.2
+        },
+        {
+          "name": "Ekotto",
+          "weight": 9.1
+        },
+        {
+          "name": "Ngando",
+          "weight": 9.1
+        },
+        {
+          "name": "Ondoua",
+          "weight": 9.1
+        },
+        {
+          "name": "Tsimba",
+          "weight": 9.1
+        }
+      ]
+    },
+    "antilles": {
+      "firstNames": [
+        {
+          "name": "Kévin",
+          "weight": 10.0
+        },
+        {
+          "name": "Steeve",
+          "weight": 10.0
+        },
+        {
+          "name": "Jordan",
+          "weight": 9.9
+        },
+        {
+          "name": "Dylan",
+          "weight": 9.9
+        },
+        {
+          "name": "Teddy",
+          "weight": 9.8
+        },
+        {
+          "name": "Willy",
+          "weight": 9.8
+        },
+        {
+          "name": "Jérémy",
+          "weight": 9.8
+        },
+        {
+          "name": "Mickaël",
+          "weight": 9.7
+        },
+        {
+          "name": "Ludovic",
+          "weight": 9.7
+        },
+        {
+          "name": "Nathan",
+          "weight": 9.6
+        },
+        {
+          "name": "Enzo",
+          "weight": 9.6
+        },
+        {
+          "name": "Mattéo",
+          "weight": 9.5
+        },
+        {
+          "name": "Kenzo",
+          "weight": 9.5
+        },
+        {
+          "name": "Ethan",
+          "weight": 9.5
+        },
+        {
+          "name": "Noah",
+          "weight": 9.4
+        },
+        {
+          "name": "Lenny",
+          "weight": 9.4
+        },
+        {
+          "name": "Thierry",
+          "weight": 9.3
+        },
+        {
+          "name": "Johan",
+          "weight": 9.3
+        },
+        {
+          "name": "Loïc",
+          "weight": 9.3
+        },
+        {
+          "name": "Yanis",
+          "weight": 9.2
+        },
+        {
+          "name": "Rudy",
+          "weight": 9.2
+        },
+        {
+          "name": "Mike",
+          "weight": 9.1
+        },
+        {
+          "name": "Wesley",
+          "weight": 9.1
+        },
+        {
+          "name": "Kelyan",
+          "weight": 9.1
+        },
+        {
+          "name": "Ilyan",
+          "weight": 9.0
+        },
+        {
+          "name": "Shaïly",
+          "weight": 9.0
+        },
+        {
+          "name": "Eddy",
+          "weight": 8.9
+        }
+      ],
+      "lastNames": [
+        {
+          "name": "Pierre-Louis",
+          "weight": 10.0
+        },
+        {
+          "name": "Jean-Baptiste",
+          "weight": 10.0
+        },
+        {
+          "name": "Saint-Louis",
+          "weight": 10.0
+        },
+        {
+          "name": "Alexis",
+          "weight": 9.9
+        },
+        {
+          "name": "Cléry",
+          "weight": 9.9
+        },
+        {
+          "name": "Destin",
+          "weight": 9.9
+        },
+        {
+          "name": "Charlery",
+          "weight": 9.9
+        },
+        {
+          "name": "Lubin",
+          "weight": 9.8
+        },
+        {
+          "name": "Bellance",
+          "weight": 9.8
+        },
+        {
+          "name": "Rosier",
+          "weight": 9.8
+        },
+        {
+          "name": "Edmond",
+          "weight": 9.8
+        },
+        {
+          "name": "Ursulet",
+          "weight": 9.8
+        },
+        {
+          "name": "Valérius",
+          "weight": 9.7
+        },
+        {
+          "name": "Théodore",
+          "weight": 9.7
+        },
+        {
+          "name": "Calixte",
+          "weight": 9.7
+        },
+        {
+          "name": "Félicité",
+          "weight": 9.7
+        },
+        {
+          "name": "Belfort",
+          "weight": 9.6
+        },
+        {
+          "name": "Zénon",
+          "weight": 9.6
+        },
+        {
+          "name": "Jean-Charles",
+          "weight": 9.6
+        },
+        {
+          "name": "Marie-Sainte",
+          "weight": 9.6
+        },
+        {
+          "name": "Eustache",
+          "weight": 9.5
+        },
+        {
+          "name": "Bonheur",
+          "weight": 9.5
+        },
+        {
+          "name": "Toussaint",
+          "weight": 9.5
+        },
+        {
+          "name": "Lafortune",
+          "weight": 9.5
+        },
+        {
+          "name": "Anicet",
+          "weight": 9.5
+        },
+        {
+          "name": "Sylvestre",
+          "weight": 9.4
+        },
+        {
+          "name": "Cyrille",
+          "weight": 9.4
+        },
+        {
+          "name": "Placide",
+          "weight": 9.4
+        },
+        {
+          "name": "Hippolyte",
+          "weight": 9.4
+        },
+        {
+          "name": "Romuald",
+          "weight": 9.3
+        },
+        {
+          "name": "Lucien",
+          "weight": 9.3
+        },
+        {
+          "name": "Jean-Marie",
+          "weight": 9.3
+        },
+        {
+          "name": "Fortuné",
+          "weight": 9.3
+        },
+        {
+          "name": "Gustave",
+          "weight": 9.3
+        },
+        {
+          "name": "Nestoret",
+          "weight": 9.2
+        },
+        {
+          "name": "Mondésir",
+          "weight": 9.2
+        }
+      ]
+    },
+    "reunion": {
+      "firstNames": [
+        {
+          "name": "Kévin",
+          "weight": 10.0
+        },
+        {
+          "name": "Jordan",
+          "weight": 9.9
+        },
+        {
+          "name": "Dylan",
+          "weight": 9.9
+        },
+        {
+          "name": "Johan",
+          "weight": 9.8
+        },
+        {
+          "name": "Mathis",
+          "weight": 9.7
+        },
+        {
+          "name": "Enzo",
+          "weight": 9.7
+        },
+        {
+          "name": "Lucas",
+          "weight": 9.6
+        },
+        {
+          "name": "Nathan",
+          "weight": 9.5
+        },
+        {
+          "name": "Noah",
+          "weight": 9.5
+        },
+        {
+          "name": "Ethan",
+          "weight": 9.4
+        },
+        {
+          "name": "Teddy",
+          "weight": 9.3
+        },
+        {
+          "name": "Loïc",
+          "weight": 9.3
+        },
+        {
+          "name": "Yohan",
+          "weight": 9.2
+        },
+        {
+          "name": "Mattéo",
+          "weight": 9.1
+        },
+        {
+          "name": "Rayan",
+          "weight": 9.1
+        },
+        {
+          "name": "Ilan",
+          "weight": 9.0
+        },
+        {
+          "name": "Tom",
+          "weight": 8.9
+        },
+        {
+          "name": "Lenny",
+          "weight": 8.9
+        }
+      ],
+      "lastNames": [
+        {
+          "name": "Payet",
+          "weight": 10.0
+        },
+        {
+          "name": "Hoarau",
+          "weight": 10.0
+        },
+        {
+          "name": "Grondin",
+          "weight": 9.9
+        },
+        {
+          "name": "Fontaine",
+          "weight": 9.9
+        },
+        {
+          "name": "Rivière",
+          "weight": 9.9
+        },
+        {
+          "name": "Turpin",
+          "weight": 9.8
+        },
+        {
+          "name": "Técher",
+          "weight": 9.8
+        },
+        {
+          "name": "Lebon",
+          "weight": 9.8
+        },
+        {
+          "name": "Robert",
+          "weight": 9.7
+        },
+        {
+          "name": "Boyer",
+          "weight": 9.7
+        },
+        {
+          "name": "Hoareau",
+          "weight": 9.7
+        },
+        {
+          "name": "Nativel",
+          "weight": 9.7
+        },
+        {
+          "name": "Maillot",
+          "weight": 9.6
+        },
+        {
+          "name": "Clain",
+          "weight": 9.6
+        },
+        {
+          "name": "Dijoux",
+          "weight": 9.6
+        },
+        {
+          "name": "Lauret",
+          "weight": 9.5
+        },
+        {
+          "name": "Ramassamy",
+          "weight": 9.5
+        },
+        {
+          "name": "Moutou",
+          "weight": 9.5
+        },
+        {
+          "name": "Sinimalé",
+          "weight": 9.4
+        },
+        {
+          "name": "Gonthier",
+          "weight": 9.4
+        },
+        {
+          "name": "Morel",
+          "weight": 9.4
+        },
+        {
+          "name": "Lebreton",
+          "weight": 9.3
+        },
+        {
+          "name": "Ethève",
+          "weight": 9.3
+        },
+        {
+          "name": "Lallemand",
+          "weight": 9.3
+        },
+        {
+          "name": "Mussard",
+          "weight": 9.2
+        },
+        {
+          "name": "Bègue",
+          "weight": 9.2
+        },
+        {
+          "name": "Sautron",
+          "weight": 9.2
+        },
+        {
+          "name": "Picard",
+          "weight": 9.1
+        },
+        {
+          "name": "Damour",
+          "weight": 9.1
+        },
+        {
+          "name": "Fontaine",
+          "weight": 9.1
+        }
+      ]
+    },
+    "portuguese": {
+      "firstNames": [
+        {
+          "name": "Lucas",
+          "weight": 10.0
+        },
+        {
+          "name": "Tiago",
+          "weight": 9.9
+        },
+        {
+          "name": "Rafael",
+          "weight": 9.9
+        },
+        {
+          "name": "Diogo",
+          "weight": 9.8
+        },
+        {
+          "name": "Hugo",
+          "weight": 9.7
+        },
+        {
+          "name": "Enzo",
+          "weight": 9.7
+        },
+        {
+          "name": "Mathéo",
+          "weight": 9.6
+        },
+        {
+          "name": "Nathan",
+          "weight": 9.5
+        },
+        {
+          "name": "Gabriel",
+          "weight": 9.5
+        },
+        {
+          "name": "Tomas",
+          "weight": 9.4
+        },
+        {
+          "name": "Bruno",
+          "weight": 9.3
+        },
+        {
+          "name": "Ruben",
+          "weight": 9.3
+        },
+        {
+          "name": "Leandro",
+          "weight": 9.2
+        },
+        {
+          "name": "Alexandre",
+          "weight": 9.1
+        },
+        {
+          "name": "Kévin",
+          "weight": 9.1
+        },
+        {
+          "name": "David",
+          "weight": 9.0
+        }
+      ],
+      "lastNames": [
+        {
+          "name": "Da Silva",
+          "weight": 10.0
+        },
+        {
+          "name": "Dos Santos",
+          "weight": 10.0
+        },
+        {
+          "name": "Pereira",
+          "weight": 9.9
+        },
+        {
+          "name": "Ferreira",
+          "weight": 9.9
+        },
+        {
+          "name": "Rodrigues",
+          "weight": 9.9
+        },
+        {
+          "name": "Fernandes",
+          "weight": 9.8
+        },
+        {
+          "name": "Gonçalves",
+          "weight": 9.8
+        },
+        {
+          "name": "Lopes",
+          "weight": 9.7
+        },
+        {
+          "name": "Martins",
+          "weight": 9.7
+        },
+        {
+          "name": "Teixeira",
+          "weight": 9.7
+        },
+        {
+          "name": "Carvalho",
+          "weight": 9.6
+        },
+        {
+          "name": "Oliveira",
+          "weight": 9.6
+        },
+        {
+          "name": "Sousa",
+          "weight": 9.6
+        },
+        {
+          "name": "Correia",
+          "weight": 9.5
+        },
+        {
+          "name": "Pinto",
+          "weight": 9.5
+        },
+        {
+          "name": "Mendes",
+          "weight": 9.5
+        },
+        {
+          "name": "Ribeiro",
+          "weight": 9.4
+        },
+        {
+          "name": "Monteiro",
+          "weight": 9.4
+        },
+        {
+          "name": "Cardoso",
+          "weight": 9.3
+        },
+        {
+          "name": "Almeida",
+          "weight": 9.3
+        },
+        {
+          "name": "Da Costa",
+          "weight": 9.3
+        },
+        {
+          "name": "Marques",
+          "weight": 9.2
+        },
+        {
+          "name": "Moreira",
+          "weight": 9.2
+        },
+        {
+          "name": "Vieira",
+          "weight": 9.2
+        }
+      ]
+    },
+    "italian_spanish": {
+      "firstNames": [
+        {
+          "name": "Lucas",
+          "weight": 10.0
+        },
+        {
+          "name": "Enzo",
+          "weight": 9.9
+        },
+        {
+          "name": "Mattéo",
+          "weight": 9.9
+        },
+        {
+          "name": "Hugo",
+          "weight": 9.8
+        },
+        {
+          "name": "Léo",
+          "weight": 9.8
+        },
+        {
+          "name": "Nicolas",
+          "weight": 9.7
+        },
+        {
+          "name": "Antoine",
+          "weight": 9.7
+        },
+        {
+          "name": "Julien",
+          "weight": 9.6
+        },
+        {
+          "name": "Alexandre",
+          "weight": 9.5
+        },
+        {
+          "name": "Raphaël",
+          "weight": 9.5
+        },
+        {
+          "name": "Gabriel",
+          "weight": 9.4
+        },
+        {
+          "name": "Thomas",
+          "weight": 9.4
+        },
+        {
+          "name": "Adrien",
+          "weight": 9.3
+        },
+        {
+          "name": "Lorenzo",
+          "weight": 9.3
+        },
+        {
+          "name": "Marco",
+          "weight": 9.2
+        },
+        {
+          "name": "Diego",
+          "weight": 9.2
+        },
+        {
+          "name": "Pablo",
+          "weight": 9.1
+        },
+        {
+          "name": "Luca",
+          "weight": 9.0
+        },
+        {
+          "name": "Nino",
+          "weight": 9.0
+        }
+      ],
+      "lastNames": [
+        {
+          "name": "Garcia",
+          "weight": 10.0
+        },
+        {
+          "name": "Martinez",
+          "weight": 10.0
+        },
+        {
+          "name": "Lopez",
+          "weight": 9.9
+        },
+        {
+          "name": "Sanchez",
+          "weight": 9.9
+        },
+        {
+          "name": "Perez",
+          "weight": 9.9
+        },
+        {
+          "name": "Fernandez",
+          "weight": 9.9
+        },
+        {
+          "name": "Gonzalez",
+          "weight": 9.8
+        },
+        {
+          "name": "Rodriguez",
+          "weight": 9.8
+        },
+        {
+          "name": "Gomez",
+          "weight": 9.8
+        },
+        {
+          "name": "Ruiz",
+          "weight": 9.7
+        },
+        {
+          "name": "Hernandez",
+          "weight": 9.7
+        },
+        {
+          "name": "Moreno",
+          "weight": 9.7
+        },
+        {
+          "name": "Romero",
+          "weight": 9.7
+        },
+        {
+          "name": "Navarro",
+          "weight": 9.6
+        },
+        {
+          "name": "Rossi",
+          "weight": 9.6
+        },
+        {
+          "name": "Russo",
+          "weight": 9.6
+        },
+        {
+          "name": "Ferrari",
+          "weight": 9.5
+        },
+        {
+          "name": "Bianchi",
+          "weight": 9.5
+        },
+        {
+          "name": "Romano",
+          "weight": 9.5
+        },
+        {
+          "name": "Costa",
+          "weight": 9.5
+        },
+        {
+          "name": "Ricci",
+          "weight": 9.4
+        },
+        {
+          "name": "Marino",
+          "weight": 9.4
+        },
+        {
+          "name": "Greco",
+          "weight": 9.4
+        },
+        {
+          "name": "Bruno",
+          "weight": 9.3
+        },
+        {
+          "name": "Conti",
+          "weight": 9.3
+        },
+        {
+          "name": "Esposito",
+          "weight": 9.3
+        },
+        {
+          "name": "Colombo",
+          "weight": 9.2
+        },
+        {
+          "name": "Rizzo",
+          "weight": 9.2
+        },
+        {
+          "name": "Moretti",
+          "weight": 9.2
+        },
+        {
+          "name": "Lombardi",
+          "weight": 9.2
+        },
+        {
+          "name": "Torres",
+          "weight": 9.1
+        },
+        {
+          "name": "Diaz",
+          "weight": 9.1
+        },
+        {
+          "name": "Vidal",
+          "weight": 9.1
+        },
+        {
+          "name": "Serrano",
+          "weight": 9.0
+        }
+      ]
+    },
+    "asian": {
+      "firstNames": [
+        {
+          "name": "Kevin",
+          "weight": 10.0
+        },
+        {
+          "name": "Thomas",
+          "weight": 9.9
+        },
+        {
+          "name": "Lucas",
+          "weight": 9.9
+        },
+        {
+          "name": "Julien",
+          "weight": 9.8
+        },
+        {
+          "name": "Nicolas",
+          "weight": 9.7
+        },
+        {
+          "name": "Alexandre",
+          "weight": 9.7
+        },
+        {
+          "name": "David",
+          "weight": 9.6
+        },
+        {
+          "name": "Tony",
+          "weight": 9.6
+        },
+        {
+          "name": "Anthony",
+          "weight": 9.5
+        },
+        {
+          "name": "Maxime",
+          "weight": 9.4
+        },
+        {
+          "name": "Théo",
+          "weight": 9.4
+        },
+        {
+          "name": "Ethan",
+          "weight": 9.3
+        },
+        {
+          "name": "Nathan",
+          "weight": 9.2
+        },
+        {
+          "name": "Léo",
+          "weight": 9.2
+        },
+        {
+          "name": "Hugo",
+          "weight": 9.1
+        },
+        {
+          "name": "Kenji",
+          "weight": 9.1
+        },
+        {
+          "name": "Minh",
+          "weight": 9.0
+        },
+        {
+          "name": "Bao",
+          "weight": 8.9
+        }
+      ],
+      "lastNames": [
+        {
+          "name": "Nguyen",
+          "weight": 10.0
+        },
+        {
+          "name": "Tran",
+          "weight": 9.9
+        },
+        {
+          "name": "Le",
+          "weight": 9.9
+        },
+        {
+          "name": "Pham",
+          "weight": 9.8
+        },
+        {
+          "name": "Hoang",
+          "weight": 9.8
+        },
+        {
+          "name": "Phan",
+          "weight": 9.7
+        },
+        {
+          "name": "Vu",
+          "weight": 9.7
+        },
+        {
+          "name": "Dang",
+          "weight": 9.6
+        },
+        {
+          "name": "Bui",
+          "weight": 9.5
+        },
+        {
+          "name": "Do",
+          "weight": 9.5
+        },
+        {
+          "name": "Ngo",
+          "weight": 9.4
+        },
+        {
+          "name": "Duong",
+          "weight": 9.4
+        },
+        {
+          "name": "Ly",
+          "weight": 9.3
+        },
+        {
+          "name": "Truong",
+          "weight": 9.2
+        },
+        {
+          "name": "Chen",
+          "weight": 9.2
+        },
+        {
+          "name": "Wang",
+          "weight": 9.1
+        },
+        {
+          "name": "Zhang",
+          "weight": 9.1
+        },
+        {
+          "name": "Lin",
+          "weight": 9.0
+        },
+        {
+          "name": "Huang",
+          "weight": 9.0
+        },
+        {
+          "name": "Lim",
+          "weight": 8.9
+        },
+        {
+          "name": "Sok",
+          "weight": 8.8
+        },
+        {
+          "name": "Chhim",
+          "weight": 8.8
+        },
+        {
+          "name": "Keo",
+          "weight": 8.7
+        },
+        {
+          "name": "Vongsa",
+          "weight": 8.7
+        }
+      ]
+    },
+    "comorian": {
+      "firstNames": [
+        {
+          "name": "Ali",
+          "weight": 10.0
+        },
+        {
+          "name": "Ahmed",
+          "weight": 9.9
+        },
+        {
+          "name": "Saïd",
+          "weight": 9.9
+        },
+        {
+          "name": "Ibrahim",
+          "weight": 9.8
+        },
+        {
+          "name": "Anli",
+          "weight": 9.8
+        },
+        {
+          "name": "Nassuf",
+          "weight": 9.7
+        },
+        {
+          "name": "Houssen",
+          "weight": 9.6
+        },
+        {
+          "name": "Abdou",
+          "weight": 9.6
+        },
+        {
+          "name": "Faïz",
+          "weight": 9.5
+        },
+        {
+          "name": "Kamal",
+          "weight": 9.4
+        },
+        {
+          "name": "Anrifi",
+          "weight": 9.4
+        },
+        {
+          "name": "Moussa",
+          "weight": 9.3
+        },
+        {
+          "name": "Nassim",
+          "weight": 9.3
+        },
+        {
+          "name": "Yanis",
+          "weight": 9.2
+        },
+        {
+          "name": "Adam",
+          "weight": 9.1
+        },
+        {
+          "name": "Mohamed",
+          "weight": 9.1
+        },
+        {
+          "name": "Fahad",
+          "weight": 9.0
+        },
+        {
+          "name": "Toiybou",
+          "weight": 8.9
+        }
+      ],
+      "lastNames": [
+        {
+          "name": "Ali",
+          "weight": 10.0
+        },
+        {
+          "name": "Saïd",
+          "weight": 9.9
+        },
+        {
+          "name": "Abdallah",
+          "weight": 9.9
+        },
+        {
+          "name": "Ahamada",
+          "weight": 9.8
+        },
+        {
+          "name": "Madi",
+          "weight": 9.8
+        },
+        {
+          "name": "Soilihi",
+          "weight": 9.7
+        },
+        {
+          "name": "Mohamed",
+          "weight": 9.7
+        },
+        {
+          "name": "Houmadi",
+          "weight": 9.6
+        },
+        {
+          "name": "Combo",
+          "weight": 9.6
+        },
+        {
+          "name": "Attoumani",
+          "weight": 9.5
+        },
+        {
+          "name": "Boina",
+          "weight": 9.5
+        },
+        {
+          "name": "Chanfi",
+          "weight": 9.4
+        },
+        {
+          "name": "Halidi",
+          "weight": 9.4
+        },
+        {
+          "name": "Youssouf",
+          "weight": 9.3
+        },
+        {
+          "name": "Msa",
+          "weight": 9.3
+        },
+        {
+          "name": "Ousseni",
+          "weight": 9.2
+        },
+        {
+          "name": "Assani",
+          "weight": 9.2
+        },
+        {
+          "name": "Bacar",
+          "weight": 9.1
+        },
+        {
+          "name": "Mari",
+          "weight": 9.1
+        },
+        {
+          "name": "Andjilani",
+          "weight": 9.0
+        }
+      ]
+    }
+  }
+}

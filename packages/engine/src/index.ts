@@ -37,6 +37,40 @@ export { successChance } from './events/check';
 export { FIRST_SEASON, MAX_CAREER_AGE, seasonStartYear, nextSeason } from './core/season';
 export { ageOn, exactAgeOn, seasonStartDate } from './core/date';
 export { newGame, randomSeed, type NewGameOptions } from './core/game';
+export {
+  firstPhase,
+  homeCurrency,
+  phaseCurrency,
+  hostNation,
+  convert,
+  type Currency,
+} from './core/nation';
+export {
+  YouthTrackSchema,
+  EuroLevelSchema,
+  EuroContractSchema,
+  EuropeStateSchema,
+  amateurClubId,
+  isAmateurClub,
+  euroLeague,
+  worldOf,
+  type YouthTrack,
+  type EuroLevel,
+  type EuroContract,
+  type EuropeState,
+} from './career/europe';
+export {
+  CUPS,
+  FRENCH_LEAGUES,
+  WorldStateSchema,
+  initWorld,
+  advanceWorld,
+  leagueOf,
+  clubRating,
+  simulateStandings,
+  type Cup,
+  type WorldState,
+} from './career/leagues';
 
 export {
   ATTRIBUTE_GROUPS,
@@ -108,6 +142,7 @@ export {
   JOB_INCOME,
   TUITION_CAPACITY,
   tuitionShare,
+  currencyOf,
   type Finances,
   type ServiceId,
   type Job,

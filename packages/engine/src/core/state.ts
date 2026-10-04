@@ -12,6 +12,8 @@ import { FreeAgencyOfferSchema } from '../career/nba';
 import { ChallengeSchema } from '../modes/challenge';
 import { InternationalStateSchema, TournamentRecordSchema } from '../career/international';
 import { SponsorContractSchema, SponsorOfferSchema, SponsorsStateSchema } from '../career/sponsors';
+import { EuropeStateSchema } from '../career/europe';
+import { WorldStateSchema } from '../career/leagues';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
 export const SCHEMA_VERSION = 11;
@@ -24,9 +26,13 @@ export const CareerPhaseSchema = z.enum([
   'pro_pending',
   'g_league',
   'nba',
-  /** Carrière à l'étranger (contenu prévu en 2.0). */
+  /** Fin de carrière américaine à l'étranger (sauvegardes d'avant la 2.0 : carrière terminée). */
   'overseas',
   'retired',
+  /** Filière française des jeunes (14-17 ans) : club, Pôle Espoirs, centre de formation, INSEP. */
+  'fr_youth',
+  /** Carrière en Europe : Espoirs, championnats français, clubs étrangers, coupes d'Europe. */
+  'euro_pro',
 ]);
 export type CareerPhase = z.infer<typeof CareerPhaseSchema>;
 
@@ -143,6 +149,10 @@ export const GameStateSchema = z.object({
   ncaa: NcaaStateSchema,
   pro: ProStateSchema,
   sponsors: SponsorsStateSchema,
+  /** Carrière européenne (filière française, clubs). */
+  europe: EuropeStateSchema.optional(),
+  /** Monde du basket européen : ligues, force des clubs, coupes d'Europe. */
+  world: WorldStateSchema.optional(),
   /** Sélections nationales (absent dans les sauvegardes d'avant la 1.2 : aucune sélection). */
   international: InternationalStateSchema.optional(),
   recruiting: RecruitingSchema,

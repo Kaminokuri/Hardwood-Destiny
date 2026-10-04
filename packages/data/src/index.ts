@@ -1,12 +1,15 @@
 import type { z } from 'zod';
 import nbaFile from '../teams/nba.json';
 import gLeagueFile from '../teams/g_league.json';
+import europeFile from '../teams/europe.json';
 import realNames from '../packs/real/names.json';
 import nationsFile from '../nations/nations.json';
 import usNamesFile from '../nations/us/names.json';
 import usPlacesFile from '../nations/us/places.json';
 import usHighSchoolsFile from '../nations/us/high_schools.json';
 import usCollegesFile from '../nations/us/colleges.json';
+import frNamesFile from '../nations/fr/names.json';
+import frPlacesFile from '../nations/fr/places.json';
 import brandsFile from '../brands/brands.json';
 import balanceFile from '../balance/balance.json';
 import {
@@ -48,8 +51,10 @@ const nba = load(TeamsFileSchema, nbaFile, 'teams/nba.json');
 
 const gLeague = load(TeamsFileSchema, gLeagueFile, 'teams/g_league.json');
 
-/** Équipes professionnelles : NBA (30) et G League (31). */
-export const teams: readonly Team[] = [...nba.teams, ...gLeague.teams];
+const europe = load(TeamsFileSchema, europeFile, 'teams/europe.json');
+
+/** Équipes professionnelles : NBA (30), G League (31) et clubs européens. */
+export const teams: readonly Team[] = [...nba.teams, ...gLeague.teams, ...europe.teams];
 
 /** Réglages d'équilibre (difficulté), dans balance/balance.json. */
 export const balance: Balance = load(BalanceSchema, balanceFile, 'balance/balance.json');
@@ -100,10 +105,24 @@ const nationData: Record<string, NationData> = {
       .schools,
     ...usColleges(),
   },
+  // France : les lycées et universités américains restent ceux des États-Unis (voir hostNation).
+  FR: {
+    names: load(NamesFileSchema, frNamesFile, 'nations/fr/names.json'),
+    places: load(PlacesFileSchema, frPlacesFile, 'nations/fr/places.json'),
+    highSchools: [],
+    colleges: [],
+    conferences: [],
+  },
 };
 
+/** Nation dont les données existent : le moteur sait y faire vivre une carrière. */
+export function hasNationData(code: string): boolean {
+  return code in nationData;
+}
+
+/** Nation proposée aux joueurs : ses données existent et elle est publiée (nations.json). */
 export function isPlayableNation(code: string): boolean {
-  return nations.some((n) => n.code === code && n.playable) && code in nationData;
+  return nations.some((n) => n.code === code && n.playable) && hasNationData(code);
 }
 
 export function getNationData(code: string): NationData {

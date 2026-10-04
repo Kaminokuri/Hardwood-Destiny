@@ -49,3 +49,25 @@
     - { stage: postseason, turns: 2, from: '04-18', to: '06-18' }
     - { stage: offseason, turns: 1, from: '06-25', to: '07-15' }
     - { stage: summer, turns: 1, from: '07-20', to: '08-15' }
+
+- phase: fr_youth
+  # Filière française des jeunes : saisons des 14, 15, 16 et 17 ans (septembre à juin).
+  years: [u15, u16, u17, u18]
+  season:
+    - { stage: preseason, turns: 1, from: '09-01', to: '09-25' }
+    - { stage: regular_season, turns: 5, from: '10-01', to: '04-20', games: 22 }
+    - { stage: postseason, turns: 1, from: '04-25', to: '06-05' }
+    # Intersaison : propositions des centres de formation, contrats, orientation.
+    - { stage: offseason, turns: 1, from: '06-08', to: '06-28' }
+    # Été : sélections nationales jeunes, camps.
+    - { stage: summer, turns: 1, from: '07-01', to: '08-15' }
+
+- phase: euro_pro
+  # Une saison en Europe : championnat (et coupe d'Europe), playoffs, mercato, été en sélection.
+  years: [pro]
+  season:
+    - { stage: preseason, turns: 1, from: '08-25', to: '09-20' }
+    - { stage: regular_season, turns: 5, from: '09-25', to: '05-05', games: 30 }
+    - { stage: postseason, turns: 2, from: '05-10', to: '06-12' }
+    - { stage: offseason, turns: 1, from: '06-20', to: '07-10' }
+    - { stage: summer, turns: 1, from: '07-15', to: '08-15' }

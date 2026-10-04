@@ -1,4 +1,4 @@
-import { isPlayableNation } from '@hd/data';
+import { hasNationData } from '@hd/data';
 import { initialAcademics } from '../player/academics';
 import { createPlayer } from '../player/create';
 import { initialFinances } from '../player/finances';
@@ -14,6 +14,9 @@ import { FIRST_SEASON } from './season';
 import { SCHEMA_VERSION, type GameState } from './state';
 import type { Challenge } from '../modes/challenge';
 import { applyPerks, type PerkId } from '../modes/shop';
+import { firstPhase, homeCurrency } from './nation';
+import { initialEurope } from '../career/europe';
+import { initWorld } from '../career/leagues';
 
 export interface NewGameOptions {
   /** Choix du joueur à la création. */
@@ -42,7 +45,9 @@ export function newGame({
   perks,
 }: NewGameOptions): GameState {
   const validSetup = PlayerSetupSchema.parse(setup);
-  if (!isPlayableNation(validSetup.nationality)) {
+  // Le moteur accepte toute nation dont les données existent ; l'application ne propose que les
+  // nations publiées (isPlayableNation).
+  if (!hasNationData(validSetup.nationality)) {
     throw new RangeError(`Nation non jouable : ${validSetup.nationality}`);
   }
   if (!isValidBirthPlace(validSetup.nationality, validSetup.identity.birthPlace)) {
@@ -61,7 +66,7 @@ export function newGame({
     },
     rng: { seed, state: rng.snapshot() },
     clock: { season: FIRST_SEASON, turnNumber: 0, yearIndex: 0, stepIndex: 0, turnInStep: 0 },
-    phase: 'high_school',
+    phase: firstPhase(validSetup.nationality),
     player,
     status: { ...INITIAL_STATUS },
     relations: initialRelations(validSetup.entourage),
@@ -73,13 +78,18 @@ export function newGame({
     },
     career: { seasons: [] },
     academics,
-    finances: initialFinances(validSetup.background),
+    finances: initialFinances(validSetup.background, homeCurrency(validSetup.nationality)),
     ncaa: { ...INITIAL_NCAA },
     pro: { ...INITIAL_PRO },
     sponsors: { ...INITIAL_SPONSORS, contracts: [] },
     recruiting: { ...INITIAL_RECRUITING, offers: [] },
     log: [],
   };
+  // Filière européenne : premier club (celui de sa ville) et monde des ligues dès 14 ans.
+  if (state.phase === 'fr_youth') {
+    state.europe = initialEurope(state);
+    state.world = initWorld(FIRST_SEASON);
+  }
   // Les avantages de la boutique ne s'appliquent qu'aux carrières libres (le défi reste équitable).
   if (perks && !challenge) applyPerks(state, perks);
   return state;

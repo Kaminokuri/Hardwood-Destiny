@@ -1,12 +1,86 @@
 import { describe, expect, it } from 'vitest';
-import { getNationData, isPlayableNation, names, nations } from '../src';
+import {
+  getNationData,
+  hasNationData,
+  isPlayableNation,
+  names,
+  nations,
+  teams,
+  teamDisplayName,
+} from '../src';
 
 describe('nations', () => {
-  it('ne rend jouables que les États-Unis en V1', () => {
+  it('ne propose que les nations publiées, même si leurs données existent', () => {
     expect(isPlayableNation('US')).toBe(true);
     expect(nations.filter((n) => n.playable).map((n) => n.code)).toEqual(['US']);
+    // France : données présentes, pas encore publiée.
+    expect(hasNationData('FR')).toBe(true);
     expect(isPlayableNation('FR')).toBe(false);
-    expect(() => getNationData('FR')).toThrow();
+    expect(() => getNationData('DE')).toThrow();
+  });
+});
+
+describe('données France', () => {
+  const { names, places } = getNationData('FR');
+
+  it('couvre les 18 régions (Outre-mer compris), pour ~68 millions d’habitants', () => {
+    expect(places.regions).toHaveLength(18);
+    const total = places.regions.reduce((sum, r) => sum + r.population, 0);
+    expect(total).toBeGreaterThan(66_000_000);
+    expect(total).toBeLessThan(70_000_000);
+  });
+
+  it('a des identifiants de ville uniques, préfixés par leur région', () => {
+    const ids = places.regions.flatMap((r) => r.cities.map((c) => c.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const region of places.regions) {
+      for (const city of region.cities)
+        expect(city.id.startsWith(`${region.code.toLowerCase()}.`)).toBe(true);
+    }
+  });
+
+  it('a une répartition des origines pour chaque grande région, aux noms valides', () => {
+    const valid = /^[\p{L}][\p{L}' -]*$/u;
+    for (const region of new Set(places.regions.map((r) => r.region))) {
+      const weights = names.originWeightsByRegion[region];
+      expect(weights, region).toBeDefined();
+      for (const origin of Object.keys(weights!)) {
+        const lists = names.origins[origin];
+        expect(lists, origin).toBeDefined();
+        for (const { name } of [...lists!.firstNames, ...lists!.lastNames]) {
+          expect(name, name).toMatch(valid);
+          expect(name.length).toBeLessThanOrEqual(20);
+        }
+      }
+    }
+  });
+});
+
+describe('clubs européens', () => {
+  const europe = teams.filter((t) => t.level === 'euro');
+  const league = (id: string) => europe.filter((t) => t.leagueId === id);
+
+  it('reprend la base réelle 2026-27 : 16 clubs en Betclic ÉLITE, sans Monaco', () => {
+    expect(league('fr.betclic')).toHaveLength(16);
+    expect(league('fr.elite2').length).toBeGreaterThanOrEqual(19);
+    expect(league('fr.nm1').length).toBeGreaterThanOrEqual(26);
+    expect(europe.some((t) => t.id === 'eu.monaco')).toBe(false);
+    expect(league('fr.nm1').some((t) => t.tags?.includes('federal'))).toBe(true);
+  });
+
+  it('a une force, un nom et des identifiants uniques pour chaque club', () => {
+    expect(new Set(europe.map((t) => t.id)).size).toBe(europe.length);
+    for (const club of europe) {
+      expect(club.strength, club.id).toBeTypeOf('number');
+      expect(teamDisplayName(club.id).length).toBeGreaterThan(1);
+      expect(names.leagues[club.leagueId], club.leagueId).toBeDefined();
+    }
+  });
+
+  it('place deux clubs français en EuroLeague, dont un sous licence', () => {
+    const french = europe.filter((t) => t.location.country === 'FR' && t.cup === 'euroleague');
+    expect(french.map((t) => t.id).sort()).toEqual(['eu.asvel', 'eu.paris']);
+    expect(french.some((t) => t.tags?.includes('euroleague_license'))).toBe(true);
   });
 });
 

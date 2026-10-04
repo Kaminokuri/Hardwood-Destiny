@@ -1,0 +1,829 @@
+{
+  "meta": {
+    "season": "2026-27",
+    "updatedAt": "2026-10-04",
+    "sources": [
+      "https://www.insee.fr/fr/statistiques/7728790 (estimations de population au 1er janvier 2024, par région)",
+      "https://www.insee.fr/fr/statistiques/7725600 (populations légales des communes 2021)"
+    ],
+    "notes": "Populations arrondies au millier. Villes : principales communes de chaque région (pondération du lieu de naissance). basketFactor : surpondération des viviers du basket (Antilles, Guyane, La Réunion, Mayotte), appliquée au tirage du lieu de naissance d'un basketteur."
+  },
+  "regions": [
+    {
+      "code": "IDF",
+      "region": "idf",
+      "population": 12420000,
+      "cities": [
+        {
+          "id": "idf.paris",
+          "name": "Paris",
+          "population": 2133000
+        },
+        {
+          "id": "idf.boulogne-billancourt",
+          "name": "Boulogne-Billancourt",
+          "population": 121000
+        },
+        {
+          "id": "idf.saint-denis",
+          "name": "Saint-Denis",
+          "population": 113000
+        },
+        {
+          "id": "idf.argenteuil",
+          "name": "Argenteuil",
+          "population": 111000
+        },
+        {
+          "id": "idf.montreuil",
+          "name": "Montreuil",
+          "population": 111000
+        },
+        {
+          "id": "idf.nanterre",
+          "name": "Nanterre",
+          "population": 96000
+        },
+        {
+          "id": "idf.vitry-sur-seine",
+          "name": "Vitry-sur-Seine",
+          "population": 95000
+        },
+        {
+          "id": "idf.creteil",
+          "name": "Créteil",
+          "population": 92000
+        },
+        {
+          "id": "idf.aubervilliers",
+          "name": "Aubervilliers",
+          "population": 88000
+        },
+        {
+          "id": "idf.aulnay-sous-bois",
+          "name": "Aulnay-sous-Bois",
+          "population": 87000
+        },
+        {
+          "id": "idf.colombes",
+          "name": "Colombes",
+          "population": 86000
+        },
+        {
+          "id": "idf.versailles",
+          "name": "Versailles",
+          "population": 84000
+        },
+        {
+          "id": "idf.champigny-sur-marne",
+          "name": "Champigny-sur-Marne",
+          "population": 77000
+        },
+        {
+          "id": "idf.levallois-perret",
+          "name": "Levallois-Perret",
+          "population": 66000
+        },
+        {
+          "id": "idf.cergy",
+          "name": "Cergy",
+          "population": 66000
+        },
+        {
+          "id": "idf.evry-courcouronnes",
+          "name": "Évry-Courcouronnes",
+          "population": 67000
+        },
+        {
+          "id": "idf.sarcelles",
+          "name": "Sarcelles",
+          "population": 59000
+        },
+        {
+          "id": "idf.meaux",
+          "name": "Meaux",
+          "population": 56000
+        },
+        {
+          "id": "idf.bobigny",
+          "name": "Bobigny",
+          "population": 54000
+        },
+        {
+          "id": "idf.massy",
+          "name": "Massy",
+          "population": 51000
+        }
+      ]
+    },
+    {
+      "code": "ARA",
+      "region": "center_east",
+      "population": 8240000,
+      "cities": [
+        {
+          "id": "ara.lyon",
+          "name": "Lyon",
+          "population": 522000
+        },
+        {
+          "id": "ara.saint-etienne",
+          "name": "Saint-Étienne",
+          "population": 173000
+        },
+        {
+          "id": "ara.grenoble",
+          "name": "Grenoble",
+          "population": 157000
+        },
+        {
+          "id": "ara.villeurbanne",
+          "name": "Villeurbanne",
+          "population": 156000
+        },
+        {
+          "id": "ara.clermont-ferrand",
+          "name": "Clermont-Ferrand",
+          "population": 147000
+        },
+        {
+          "id": "ara.annecy",
+          "name": "Annecy",
+          "population": 131000
+        },
+        {
+          "id": "ara.venissieux",
+          "name": "Vénissieux",
+          "population": 67000
+        },
+        {
+          "id": "ara.valence",
+          "name": "Valence",
+          "population": 65000
+        },
+        {
+          "id": "ara.chambery",
+          "name": "Chambéry",
+          "population": 60000
+        },
+        {
+          "id": "ara.bourg-en-bresse",
+          "name": "Bourg-en-Bresse",
+          "population": 42000
+        },
+        {
+          "id": "ara.roanne",
+          "name": "Roanne",
+          "population": 34000
+        },
+        {
+          "id": "ara.vichy",
+          "name": "Vichy",
+          "population": 25000
+        }
+      ]
+    },
+    {
+      "code": "NAQ",
+      "region": "west",
+      "population": 6110000,
+      "cities": [
+        {
+          "id": "naq.bordeaux",
+          "name": "Bordeaux",
+          "population": 261000
+        },
+        {
+          "id": "naq.limoges",
+          "name": "Limoges",
+          "population": 129000
+        },
+        {
+          "id": "naq.poitiers",
+          "name": "Poitiers",
+          "population": 90000
+        },
+        {
+          "id": "naq.la-rochelle",
+          "name": "La Rochelle",
+          "population": 77000
+        },
+        {
+          "id": "naq.pau",
+          "name": "Pau",
+          "population": 75000
+        },
+        {
+          "id": "naq.merignac",
+          "name": "Mérignac",
+          "population": 72000
+        },
+        {
+          "id": "naq.pessac",
+          "name": "Pessac",
+          "population": 66000
+        },
+        {
+          "id": "naq.niort",
+          "name": "Niort",
+          "population": 59000
+        },
+        {
+          "id": "naq.bayonne",
+          "name": "Bayonne",
+          "population": 52000
+        },
+        {
+          "id": "naq.angouleme",
+          "name": "Angoulême",
+          "population": 41000
+        },
+        {
+          "id": "naq.perigueux",
+          "name": "Périgueux",
+          "population": 29000
+        }
+      ]
+    },
+    {
+      "code": "OCC",
+      "region": "south",
+      "population": 6100000,
+      "cities": [
+        {
+          "id": "occ.toulouse",
+          "name": "Toulouse",
+          "population": 504000
+        },
+        {
+          "id": "occ.montpellier",
+          "name": "Montpellier",
+          "population": 302000
+        },
+        {
+          "id": "occ.nimes",
+          "name": "Nîmes",
+          "population": 148000
+        },
+        {
+          "id": "occ.perpignan",
+          "name": "Perpignan",
+          "population": 120000
+        },
+        {
+          "id": "occ.beziers",
+          "name": "Béziers",
+          "population": 79000
+        },
+        {
+          "id": "occ.narbonne",
+          "name": "Narbonne",
+          "population": 56000
+        },
+        {
+          "id": "occ.albi",
+          "name": "Albi",
+          "population": 49000
+        },
+        {
+          "id": "occ.carcassonne",
+          "name": "Carcassonne",
+          "population": 46000
+        },
+        {
+          "id": "occ.tarbes",
+          "name": "Tarbes",
+          "population": 42000
+        }
+      ]
+    },
+    {
+      "code": "HDF",
+      "region": "north",
+      "population": 5990000,
+      "cities": [
+        {
+          "id": "hdf.lille",
+          "name": "Lille",
+          "population": 236000
+        },
+        {
+          "id": "hdf.amiens",
+          "name": "Amiens",
+          "population": 134000
+        },
+        {
+          "id": "hdf.tourcoing",
+          "name": "Tourcoing",
+          "population": 99000
+        },
+        {
+          "id": "hdf.roubaix",
+          "name": "Roubaix",
+          "population": 98000
+        },
+        {
+          "id": "hdf.dunkerque",
+          "name": "Dunkerque",
+          "population": 87000
+        },
+        {
+          "id": "hdf.calais",
+          "name": "Calais",
+          "population": 67000
+        },
+        {
+          "id": "hdf.villeneuve-d-ascq",
+          "name": "Villeneuve-d'Ascq",
+          "population": 62000
+        },
+        {
+          "id": "hdf.beauvais",
+          "name": "Beauvais",
+          "population": 56000
+        },
+        {
+          "id": "hdf.saint-quentin",
+          "name": "Saint-Quentin",
+          "population": 53000
+        },
+        {
+          "id": "hdf.valenciennes",
+          "name": "Valenciennes",
+          "population": 44000
+        },
+        {
+          "id": "hdf.denain",
+          "name": "Denain",
+          "population": 20000
+        },
+        {
+          "id": "hdf.gravelines",
+          "name": "Gravelines",
+          "population": 11000
+        }
+      ]
+    },
+    {
+      "code": "GES",
+      "region": "east",
+      "population": 5560000,
+      "cities": [
+        {
+          "id": "ges.strasbourg",
+          "name": "Strasbourg",
+          "population": 291000
+        },
+        {
+          "id": "ges.reims",
+          "name": "Reims",
+          "population": 180000
+        },
+        {
+          "id": "ges.metz",
+          "name": "Metz",
+          "population": 120000
+        },
+        {
+          "id": "ges.mulhouse",
+          "name": "Mulhouse",
+          "population": 108000
+        },
+        {
+          "id": "ges.nancy",
+          "name": "Nancy",
+          "population": 104000
+        },
+        {
+          "id": "ges.colmar",
+          "name": "Colmar",
+          "population": 67000
+        },
+        {
+          "id": "ges.troyes",
+          "name": "Troyes",
+          "population": 62000
+        },
+        {
+          "id": "ges.charleville-mezieres",
+          "name": "Charleville-Mézières",
+          "population": 46000
+        },
+        {
+          "id": "ges.chalons-en-champagne",
+          "name": "Châlons-en-Champagne",
+          "population": 44000
+        }
+      ]
+    },
+    {
+      "code": "PAC",
+      "region": "south",
+      "population": 5130000,
+      "cities": [
+        {
+          "id": "pac.marseille",
+          "name": "Marseille",
+          "population": 873000
+        },
+        {
+          "id": "pac.nice",
+          "name": "Nice",
+          "population": 348000
+        },
+        {
+          "id": "pac.toulon",
+          "name": "Toulon",
+          "population": 180000
+        },
+        {
+          "id": "pac.aix-en-provence",
+          "name": "Aix-en-Provence",
+          "population": 147000
+        },
+        {
+          "id": "pac.avignon",
+          "name": "Avignon",
+          "population": 91000
+        },
+        {
+          "id": "pac.antibes",
+          "name": "Antibes",
+          "population": 75000
+        },
+        {
+          "id": "pac.cannes",
+          "name": "Cannes",
+          "population": 74000
+        },
+        {
+          "id": "pac.frejus",
+          "name": "Fréjus",
+          "population": 57000
+        },
+        {
+          "id": "pac.hyeres",
+          "name": "Hyères",
+          "population": 56000
+        },
+        {
+          "id": "pac.fos-sur-mer",
+          "name": "Fos-sur-Mer",
+          "population": 16000
+        }
+      ]
+    },
+    {
+      "code": "PDL",
+      "region": "west",
+      "population": 3900000,
+      "cities": [
+        {
+          "id": "pdl.nantes",
+          "name": "Nantes",
+          "population": 323000
+        },
+        {
+          "id": "pdl.angers",
+          "name": "Angers",
+          "population": 157000
+        },
+        {
+          "id": "pdl.le-mans",
+          "name": "Le Mans",
+          "population": 145000
+        },
+        {
+          "id": "pdl.saint-nazaire",
+          "name": "Saint-Nazaire",
+          "population": 72000
+        },
+        {
+          "id": "pdl.la-roche-sur-yon",
+          "name": "La Roche-sur-Yon",
+          "population": 55000
+        },
+        {
+          "id": "pdl.cholet",
+          "name": "Cholet",
+          "population": 54000
+        },
+        {
+          "id": "pdl.laval",
+          "name": "Laval",
+          "population": 49000
+        }
+      ]
+    },
+    {
+      "code": "BRE",
+      "region": "west",
+      "population": 3450000,
+      "cities": [
+        {
+          "id": "bre.rennes",
+          "name": "Rennes",
+          "population": 225000
+        },
+        {
+          "id": "bre.brest",
+          "name": "Brest",
+          "population": 140000
+        },
+        {
+          "id": "bre.quimper",
+          "name": "Quimper",
+          "population": 63000
+        },
+        {
+          "id": "bre.lorient",
+          "name": "Lorient",
+          "population": 57000
+        },
+        {
+          "id": "bre.vannes",
+          "name": "Vannes",
+          "population": 54000
+        },
+        {
+          "id": "bre.saint-malo",
+          "name": "Saint-Malo",
+          "population": 47000
+        },
+        {
+          "id": "bre.saint-brieuc",
+          "name": "Saint-Brieuc",
+          "population": 44000
+        }
+      ]
+    },
+    {
+      "code": "NOR",
+      "region": "north",
+      "population": 3320000,
+      "cities": [
+        {
+          "id": "nor.le-havre",
+          "name": "Le Havre",
+          "population": 166000
+        },
+        {
+          "id": "nor.rouen",
+          "name": "Rouen",
+          "population": 114000
+        },
+        {
+          "id": "nor.caen",
+          "name": "Caen",
+          "population": 108000
+        },
+        {
+          "id": "nor.cherbourg-en-cotentin",
+          "name": "Cherbourg-en-Cotentin",
+          "population": 78000
+        },
+        {
+          "id": "nor.evreux",
+          "name": "Évreux",
+          "population": 46000
+        },
+        {
+          "id": "nor.dieppe",
+          "name": "Dieppe",
+          "population": 28000
+        }
+      ]
+    },
+    {
+      "code": "BFC",
+      "region": "east",
+      "population": 2790000,
+      "cities": [
+        {
+          "id": "bfc.dijon",
+          "name": "Dijon",
+          "population": 159000
+        },
+        {
+          "id": "bfc.besancon",
+          "name": "Besançon",
+          "population": 120000
+        },
+        {
+          "id": "bfc.belfort",
+          "name": "Belfort",
+          "population": 46000
+        },
+        {
+          "id": "bfc.chalon-sur-saone",
+          "name": "Chalon-sur-Saône",
+          "population": 45000
+        },
+        {
+          "id": "bfc.auxerre",
+          "name": "Auxerre",
+          "population": 34000
+        },
+        {
+          "id": "bfc.macon",
+          "name": "Mâcon",
+          "population": 34000
+        }
+      ]
+    },
+    {
+      "code": "CVL",
+      "region": "west",
+      "population": 2570000,
+      "cities": [
+        {
+          "id": "cvl.tours",
+          "name": "Tours",
+          "population": 137000
+        },
+        {
+          "id": "cvl.orleans",
+          "name": "Orléans",
+          "population": 116000
+        },
+        {
+          "id": "cvl.bourges",
+          "name": "Bourges",
+          "population": 64000
+        },
+        {
+          "id": "cvl.blois",
+          "name": "Blois",
+          "population": 46000
+        },
+        {
+          "id": "cvl.chateauroux",
+          "name": "Châteauroux",
+          "population": 43000
+        },
+        {
+          "id": "cvl.chartres",
+          "name": "Chartres",
+          "population": 38000
+        }
+      ]
+    },
+    {
+      "code": "COR",
+      "region": "south",
+      "population": 355000,
+      "cities": [
+        {
+          "id": "cor.ajaccio",
+          "name": "Ajaccio",
+          "population": 72000
+        },
+        {
+          "id": "cor.bastia",
+          "name": "Bastia",
+          "population": 48000
+        }
+      ]
+    },
+    {
+      "code": "GUA",
+      "region": "antilles",
+      "population": 380000,
+      "cities": [
+        {
+          "id": "gua.les-abymes",
+          "name": "Les Abymes",
+          "population": 52000
+        },
+        {
+          "id": "gua.baie-mahault",
+          "name": "Baie-Mahault",
+          "population": 31000
+        },
+        {
+          "id": "gua.le-gosier",
+          "name": "Le Gosier",
+          "population": 27000
+        },
+        {
+          "id": "gua.sainte-anne",
+          "name": "Sainte-Anne",
+          "population": 24000
+        },
+        {
+          "id": "gua.pointe-a-pitre",
+          "name": "Pointe-à-Pitre",
+          "population": 15000
+        }
+      ],
+      "basketFactor": 1.6
+    },
+    {
+      "code": "MTQ",
+      "region": "antilles",
+      "population": 350000,
+      "cities": [
+        {
+          "id": "mtq.fort-de-france",
+          "name": "Fort-de-France",
+          "population": 76000
+        },
+        {
+          "id": "mtq.le-lamentin",
+          "name": "Le Lamentin",
+          "population": 39000
+        },
+        {
+          "id": "mtq.le-robert",
+          "name": "Le Robert",
+          "population": 22000
+        },
+        {
+          "id": "mtq.schlcher",
+          "name": "Schœlcher",
+          "population": 20000
+        }
+      ],
+      "basketFactor": 1.6
+    },
+    {
+      "code": "GUY",
+      "region": "antilles",
+      "population": 290000,
+      "cities": [
+        {
+          "id": "guy.cayenne",
+          "name": "Cayenne",
+          "population": 63000
+        },
+        {
+          "id": "guy.saint-laurent-du-maroni",
+          "name": "Saint-Laurent-du-Maroni",
+          "population": 50000
+        },
+        {
+          "id": "guy.matoury",
+          "name": "Matoury",
+          "population": 33000
+        },
+        {
+          "id": "guy.kourou",
+          "name": "Kourou",
+          "population": 25000
+        }
+      ],
+      "basketFactor": 1.6
+    },
+    {
+      "code": "REU",
+      "region": "reunion",
+      "population": 885000,
+      "cities": [
+        {
+          "id": "reu.saint-denis",
+          "name": "Saint-Denis",
+          "population": 153000
+        },
+        {
+          "id": "reu.saint-paul",
+          "name": "Saint-Paul",
+          "population": 105000
+        },
+        {
+          "id": "reu.saint-pierre",
+          "name": "Saint-Pierre",
+          "population": 85000
+        },
+        {
+          "id": "reu.le-tampon",
+          "name": "Le Tampon",
+          "population": 80000
+        },
+        {
+          "id": "reu.saint-andre",
+          "name": "Saint-André",
+          "population": 57000
+        }
+      ],
+      "basketFactor": 1.3
+    },
+    {
+      "code": "MAY",
+      "region": "mayotte",
+      "population": 321000,
+      "cities": [
+        {
+          "id": "may.mamoudzou",
+          "name": "Mamoudzou",
+          "population": 72000
+        },
+        {
+          "id": "may.koungou",
+          "name": "Koungou",
+          "population": 32000
+        }
+      ],
+      "basketFactor": 1.2
+    }
+  ]
+}

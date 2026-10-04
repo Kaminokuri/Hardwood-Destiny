@@ -17,10 +17,15 @@ export interface GeneratedIdentity {
 /** Part de gauchers dans la population. */
 const LEFT_HANDED_RATE = 0.1;
 
-/** Lieu de naissance pondéré par la population : État, puis ville. */
+/**
+ * Lieu de naissance pondéré par la population : région (État…), puis ville. Les viviers du basket
+ * (Antilles, La Réunion…) sont surpondérés par leur `basketFactor`.
+ */
 export function drawBirthPlace(nation: string, rng: Rng): BirthPlace {
   const { places } = getNationData(nation);
-  const region = rng.weighted(places.regions.map((r) => ({ value: r, weight: r.population })));
+  const region = rng.weighted(
+    places.regions.map((r) => ({ value: r, weight: r.population * (r.basketFactor ?? 1) })),
+  );
   const city = rng.weighted(region.cities.map((c) => ({ value: c, weight: c.population })));
   return { region: region.code, cityId: city.id };
 }

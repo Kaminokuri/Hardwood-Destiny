@@ -93,6 +93,15 @@ export class Rng {
     return items[this.int(0, items.length - 1)] as T;
   }
 
+  /** Mélange (Fisher-Yates) : renvoie la liste mélangée, modifiée en place. */
+  shuffle<T>(items: T[]): T[] {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = this.int(0, i);
+      [items[i], items[j]] = [items[j]!, items[i]!];
+    }
+    return items;
+  }
+
   /** Choix pondéré : chaque élément a un poids positif ou nul. */
   weighted<T>(items: readonly { value: T; weight: number }[]): T {
     const total = items.reduce((sum, item) => sum + Math.max(0, item.weight), 0);

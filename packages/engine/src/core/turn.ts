@@ -58,6 +58,7 @@ import {
 import { develop } from '../player/progression';
 import { commitChoices, prospectScore, updateRecruiting, type Tier } from '../player/recruiting';
 import { schoolChoices, transferTarget, type School } from '../player/school';
+import { euroCoaching, euroExposure } from '../career/europe';
 import { MINUTES_BY_ROLE } from '../season/role';
 import { objectiveEffects } from '../season/objectives';
 import {
@@ -309,7 +310,9 @@ function weekAftermath(state: GameState, games: readonly GameRecord[]): Effect[]
       ? 80
       : state.phase === 'g_league'
         ? 45
-        : (program?.profile.exposure ?? 45);
+        : state.phase === 'fr_youth' || state.phase === 'euro_pro'
+          ? euroExposure(state)
+          : (program?.profile.exposure ?? 45);
   const exposure = 0.6 + exposureLevel / 125;
   const reputation = Math.round(Math.max(0, Math.min(5, (ppg - 8) / 4)) * levelFactor * exposure);
   const minutes = games.reduce((s, g) => s + g.line.min, 0);
@@ -703,7 +706,9 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
 
   // Scolarité : la moyenne évolue pendant l'année scolaire (pas l'été).
   const gpaBefore = next.academics.gpa;
-  if (view.step.stage !== 'summer' && (next.phase === 'high_school' || next.phase === 'ncaa')) {
+  const studying =
+    next.phase === 'high_school' || next.phase === 'ncaa' || next.phase === 'fr_youth';
+  if (view.step.stage !== 'summer' && studying) {
     const tutor = next.finances.services.includes('tutor') ? TUTOR_GPA : 0;
     applyGpa(next.academics, gpaDrift(next, rng) + tutor);
   }
@@ -720,7 +725,13 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   const program = next.phase === 'ncaa' ? next.college : next.school;
   // Chez les pros, l'encadrement est celui d'une équipe professionnelle.
   const coachingLevel =
-    next.phase === 'nba' ? 75 : next.phase === 'g_league' ? 62 : (program?.profile.coaching ?? 46);
+    next.phase === 'nba'
+      ? 75
+      : next.phase === 'g_league'
+        ? 62
+        : next.phase === 'fr_youth' || next.phase === 'euro_pro'
+          ? euroCoaching(next)
+          : (program?.profile.coaching ?? 46);
   // Encadrement : un grand programme fait progresser plus vite (poids réglable).
   const coaching = 1 + ((coachingLevel - 50) / 250) * balance.progression.coachingWeight;
   const progression = develop(next.player, rng, {

@@ -3,6 +3,8 @@ import type { GameState } from '../core/state';
 import type { FamilyBackground } from './player';
 import { NET_RATE } from '../career/pro';
 import { SPONSOR_NET_RATE, sponsorIncome } from '../career/sponsors';
+import { convert, type Currency } from '../core/nation';
+import type { EuroContractKind } from '../career/europe';
 
 /** Services payés à chaque tour. */
 export const SERVICE_IDS = ['trainer', 'tutor', 'physio'] as const;
@@ -22,15 +24,17 @@ export const LedgerEntrySchema = z.object({
 export type LedgerEntry = z.infer<typeof LedgerEntrySchema>;
 
 export const FinancesSchema = z.object({
-  /** Argent disponible (USD). */
+  /** Argent disponible, dans la monnaie du continent où joue le joueur. */
   cash: z.number().int(),
+  /** Monnaie de l'argent disponible et des opérations (absent : dollars). */
+  currency: z.enum(['USD', 'EUR']).optional(),
   services: z.array(ServiceIdSchema),
   job: JobSchema.optional(),
   /** Le lycée est payé par une bourse plutôt que par la famille. */
   scholarship: z.boolean(),
   /** Dernières opérations (les plus récentes en dernier). */
   ledger: z.array(LedgerEntrySchema),
-  /** Gains cumulés de la carrière (salaires, NIL, sponsors), nets. */
+  /** Gains cumulés de la carrière (salaires, NIL, sponsors), nets, en dollars. */
   earned: z.number().int().min(0).default(0),
 });
 export type Finances = z.infer<typeof FinancesSchema>;
@@ -61,14 +65,42 @@ export const PHYSIO_RECOVERY = 4;
 export const DEFAULT_TURNS_PER_YEAR = 10;
 const LEDGER_SIZE = 40;
 
-export function initialFinances(background: FamilyBackground): Finances {
-  return { cash: START_CASH[background], services: [], scholarship: false, ledger: [], earned: 0 };
+export function initialFinances(
+  background: FamilyBackground,
+  currency: Currency = 'USD',
+): Finances {
+  // Montants de la vie courante (argent de poche, services) : mêmes valeurs en euros et en dollars.
+  return {
+    cash: START_CASH[background],
+    ...(currency === 'EUR' ? { currency } : {}),
+    services: [],
+    scholarship: false,
+    ledger: [],
+    earned: 0,
+  };
+}
+
+/** Monnaie des montants des finances. */
+export const currencyOf = (finances: Finances): Currency => finances.currency ?? 'USD';
+
+/**
+ * Changement de continent : l'argent et l'historique des opérations sont convertis dans la
+ * nouvelle monnaie (les gains de carrière restent comptés en dollars).
+ */
+export function switchCurrency(finances: Finances, to: Currency): void {
+  const from = currencyOf(finances);
+  if (from === to) return;
+  finances.cash = convert(finances.cash, from, to);
+  for (const entry of finances.ledger) entry.amount = convert(entry.amount, from, to);
+  if (to === 'USD') delete finances.currency;
+  else finances.currency = to;
 }
 
 export function record(finances: Finances, turn: number, label: string, amount: number): void {
   if (amount === 0) return;
   finances.cash += amount;
-  if (amount > 0 && EARNINGS.has(label)) finances.earned += amount;
+  if (amount > 0 && EARNINGS.has(label))
+    finances.earned += convert(amount, currencyOf(finances), 'USD');
   finances.ledger.push({ turn, label, amount });
   if (finances.ledger.length > LEDGER_SIZE)
     finances.ledger.splice(0, finances.ledger.length - LEDGER_SIZE);
@@ -94,7 +126,7 @@ export function cashFlow(
   const before = f.cash;
   const background = state.player.identity.background;
   // L'argent de poche s'arrête à la sortie du lycée ; le petit boulot, à l'arrivée chez les pros.
-  if (state.phase === 'high_school') {
+  if (state.phase === 'high_school' || state.phase === 'fr_youth') {
     record(
       f,
       turn,
@@ -102,7 +134,10 @@ export function cashFlow(
       Math.max(0, ALLOWANCE[background] - tuitionShare(state, turnsPerYear)),
     );
   }
-  if (f.job && (state.phase === 'high_school' || state.phase === 'ncaa')) {
+  if (
+    f.job &&
+    (state.phase === 'high_school' || state.phase === 'ncaa' || state.phase === 'fr_youth')
+  ) {
     record(f, turn, `job.${f.job}`, JOB_INCOME[f.job]);
   }
   if (state.phase === 'ncaa') {
@@ -118,6 +153,11 @@ export function cashFlow(
       'salary',
       Math.round((contract.salary * NET_RATE[contract.kind]) / turnsPerYear),
     );
+  }
+  // Europe : salaire du contrat (indemnité d'aspirant ou de stagiaire, salaire pro), en euros.
+  const euro = state.europe?.contract;
+  if (euro && (state.phase === 'fr_youth' || state.phase === 'euro_pro')) {
+    record(f, turn, 'salary', Math.round((euro.salary * EURO_NET_RATE[euro.kind]) / turnsPerYear));
   }
   if (state.phase === 'nba') {
     // Sponsors : contrats de marques, et royalties d'un modèle signature.
@@ -143,6 +183,14 @@ export function cashFlow(
   }
   return { delta: f.cash - before, cancelled };
 }
+
+/** Part du salaire européen qui reste après charges, impôts et commission d'agent. */
+export const EURO_NET_RATE: Record<EuroContractKind, number> = {
+  amateur: 1,
+  aspirant: 1,
+  stagiaire: 0.78,
+  pro: 0.55,
+};
 
 /** Revenus comptés dans les gains de carrière. */
 const EARNINGS = new Set(['salary', 'ten_day', 'nil', 'revenue_share', 'sponsors', 'royalties']);

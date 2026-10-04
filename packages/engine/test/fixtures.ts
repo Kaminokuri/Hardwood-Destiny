@@ -25,3 +25,17 @@ export const gameOptions: NewGameOptions = {
   gameVersion: '0.3.0',
   now: '2026-09-30T00:00:00.000Z',
 };
+
+/** Joueur français (Saint-Denis, Seine-Saint-Denis). */
+export const frSetup: PlayerSetup = {
+  ...setup,
+  nationality: 'FR',
+  identity: {
+    firstName: 'Moussa',
+    lastName: 'Diallo',
+    birthPlace: { region: 'IDF', cityId: 'idf.saint-denis' },
+    hand: 'right',
+  },
+};
+
+export const frGameOptions: NewGameOptions = { ...gameOptions, setup: frSetup, seed: 'FR-SEED' };

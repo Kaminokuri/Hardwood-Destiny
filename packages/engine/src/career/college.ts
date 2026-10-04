@@ -4,6 +4,9 @@ import type { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
 import { ProgramProfileSchema } from '../player/school';
 
+/** Lycées et universités : ceux des États-Unis, quelle que soit la nationalité du joueur. */
+const US_DATA = 'US';
+
 /** Niveaux universitaires : les trois niveaux de Division I, la Division II et les facs communautaires. */
 export const CollegeTierSchema = z.enum(['power', 'mid_major', 'low_major', 'd2', 'juco']);
 export type CollegeTier = z.infer<typeof CollegeTierSchema>;
@@ -75,7 +78,7 @@ export function pickCollege(
   tier: 'power' | 'mid_major' | 'low_major',
   exclude: readonly string[] = [],
 ): College | undefined {
-  const { colleges, places } = getNationData(state.player.identity.nationality);
+  const { colleges, places } = getNationData(US_DATA);
   const bigRegion = (code: string) => places.regions.find((r) => r.code === code)?.region;
   const home = bigRegion(state.player.identity.homeRegion);
   const target = TARGET_PRESTIGE[state.recruiting.stars] ?? 60;
@@ -98,7 +101,7 @@ export function collegeFor(
 ): CollegeState {
   if (tier === 'd2' || tier === 'juco')
     return genericCollege(tier, state.player.identity.homeRegion);
-  const { colleges } = getNationData(state.player.identity.nationality);
+  const { colleges } = getNationData(US_DATA);
   const chosen = colleges.find((c) => c.id === teamId) ?? pickCollege(state, rng, tier);
   return chosen ? fromCollege(chosen) : genericCollege('d2', state.player.identity.homeRegion);
 }
@@ -126,7 +129,7 @@ const TIER_ORDER: CollegeTier[] = ['power', 'mid_major', 'low_major'];
  */
 export function transferChoices(state: GameState, rng: Rng, ppg: number): TransferChoice[] {
   const current = state.college;
-  const { colleges } = getNationData(state.player.identity.nationality);
+  const { colleges } = getNationData(US_DATA);
   const choices: TransferChoice[] = [{ id: 'a' }];
   if (!current || current.teamId.startsWith('generic.')) return choices;
   const currentPrestige = colleges.find((c) => c.id === current.teamId)?.prestige ?? 50;

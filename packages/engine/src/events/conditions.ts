@@ -2,6 +2,7 @@ import type { GameState } from '../core/state';
 import { draftProjection, draftScore } from '../career/draft';
 import { exactAgeOn } from '../core/date';
 import { overallRating } from '../player/overall';
+import { euroLeague } from '../career/europe';
 import type { CalendarStep, Condition } from './schema';
 
 const inRange = (value: number, range: { min?: number; max?: number }) =>
@@ -79,6 +80,18 @@ export function matches(condition: Condition, state: GameState, step: CalendarSt
   }
   for (const [id, range] of Object.entries(condition.relations ?? {})) {
     if (range && !inRange(state.relations[id as keyof typeof state.relations], range)) return false;
+  }
+  if (!oneOf(condition.nation, identity.nationality)) return false;
+  const europe = state.europe;
+  if (!oneOf(condition.track, europe?.track)) return false;
+  if (!oneOf(condition.euroLevel, europe?.level)) return false;
+  if (condition.league && (!europe || !condition.league.includes(euroLeague(state)))) return false;
+  if (condition.cup) {
+    const cup = europe && state.world ? (state.world.cups[europe.clubId] ?? 'none') : 'none';
+    if (!condition.cup.includes(cup)) return false;
+  }
+  if (condition.euroSeasons && !inRange(europe?.proSeasons ?? 0, condition.euroSeasons)) {
+    return false;
   }
   return true;
 }

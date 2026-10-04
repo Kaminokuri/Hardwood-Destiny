@@ -26,6 +26,11 @@ export const SCHOOL_YEARS = [
   /** Année de la draft, puis années professionnelles. */
   'draft',
   'pro',
+  /** Catégories de jeunes en France (saison des 14, 15, 16 et 17 ans). */
+  'u15',
+  'u16',
+  'u17',
+  'u18',
 ] as const;
 export const SchoolYearSchema = z.enum(SCHOOL_YEARS);
 
@@ -44,6 +49,18 @@ export const StageSchema = z.enum([
 export type Stage = z.infer<typeof StageSchema>;
 
 const Range = z.object({ min: z.number().optional(), max: z.number().optional() });
+
+/** Phases de carrière qui ont un calendrier et des événements. */
+export const CONTENT_PHASES = [
+  'high_school',
+  'ncaa',
+  'draft',
+  'g_league',
+  'nba',
+  'fr_youth',
+  'euro_pro',
+] as const;
+export const ContentPhaseSchema = z.enum(CONTENT_PHASES);
 
 /** Condition d'apparition d'un événement ou de disponibilité d'une option. Tous les critères sont cumulatifs. */
 export const ConditionSchema = z
@@ -81,7 +98,7 @@ export const ConditionSchema = z
     /** Nombre d'offres universitaires reçues. */
     offers: Range.optional(),
     schoolType: z.array(z.enum(['national_prep', 'private', 'public'])).optional(),
-    /** Argent disponible (USD). */
+    /** Argent disponible (dans la monnaie du continent). */
     cash: Range.optional(),
     /** Petit boulot actuel (« none » : aucun). */
     job: z.array(z.enum(['fast_food', 'gym', 'none'])).optional(),
@@ -89,6 +106,20 @@ export const ConditionSchema = z
     services: z.array(z.enum(['trainer', 'tutor', 'physio'])).optional(),
     status: z.partialRecord(StatusIdSchema, Range).optional(),
     relations: z.partialRecord(RelationIdSchema, Range).optional(),
+    /** Nationalité du joueur (code pays). */
+    nation: z.array(z.string().length(2)).optional(),
+    /** Filière de formation en France. */
+    track: z.array(z.enum(['amateur', 'pole', 'academy', 'insep'])).optional(),
+    /** Niveau où joue le joueur en Europe (jeunes, amateurs, Espoirs, équipe première). */
+    euroLevel: z
+      .array(z.enum(['u15', 'u15_elite', 'u18', 'u18_elite', 'nm3', 'nm2', 'espoirs', 'pro']))
+      .optional(),
+    /** Ligue de l'équipe du joueur en Europe (« fr.betclic », « es.acb »…). */
+    league: z.array(z.string()).optional(),
+    /** Coupe d'Europe disputée par le club du joueur cette saison (« none » : aucune). */
+    cup: z.array(z.enum(['euroleague', 'eurocup', 'bcl', 'fiba_europe_cup', 'none'])).optional(),
+    /** Saisons professionnelles terminées en Europe. */
+    euroSeasons: Range.optional(),
   })
   .strict();
 export type Condition = z.infer<typeof ConditionSchema>;
@@ -106,7 +137,7 @@ export const EffectSchema = z.union([
   z.object({ setFocus: z.enum(['basketball', 'balanced', 'academics']) }).strict(),
   /** Variation de la moyenne scolaire (ex. 0.2). */
   z.object({ gpa: z.number().min(-4).max(4) }).strict(),
-  /** Gain ou dépense d'argent (USD). */
+  /** Gain ou dépense d'argent, dans la monnaie du continent (dollars ou euros). */
   z.object({ money: z.number().int() }).strict(),
   /** Abonnement à un service payé chaque tour, ou résiliation (« all » : tous). */
   z.object({ subscribe: z.enum(['trainer', 'tutor', 'physio']) }).strict(),
@@ -165,7 +196,7 @@ export const OptionSchema = z
     id: z.enum(['a', 'b', 'c', 'd']),
     /** Si la condition n'est pas remplie, l'option est affichée grisée. */
     requires: ConditionSchema.optional(),
-    /** Prix de l'option (USD) : grisée si le joueur n'a pas assez d'argent, déduit au choix. */
+    /** Prix de l'option (dollars ou euros selon le continent) : grisée si le joueur n'a pas assez d'argent, déduit au choix. */
     cost: z.number().int().positive().optional(),
     effects: z.array(EffectSchema).default([]),
     check: CheckSchema.optional(),
@@ -209,7 +240,7 @@ export type CastRole = z.infer<typeof CastRoleSchema>;
 export const EventSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9_.]+$/),
-    phase: z.enum(['high_school', 'ncaa', 'draft', 'g_league', 'nba']),
+    phase: ContentPhaseSchema,
     when: ConditionSchema.default({}),
     weight: z.number().positive().default(10),
     rarity: z.enum(['common', 'uncommon', 'rare', 'legendary']).default('common'),
@@ -258,7 +289,7 @@ export type SeasonStep = z.infer<typeof SeasonStepSchema>;
 /** Calendrier d'une phase de carrière : ses années et sa saison type. */
 export const PhaseCalendarSchema = z
   .object({
-    phase: z.enum(['high_school', 'ncaa', 'draft', 'g_league', 'nba']),
+    phase: ContentPhaseSchema,
     /** Libellé de chaque année de la phase (la transition d'une année à l'autre est décidée par le moteur). */
     years: z.array(SchoolYearSchema).min(1),
     season: z.array(SeasonStepSchema).min(1),

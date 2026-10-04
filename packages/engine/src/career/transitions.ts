@@ -11,6 +11,10 @@ import { overallRating } from '../player/overall';
 import { prospectScore, starsFor } from '../player/recruiting';
 import { transferTarget } from '../player/school';
 import { INITIAL_NCAA, collegeFor, tierForStars } from './college';
+import { amateurClubId, ensureWorld, isAmateurClub } from './europe';
+import { advanceWorld, type ClubResult } from './leagues';
+import { currencyOf, switchCurrency } from '../player/finances';
+import { phaseCurrency } from '../core/nation';
 import {
   MAX_G_LEAGUE_SEASONS,
   affiliateOf,
@@ -130,6 +134,7 @@ export function afterStep(state: GameState, stage: string): void {
   } else if (state.phase === 'g_league' && state.flags.includes('declared_draft')) {
     toDraft(state);
   }
+  syncCurrency(state);
 }
 
 /** Âge au moment d'une transition de fin d'année (début de saison). */
@@ -307,9 +312,76 @@ function endCollegeYear(state: GameState, rng: Rng): void {
   state.clock.yearIndex = Math.min(ncaa.yearsEnrolled, MAX_YEARS - 1);
 }
 
+/** Dernière année de la filière jeunes (U18) ; ensuite, la carrière continue en Europe. */
+const U18_INDEX = 3;
+
+/** Monnaie de la phase en cours : l'argent est converti au changement de continent. */
+export function syncCurrency(state: GameState): void {
+  switchCurrency(state.finances, phaseCurrency(state.phase, currencyOf(state.finances)));
+}
+
+/** Entrée dans la carrière européenne (fin de la filière jeunes, retour des États-Unis…). */
+export function enterEuroPro(state: GameState): void {
+  delete state.finances.job;
+  state.phase = 'euro_pro';
+  state.clock.yearIndex = 0;
+  ensureWorld(state);
+  freshStart(state);
+}
+
+/**
+ * Fin d'une saison chez les jeunes : passage dans la catégorie suivante. Après le Pôle Espoirs
+ * (U15), le joueur retrouve son club ; à l'INSEP, il joue en NM1 avec le Pôle France.
+ */
+function endYouthYear(state: GameState): void {
+  const europe = state.europe!;
+  if (state.clock.yearIndex < U18_INDEX) {
+    state.clock.yearIndex += 1;
+    if (europe.track === 'pole') europe.track = 'amateur';
+    if (europe.track === 'insep') {
+      europe.clubId = 'eu.cfbb';
+      europe.level = 'pro';
+    } else {
+      europe.level = europe.track === 'academy' ? 'u18_elite' : 'u18';
+    }
+    return;
+  }
+  // Fin des U18 : le centre de formation garde ses stagiaires en Espoirs ; un amateur joue en seniors.
+  if (europe.track === 'academy' && !isAmateurClub(europe.clubId)) {
+    europe.level = 'espoirs';
+  } else if (europe.track === 'insep') {
+    europe.level = 'pro';
+  } else {
+    europe.clubId = amateurClubId(state.player.identity.birthPlace.cityId);
+    europe.level = 'nm2';
+  }
+  enterEuroPro(state);
+}
+
+/** Fin d'une saison européenne : retraite (choisie, ou à 42 ans) ou saison suivante. */
+function endEuroYear(state: GameState): void {
+  const europe = state.europe!;
+  if (europe.level === 'pro') europe.proSeasons += 1;
+  if (ageAtSeasonStart(state) >= MAX_CAREER_AGE) exitCareer(state, 'retired', 'age');
+  else if (state.flags.includes('retire')) exitCareer(state, 'retired', 'choice');
+  removeFlags(state, 'retire');
+}
+
+/** Bilan du club du joueur la saison passée, pour le classement final de sa ligue. */
+function lastClubResult(state: GameState): ClubResult | undefined {
+  const last = state.career.seasons.at(-1);
+  if (!last?.teamId?.startsWith('eu.') || last.wins + last.losses === 0) return undefined;
+  return { clubId: last.teamId, winPct: last.wins / (last.wins + last.losses) };
+}
+
 /** Fin d'une année (après l'été) : nouvelle saison, puis transition selon la phase. */
 export function endOfYear(state: GameState, rng: Rng): void {
+  const finished = state.clock.season;
   state.clock.season = nextSeason(state.clock.season);
+  // Le basket européen vit sa vie : classements, montées, descentes, coupes d'Europe.
+  if (state.world && state.world.season === finished) {
+    state.world = advanceWorld(state.world, state.clock.season, rng, lastClubResult(state));
+  }
   state.clock.stepIndex = 0;
   state.clock.turnInStep = 0;
   delete state.season;
@@ -331,5 +403,10 @@ export function endOfYear(state: GameState, rng: Rng): void {
     endGLeagueYear(state, rng);
   } else if (state.phase === 'nba') {
     endNbaYear(state);
+  } else if (state.phase === 'fr_youth') {
+    endYouthYear(state);
+  } else if (state.phase === 'euro_pro') {
+    endEuroYear(state);
   }
+  syncCurrency(state);
 }

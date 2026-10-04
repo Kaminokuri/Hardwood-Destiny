@@ -34,13 +34,7 @@
   },
   "recruiting": {
     "_aide": "Score de prospect (0-100) nécessaire pour 1 à 5 étoiles. Baisser les valeurs donne plus d'étoiles, donc de meilleures offres universitaires.",
-    "starThresholds": [
-      50,
-      58,
-      65,
-      74,
-      82
-    ]
+    "starThresholds": [50, 58, 65, 74, 82]
   },
   "draft": {
     "_aide": "Cote de draft nécessaire pour être projeté à la loterie, au premier tour, au second tour. Baisser les valeurs rend la draft plus accessible.",
@@ -73,6 +67,10 @@
   "legacy": {
     "_aide": "Score d'héritage nécessaire pour entrer au Hall of Fame.",
     "hallOfFame": 70
+  },
+  "economy": {
+    "_aide": "eurUsd : valeur d'un euro en dollars, pour convertir l'argent quand le joueur change de continent (Europe ↔ États-Unis) et additionner les gains de carrière.",
+    "eurUsd": 1.15
   },
   "gLeague": {
     "_aide": "Niveau ou points par match qui attirent l'intérêt des équipes NBA en fin de saison de G League ; nbaContractMinOverall : niveau minimum pour signer un contrat NBA depuis la G League.",

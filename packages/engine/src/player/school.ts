@@ -4,6 +4,9 @@ import type { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
 import { TUITION_CAPACITY } from './finances';
 
+/** Lycées et universités : ceux des États-Unis, quelle que soit la nationalité du joueur. */
+const US_DATA = 'US';
+
 export const ProgramProfileSchema = z.object({
   coaching: z.number(),
   exposure: z.number(),
@@ -96,7 +99,7 @@ export function requiredOverall(school: School): number {
  */
 export function schoolChoices(state: GameState, rng: Rng, overall: number): SchoolChoice[] {
   const { identity } = state.player;
-  const { highSchools, places } = getNationData(identity.nationality);
+  const { highSchools, places } = getNationData(US_DATA);
   const home = identity.birthPlace;
   const bigRegion = places.regions.find((r) => r.code === home.region)?.region;
   const sameBigRegion = (s: HighSchool) =>
@@ -140,7 +143,7 @@ export function transferTarget(
   rng: Rng,
   kind: 'national_prep' | 'powerhouse',
 ): School | undefined {
-  const { highSchools } = getNationData(state.player.identity.nationality);
+  const { highSchools } = getNationData(US_DATA);
   const current = state.school?.id;
   const pool = highSchools.filter(
     (s) =>

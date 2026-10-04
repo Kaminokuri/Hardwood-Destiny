@@ -10,7 +10,8 @@ export const DatasetMetaSchema = z.object({
   notes: z.string().optional(),
 });
 
-export const TeamLevelSchema = z.enum(['high_school', 'ncaa', 'g_league', 'nba']);
+/** « euro » : club professionnel européen (championnats français, EuroLeague…). */
+export const TeamLevelSchema = z.enum(['high_school', 'ncaa', 'g_league', 'nba', 'euro']);
 export type TeamLevel = z.infer<typeof TeamLevelSchema>;
 
 /** Identifiant d'équipe : « niveau.code », ex. « nba.bos ». Aucune donnée de nom ici. */
@@ -32,6 +33,12 @@ export const TeamSchema = z.object({
   tags: z.array(z.string()).optional(),
   /** Taille du marché médiatique (1 : petit, 3 : très grand), pour les sponsors. */
   market: z.number().int().min(1).max(3).optional(),
+  /** Clubs européens : force de base de l'équipe (échelle des attributs, 0-99). */
+  strength: z.number().int().min(0).max(99).optional(),
+  /** Clubs européens : qualité du centre de formation (0-99). */
+  academy: z.number().int().min(0).max(99).optional(),
+  /** Clubs européens : coupe d'Europe disputée la saison du fichier. */
+  cup: z.enum(['euroleague', 'eurocup', 'bcl', 'fiba_europe_cup']).optional(),
 });
 export type Team = z.infer<typeof TeamSchema>;
 
@@ -127,6 +134,8 @@ export const PlacesFileSchema = z.object({
       /** Grande région (ex. « south ») : sert aux répartitions démographiques. */
       region: z.string(),
       population: z.number().int().positive(),
+      /** Surpondération du lieu de naissance d'un basketteur (vivier du basket), 1 par défaut. */
+      basketFactor: z.number().positive().optional(),
       cities: z
         .array(
           z.object({
@@ -248,6 +257,7 @@ export const BalanceSchema = z.object({
     sixthManPoints: z.number().min(0).max(40),
   }),
   legacy: z.object({ _aide: Aide, hallOfFame: z.number().min(1) }),
+  economy: z.object({ _aide: Aide, eurUsd: z.number().min(0.5).max(2) }),
   gLeague: z.object({
     _aide: Aide,
     nbaInterestOverall: z.number().min(30).max(99),

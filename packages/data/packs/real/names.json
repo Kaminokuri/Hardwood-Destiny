@@ -15,6 +15,66 @@
     "ncaa": {
       "name": "NCAA",
       "fullName": "National Collegiate Athletic Association"
+    },
+    "fr.betclic": {
+      "name": "Betclic ÉLITE",
+      "fullName": "Betclic ÉLITE (LNB)"
+    },
+    "fr.elite2": {
+      "name": "ÉLITE 2",
+      "fullName": "ÉLITE 2 (LNB)"
+    },
+    "fr.nm1": {
+      "name": "NM1",
+      "fullName": "Nationale Masculine 1"
+    },
+    "es.acb": {
+      "name": "Liga ACB",
+      "fullName": "Liga Endesa"
+    },
+    "gr.gbl": {
+      "name": "GBL",
+      "fullName": "Greek Basket League"
+    },
+    "tr.bsl": {
+      "name": "BSL",
+      "fullName": "Basketbol Süper Ligi"
+    },
+    "lt.lkl": {
+      "name": "LKL",
+      "fullName": "Lietuvos krepšinio lyga"
+    },
+    "aba": {
+      "name": "Ligue adriatique",
+      "fullName": "ABA League"
+    },
+    "il.wnl": {
+      "name": "Ligat HaAl",
+      "fullName": "Ligat HaAl"
+    },
+    "de.bbl": {
+      "name": "BBL",
+      "fullName": "Basketball Bundesliga"
+    },
+    "it.lba": {
+      "name": "LBA",
+      "fullName": "Lega Basket Serie A"
+    },
+    "euroleague": {
+      "name": "EuroLeague",
+      "fullName": "Turkish Airlines EuroLeague"
+    },
+    "eurocup": {
+      "name": "EuroCup",
+      "fullName": "BKT EuroCup"
+    },
+    "bcl": {
+      "name": "BCL",
+      "fullName": "Basketball Champions League"
+    },
+    "fiba_europe_cup": {
+      "name": "FIBA Europe Cup",
+      "fullName": "FIBA Europe Cup"
     }
   },
   "conferences": {
@@ -349,6 +409,406 @@
       "city": "Mexico City",
       "name": "Capitanes",
       "short": "MEX"
+    },
+    "eu.asvel": {
+      "city": "",
+      "name": "LDLC ASVEL",
+      "short": "ASV"
+    },
+    "eu.paris": {
+      "city": "",
+      "name": "Paris Basketball",
+      "short": "PAR"
+    },
+    "eu.bourg": {
+      "city": "",
+      "name": "JL Bourg",
+      "short": "JLB"
+    },
+    "eu.le-mans": {
+      "city": "",
+      "name": "Le Mans Sarthe Basket",
+      "short": "MSB"
+    },
+    "eu.nanterre": {
+      "city": "",
+      "name": "Nanterre 92",
+      "short": "NAN"
+    },
+    "eu.strasbourg": {
+      "city": "",
+      "name": "SIG Strasbourg",
+      "short": "SIG"
+    },
+    "eu.chalon": {
+      "city": "",
+      "name": "Élan Chalon",
+      "short": "ELC"
+    },
+    "eu.nancy": {
+      "city": "",
+      "name": "SLUC Nancy",
+      "short": "SLU"
+    },
+    "eu.dijon": {
+      "city": "",
+      "name": "JDA Dijon",
+      "short": "JDA"
+    },
+    "eu.cholet": {
+      "city": "",
+      "name": "Cholet Basket",
+      "short": "CHO"
+    },
+    "eu.gravelines": {
+      "city": "",
+      "name": "BCM Gravelines-Dunkerque",
+      "short": "BCM"
+    },
+    "eu.limoges": {
+      "city": "",
+      "name": "Limoges CSP",
+      "short": "CSP"
+    },
+    "eu.pau": {
+      "city": "",
+      "name": "Élan Béarnais Pau-Lacq-Orthez",
+      "short": "EBP"
+    },
+    "eu.roanne": {
+      "city": "",
+      "name": "Chorale Roanne",
+      "short": "CHR"
+    },
+    "eu.boulazac": {
+      "city": "",
+      "name": "Boulazac Basket Dordogne",
+      "short": "BBD"
+    },
+    "eu.saint-quentin": {
+      "city": "",
+      "name": "Saint-Quentin Basket-Ball",
+      "short": "SQB"
+    },
+    "eu.antibes": {
+      "city": "",
+      "name": "Antibes Sharks",
+      "short": "ANT"
+    },
+    "eu.nantes": {
+      "city": "",
+      "name": "Nantes Basket Hermine",
+      "short": "NBH"
+    },
+    "eu.caen": {
+      "city": "",
+      "name": "Caen Basket Calvados",
+      "short": "CBC"
+    },
+    "eu.aix-maurienne": {
+      "city": "",
+      "name": "Aix-Maurienne Savoie Basket",
+      "short": "AMS"
+    },
+    "eu.denain": {
+      "city": "",
+      "name": "Denain ASC Voltaire",
+      "short": "DEN"
+    },
+    "eu.blois": {
+      "city": "",
+      "name": "ADA Blois Basket 41",
+      "short": "ADA"
+    },
+    "eu.la-rochelle": {
+      "city": "",
+      "name": "Stade Rochelais Basket",
+      "short": "SRB"
+    },
+    "eu.alliance-alsace": {
+      "city": "",
+      "name": "Alliance Sport Alsace",
+      "short": "ASA"
+    },
+    "eu.le-havre": {
+      "city": "",
+      "name": "Saint-Thomas Basket Le Havre",
+      "short": "STB"
+    },
+    "eu.saint-etienne": {
+      "city": "",
+      "name": "Saint-Étienne Basket",
+      "short": "STE"
+    },
+    "eu.orleans": {
+      "city": "",
+      "name": "Orléans Loiret Basket",
+      "short": "OLB"
+    },
+    "eu.chalons-reims": {
+      "city": "",
+      "name": "Champagne Basket",
+      "short": "CHB"
+    },
+    "eu.poitiers": {
+      "city": "",
+      "name": "Poitiers Basket 86",
+      "short": "PB86"
+    },
+    "eu.evreux": {
+      "city": "",
+      "name": "ALM Évreux Basket",
+      "short": "ALM"
+    },
+    "eu.quimper": {
+      "city": "",
+      "name": "UJAP Quimper",
+      "short": "UJA"
+    },
+    "eu.levallois": {
+      "city": "",
+      "name": "Metropolitans 92",
+      "short": "M92"
+    },
+    "eu.rouen": {
+      "city": "",
+      "name": "Rouen Métropole Basket",
+      "short": "RMB"
+    },
+    "eu.vichy": {
+      "city": "",
+      "name": "JA Vichy-Clermont",
+      "short": "JAV"
+    },
+    "eu.hyeres-toulon": {
+      "city": "",
+      "name": "Hyères-Toulon Var Basket",
+      "short": "HTV"
+    },
+    "eu.loon-plage": {
+      "city": "",
+      "name": "Loon-Plage",
+      "short": "LOO"
+    },
+    "eu.charleville": {
+      "city": "",
+      "name": "Étoile Charleville-Mézières",
+      "short": "ECM"
+    },
+    "eu.fos": {
+      "city": "",
+      "name": "Fos Provence Basket",
+      "short": "FOS"
+    },
+    "eu.berck": {
+      "city": "",
+      "name": "Berck Rang-du-Fliers",
+      "short": "BRF"
+    },
+    "eu.salon": {
+      "city": "",
+      "name": "Salon-de-Provence",
+      "short": "SAL"
+    },
+    "eu.boulogne-mer": {
+      "city": "",
+      "name": "ESSM Boulogne-sur-Mer",
+      "short": "BSM"
+    },
+    "eu.lyon-so": {
+      "city": "",
+      "name": "Lyon SO",
+      "short": "LSO"
+    },
+    "eu.besancon": {
+      "city": "",
+      "name": "Besançon",
+      "short": "BES"
+    },
+    "eu.val-de-seine": {
+      "city": "",
+      "name": "Val de Seine",
+      "short": "VDS"
+    },
+    "eu.scab": {
+      "city": "",
+      "name": "SCAB Basket",
+      "short": "SCAB"
+    },
+    "eu.saint-vallier": {
+      "city": "",
+      "name": "Saint-Vallier Basket Drôme",
+      "short": "SVB"
+    },
+    "eu.orchies": {
+      "city": "",
+      "name": "Orchies",
+      "short": "ORC"
+    },
+    "eu.mulhouse": {
+      "city": "",
+      "name": "Mulhouse",
+      "short": "MUL"
+    },
+    "eu.angers": {
+      "city": "",
+      "name": "Angers",
+      "short": "ANG"
+    },
+    "eu.tours": {
+      "city": "",
+      "name": "Tours",
+      "short": "TOU"
+    },
+    "eu.les-sables": {
+      "city": "",
+      "name": "Les Sables Vendée",
+      "short": "LSV"
+    },
+    "eu.chartres": {
+      "city": "",
+      "name": "Chartres",
+      "short": "CHA"
+    },
+    "eu.challans": {
+      "city": "",
+      "name": "Vendée Challans Basket",
+      "short": "VCB"
+    },
+    "eu.fougeres": {
+      "city": "",
+      "name": "Fougères",
+      "short": "FOU"
+    },
+    "eu.toulouse": {
+      "city": "",
+      "name": "Toulouse",
+      "short": "TLS"
+    },
+    "eu.rennes": {
+      "city": "",
+      "name": "Rennes",
+      "short": "REN"
+    },
+    "eu.vitre": {
+      "city": "",
+      "name": "Vitré",
+      "short": "VIT"
+    },
+    "eu.tarbes-lourdes": {
+      "city": "",
+      "name": "Tarbes-Lourdes",
+      "short": "TAR"
+    },
+    "eu.bordeaux": {
+      "city": "",
+      "name": "JSA Bordeaux Basket",
+      "short": "JSA"
+    },
+    "eu.lorient": {
+      "city": "",
+      "name": "Lorient",
+      "short": "LOR"
+    },
+    "eu.laval": {
+      "city": "",
+      "name": "US Laval Basket",
+      "short": "LAV"
+    },
+    "eu.cfbb": {
+      "city": "",
+      "name": "Pôle France Basketball",
+      "short": "CFBB"
+    },
+    "eu.real-madrid": {
+      "city": "",
+      "name": "Real Madrid",
+      "short": "RMB"
+    },
+    "eu.barcelona": {
+      "city": "",
+      "name": "FC Barcelona",
+      "short": "FCB"
+    },
+    "eu.baskonia": {
+      "city": "",
+      "name": "Baskonia",
+      "short": "BKN"
+    },
+    "eu.valencia": {
+      "city": "",
+      "name": "Valencia Basket",
+      "short": "VBC"
+    },
+    "eu.olympiacos": {
+      "city": "",
+      "name": "Olympiacos",
+      "short": "OLY"
+    },
+    "eu.panathinaikos": {
+      "city": "",
+      "name": "Panathinaikos",
+      "short": "PAO"
+    },
+    "eu.fenerbahce": {
+      "city": "",
+      "name": "Fenerbahçe",
+      "short": "FEN"
+    },
+    "eu.anadolu-efes": {
+      "city": "",
+      "name": "Anadolu Efes",
+      "short": "EFS"
+    },
+    "eu.besiktas": {
+      "city": "",
+      "name": "Beşiktaş",
+      "short": "BJK"
+    },
+    "eu.zalgiris": {
+      "city": "",
+      "name": "Žalgiris Kaunas",
+      "short": "ZAL"
+    },
+    "eu.partizan": {
+      "city": "",
+      "name": "Partizan",
+      "short": "PAR"
+    },
+    "eu.crvena-zvezda": {
+      "city": "",
+      "name": "Crvena zvezda",
+      "short": "CZV"
+    },
+    "eu.dubai": {
+      "city": "",
+      "name": "Dubai Basketball",
+      "short": "DUB"
+    },
+    "eu.maccabi": {
+      "city": "",
+      "name": "Maccabi Tel Aviv",
+      "short": "MTA"
+    },
+    "eu.hapoel-tel-aviv": {
+      "city": "",
+      "name": "Hapoel Tel Aviv",
+      "short": "HTA"
+    },
+    "eu.bayern": {
+      "city": "",
+      "name": "Bayern Munich",
+      "short": "FCB"
+    },
+    "eu.milano": {
+      "city": "",
+      "name": "Olimpia Milano",
+      "short": "MIL"
+    },
+    "eu.virtus-bologna": {
+      "city": "",
+      "name": "Virtus Bologna",
+      "short": "VIR"
     }
   },
   "people": {},

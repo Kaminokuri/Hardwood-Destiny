@@ -96,6 +96,8 @@ export const SeasonStateSchema = z.object({
   awards: z.array(z.string()).optional(),
   /** Objectif de la saison fixé par le coach. */
   objective: ObjectiveSchema.optional(),
+  /** Europe : ligue de l'équipe (« fr.u18_elite », « fr.betclic »…). */
+  league: z.string().optional(),
 });
 export type SeasonState = z.infer<typeof SeasonStateSchema>;
 
@@ -104,9 +106,14 @@ export const SeasonRecordSchema = z.object({
   season: z.string(),
   schoolYear: z.string(),
   /** Phase de carrière (lycée par défaut, pour les saisons enregistrées avant la 0.8). */
-  phase: z.enum(['high_school', 'ncaa', 'g_league', 'nba']).optional(),
-  /** Équipe : université (« ncaa.duke »…), équipe de G League (« gl.… ») ou NBA. */
+  phase: z.enum(['high_school', 'ncaa', 'g_league', 'nba', 'fr_youth', 'euro_pro']).optional(),
+  /**
+   * Équipe : université (« ncaa.duke »…), équipe de G League (« gl.… »), NBA, club européen
+   * (« eu.… ») ou club amateur (« am.<ville> »).
+   */
   teamId: z.string().optional(),
+  /** Europe : ligue de la saison (« fr.u18_elite », « fr.betclic »…). */
+  league: z.string().optional(),
   /** Lycée de la saison (les lycées locaux n'ont pas d'identifiant dans le pack de noms). */
   school: z
     .object({ id: z.string(), kind: z.enum(['real', 'local']), cityId: z.string().optional() })

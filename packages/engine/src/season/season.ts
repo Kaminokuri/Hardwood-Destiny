@@ -4,6 +4,8 @@ import type { GameState } from '../core/state';
 import { NO_PASS_NO_PLAY_GPA } from '../player/academics';
 import { isInjured, passInjuryGame } from '../career/injury';
 import { NBA_ROSTER_OFFSET, NBA_TEAM_MEAN } from '../career/nba';
+import { euroSeasonSetup } from '../career/europe';
+import { hostNation } from '../core/nation';
 import { overallRating } from '../player/overall';
 import { MINUTES_BY_ROLE, computeRole } from './role';
 import { objectiveMet, pickObjective } from './objectives';
@@ -70,6 +72,9 @@ export function playerOverall(state: GameState): number {
  * les autres lycées jouent contre les lycées des villes de leur région.
  */
 function opponents(state: GameState): string[] {
+  if ((state.phase === 'fr_youth' || state.phase === 'euro_pro') && state.season) {
+    return [...new Set(state.season.schedule.map((g) => g.opponentId))];
+  }
   if (state.phase === 'ncaa') return collegeOpponents(state);
   if (state.phase === 'g_league') {
     return teams
@@ -82,7 +87,7 @@ function opponents(state: GameState): string[] {
       .map((t) => t.id);
   }
   if (state.school?.type === 'national_prep') {
-    const { highSchools } = getNationData(state.player.identity.nationality);
+    const { highSchools } = getNationData(hostNation(state));
     return highSchools
       .filter((s) => s.id !== state.school?.id && s.profile.level >= 72)
       .map((s) => s.id);
@@ -96,7 +101,7 @@ function opponents(state: GameState): string[] {
  */
 function collegeOpponents(state: GameState): string[] {
   const college = state.college;
-  const { colleges } = getNationData(state.player.identity.nationality);
+  const { colleges } = getNationData(hostNation(state));
   if (!college || college.teamId.startsWith('generic.')) {
     return opponentCities(state).map((id) => `cc.${id}`);
   }
@@ -116,7 +121,7 @@ function collegeOpponents(state: GameState): string[] {
 
 /** Villes de la région du lycée (ou de la grande région si elle est trop petite). */
 function opponentCities(state: GameState): string[] {
-  const { places } = getNationData(state.player.identity.nationality);
+  const { places } = getNationData(hostNation(state));
   const homeCity = state.school?.cityId ?? state.player.identity.birthPlace.cityId;
   const regionCode =
     state.phase === 'ncaa'
@@ -138,9 +143,7 @@ function opponentCities(state: GameState): string[] {
  * et un joueur de JV monte s'il a le niveau de l'effectif varsity.
  */
 function decideLevel(state: GameState, yearIndex: number): 'varsity' | 'jv' {
-  if (state.phase === 'ncaa' || state.phase === 'g_league' || state.phase === 'nba') {
-    return 'varsity';
-  }
+  if (state.phase !== 'high_school') return 'varsity';
   if (yearIndex === 0) return state.flags.includes('varsity') ? 'varsity' : 'jv';
   const last = state.career.seasons[state.career.seasons.length - 1];
   if (last?.level === 'varsity') return 'varsity';
@@ -149,6 +152,8 @@ function decideLevel(state: GameState, yearIndex: number): 'varsity' | 'jv' {
 
 /** Début de saison : niveau d'équipe, force, effectif, calendrier, rôle. */
 export function startSeason(state: GameState, rng: Rng, games: number, yearIndex = 0): SeasonState {
+  if (state.phase === 'fr_youth' || state.phase === 'euro_pro')
+    return startEuroSeason(state, rng, games);
   const level = decideLevel(state, yearIndex);
   state.flags = state.flags.filter((f) => f !== 'varsity' && f !== 'jv');
   state.flags.push(level);
@@ -180,9 +185,39 @@ export function startSeason(state: GameState, rng: Rng, games: number, yearIndex
   return season;
 }
 
+/**
+ * Saison européenne (jeunes ou pros) : la force de l'équipe et des adversaires vient du niveau
+ * joué et du monde des ligues ; le calendrier répète les adversaires de la ligue.
+ */
+function startEuroSeason(state: GameState, rng: Rng, games: number): SeasonState {
+  state.flags = state.flags.filter((f) => f !== 'varsity' && f !== 'jv');
+  const setup = euroSeasonSetup(state, rng);
+  const teamRating = Math.round(rng.normal(setup.team, setup.opponents.length > 0 ? 1 : 3));
+  const rosterRating = Math.round(setup.roster + teamRating - setup.team);
+  const pool =
+    setup.opponents.length > 0 ? setup.opponents : [{ id: 'am.local', rating: setup.team }];
+  // Matchs aller-retour : chaque adversaire revient deux fois avant que le calendrier ne boucle.
+  const order = rng.shuffle([...pool, ...pool]);
+  const schedule = Array.from({ length: games }, (_, i) => {
+    const opponent = order[i % order.length]!;
+    return { opponentId: opponent.id, opponentRating: Math.round(opponent.rating) };
+  });
+  const season: SeasonState = {
+    level: 'varsity',
+    teamRating,
+    rosterRating,
+    role: computeRole(playerOverall(state), rosterRating, state.relations.coach),
+    schedule,
+    games: [],
+    league: setup.league,
+  };
+  season.objective = pickObjective(state, season, rng);
+  return season;
+}
+
 /** Durée d'un match selon la phase de carrière. */
 export function gameMinutes(state: GameState): number {
-  if (state.phase === 'ncaa') return 40;
+  if (state.phase === 'ncaa' || state.phase === 'fr_youth' || state.phase === 'euro_pro') return 40;
   if (state.phase === 'g_league' || state.phase === 'nba') return 48;
   return 32;
 }
@@ -392,7 +427,11 @@ export function finishSeason(state: GameState, schoolYear: string): SeasonRecord
   const season = state.season!;
   const { wins, losses } = record(season);
   const phase =
-    state.phase === 'ncaa' || state.phase === 'g_league' || state.phase === 'nba'
+    state.phase === 'ncaa' ||
+    state.phase === 'g_league' ||
+    state.phase === 'nba' ||
+    state.phase === 'fr_youth' ||
+    state.phase === 'euro_pro'
       ? state.phase
       : 'high_school';
   const teamId =
@@ -402,7 +441,9 @@ export function finishSeason(state: GameState, schoolYear: string): SeasonRecord
         ? state.pro.gLeagueTeamId
         : phase === 'nba'
           ? state.pro.contract?.teamId
-          : undefined;
+          : phase === 'fr_youth' || phase === 'euro_pro'
+            ? state.europe?.clubId
+            : undefined;
   // En NBA, les statistiques de carrière sont celles de la saison régulière ; les playoffs à part.
   const nba = phase === 'nba';
   const playoffGames = season.games.filter((g) => g.playoffRound);
@@ -411,6 +452,7 @@ export function finishSeason(state: GameState, schoolYear: string): SeasonRecord
     schoolYear,
     phase,
     ...(teamId ? { teamId } : {}),
+    ...(season.league ? { league: season.league } : {}),
     ...(phase === 'high_school' && state.school
       ? {
           school: {
@@ -483,7 +525,7 @@ export function playCollegePostseason(
   const qualified = isD1 && (conferenceChampion || state.flags.includes('march_madness'));
   season.playoffs = { qualified, roundReached: 0, champion: false };
   if (qualified) {
-    const { colleges } = getNationData(state.player.identity.nationality);
+    const { colleges } = getNationData(hostNation(state));
     const field = colleges
       .filter((c) => c.id !== state.college?.teamId && c.tier !== 'low_major')
       .map((c) => c.id);

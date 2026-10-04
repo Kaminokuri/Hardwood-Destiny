@@ -5,6 +5,17 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+Développement de la 2.0.0 « Kaio » : la France, deuxième nation jouable (encore cachée dans le jeu tant que son parcours n'est pas complet).
+
+### Ajouté
+
+- Socle multi-nations du moteur : chaque nation a sa filière de départ (lycée américain ou filière française des jeunes), et les lycées et universités restent ceux des États-Unis pour un joueur étranger qui y part.
+- Nouvelles phases de carrière : filière française des jeunes (U15 à U18 : club amateur, Pôle Espoirs, centre de formation, INSEP) et carrière européenne (Espoirs, championnats français, clubs étrangers), avec leurs calendriers.
+- Monde du basket européen simulé saison après saison à partir de la base réelle 2026-27 : Betclic ÉLITE (16 clubs), ÉLITE 2, NM1 (dont le Pôle France), 18 clubs étrangers d'EuroLeague ; montées et descentes, évolution de la force des clubs, attribution des coupes d'Europe (EuroLeague, EuroCup, BCL, FIBA Europe Cup).
+- Euros : l'argent est en euros en Europe et converti au changement de continent ; les gains de carrière restent additionnés en dollars (taux réglable dans le fichier d'équilibre).
+- Données françaises : 18 régions (Outre-mer compris) et 137 villes pondérées par la population (INSEE), viviers du basket surpondérés ; noms et prénoms reflétant la diversité du pays ; contrats aspirant, stagiaire et pro.
+- Conditions d'événements : nation, filière, niveau joué en Europe, ligue, coupe d'Europe, saisons pros en Europe.
+
 ## [1.3.0] « Jackie Chun » — 2026-10-03
 
 Quêtes, séries et boutique : des objectifs chaque jour, et des jetons pour personnaliser ses carrières.

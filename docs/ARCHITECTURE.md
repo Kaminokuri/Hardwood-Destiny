@@ -125,6 +125,20 @@ NBA ⇄ G_LEAGUE → RETRAITE (volontaire, blessure, ou 42 ans maximum) → LEGA
 Les transitions autorisées et leurs conditions (âge, éligibilité) sont décrites dans les règles de ligue
 (`data/leagues`) : ajouter une ligue étrangère ou la WNBA reviendra à ajouter des données et une phase.
 
+### Nations (2.0)
+
+- `core/nation.ts` : première phase d'une nation (`firstPhase`), monnaie (`homeCurrency`, `phaseCurrency`,
+  `convert`) et nation hôte (`hostNation` : un Français au lycée ou en NCAA joue sur les données américaines).
+- Filière française : `FR_YOUTH` (U15 → U18 : club amateur, Pôle Espoirs, centre de formation, INSEP),
+  puis `EURO_PRO` (Espoirs, championnats français, clubs étrangers). État du joueur : `career/europe.ts`.
+- Monde européen (`career/leagues.ts`) : part de `data/teams/europe.json` (saison réelle) puis simule
+  chaque saison classements, montées et descentes, force des clubs et coupes d'Europe ; il est sauvegardé
+  dans la partie (`state.world`).
+- Ajouter une nation : son dossier `data/nations/<code>/` (lieux, noms), son enregistrement dans
+  `data/src/index.ts`, sa filière dans `core/nation.ts`, puis `playable: true` dans `nations.json` quand elle
+  est complète (le moteur accepte toute nation dont les données existent ; l'interface ne propose que les
+  nations publiées).
+
 ## Format d'un événement
 
 La structure (`content/events/high_school/tryouts.yaml`) :
