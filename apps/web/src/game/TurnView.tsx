@@ -5,7 +5,10 @@ import {
   seasonStartDate,
   currencyOf,
   euroLeague,
+  leagueOf,
+  worldOf,
   type AcademyOffer,
+  type EuroOffer,
   type FreeAgencyOffer,
   type YouthClubChoice,
   type SponsorOffer,
@@ -229,6 +232,80 @@ function academyOption(
   }
 }
 
+/** Europe : une proposition de contrat (pro, stagiaire, bourse NCAA, amateur, rester). */
+function euroOption(
+  id: OptionView['id'],
+  offer: EuroOffer,
+  formationClubId: string | undefined,
+  labels: {
+    clubName: (id: string | undefined) => string;
+    leagueName: (id: string | undefined) => string;
+    collegeName: (id: string | undefined) => string;
+    clubLeague: (id: string | undefined) => string | undefined;
+  },
+  t: TFunction,
+): ChoiceOption<OptionView['id']> {
+  const base = { id, prefix: id.toUpperCase() };
+  const club = labels.clubName(offer.clubId);
+  const salary = formatMoney(offer.contract?.salary ?? 0, 'EUR');
+  const formation =
+    offer.clubId && offer.clubId === formationClubId
+      ? { badge: t('formation.euro.formationClub'), badgeTone: 'favorable' as const }
+      : {};
+  switch (offer.kind) {
+    case 'pro':
+      return {
+        ...base,
+        title: club,
+        description: t('formation.euro.proDetail', {
+          amount: salary,
+          count: offer.contract?.years ?? 1,
+          league: labels.leagueName(labels.clubLeague(offer.clubId)),
+        }),
+        ...formation,
+      };
+    case 'stagiaire':
+      return {
+        ...base,
+        title: club,
+        description: t('formation.euro.stagiaireDetail', { amount: salary }),
+        ...formation,
+      };
+    case 'ncaa':
+      return {
+        ...base,
+        title: offer.teamId
+          ? `${t('formation.euro.ncaaTitle')} · ${labels.collegeName(offer.teamId)}`
+          : t('formation.euro.ncaaTitle'),
+        description: t(`colleges.tiers.${offer.tier ?? 'low_major'}`),
+      };
+    case 'amateur':
+      return {
+        ...base,
+        title: club,
+        description: t('formation.euro.amateurDetail', {
+          league: labels.leagueName(`fr.${offer.level ?? 'nm2'}`),
+        }),
+      };
+    case 'stay':
+      return offer.level === 'espoirs'
+        ? {
+            ...base,
+            title: t('formation.euro.stayEspoirs', { club }),
+            description: t('formation.euro.stayEspoirsDetail'),
+          }
+        : {
+            ...base,
+            title: t('formation.euro.stayPro', { club }),
+            description: t('formation.euro.proDetail', {
+              amount: salary,
+              count: offer.contract?.years ?? 1,
+              league: labels.leagueName(labels.clubLeague(offer.clubId)),
+            }),
+          };
+  }
+}
+
 /** Écran « CHOIX n » : bandeau, contexte, scène, narration et options A–D. */
 export function TurnView({ state, view, onChoose }: TurnViewProps) {
   const { t, i18n } = useTranslation();
@@ -324,6 +401,20 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
           }
           if (o.offer) return offerOption(o.id, o.offer, t);
           if (o.youthClub) return youthClubOption(o.id, o.youthClub, o.available, clubName, t);
+          if (o.euroOffer) {
+            return euroOption(
+              o.id,
+              o.euroOffer,
+              state.europe?.formationClubId,
+              {
+                clubName,
+                leagueName,
+                collegeName,
+                clubLeague: (id) => (id ? leagueOf(worldOf(state), id) : undefined),
+              },
+              t,
+            );
+          }
           if (o.academyOffer) {
             return academyOption(o.id, o.academyOffer, o.odds, { clubName, schoolName }, t);
           }

@@ -1,0 +1,370 @@
+# France, saisons des 15 à 17 ans. Variables : {{club}}, {{city}}, {{target}}.
+fy:
+  lycee:
+    title: L'entrée au lycée
+    text: 'Seconde, nouvel emploi du temps, nouveaux visages. Entre les cours et le basket, il va falloir trouver ton rythme pour les trois années qui viennent.'
+    options:
+      a:
+        label: Choisir une section sportive, basket avant tout
+        result: Horaires aménagés, entraînement le matin. Ton basket passe en premier.
+      b:
+        label: Viser une filière générale exigeante
+        result: Tu tiens les deux bouts. Tes profs apprécient, ton coach aussi.
+      c:
+        label: Mettre l'accent sur les études
+        result: Tu assures ton avenir. Ta famille respire.
+      d:
+        label: Vivre à l'internat avec les autres jeunes du centre
+        result: Vous vivez, mangez et vous entraînez ensemble. Une bande soudée, loin de la maison.
+
+  preseason_camp:
+    title: Le stage de présaison
+    text: 'Une semaine de stage avant la reprise du championnat. Deux entraînements par jour, des courses en côte, et le coach qui observe tout.'
+    options:
+      a:
+        label: Tout donner sur la préparation physique
+        result: Tes jambes hurlent, mais tu finis devant dans chaque course.
+      b:
+        label: Apprendre les systèmes par cœur
+        result: À la fin du stage, tu connais le playbook mieux que certains anciens.
+      c:
+        label: Te proposer comme capitaine
+        success: Le groupe vote pour toi. Le brassard est à toi.
+        failure: Le vestiaire n'est pas prêt. Il faudra le mériter.
+      d:
+        label: Y aller doucement pour éviter la blessure
+        result: Tu restes frais, mais le coach note ton manque d'engagement.
+
+  insep_life:
+    title: Contre des adultes en NM1
+    text: "Avec le Pôle France, tu joues en Nationale 1 contre des hommes de trente ans, costauds et rusés. Le matin, cours ; l'après-midi, entraînement ; le soir, devoirs. L'INSEP ne laisse rien au hasard."
+    options:
+      a:
+        label: Passer des heures en salle de musculation
+        result: Tu prends du poids, du muscle, et tu tiens enfin les contacts.
+      b:
+        label: Jouer sur ta vitesse pour les déborder
+        result: Ils sont plus forts, mais tu es plus rapide. Tu apprends à t'en servir.
+      c:
+        label: Observer comment les vétérans lisent le jeu
+        result: 'Placements, ruses, gestion du rythme : tu engranges.'
+      d:
+        label: Ne rien lâcher au lycée
+        result: Les profs de l'INSEP sont exigeants. Tu tiens bon, et le bac se rapproche.
+
+  insep_physical:
+    title: Le pivot de trente ans
+    text: "Il te dépasse de dix kilos et de quinze ans d'expérience. Depuis le début du match, il te met des coups d'épaule dans chaque écran. Le public de la salle siffle."
+    options:
+      a:
+        label: Lui rendre coup pour coup
+        success: Tu tiens bon et tu finis par le faire reculer. Victoire.
+        failure: Il te domine physiquement. Soirée difficile.
+      b:
+        label: L'éviter en jouant vite
+        success: Tu le fais courir et tu marques en transition. Il n'en peut plus.
+        failure: Tu te précipites et tu perds des ballons.
+      c:
+        label: Demander conseil au coach au temps mort
+        result: Il te montre comment utiliser son poids contre lui. Leçon retenue.
+      d:
+        label: Garder ton calme et rassurer tes coéquipiers
+        success: Ton sang-froid calme toute l'équipe. Vous l'emportez.
+        failure: Tu craques et tu prends une faute technique. Le coach n'apprécie pas.
+
+  academy_pros:
+    title: À l'entraînement des pros
+    text: "Un pro est blessé : le coach de l'équipe première t'appelle pour compléter l'entraînement. En face, un meneur américain qui a joué en EuroLeague."
+    options:
+      a:
+        label: Défendre sur le meneur américain
+        success: Tu lui voles deux ballons. Le coach des pros note ton nom.
+        failure: Il te met dans le vent. Tu apprends à la dure.
+      b:
+        label: Regarder, écouter, apprendre
+        result: Tu comprends en une séance ce qui sépare les jeunes des pros.
+      c:
+        label: Demander conseil au capitaine de l'équipe
+        result: Il te prend sous son aile. « Passe me voir après les séances. »
+      d:
+        label: Tenter un gros dunk pour te faire remarquer
+        success: Le gymnase s'arrête. Les pros applaudissent. Tu reviendras.
+        failure: Raté, et le coach te renvoie chez les jeunes.
+
+  academy_rival:
+    title: Le concurrent
+    text: "Un autre espoir joue à ton poste. Même âge, même ambition. Le coach n'en gardera qu'un dans le cinq de départ."
+    options:
+      a:
+        label: Rester une heure de plus chaque soir
+        result: Tu travailles comme jamais. Ton tir progresse à vue d'œil.
+      b:
+        label: En faire ton ami plutôt que ton ennemi
+        result: Vous vous poussez mutuellement. Le groupe y gagne.
+      c:
+        label: Le dominer à chaque entraînement
+        success: Tu prends le dessus. Le coach te donne la place.
+        failure: L'ambiance devient pesante. Le coach recadre tout le monde.
+      d:
+        label: Jouer pour l'équipe, pas contre lui
+        result: Tu fais briller les autres. Le coach adore.
+
+  next_gen:
+    title: Le tournoi Next Generation
+    text: "Ton équipe est invitée au tournoi Next Generation de l'EuroLeague : les meilleures équipes U18 d'Europe, des recruteurs NBA dans les tribunes."
+    options:
+      a:
+        label: Organiser le jeu et faire gagner l'équipe
+        success: Vous allez loin, et tu es nommé dans le meilleur cinq. Les recruteurs prennent des notes.
+        failure: Tournoi correct, sans plus. Une belle expérience.
+      b:
+        label: Être le meilleur marqueur du tournoi
+        success: Trente points en quart de finale. Ton nom circule chez les recruteurs NBA.
+        failure: Tu forces trop. Les recruteurs passent à autre chose.
+      c:
+        label: Être le patron de la défense
+        success: 'Contres, interceptions : tu es la révélation défensive du tournoi.'
+        failure: Tu te bats, mais tu n'as pas le temps de briller.
+      d:
+        label: Profiter de l'expérience avec ton équipe
+        result: Des souvenirs pour la vie, et des contacts dans toute l'Europe.
+
+  pro_debut:
+    title: Premières minutes en pro
+    text: "Il reste quatre minutes, l'écart est fait. Le coach de l'équipe première se tourne vers le bout du banc : « Vas-y, petit. » La salle t'applaudit avant même que tu entres."
+    options:
+      a:
+        label: Attaquer le cercle dès la première possession
+        success: Panier et faute ! La salle se lève. Tes premiers points en pro.
+        failure: Contré, mais tu as osé. La salle t'applaudit quand même.
+      b:
+        label: Défendre comme un fou
+        result: Tu fais une faute en dix secondes, puis une interception. Le coach sourit.
+      c:
+        label: Faire tourner le ballon proprement
+        result: Une passe décisive pour ton capitaine. Il vient te taper dans la main.
+      d:
+        label: Prendre le tir à trois points
+        success: Ficelle ! La salle chante ton nom. Une soirée qui changera tout.
+        failure: Air ball. Le banc éclate de rire, toi un peu moins.
+
+  amateur_seniors:
+    title: Premier match en seniors
+    text: "À 17 ans, ton club te fait jouer avec l'équipe première, en Nationale 3. En face, des adultes qui travaillent la semaine et ne te feront aucun cadeau."
+    options:
+      a:
+        label: Montrer que tu n'as pas peur des contacts
+        success: Tu tiens ta place. Les anciens t'adoptent.
+        failure: Tu te fais bousculer tout le match. Tu reviendras plus fort.
+      b:
+        label: Utiliser ta vitesse en contre-attaque
+        result: Ils ne te rattrapent pas. Tu finis plusieurs paniers faciles.
+      c:
+        label: Écouter les consignes du coach à la lettre
+        result: Tu fais ce qu'on te demande, sans erreur. Le coach est rassuré.
+      d:
+        label: Mettre l'ambiance dans le vestiaire
+        result: 'Le gamin de 17 ans qui fait rire tout le monde : tu as trouvé ta place.'
+
+  amateur_derby:
+    title: Le derby
+    text: 'Le derby contre la ville voisine. Gymnase plein, tambours, banderoles. Ici, ce match compte plus que tout le reste de la saison.'
+    options:
+      a:
+        label: Prendre les choses en main
+        success: Tu marques les paniers qui comptent. Le gymnase explose.
+        failure: L'adversaire était plus fort ce soir. Défaite rageante.
+      b:
+        label: Asphyxier leur meilleur joueur
+        success: Il ne voit pas le jour. Victoire au mental.
+        failure: Il trouve des solutions. Défaite.
+      c:
+        label: Faire jouer tout le monde
+        result: Tu distribues, l'équipe tourne. Belle soirée collective.
+      d:
+        label: Chauffer les supporters adverses
+        result: Ils te sifflent tout le match. Tu adores, ton coach un peu moins.
+
+  agent:
+    title: L'agent
+    text: "Après le match, un homme en costume t'attend à la sortie du vestiaire. Il te tend sa carte : agent de joueurs. « Les clubs parlent de toi. Il est temps de penser à ton avenir. »"
+    options:
+      a:
+        label: Choisir un agent reconnu et licencié
+        result: Un agent sérieux, avec des joueurs pros. Ton avenir est entre de bonnes mains.
+      b:
+        label: Écouter celui qui promet le plus
+        success: Il tient parole et te trouve un équipementier pour tes chaussures.
+        failure: Promesses en l'air, frais cachés. Ta famille est furieuse.
+      c:
+        label: Laisser ton coach te conseiller
+        result: '« Rien ne presse. Concentre-toi sur le terrain. » Tu suis son conseil.'
+      d:
+        label: Laisser tes parents s'en occuper
+        result: Ta famille prend les choses en main. Tu gardes l'esprit libre.
+
+  us_scouts:
+    title: Des recruteurs américains
+    text: "Un assistant d'une université américaine est venu te voir jouer. Il parle de bourse, de campus, de March Madness. Le rêve américain frappe à la porte."
+    options:
+      a:
+        label: Lui montrer ce que tu sais faire
+        result: Il repart avec tes vidéos et ton numéro. L'université s'intéresse à toi.
+      b:
+        label: Bosser ton anglais et tes notes
+        result: Tu prépares le terrain. Si tu pars un jour, tu seras prêt.
+      c:
+        label: Rester concentré sur ta saison en France
+        result: Tu restes poli, mais ta priorité est ici. Ton coach apprécie.
+      d:
+        label: En parler à ta famille
+        result: Grand débat à la maison. Tout le monde veut ton bonheur.
+
+  homesick:
+    title: Le mal du pays
+    text: 'Premier hiver loin de chez toi. Le soir, dans ta chambre, tu regardes les photos de {{city}}. Ta mère appelle tous les jours, et ça ne suffit pas.'
+    options:
+      a:
+        label: Rentrer voir ta famille chaque week-end libre
+        result: Les allers-retours te fatiguent, mais tu retrouves le sourire.
+      b:
+        label: T'appuyer sur tes coéquipiers
+        result: Soirées jeux vidéo, rires, entraide. Ils deviennent tes frères.
+      c:
+        label: Te réfugier dans le travail
+        result: Tu t'épuises à la salle. Tu progresses, mais tu souffres.
+      d:
+        label: Parler à l'éducateur du centre
+        result: Il a vécu la même chose. Ses mots te font du bien.
+
+  birthday_party:
+    title: La fête
+    text: "Samedi soir, l'anniversaire de ton meilleur ami. Tout le lycée y sera. Dimanche à 15 h, tu as match."
+    options:
+      a:
+        label: Y aller et rentrer tard
+        result: Soirée géniale. Le match du lendemain, beaucoup moins.
+      b:
+        label: Passer une heure, puis rentrer
+        result: Le bon compromis. Tu as vu tout le monde et tu as dormi.
+      c:
+        label: Rester chez toi
+        result: Tu regardes les photos sur ton téléphone. Le basket a un prix.
+      d:
+        label: Inviter tes coéquipiers
+        result: Toute l'équipe débarque. La soirée devient légendaire.
+
+  mixtape:
+    title: La mixtape
+    text: "Un ami a monté une vidéo de tes plus belles actions. Elle tourne partout, jusqu'à des comptes suivis par des milliers de fans de basket."
+    options:
+      a:
+        label: La partager partout et en faire d'autres
+        result: Ta notoriété explose. Ton coach te trouve un peu trop sur ton téléphone.
+      b:
+        label: Remercier ton ami et identifier tes coéquipiers
+        result: Tout le monde en profite. Belle image.
+      c:
+        label: Ignorer le buzz et rester concentré
+        result: Ton coach apprécie ta maturité.
+      d:
+        label: L'envoyer à ta famille
+        result: Ta grand-mère l'a regardée vingt fois.
+
+  bac:
+    title: Le bac
+    text: "Juin, le bac. Ta famille y tient, ton avenir aussi : une blessure et tout peut s'arrêter. En même temps, l'été des contrats approche."
+    options:
+      a:
+        label: Réviser à fond
+        result: Bac en poche, avec mention. Ta mère pleure de joie.
+      b:
+        label: Compter sur ton sang-froid le jour J
+        success: Ça passe ! Pas glorieux, mais ça passe.
+        failure: Rattrapage, puis échec. Ta famille est déçue.
+      c:
+        label: Réviser sans négliger l'entraînement
+        result: Bac obtenu, sans mention. L'essentiel est là.
+      d:
+        label: Prendre des cours particuliers
+        result: Le soutien paie. Bac avec mention.
+
+  class_council:
+    title: Le conseil de classe
+    text: "Fin d'année scolaire. Le bulletin arrive à la maison, avec les appréciations des profs. Tes parents te convoquent à la table de la cuisine."
+    options:
+      a:
+        label: Promettre de faire mieux
+        result: Tu tiens ta promesse dès la rentrée. Tes parents sont rassurés.
+      b:
+        label: Aller voir tes profs pour progresser
+        result: Ils apprécient la démarche et t'aident.
+      c:
+        label: Expliquer que le basket passe avant tout
+        result: La discussion est tendue. Tu restes sur ta position.
+      d:
+        label: Profiter enfin des vacances
+        result: Tu décroches complètement. Ça fait du bien.
+
+  season_review:
+    title: Le bilan de fin de saison
+    text: 'Dernier entretien de la saison avec ton coach. Il pose ta fiche de stats sur la table : « Voilà ce que je veux te voir travailler cet été. »'
+    options:
+      a:
+        label: Travailler ton tir extérieur
+        result: Des milliers de tirs cet été. Ta mécanique devient fiable.
+      b:
+        label: Prendre du muscle
+        result: Programme de musculation intensif. Tu reviendras plus costaud.
+      c:
+        label: Devenir un leader
+        result: Tu prends la parole, tu organises. Le groupe te suit.
+      d:
+        label: Lui demander plus de responsabilités
+        success: "« D'accord. Montre-moi que tu les mérites. »"
+        failure: "« Tu n'es pas encore prêt. » Ça pique."
+
+  summer_3x3:
+    title: Le tournoi 3x3
+    text: 'Un grand tournoi de 3x3 en plein centre-ville. Musique, public, et une prime pour les vainqueurs. Les meilleurs joueurs de rue de la région sont là.'
+    options:
+      a:
+        label: Viser la victoire
+        success: Vous gagnez le tournoi ! Prime, coupe et vidéo virale.
+        failure: Élimination en demi-finale. Belle journée quand même.
+      b:
+        label: Travailler tes moves face aux meilleurs
+        result: Tu affûtes ton dribble contre des artistes du ballon.
+      c:
+        label: Jouer avec tes potes, pour le plaisir
+        result: Fous rires et soleil. Le basket comme tu l'aimes.
+      d:
+        label: Profiter de l'été en famille
+        result: Tu laisses le ballon de côté quelques jours. Ça repose.
+
+  summer_camp:
+    title: Le camp d'été
+    text: "Un camp international réunit les meilleurs jeunes d'Europe pendant une semaine. Entraîneurs NBA, matchs filmés, ateliers techniques."
+    options:
+      a:
+        label: Payer l'inscription au camp international
+        result: Une semaine intense. Tu repars avec des contacts et des progrès.
+      b:
+        label: Faire ton propre camp de tir
+        result: Seul au gymnase, des heures de shoot. Ça paie.
+      c:
+        label: Programme physique avec un préparateur
+        result: Détente, puissance, gainage. Ton corps change.
+      d:
+        label: Te reposer avec ta famille
+        result: Tu recharges les batteries. Prêt pour la saison.
+
+  contract_offers:
+    title: L'été des contrats
+    text: 'Fin des années jeunes. Ton agent, ta famille et ton coach sont autour de la table. Les propositions sont arrivées : la suite de ta carrière commence ici.'
+    results:
+      pro: 'Tu signes ton premier contrat professionnel avec {{target}}. Tu es basketteur pro.'
+      stagiaire: "Tu signes une convention stagiaire avec {{target}}. Direction les Espoirs, avec un œil sur l'équipe première."
+      ncaa: 'Tu acceptes une bourse de {{target}}. Direction les États-Unis et le basket universitaire.'
+      amateur: 'Tu joueras en seniors avec {{target}}. Le basket amateur, et la porte toujours ouverte.'
+      stay: 'Tu restes à {{target}}. Une saison de plus pour grandir.'

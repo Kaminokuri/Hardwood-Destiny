@@ -134,10 +134,9 @@ export function cashFlow(
       Math.max(0, ALLOWANCE[background] - tuitionShare(state, turnsPerYear)),
     );
   }
-  if (
-    f.job &&
-    (state.phase === 'high_school' || state.phase === 'ncaa' || state.phase === 'fr_youth')
-  ) {
+  // Petit boulot : lycée, université, jeunes et seniors amateurs en Europe.
+  const working = ['high_school', 'ncaa', 'fr_youth', 'euro_pro'].includes(state.phase);
+  if (f.job && working) {
     record(f, turn, `job.${f.job}`, JOB_INCOME[f.job]);
   }
   if (state.phase === 'ncaa') {

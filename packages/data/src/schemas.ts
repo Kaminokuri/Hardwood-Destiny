@@ -268,6 +268,10 @@ export const BalanceSchema = z.object({
     academySlope: z.number().min(0).max(1),
     insepOverall: z.number().min(0).max(99),
     prepSchoolOverall: z.number().min(0).max(99),
+    rosterOffset: z.number().min(-10).max(15),
+    proContractMargin: z.number().min(-10).max(20),
+    youthBonusPerYear: z.number().min(0).max(5),
+    ncaaOverall: z.number().min(0).max(99),
   }),
   gLeague: z.object({
     _aide: Aide,

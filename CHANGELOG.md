@@ -20,8 +20,15 @@ Développement de la 2.0.0 « Kaio » : la France, deuxième nation jouable (enc
 - Création d'un joueur français : régions françaises, éducateur de quartier au lieu du coach AAU ; noms des clubs amateurs générés à partir de la ville.
 - Réglages de la filière française dans le fichier d'équilibre (Pôle Espoirs, U15 Élite, centres de formation, INSEP, prep school).
 
+- Saisons des 15 à 17 ans selon la filière : lycée, INSEP en NM1 contre des adultes, entraînement avec les pros et premières minutes en équipe première pour les jeunes des centres, tournoi Next Generation, NM3 dès 17 ans pour les bons amateurs, derby, agents, recruteurs universitaires américains, mal du pays, mixtape, bac, conseil de classe, tournois de 3x3, camps d'été… 21 événements.
+- L'été des contrats (à 18 ans, puis à chaque fin de contrat) : premier contrat pro (le club formateur passe en premier), convention stagiaire en Espoirs, bourse d'une université américaine (sans contrat pro signé : la carrière continue en NCAA), seniors amateurs (NM2, NM3) ou rester en Espoirs. Les clubs recrutent un joueur capable de tenir un rôle dans leur effectif, misent sur les plus jeunes, et ne vont chercher dans la division inférieure que les titulaires.
+- Espoirs, seniors amateurs et premières saisons pros : arrivée en Espoirs, convocations dans le groupe pro, entretien avec le coach, Trophée du Futur, études, boulot à côté en Nationale, recruteurs dans la salle, premier salaire, médias, coups durs, tensions de vestiaire, playoffs, été… 21 événements.
+- Salaires européens versés en euros (convention, contrat pro), petits boulots possibles en seniors amateurs.
+- Forces des clubs européens recalées sur l'échelle NBA (Betclic ÉLITE environ 62-71, grands clubs d'EuroLeague jusqu'à 73) ; nouveaux réglages de contrats dans le fichier d'équilibre (effectifs, marge, bonus des jeunes, bourse universitaire).
+
 ### Corrigé
 
+- Un joueur venu d'Europe qui rejoint une université américaine de second niveau s'installe dans une région des États-Unis (il n'avait plus d'adversaires).
 - Une suite d'événement programmée ne peut plus prendre la place d'une décision de calendrier (draft, choix du lycée, carrefour des 15 ans…) : elle attend le tour suivant.
 
 ## [1.3.0] « Jackie Chun » — 2026-10-03

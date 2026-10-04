@@ -121,7 +121,7 @@ describe('monde des ligues européennes', () => {
       expect(leagueOf(world, 'eu.cfbb')).toBe('fr.nm1');
       for (const rating of Object.values(world.ratings)) {
         expect(rating).toBeGreaterThanOrEqual(40);
-        expect(rating).toBeLessThanOrEqual(75);
+        expect(rating).toBeLessThanOrEqual(78);
       }
       const frenchInEuroleague = world.leagues['fr.betclic']!.filter(
         (id) => world.cups[id] === 'euroleague',

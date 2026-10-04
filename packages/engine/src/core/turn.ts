@@ -68,6 +68,7 @@ import {
   type AcademyOffer,
   type YouthClubChoice,
 } from '../career/formation';
+import { acceptEuroOffer, euroOffers, type EuroOffer } from '../career/contracts';
 import { MINUTES_BY_ROLE } from '../season/role';
 import { objectiveEffects } from '../season/objectives';
 import {
@@ -118,6 +119,8 @@ export interface OptionView {
   youthClub?: YouthClubChoice;
   /** Option générée (France, 15 ans) : proposition du carrefour. */
   academyOffer?: AcademyOffer;
+  /** Option générée (Europe) : proposition de contrat. */
+  euroOffer?: EuroOffer;
 }
 
 export type Odds = 'favorable' | 'uncertain' | 'risky';
@@ -194,6 +197,8 @@ function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
     state.pending.youthClubs = youthClubChoices(state);
   } else if (event.dynamic === 'academy_offers') {
     state.pending.academyOffers = academyOffers(state, rng);
+  } else if (event.dynamic === 'euro_offers') {
+    state.pending.euroOffers = euroOffers(state, rng);
   }
 }
 
@@ -284,6 +289,10 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
       if (event.dynamic === 'youth_club_choice') {
         const choice = state.pending?.youthClubs?.find((c) => c.id === o.id);
         return choice ? [{ id: o.id, available: !choice.locked, youthClub: choice }] : [];
+      }
+      if (event.dynamic === 'euro_offers') {
+        const offer = state.pending?.euroOffers?.find((c) => c.id === o.id);
+        return offer ? [{ id: o.id, available: true, euroOffer: offer }] : [];
       }
       if (event.dynamic === 'academy_offers') {
         const offer = state.pending?.academyOffers?.find((c) => c.id === o.id);
@@ -544,6 +553,13 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
       joinYouthClub(next, choice);
       club = choice.clubId;
       formation = choice.kind;
+    }
+  } else if (view.event.dynamic === 'euro_offers') {
+    const offer = next.pending?.euroOffers?.find((c) => c.id === optionId);
+    if (offer) {
+      acceptEuroOffer(next, offer);
+      club = offer.kind === 'ncaa' ? offer.teamId : offer.clubId;
+      formation = offer.kind;
     }
   } else if (view.event.dynamic === 'academy_offers') {
     const offer = next.pending?.academyOffers?.find((c) => c.id === optionId);

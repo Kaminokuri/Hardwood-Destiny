@@ -40,7 +40,9 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
       ? schoolName(outcome.school)
       : outcome.club
         ? clubName(outcome.club)
-        : t('formation.offers.trials')
+        : outcome.formation === 'ncaa'
+          ? t('formation.euro.ncaaGeneric')
+          : t('formation.offers.trials')
     : '';
   // Négociation avec les marques : réussie (surenchère) ou échouée (les marques se retirent).
   const negotiated = event.dynamic === 'sponsor_offer' && outcome.success !== null;

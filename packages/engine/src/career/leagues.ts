@@ -16,9 +16,9 @@ const SWAPS = 2;
 
 /** Niveau moyen de chaque division : un club promu se renforce, un club relégué s'affaiblit. */
 const LEAGUE_ANCHOR: Record<FrenchLeague, number> = {
-  'fr.betclic': 61,
-  'fr.elite2': 55.5,
-  'fr.nm1': 50,
+  'fr.betclic': 65.5,
+  'fr.elite2': 58.5,
+  'fr.nm1': 52.5,
 };
 
 /**
@@ -132,7 +132,7 @@ function drift(world: WorldState, id: string, league: string | undefined, rng: R
     target += (LEAGUE_ANCHOR[league] - LEAGUE_ANCHOR[base.leagueId]) * 0.5;
   }
   const next = current + (target - current) * 0.3 + rng.normal(0, 1.2);
-  return Math.round(Math.min(75, Math.max(40, next)) * 10) / 10;
+  return Math.round(Math.min(78, Math.max(40, next)) * 10) / 10;
 }
 
 /**

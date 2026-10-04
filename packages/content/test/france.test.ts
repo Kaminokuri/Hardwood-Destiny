@@ -135,3 +135,35 @@ describe('France : carrefour des 15 ans', () => {
     expect(view.kind).toBe('event');
   });
 });
+
+describe('France : carrières complètes', () => {
+  it('va de 14 ans à la retraite sans jamais manquer d’événement, état toujours valide', () => {
+    const positions = ['PG', 'SG', 'SF', 'PF', 'C'] as const;
+    const endings = new Map<string, number>();
+    for (let i = 0; i < 30; i++) {
+      let s = newGame({
+        setup: { ...setup, position: positions[i % 5]! },
+        seed: `FR-FULL-${i}`,
+        gameVersion: 'test',
+        now: '2026-10-04T00:00:00.000Z',
+      });
+      s = prepareTurn(s, content);
+      let turns = 0;
+      for (; turns < 400; turns++) {
+        const view = getTurnView(s, content);
+        if (view.kind !== 'event') break;
+        const options = view.options.filter((o) => o.available);
+        s = acknowledgeOutcome(choose(s, content, options[(i + turns) % options.length]!.id));
+      }
+      GameStateSchema.parse(s);
+      const ending = s.phase;
+      endings.set(ending, (endings.get(ending) ?? 0) + 1);
+      // Une carrière européenne se termine par la retraite ; un départ aux États-Unis suit le
+      // parcours américain (qui peut finir à l'étranger).
+      expect(['retired', 'overseas'], `${i} : fin en ${ending} après ${turns} tours`).toContain(
+        ending,
+      );
+    }
+    expect(endings.get('retired')).toBeGreaterThan(0);
+  }, 120_000);
+});

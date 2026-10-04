@@ -29,7 +29,7 @@
         "primary": "#000000",
         "secondary": "#C8A44D"
       },
-      "strength": 67,
+      "strength": 71,
       "academy": 86,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -47,7 +47,7 @@
         "primary": "#111111",
         "secondary": "#E4002B"
       },
-      "strength": 67,
+      "strength": 71,
       "academy": 74,
       "cup": "euroleague"
     },
@@ -64,7 +64,7 @@
         "primary": "#E2001A",
         "secondary": "#FFFFFF"
       },
-      "strength": 65,
+      "strength": 69,
       "academy": 76,
       "cup": "eurocup"
     },
@@ -81,7 +81,7 @@
         "primary": "#E85D04",
         "secondary": "#1F1F1F"
       },
-      "strength": 63,
+      "strength": 67,
       "academy": 78,
       "cup": "eurocup"
     },
@@ -98,7 +98,7 @@
         "primary": "#00843D",
         "secondary": "#FFFFFF"
       },
-      "strength": 62,
+      "strength": 66,
       "academy": 74,
       "cup": "bcl"
     },
@@ -115,7 +115,7 @@
         "primary": "#C8102E",
         "secondary": "#FFFFFF"
       },
-      "strength": 62,
+      "strength": 66,
       "academy": 74,
       "cup": "bcl"
     },
@@ -132,7 +132,7 @@
         "primary": "#D0021B",
         "secondary": "#FFFFFF"
       },
-      "strength": 61,
+      "strength": 65,
       "academy": 80,
       "cup": "fiba_europe_cup"
     },
@@ -149,7 +149,7 @@
         "primary": "#00843D",
         "secondary": "#FFFFFF"
       },
-      "strength": 60,
+      "strength": 64,
       "academy": 70,
       "cup": "fiba_europe_cup"
     },
@@ -166,7 +166,7 @@
         "primary": "#E4002B",
         "secondary": "#1D1D1B"
       },
-      "strength": 62,
+      "strength": 66,
       "academy": 72
     },
     {
@@ -182,7 +182,7 @@
         "primary": "#E30613",
         "secondary": "#FFFFFF"
       },
-      "strength": 60,
+      "strength": 64,
       "academy": 92
     },
     {
@@ -198,7 +198,7 @@
         "primary": "#FFD100",
         "secondary": "#003DA5"
       },
-      "strength": 60,
+      "strength": 64,
       "academy": 72
     },
     {
@@ -214,7 +214,7 @@
         "primary": "#00843D",
         "secondary": "#FFFFFF"
       },
-      "strength": 61,
+      "strength": 65,
       "academy": 74
     },
     {
@@ -230,7 +230,7 @@
         "primary": "#007A3D",
         "secondary": "#FFFFFF"
       },
-      "strength": 60,
+      "strength": 64,
       "academy": 84
     },
     {
@@ -246,7 +246,7 @@
         "primary": "#D71920",
         "secondary": "#FFFFFF"
       },
-      "strength": 59,
+      "strength": 63,
       "academy": 68
     },
     {
@@ -262,7 +262,7 @@
         "primary": "#E30613",
         "secondary": "#1D1D1B"
       },
-      "strength": 58,
+      "strength": 62,
       "academy": 58
     },
     {
@@ -278,7 +278,7 @@
         "primary": "#0055A4",
         "secondary": "#FFD100"
       },
-      "strength": 58,
+      "strength": 62,
       "academy": 58
     },
     {
@@ -294,7 +294,7 @@
         "primary": "#002F6C",
         "secondary": "#FFFFFF"
       },
-      "strength": 57,
+      "strength": 60,
       "academy": 55
     },
     {
@@ -310,7 +310,7 @@
         "primary": "#FFD100",
         "secondary": "#00205B"
       },
-      "strength": 56,
+      "strength": 59,
       "academy": 58
     },
     {
@@ -326,7 +326,7 @@
         "primary": "#E30613",
         "secondary": "#0055A4"
       },
-      "strength": 55,
+      "strength": 58,
       "academy": 50
     },
     {
@@ -341,7 +341,7 @@
         "primary": "#E4002B",
         "secondary": "#FFFFFF"
       },
-      "strength": 55,
+      "strength": 58,
       "academy": 50
     },
     {
@@ -357,7 +357,7 @@
         "primary": "#0055A4",
         "secondary": "#FFFFFF"
       },
-      "strength": 55,
+      "strength": 58,
       "academy": 55
     },
     {
@@ -373,7 +373,7 @@
         "primary": "#00A0DF",
         "secondary": "#1D1D1B"
       },
-      "strength": 57,
+      "strength": 60,
       "academy": 55
     },
     {
@@ -389,7 +389,7 @@
         "primary": "#FFD100",
         "secondary": "#000000"
       },
-      "strength": 56,
+      "strength": 59,
       "academy": 52
     },
     {
@@ -405,7 +405,7 @@
         "primary": "#E30613",
         "secondary": "#FFFFFF"
       },
-      "strength": 55,
+      "strength": 58,
       "academy": 52
     },
     {
@@ -421,7 +421,7 @@
         "primary": "#0055A4",
         "secondary": "#FFFFFF"
       },
-      "strength": 54,
+      "strength": 57,
       "academy": 50
     },
     {
@@ -437,7 +437,7 @@
         "primary": "#00843D",
         "secondary": "#FFFFFF"
       },
-      "strength": 54,
+      "strength": 57,
       "academy": 50
     },
     {
@@ -453,7 +453,7 @@
         "primary": "#E4002B",
         "secondary": "#1D1D1B"
       },
-      "strength": 57,
+      "strength": 60,
       "academy": 60
     },
     {
@@ -469,7 +469,7 @@
         "primary": "#C8A44D",
         "secondary": "#1D1D1B"
       },
-      "strength": 56,
+      "strength": 59,
       "academy": 55
     },
     {
@@ -485,7 +485,7 @@
         "primary": "#E30613",
         "secondary": "#FFFFFF"
       },
-      "strength": 54,
+      "strength": 57,
       "academy": 52
     },
     {
@@ -501,7 +501,7 @@
         "primary": "#0055A4",
         "secondary": "#E30613"
       },
-      "strength": 55,
+      "strength": 58,
       "academy": 52
     },
     {
@@ -517,7 +517,7 @@
         "primary": "#FFD100",
         "secondary": "#000000"
       },
-      "strength": 55,
+      "strength": 58,
       "academy": 50
     },
     {
@@ -533,7 +533,7 @@
         "primary": "#00205B",
         "secondary": "#C8A44D"
       },
-      "strength": 57,
+      "strength": 60,
       "academy": 66
     },
     {
@@ -549,7 +549,7 @@
         "primary": "#E30613",
         "secondary": "#FFD100"
       },
-      "strength": 55,
+      "strength": 58,
       "academy": 52
     },
     {
@@ -565,7 +565,7 @@
         "primary": "#00843D",
         "secondary": "#FFFFFF"
       },
-      "strength": 55,
+      "strength": 58,
       "academy": 52
     },
     {
@@ -581,7 +581,7 @@
         "primary": "#E30613",
         "secondary": "#FFFFFF"
       },
-      "strength": 55,
+      "strength": 58,
       "academy": 52
     },
     {
@@ -597,7 +597,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 51,
+      "strength": 53,
       "academy": 20
     },
     {
@@ -613,7 +613,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 51,
+      "strength": 53,
       "academy": 20
     },
     {
@@ -629,7 +629,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 52,
+      "strength": 54,
       "academy": 20
     },
     {
@@ -644,7 +644,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 50,
+      "strength": 52,
       "academy": 20
     },
     {
@@ -659,7 +659,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 50,
+      "strength": 52,
       "academy": 20
     },
     {
@@ -674,7 +674,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 51,
+      "strength": 53,
       "academy": 20
     },
     {
@@ -690,7 +690,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 50,
+      "strength": 52,
       "academy": 20
     },
     {
@@ -706,7 +706,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 50,
+      "strength": 52,
       "academy": 20
     },
     {
@@ -721,7 +721,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 49,
+      "strength": 51,
       "academy": 20
     },
     {
@@ -736,7 +736,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 49,
+      "strength": 51,
       "academy": 20
     },
     {
@@ -751,7 +751,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 51,
+      "strength": 53,
       "academy": 20
     },
     {
@@ -766,7 +766,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 51,
+      "strength": 53,
       "academy": 20
     },
     {
@@ -782,7 +782,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 50,
+      "strength": 52,
       "academy": 20
     },
     {
@@ -798,7 +798,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 51,
+      "strength": 53,
       "academy": 20
     },
     {
@@ -814,7 +814,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 52,
+      "strength": 54,
       "academy": 20
     },
     {
@@ -829,7 +829,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 50,
+      "strength": 52,
       "academy": 20
     },
     {
@@ -845,7 +845,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 51,
+      "strength": 53,
       "academy": 20
     },
     {
@@ -860,7 +860,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 51,
+      "strength": 53,
       "academy": 20
     },
     {
@@ -875,7 +875,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 50,
+      "strength": 52,
       "academy": 20
     },
     {
@@ -891,7 +891,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 51,
+      "strength": 53,
       "academy": 20
     },
     {
@@ -907,7 +907,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 51,
+      "strength": 53,
       "academy": 20
     },
     {
@@ -922,7 +922,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 49,
+      "strength": 51,
       "academy": 20
     },
     {
@@ -938,7 +938,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 49,
+      "strength": 51,
       "academy": 20
     },
     {
@@ -954,7 +954,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 50,
+      "strength": 52,
       "academy": 20
     },
     {
@@ -970,7 +970,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 50,
+      "strength": 52,
       "academy": 20
     },
     {
@@ -986,7 +986,7 @@
         "primary": "#1D3A6E",
         "secondary": "#FFFFFF"
       },
-      "strength": 49,
+      "strength": 51,
       "academy": 20
     },
     {
@@ -1002,7 +1002,7 @@
         "primary": "#002654",
         "secondary": "#ED2939"
       },
-      "strength": 47,
+      "strength": 48,
       "academy": 99,
       "tags": ["federal"]
     },
@@ -1018,7 +1018,7 @@
         "primary": "#FFFFFF",
         "secondary": "#3E2B8F"
       },
-      "strength": 70,
+      "strength": 73,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1035,7 +1035,7 @@
         "primary": "#A50044",
         "secondary": "#004D98"
       },
-      "strength": 68,
+      "strength": 71,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1052,7 +1052,7 @@
         "primary": "#0B2343",
         "secondary": "#C8102E"
       },
-      "strength": 66,
+      "strength": 69,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1069,7 +1069,7 @@
         "primary": "#F18A00",
         "secondary": "#000000"
       },
-      "strength": 66,
+      "strength": 69,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1086,7 +1086,7 @@
         "primary": "#E4002B",
         "secondary": "#FFFFFF"
       },
-      "strength": 70,
+      "strength": 73,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1103,7 +1103,7 @@
         "primary": "#007A3D",
         "secondary": "#FFFFFF"
       },
-      "strength": 70,
+      "strength": 73,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1120,7 +1120,7 @@
         "primary": "#002D72",
         "secondary": "#FFED00"
       },
-      "strength": 70,
+      "strength": 73,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1137,7 +1137,7 @@
         "primary": "#003D7C",
         "secondary": "#E4002B"
       },
-      "strength": 67,
+      "strength": 70,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1154,7 +1154,7 @@
         "primary": "#000000",
         "secondary": "#FFFFFF"
       },
-      "strength": 64,
+      "strength": 67,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1171,7 +1171,7 @@
         "primary": "#006A44",
         "secondary": "#FFFFFF"
       },
-      "strength": 66,
+      "strength": 69,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1188,7 +1188,7 @@
         "primary": "#000000",
         "secondary": "#FFFFFF"
       },
-      "strength": 66,
+      "strength": 69,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1205,7 +1205,7 @@
         "primary": "#E4002B",
         "secondary": "#FFFFFF"
       },
-      "strength": 67,
+      "strength": 70,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1222,7 +1222,7 @@
         "primary": "#1D1D1B",
         "secondary": "#C8A44D"
       },
-      "strength": 65,
+      "strength": 68,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1239,7 +1239,7 @@
         "primary": "#FFD100",
         "secondary": "#0038A8"
       },
-      "strength": 66,
+      "strength": 69,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1256,7 +1256,7 @@
         "primary": "#E4002B",
         "secondary": "#FFFFFF"
       },
-      "strength": 68,
+      "strength": 71,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1273,7 +1273,7 @@
         "primary": "#DC052D",
         "secondary": "#FFFFFF"
       },
-      "strength": 66,
+      "strength": 69,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1290,7 +1290,7 @@
         "primary": "#E4002B",
         "secondary": "#FFFFFF"
       },
-      "strength": 67,
+      "strength": 70,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]
@@ -1307,7 +1307,7 @@
         "primary": "#000000",
         "secondary": "#FFFFFF"
       },
-      "strength": 65,
+      "strength": 68,
       "academy": 60,
       "cup": "euroleague",
       "tags": ["euroleague_license"]

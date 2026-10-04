@@ -73,13 +73,17 @@
     "eurUsd": 1.15
   },
   "france": {
-    "_aide": "Filière française des jeunes (note générale nécessaire). poleOverall : Pôle Espoirs à 14 ans ; u15EliteOverall : équipe U15 Élite d'un club pro à 14 ans. À 15 ans : un centre de formation demande academyBase + (qualité du centre − 50) × academySlope (les meilleurs centres sont les plus sélectifs) ; insepOverall : Pôle France (INSEP) ; prepSchoolOverall : bourse d'une prep school américaine. Baisser une valeur rend la voie plus accessible.",
+    "_aide": "Filière française des jeunes (note générale nécessaire). poleOverall : Pôle Espoirs à 14 ans ; u15EliteOverall : équipe U15 Élite d'un club pro à 14 ans. À 15 ans : un centre de formation demande academyBase + (qualité du centre − 50) × academySlope (les meilleurs centres sont les plus sélectifs) ; insepOverall : Pôle France (INSEP) ; prepSchoolOverall : bourse d'une prep school américaine. Baisser une valeur rend la voie plus accessible. Contrats (à 18 ans et à chaque fin de contrat) : un club propose un contrat pro si le joueur peut tenir un rôle de rotation dans son effectif (force + rosterOffset + seuil de rotation), plus proContractMargin, moins youthBonusPerYear par année sous 21 ans ; il ne recrute un joueur de la division inférieure que s'il y était titulaire (star deux divisions en dessous) ; ncaaOverall : bourse d'une université américaine (sans contrat pro signé). rosterOffset : niveau des effectifs européens par rapport à la force du club (plus haut = rôles plus durs, comme rosterOffset en NBA).",
     "poleOverall": 45,
     "u15EliteOverall": 47,
     "academyBase": 45.5,
     "academySlope": 0.11,
     "insepOverall": 53,
-    "prepSchoolOverall": 52
+    "prepSchoolOverall": 52,
+    "rosterOffset": 4,
+    "proContractMargin": 4,
+    "youthBonusPerYear": 1.5,
+    "ncaaOverall": 52
   },
   "gLeague": {
     "_aide": "Niveau ou points par match qui attirent l'intérêt des équipes NBA en fin de saison de G League ; nbaContractMinOverall : niveau minimum pour signer un contrat NBA depuis la G League.",

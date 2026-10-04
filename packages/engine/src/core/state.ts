@@ -15,6 +15,7 @@ import { SponsorContractSchema, SponsorOfferSchema, SponsorsStateSchema } from '
 import { EuropeStateSchema } from '../career/europe';
 import { WorldStateSchema } from '../career/leagues';
 import { AcademyOfferSchema, YouthClubChoiceSchema } from '../career/formation';
+import { EuroOfferSchema } from '../career/contracts';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
 export const SCHEMA_VERSION = 11;
@@ -183,6 +184,8 @@ export const GameStateSchema = z.object({
       youthClubs: z.array(YouthClubChoiceSchema).optional(),
       /** Options générées (France, 15 ans) : propositions du carrefour. */
       academyOffers: z.array(AcademyOfferSchema).optional(),
+      /** Options générées (Europe) : propositions de contrat de l'intersaison. */
+      euroOffers: z.array(EuroOfferSchema).optional(),
     })
     .nullable()
     .optional(),

@@ -73,6 +73,7 @@ export {
   type WorldState,
 } from './career/leagues';
 export { academyRequirement, type AcademyOffer, type YouthClubChoice } from './career/formation';
+export { euroOffers, euroYearsLeft, proRequirement, type EuroOffer } from './career/contracts';
 
 export {
   ATTRIBUTE_GROUPS,

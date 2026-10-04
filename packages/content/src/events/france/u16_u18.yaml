@@ -1,0 +1,465 @@
+# France, saisons des 15 à 17 ans (U16 à U18) : lycée, centre de formation, INSEP ou club amateur.
+
+- id: fy.lycee
+  phase: fr_youth
+  when: { stage: [preseason], schoolYear: [u16] }
+  weight: 300
+  once: true
+  scene: { location: school, with: parent, mood: calm }
+  options:
+    - id: a
+      effects: [{ setFocus: basketball }, { attribute: workEthic, delta: 1 }]
+    - id: b
+      effects: [{ setFocus: balanced }, { gpa: 0.15 }, { relation: teachers, delta: 4 }]
+    - id: c
+      effects: [{ setFocus: academics }, { gpa: 0.3 }, { relation: family, delta: 5 }]
+    - id: d
+      requires: { track: [academy, insep] }
+      effects:
+        [
+          { setFocus: basketball },
+          { relation: teammates, delta: 8 },
+          { relation: family, delta: -3 },
+        ]
+
+- id: fy.preseason_camp
+  phase: fr_youth
+  when: { stage: [preseason], schoolYear: [u16, u17, u18] }
+  weight: 20
+  cooldown: 8
+  scene: { location: hs_gym, with: coach, mood: tense }
+  options:
+    - id: a
+      effects:
+        [
+          { attribute: stamina, delta: 2 },
+          { attribute: strength, delta: 1 },
+          { status: fatigue, delta: 10 },
+        ]
+    - id: b
+      effects: [{ attribute: basketballIQ, delta: 2 }, { relation: coach, delta: 3 }]
+    - id: c
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 52 }
+      onSuccess:
+        [
+          { setFlag: team_captain },
+          { relation: coach, delta: 6 },
+          { relation: teammates, delta: 5 },
+        ]
+      onFailure: [{ relation: teammates, delta: -3 }]
+    - id: d
+      effects: [{ status: fatigue, delta: -10 }, { relation: coach, delta: -3 }]
+
+- id: fy.insep_life
+  phase: fr_youth
+  when: { stage: [regular_season], track: [insep] }
+  weight: 40
+  once: true
+  scene: { location: locker_room, with: teammate, mood: calm }
+  options:
+    - id: a
+      effects: [{ attribute: strength, delta: 3 }, { status: fatigue, delta: 8 }]
+    - id: b
+      effects:
+        [
+          { attribute: speed, delta: 1 },
+          { attribute: acceleration, delta: 1 },
+          { attribute: ballHandling, delta: 1 },
+        ]
+    - id: c
+      effects: [{ attribute: basketballIQ, delta: 2 }, { attribute: composure, delta: 1 }]
+    - id: d
+      effects: [{ gpa: 0.2 }, { relation: teachers, delta: 6 }, { status: fatigue, delta: 5 }]
+
+- id: fy.insep_physical
+  phase: fr_youth
+  when: { stage: [regular_season], track: [insep] }
+  weight: 18
+  cooldown: 6
+  scene: { location: arena, with: rival, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { strength: 1, composure: 1 }, difficulty: 55 }
+      onSuccess:
+        [{ status: reputation, delta: 4 }, { attribute: strength, delta: 1 }, { gameResult: win }]
+      onFailure: [{ status: morale, delta: -4 }, { gameResult: loss }]
+    - id: b
+      check: { attributes: { speed: 1, ballHandling: 1 }, difficulty: 53 }
+      onSuccess: [{ gameStat: pts, delta: 6 }, { status: reputation, delta: 3 }]
+      onFailure: [{ gameStat: tov, delta: 3 }]
+    - id: c
+      effects: [{ attribute: basketballIQ, delta: 2 }, { relation: coach, delta: 4 }]
+    - id: d
+      check: { attributes: { composure: 1, leadership: 1 }, difficulty: 50 }
+      onSuccess: [{ relation: teammates, delta: 6 }, { gameResult: win }]
+      onFailure: [{ setFlag: technical_foul }, { relation: coach, delta: -5 }]
+
+- id: fy.academy_pros
+  phase: fr_youth
+  when: { stage: [regular_season], schoolYear: [u17, u18], track: [academy] }
+  weight: 35
+  once: true
+  scene: { location: hs_gym, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { perimeterD: 1, speed: 1, workEthic: 1 }, difficulty: 55 }
+      onSuccess:
+        [{ setFlag: pro_practice }, { relation: coach, delta: 8 }, { status: reputation, delta: 4 }]
+      onFailure: [{ status: morale, delta: -3 }, { attribute: perimeterD, delta: 1 }]
+    - id: b
+      effects: [{ attribute: basketballIQ, delta: 2 }, { attribute: composure, delta: 1 }]
+    - id: c
+      effects: [{ relation: mentor, delta: 15 }, { attribute: leadership, delta: 1 }]
+    - id: d
+      check: { attributes: { dunk: 1, vertical: 1 }, difficulty: 56 }
+      onSuccess:
+        [
+          { setFlag: pro_practice },
+          { status: reputation, delta: 6 },
+          { relation: teammates, delta: 4 },
+        ]
+      onFailure: [{ relation: coach, delta: -6 }]
+
+- id: fy.academy_rival
+  phase: fr_youth
+  when: { stage: [regular_season], schoolYear: [u16, u17], track: [academy, insep] }
+  weight: 22
+  once: true
+  scene: { location: hs_gym, with: rival, mood: tense }
+  options:
+    - id: a
+      effects:
+        [
+          { attribute: workEthic, delta: 2 },
+          { attribute: midRange, delta: 1 },
+          { status: fatigue, delta: 6 },
+        ]
+    - id: b
+      effects: [{ relation: teammates, delta: 10 }, { status: morale, delta: 4 }]
+    - id: c
+      check: { attributes: { composure: 1, ballHandling: 1 }, difficulty: 52 }
+      onSuccess: [{ status: reputation, delta: 4 }, { relation: coach, delta: 3 }]
+      onFailure: [{ relation: teammates, delta: -6 }, { relation: coach, delta: -4 }]
+    - id: d
+      effects: [{ attribute: passing, delta: 2 }, { relation: coach, delta: 5 }]
+
+- id: fy.next_gen
+  phase: fr_youth
+  when:
+    {
+      stage: [regular_season],
+      schoolYear: [u17, u18],
+      track: [academy, insep],
+      overall: { min: 52 },
+    }
+  weight: 30
+  once: true
+  scene: { location: arena, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, passing: 1, basketballIQ: 1 }, difficulty: 56 }
+      onSuccess: [{ setFlag: ngt_star }, { status: reputation, delta: 10 }, { draftStock: 1 }]
+      onFailure: [{ status: reputation, delta: 2 }]
+    - id: b
+      check: { attributes: { threePoint: 1, finishing: 1, midRange: 1 }, difficulty: 57 }
+      onSuccess: [{ setFlag: ngt_star }, { status: reputation, delta: 12 }, { draftStock: 1 }]
+      onFailure: [{ status: morale, delta: -4 }]
+    - id: c
+      check: { attributes: { perimeterD: 1, block: 1, interiorD: 1 }, difficulty: 55 }
+      onSuccess: [{ setFlag: ngt_star }, { status: reputation, delta: 8 }]
+      onFailure: [{ attribute: perimeterD, delta: 1 }]
+    - id: d
+      effects: [{ relation: teammates, delta: 6 }, { status: reputation, delta: 3 }]
+
+- id: fy.pro_debut
+  phase: fr_youth
+  when: { stage: [regular_season], schoolYear: [u18], track: [academy], overall: { min: 54 } }
+  weight: 30
+  once: true
+  scene: { location: arena, with: coach, mood: celebration }
+  options:
+    - id: a
+      check: { attributes: { composure: 1, finishing: 1 }, difficulty: 55 }
+      onSuccess:
+        [{ setFlag: pro_debut }, { status: reputation, delta: 8 }, { relation: coach, delta: 5 }]
+      onFailure: [{ setFlag: pro_debut }, { status: morale, delta: -2 }]
+    - id: b
+      effects:
+        [
+          { setFlag: pro_debut },
+          { status: reputation, delta: 4 },
+          { attribute: perimeterD, delta: 1 },
+        ]
+    - id: c
+      effects:
+        [
+          { setFlag: pro_debut },
+          { relation: teammates, delta: 6 },
+          { status: reputation, delta: 3 },
+        ]
+    - id: d
+      check: { attributes: { threePoint: 1, composure: 1 }, difficulty: 58 }
+      onSuccess: [{ setFlag: pro_debut }, { status: reputation, delta: 12 }]
+      onFailure: [{ setFlag: pro_debut }, { relation: coach, delta: -3 }]
+
+- id: fy.amateur_seniors
+  phase: fr_youth
+  when: { stage: [regular_season], euroLevel: [nm3] }
+  weight: 40
+  once: true
+  scene: { location: hs_gym, with: rival, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { strength: 1, composure: 1 }, difficulty: 52 }
+      onSuccess: [{ status: reputation, delta: 5 }, { relation: teammates, delta: 6 }]
+      onFailure: [{ status: morale, delta: -4 }, { attribute: strength, delta: 1 }]
+    - id: b
+      effects: [{ attribute: speed, delta: 1 }, { attribute: finishing, delta: 2 }]
+    - id: c
+      effects: [{ attribute: basketballIQ, delta: 2 }, { relation: coach, delta: 4 }]
+    - id: d
+      effects: [{ relation: teammates, delta: 10 }, { status: morale, delta: 3 }]
+
+- id: fy.amateur_derby
+  phase: fr_youth
+  when: { stage: [regular_season], track: [amateur, pole] }
+  weight: 16
+  cooldown: 8
+  scene: { location: hs_gym, with: teammate, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, midRange: 1 }, difficulty: 50 }
+      onSuccess:
+        [{ gameResult: win }, { status: reputation, delta: 4 }, { status: morale, delta: 5 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]
+    - id: b
+      check: { attributes: { perimeterD: 1, steal: 1 }, difficulty: 49 }
+      onSuccess: [{ gameResult: win }, { gameStat: stl, delta: 3 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      effects: [{ relation: teammates, delta: 6 }, { gameStat: ast, delta: 3 }]
+    - id: d
+      effects:
+        [
+          { status: reputation, delta: 2 },
+          { relation: coach, delta: -2 },
+          { gameStat: pts, delta: 5 },
+        ]
+
+- id: fy.agent
+  phase: fr_youth
+  when:
+    { stage: [regular_season, summer], schoolYear: [u17, u18], status: { reputation: { min: 15 } } }
+  weight: 25
+  once: true
+  scene: { location: home, with: agent, mood: tense }
+  options:
+    - id: a
+      effects: [{ setFlag: has_agent }, { status: reputation, delta: 3 }, { draftStock: 0.5 }]
+    - id: b
+      check: { attributes: { composure: 1, basketballIQ: 1 }, difficulty: 55 }
+      onSuccess: [{ setFlag: has_agent }, { money: 1500 }]
+      onFailure: [{ setFlag: shady_agent }, { relation: family, delta: -8 }, { money: -500 }]
+    - id: c
+      effects: [{ relation: coach, delta: 5 }, { attribute: workEthic, delta: 1 }]
+    - id: d
+      effects: [{ relation: family, delta: 10 }]
+
+- id: fy.us_scouts
+  phase: fr_youth
+  when: { stage: [regular_season, summer], schoolYear: [u17, u18], overall: { min: 52 } }
+  weight: 18
+  once: true
+  scene: { location: arena, with: reporter, mood: calm }
+  options:
+    - id: a
+      effects: [{ setFlag: ncaa_interest }, { status: reputation, delta: 4 }]
+    - id: b
+      effects: [{ setFlag: ncaa_interest }, { gpa: 0.1 }, { relation: teachers, delta: 4 }]
+    - id: c
+      effects: [{ relation: coach, delta: 6 }, { status: morale, delta: 2 }]
+    - id: d
+      effects: [{ setFlag: ncaa_interest }, { relation: family, delta: 5 }]
+
+- id: fy.homesick
+  phase: fr_youth
+  when: { stage: [regular_season], schoolYear: [u16], track: [academy, insep] }
+  weight: 25
+  once: true
+  scene: { location: home, with: mother, mood: sad }
+  options:
+    - id: a
+      effects:
+        [
+          { relation: family, delta: 8 },
+          { status: morale, delta: 5 },
+          { status: fatigue, delta: 4 },
+        ]
+    - id: b
+      effects: [{ relation: teammates, delta: 8 }, { status: morale, delta: 3 }]
+    - id: c
+      effects: [{ attribute: workEthic, delta: 2 }, { status: morale, delta: -3 }]
+    - id: d
+      effects: [{ relation: mentor, delta: 10 }, { status: morale, delta: 4 }]
+
+- id: fy.birthday_party
+  phase: fr_youth
+  when: { stage: [regular_season], schoolYear: [u16, u17, u18] }
+  weight: 14
+  once: true
+  scene: { location: home, with: friend, mood: fun }
+  options:
+    - id: a
+      effects:
+        [
+          { status: morale, delta: 8 },
+          { status: fatigue, delta: 10 },
+          { relation: coach, delta: -3 },
+        ]
+    - id: b
+      effects: [{ status: morale, delta: 3 }, { relation: teammates, delta: 3 }]
+    - id: c
+      effects: [{ attribute: workEthic, delta: 1 }, { status: morale, delta: -4 }]
+    - id: d
+      effects:
+        [
+          { relation: teammates, delta: 8 },
+          { status: morale, delta: 5 },
+          { status: fatigue, delta: 4 },
+        ]
+
+- id: fy.mixtape
+  phase: fr_youth
+  when: { stage: [regular_season, summer], schoolYear: [u16, u17, u18] }
+  weight: 12
+  cooldown: 12
+  scene: { location: street_court, with: friend, mood: fun }
+  options:
+    - id: a
+      effects: [{ status: reputation, delta: 6 }, { relation: coach, delta: -3 }]
+    - id: b
+      effects: [{ status: reputation, delta: 3 }, { relation: teammates, delta: 4 }]
+    - id: c
+      effects: [{ attribute: workEthic, delta: 1 }, { relation: coach, delta: 4 }]
+    - id: d
+      effects: [{ status: reputation, delta: 2 }, { relation: family, delta: 3 }]
+
+- id: fy.bac
+  phase: fr_youth
+  when: { stage: [postseason], schoolYear: [u18] }
+  weight: 80
+  once: true
+  scene: { location: school, with: teacher, mood: tense }
+  options:
+    - id: a
+      effects: [{ gpa: 0.3 }, { setFlag: bac }, { status: fatigue, delta: 10 }]
+    - id: b
+      check: { attributes: { basketballIQ: 1, composure: 1 }, difficulty: 50 }
+      onSuccess: [{ setFlag: bac }, { attribute: workEthic, delta: 1 }]
+      onFailure: [{ gpa: -0.2 }, { relation: family, delta: -6 }]
+    - id: c
+      effects: [{ gpa: 0.15 }, { setFlag: bac }]
+    - id: d
+      cost: 300
+      effects: [{ gpa: 0.35 }, { setFlag: bac }, { relation: family, delta: 3 }]
+
+- id: fy.class_council
+  phase: fr_youth
+  when: { stage: [offseason], schoolYear: [u16, u17] }
+  weight: 20
+  cooldown: 8
+  scene: { location: school, with: parent, mood: calm }
+  options:
+    - id: a
+      effects: [{ gpa: 0.1 }, { relation: family, delta: 4 }]
+    - id: b
+      effects: [{ relation: teachers, delta: 6 }, { gpa: 0.05 }]
+    - id: c
+      effects: [{ attribute: workEthic, delta: 1 }, { relation: family, delta: -2 }]
+    - id: d
+      effects: [{ status: morale, delta: 5 }, { status: fatigue, delta: -8 }]
+
+- id: fy.season_review
+  phase: fr_youth
+  when: { stage: [offseason], schoolYear: [u16, u17] }
+  weight: 20
+  cooldown: 8
+  scene: { location: coach_office, with: coach, mood: calm }
+  options:
+    - id: a
+      effects:
+        [
+          { attribute: threePoint, delta: 1 },
+          { attribute: freeThrow, delta: 1 },
+          { relation: coach, delta: 3 },
+        ]
+    - id: b
+      effects: [{ attribute: strength, delta: 2 }, { attribute: stamina, delta: 1 }]
+    - id: c
+      effects: [{ attribute: leadership, delta: 2 }, { relation: teammates, delta: 3 }]
+    - id: d
+      check: { attributes: { composure: 1, leadership: 1 }, difficulty: 50 }
+      onSuccess: [{ relation: coach, delta: 8 }, { status: morale, delta: 4 }]
+      onFailure: [{ relation: coach, delta: -5 }]
+
+- id: fy.summer_3x3
+  phase: fr_youth
+  when: { stage: [summer], schoolYear: [u16, u17, u18] }
+  weight: 18
+  cooldown: 8
+  scene: { location: street_court, with: teammate, mood: fun }
+  options:
+    - id: a
+      check: { attributes: { finishing: 1, strength: 1, composure: 1 }, difficulty: 52 }
+      onSuccess: [{ status: reputation, delta: 5 }, { status: morale, delta: 6 }, { money: 300 }]
+      onFailure: [{ status: morale, delta: -2 }]
+    - id: b
+      effects: [{ attribute: ballHandling, delta: 2 }, { attribute: composure, delta: 1 }]
+    - id: c
+      effects: [{ relation: teammates, delta: 6 }, { status: morale, delta: 4 }]
+    - id: d
+      effects: [{ status: fatigue, delta: -10 }, { relation: family, delta: 4 }]
+
+- id: fy.summer_camp
+  phase: fr_youth
+  when: { stage: [summer], schoolYear: [u16, u17, u18] }
+  weight: 16
+  cooldown: 8
+  scene: { location: arena, with: trainer, mood: calm }
+  options:
+    - id: a
+      cost: 300
+      effects:
+        [
+          { attribute: basketballIQ, delta: 2 },
+          { attribute: ballHandling, delta: 1 },
+          { status: reputation, delta: 3 },
+        ]
+    - id: b
+      effects: [{ attribute: threePoint, delta: 2 }, { attribute: freeThrow, delta: 1 }]
+    - id: c
+      effects:
+        [
+          { attribute: strength, delta: 2 },
+          { attribute: vertical, delta: 1 },
+          { status: fatigue, delta: 6 },
+        ]
+    - id: d
+      effects:
+        [
+          { relation: family, delta: 6 },
+          { status: morale, delta: 6 },
+          { status: fatigue, delta: -10 },
+        ]
+
+- id: fy.contract_offers
+  phase: fr_youth
+  when: { stage: [offseason], flags: [contract_decision] }
+  weight: 100000
+  dynamic: euro_offers
+  scene: { location: coach_office, with: agent, mood: tense }
+  options:
+    - { id: a, effects: [] }
+    - { id: b, effects: [] }
+    - { id: c, effects: [] }
+    - { id: d, effects: [] }

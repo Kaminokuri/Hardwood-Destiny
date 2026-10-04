@@ -1,4 +1,4 @@
-import { getNationData, teams } from '@hd/data';
+import { balance, getNationData, teams } from '@hd/data';
 import { z } from 'zod';
 import type { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
@@ -45,6 +45,21 @@ export const EuroContractSchema = z.object({
 });
 export type EuroContract = z.infer<typeof EuroContractSchema>;
 
+/** Situation de la saison suivante, décidée à l'intersaison (club, niveau, contrat, ou départ en NCAA). */
+export const EuroMoveSchema = z.object({
+  clubId: z.string(),
+  level: EuroLevelSchema,
+  track: YouthTrackSchema.optional(),
+  contract: EuroContractSchema.optional(),
+  ncaa: z
+    .object({
+      tier: z.enum(['power', 'mid_major', 'low_major', 'd2', 'juco']),
+      teamId: z.string().optional(),
+    })
+    .optional(),
+});
+export type EuroMove = z.infer<typeof EuroMoveSchema>;
+
 export const EuropeStateSchema = z.object({
   track: YouthTrackSchema.optional(),
   /** Club actuel : club professionnel (« eu.… ») ou club amateur de sa ville (« am.<ville> »). */
@@ -55,6 +70,8 @@ export const EuropeStateSchema = z.object({
   contract: EuroContractSchema.optional(),
   /** Saisons professionnelles jouées en Europe. */
   proSeasons: z.number().int().min(0),
+  /** Saison suivante, décidée à l'intersaison. */
+  next: EuroMoveSchema.optional(),
 });
 export type EuropeState = z.infer<typeof EuropeStateSchema>;
 
@@ -122,7 +139,7 @@ const LEVEL_STRENGTH: Record<Exclude<EuroLevel, 'pro'>, number> = {
 };
 
 /** Niveau moyen de l'effectif professionnel par rapport à la force du club. */
-export const EURO_ROSTER_OFFSET = 1;
+export const EURO_ROSTER_OFFSET = balance.france.rosterOffset;
 
 /** Ligue affichée pour un niveau donné (« fr.u18_elite »…) ; l'équipe première joue dans la ligue de son club. */
 export function euroLeague(state: GameState): string {

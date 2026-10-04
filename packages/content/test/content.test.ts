@@ -42,7 +42,11 @@ describe('contenu narratif', () => {
     for (const event of content.events) {
       expect(lookup('events', `${event.id}.title`), `${event.id}.title`).toBeTypeOf('string');
       expect(lookup('events', `${event.id}.text`), `${event.id}.text`).toBeTypeOf('string');
-      if (event.dynamic === 'youth_club_choice' || event.dynamic === 'academy_offers') {
+      if (
+        event.dynamic === 'youth_club_choice' ||
+        event.dynamic === 'academy_offers' ||
+        event.dynamic === 'euro_offers'
+      ) {
         // Filière française : un texte de résultat par voie choisie.
         expect(lookup('events', `${event.id}.results`), `${event.id}.results`).toBeTypeOf('object');
         if (event.dynamic === 'academy_offers') {

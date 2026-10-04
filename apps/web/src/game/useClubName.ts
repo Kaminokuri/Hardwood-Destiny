@@ -10,6 +10,7 @@ export function useClubName() {
   const { t } = useTranslation();
   return (clubId: string | undefined): string => {
     if (!clubId) return '';
+    if (clubId.startsWith('ncaa.')) return names.colleges[clubId]?.name ?? clubId;
     if (clubId.startsWith('am.')) {
       const city = cityName('FR', clubId.slice(3));
       return t(`teams.amateur.${amateurClubVariant(clubId)}`, { city });

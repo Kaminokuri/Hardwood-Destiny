@@ -1,0 +1,403 @@
+# Europe, de 18 à 21 ans et au-delà : Espoirs, seniors amateurs, premiers pas en pro, contrats.
+
+- id: fe.espoirs_arrival
+  phase: euro_pro
+  when: { stage: [preseason], euroLevel: [espoirs], notFlags: [espoirs_started] }
+  weight: 400
+  once: true
+  scene: { location: locker_room, with: coach, mood: calm }
+  options:
+    - id: a
+      effects:
+        [
+          { setFlag: espoirs_started },
+          { attribute: workEthic, delta: 2 },
+          { relation: coach, delta: 4 },
+        ]
+    - id: b
+      effects: [{ setFlag: espoirs_started }, { relation: teammates, delta: 8 }]
+    - id: c
+      effects:
+        [
+          { setFlag: espoirs_started },
+          { relation: mentor, delta: 10 },
+          { attribute: basketballIQ, delta: 1 },
+        ]
+    - id: d
+      effects:
+        [
+          { setFlag: espoirs_started },
+          { attribute: strength, delta: 2 },
+          { status: fatigue, delta: 6 },
+        ]
+
+- id: fe.pro_group
+  phase: euro_pro
+  when: { stage: [regular_season], euroLevel: [espoirs] }
+  weight: 24
+  cooldown: 4
+  scene: { location: arena, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { composure: 1, perimeterD: 1, stamina: 1 }, difficulty: 57 }
+      onSuccess:
+        [{ status: reputation, delta: 6 }, { relation: coach, delta: 6 }, { setFlag: pro_minutes }]
+      onFailure: [{ status: morale, delta: -3 }, { attribute: composure, delta: 1 }]
+    - id: b
+      effects: [{ attribute: basketballIQ, delta: 2 }, { relation: mentor, delta: 6 }]
+    - id: c
+      effects: [{ relation: teammates, delta: 6 }, { relation: coach, delta: 3 }]
+    - id: d
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 58 }
+      onSuccess: [{ relation: coach, delta: 8 }, { setFlag: pro_minutes }]
+      onFailure: [{ relation: coach, delta: -8 }]
+
+- id: fe.coach_meeting
+  phase: euro_pro
+  when: { stage: [regular_season], euroLevel: [espoirs] }
+  weight: 20
+  once: true
+  scene: { location: coach_office, with: coach, mood: calm }
+  options:
+    - id: a
+      effects:
+        [
+          { attribute: strength, delta: 2 },
+          { attribute: stamina, delta: 1 },
+          { status: fatigue, delta: 6 },
+        ]
+    - id: b
+      effects: [{ attribute: threePoint, delta: 2 }, { attribute: freeThrow, delta: 1 }]
+    - id: c
+      effects: [{ attribute: perimeterD, delta: 2 }, { relation: coach, delta: 5 }]
+    - id: d
+      effects:
+        [{ relation: coach, delta: -4 }, { status: morale, delta: 3 }, { setFlag: wants_out }]
+
+- id: fe.trophee_futur
+  phase: euro_pro
+  when: { stage: [postseason], euroLevel: [espoirs], flags: [playoffs_qualified] }
+  weight: 250
+  cooldown: 5
+  scene: { location: arena, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, composure: 1, midRange: 1 }, difficulty: 56 }
+      onSuccess: [{ gameResult: win }, { status: reputation, delta: 6 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]
+    - id: b
+      check: { attributes: { finishing: 1, dunk: 1 }, difficulty: 56 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 5 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { passing: 1, basketballIQ: 1 }, difficulty: 54 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: ast, delta: 4 }, { relation: teammates, delta: 4 }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      effects: [{ relation: teammates, delta: 6 }, { status: morale, delta: 2 }]
+
+- id: fe.studies
+  phase: euro_pro
+  when: { stage: [preseason, regular_season], euroLevel: [espoirs, nm2, nm3] }
+  weight: 20
+  once: true
+  scene: { location: school, with: parent, mood: calm }
+  options:
+    - id: a
+      effects:
+        [{ setFlag: degree_track }, { status: fatigue, delta: 6 }, { relation: family, delta: 6 }]
+    - id: b
+      effects: [{ attribute: workEthic, delta: 1 }, { relation: family, delta: -4 }]
+    - id: c
+      effects: [{ setFlag: coaching_diploma }, { attribute: basketballIQ, delta: 2 }]
+    - id: d
+      effects: [{ setFlag: degree_track }, { gpa: 0.1 }, { status: morale, delta: 2 }]
+
+- id: fe.nm_job
+  phase: euro_pro
+  when: { stage: [preseason, regular_season], euroLevel: [nm2, nm3] }
+  weight: 30
+  once: true
+  scene: { location: home, with: parent, mood: calm }
+  options:
+    - id: a
+      effects: [{ setJob: gym }, { money: 400 }]
+    - id: b
+      effects: [{ attribute: workEthic, delta: 2 }, { relation: family, delta: -3 }]
+    - id: c
+      effects:
+        [{ attribute: leadership, delta: 2 }, { money: 300 }, { status: reputation, delta: 2 }]
+    - id: d
+      effects: [{ setFlag: coaching_diploma }, { attribute: basketballIQ, delta: 2 }]
+
+- id: fe.nm_scout
+  phase: euro_pro
+  when: { stage: [regular_season], euroLevel: [nm2, nm3] }
+  weight: 20
+  cooldown: 6
+  scene: { location: hs_gym, with: reporter, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { threePoint: 1, midRange: 1, finishing: 1 }, difficulty: 55 }
+      onSuccess:
+        [{ status: reputation, delta: 6 }, { gameStat: pts, delta: 8 }, { setFlag: scouted }]
+      onFailure: [{ status: morale, delta: -3 }]
+    - id: b
+      check: { attributes: { perimeterD: 1, steal: 1, stamina: 1 }, difficulty: 53 }
+      onSuccess:
+        [{ status: reputation, delta: 4 }, { gameStat: stl, delta: 3 }, { setFlag: scouted }]
+      onFailure: [{ attribute: perimeterD, delta: 1 }]
+    - id: c
+      effects: [{ relation: teammates, delta: 6 }, { gameStat: ast, delta: 4 }]
+    - id: d
+      effects: [{ attribute: composure, delta: 2 }]
+
+- id: fe.nm_veterans
+  phase: euro_pro
+  when: { stage: [regular_season], euroLevel: [nm2, nm3] }
+  weight: 20
+  once: true
+  scene: { location: locker_room, with: teammate, mood: fun }
+  options:
+    - id: a
+      effects: [{ attribute: basketballIQ, delta: 2 }, { attribute: composure, delta: 1 }]
+    - id: b
+      effects: [{ relation: teammates, delta: 10 }, { status: morale, delta: 5 }]
+    - id: c
+      effects: [{ attribute: strength, delta: 2 }, { status: fatigue, delta: 6 }]
+    - id: d
+      effects: [{ status: reputation, delta: 2 }, { relation: teammates, delta: -4 }]
+
+- id: fe.preseason
+  phase: euro_pro
+  when: { stage: [preseason] }
+  weight: 15
+  cooldown: 1
+  scene: { location: hs_gym, with: coach, mood: calm }
+  options:
+    - id: a
+      effects: [{ attribute: stamina, delta: 2 }, { status: fatigue, delta: 8 }]
+    - id: b
+      effects: [{ attribute: basketballIQ, delta: 1 }, { relation: coach, delta: 4 }]
+    - id: c
+      effects: [{ relation: teammates, delta: 6 }]
+    - id: d
+      effects: [{ status: fatigue, delta: -8 }, { status: morale, delta: 3 }]
+
+- id: fe.last_shot
+  phase: euro_pro
+  when: { stage: [regular_season], role: [rotation, starter, star] }
+  weight: 16
+  cooldown: 3
+  scene: { location: arena, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { midRange: 1, composure: 1 }, difficulty: 58 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 2 }, { status: reputation, delta: 3 }]
+      onFailure: [{ gameResult: loss }]
+    - id: b
+      check: { attributes: { finishing: 1, strength: 1 }, difficulty: 58 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 2 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { passing: 1, basketballIQ: 1 }, difficulty: 56 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: ast, delta: 1 }, { relation: teammates, delta: 4 }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      check: { attributes: { threePoint: 1, composure: 1 }, difficulty: 61 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 3 }, { status: reputation, delta: 5 }]
+      onFailure: [{ gameResult: loss }]
+
+- id: fe.playoffs
+  phase: euro_pro
+  when: { stage: [postseason], flags: [playoffs_qualified] }
+  weight: 150
+  cooldown: 1
+  scene: { location: arena, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 58 }
+      onSuccess: [{ gameResult: win }, { status: reputation, delta: 5 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]
+    - id: b
+      check: { attributes: { threePoint: 1, midRange: 1 }, difficulty: 60 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 5 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { perimeterD: 1, interiorD: 1 }, difficulty: 57 }
+      onSuccess: [{ gameResult: win }, { gameStat: stl, delta: 2 }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      effects: [{ relation: teammates, delta: 6 }]
+
+- id: fe.season_over
+  phase: euro_pro
+  when: { stage: [postseason] }
+  weight: 12
+  cooldown: 1
+  scene: { location: home, mood: calm }
+  options:
+    - id: a
+      effects: [{ attribute: workEthic, delta: 1 }, { attribute: threePoint, delta: 1 }]
+    - id: b
+      effects: [{ status: fatigue, delta: -12 }, { status: morale, delta: 3 }]
+    - id: c
+      effects: [{ attribute: basketballIQ, delta: 2 }]
+    - id: d
+      effects: [{ relation: family, delta: 6 }, { status: morale, delta: 4 }]
+
+- id: fe.contract_offers
+  phase: euro_pro
+  when: { stage: [offseason], flags: [contract_decision] }
+  weight: 100000
+  dynamic: euro_offers
+  scene: { location: coach_office, with: agent, mood: tense }
+  options:
+    - { id: a, effects: [] }
+    - { id: b, effects: [] }
+    - { id: c, effects: [] }
+    - { id: d, effects: [] }
+
+- id: fe.offseason
+  phase: euro_pro
+  when: { stage: [offseason], notFlags: [contract_decision] }
+  weight: 15
+  cooldown: 5
+  scene: { location: coach_office, with: coach, mood: calm }
+  options:
+    - id: a
+      effects: [{ attribute: strength, delta: 1 }, { attribute: stamina, delta: 1 }]
+    - id: b
+      effects: [{ relation: coach, delta: 6 }]
+    - id: c
+      effects: [{ status: fatigue, delta: -12 }, { status: morale, delta: 4 }]
+    - id: d
+      effects: [{ status: reputation, delta: 3 }, { relation: coach, delta: -2 }]
+
+- id: fe.summer
+  phase: euro_pro
+  when: { stage: [summer] }
+  weight: 15
+  cooldown: 5
+  scene: { location: street_court, with: trainer, mood: fun }
+  options:
+    - id: a
+      cost: 500
+      effects:
+        [
+          { attribute: ballHandling, delta: 2 },
+          { attribute: threePoint, delta: 1 },
+          { attribute: strength, delta: 1 },
+        ]
+    - id: b
+      effects:
+        [
+          { status: fatigue, delta: -15 },
+          { status: morale, delta: 6 },
+          { relation: family, delta: 4 },
+        ]
+    - id: c
+      check: { attributes: { finishing: 1, composure: 1 }, difficulty: 55 }
+      onSuccess: [{ status: reputation, delta: 5 }, { money: 500 }]
+      onFailure: [{ status: morale, delta: -2 }]
+    - id: d
+      effects: [{ relation: family, delta: 8 }, { status: morale, delta: 5 }]
+
+- id: fe.media
+  phase: euro_pro
+  when: { stage: [regular_season], status: { reputation: { min: 25 } } }
+  weight: 12
+  cooldown: 8
+  scene: { location: press_room, with: reporter, mood: calm }
+  options:
+    - id: a
+      effects: [{ status: reputation, delta: 4 }, { relation: teammates, delta: 3 }]
+    - id: b
+      effects: [{ status: reputation, delta: 6 }, { relation: coach, delta: -3 }]
+    - id: c
+      effects: [{ relation: coach, delta: 4 }, { status: reputation, delta: 1 }]
+    - id: d
+      effects: [{ status: reputation, delta: 2 }, { relation: family, delta: 3 }]
+
+- id: fe.knock
+  phase: euro_pro
+  when: { stage: [regular_season] }
+  weight: 10
+  cooldown: 10
+  scene: { location: hospital, with: trainer, mood: sad }
+  options:
+    - id: a
+      effects: [{ status: fatigue, delta: -15 }, { relation: coach, delta: -2 }]
+    - id: b
+      check: { attributes: { stamina: 1, composure: 1 }, difficulty: 58 }
+      onSuccess: [{ relation: coach, delta: 5 }, { status: reputation, delta: 2 }]
+      onFailure: [{ injure: minor }]
+    - id: c
+      cost: 300
+      effects: [{ status: fatigue, delta: -20 }, { heal: 3 }]
+    - id: d
+      effects: [{ attribute: stamina, delta: 1 }, { status: fatigue, delta: -8 }]
+
+- id: fe.first_salary
+  phase: euro_pro
+  when: { stage: [preseason, regular_season], background: [modest], flags: [signed_pro] }
+  weight: 30
+  once: true
+  scene: { location: home, with: mother, mood: celebration }
+  options:
+    - id: a
+      effects: [{ money: -2000 }, { relation: family, delta: 15 }, { status: morale, delta: 6 }]
+    - id: b
+      effects: [{ money: -500 }, { relation: family, delta: 6 }]
+    - id: c
+      effects: [{ status: morale, delta: 4 }]
+    - id: d
+      effects: [{ relation: family, delta: 8 }, { status: morale, delta: 3 }]
+
+- id: fe.night_out
+  phase: euro_pro
+  when: { stage: [regular_season] }
+  weight: 10
+  cooldown: 10
+  scene: { location: street_court, with: friend, mood: fun }
+  options:
+    - id: a
+      effects:
+        [
+          { status: morale, delta: 8 },
+          { status: fatigue, delta: 12 },
+          { relation: coach, delta: -4 },
+        ]
+    - id: b
+      effects: [{ status: morale, delta: 3 }, { relation: teammates, delta: 4 }]
+    - id: c
+      effects: [{ status: fatigue, delta: -8 }, { attribute: workEthic, delta: 1 }]
+    - id: d
+      effects:
+        [
+          { relation: teammates, delta: 8 },
+          { status: morale, delta: 4 },
+          { status: fatigue, delta: 4 },
+        ]
+
+- id: fe.locker_tension
+  phase: euro_pro
+  when: { stage: [regular_season], winPct: { max: 0.45 } }
+  weight: 12
+  cooldown: 10
+  scene: { location: locker_room, with: teammate, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 56 }
+      onSuccess: [{ relation: teammates, delta: 10 }, { attribute: leadership, delta: 1 }]
+      onFailure: [{ relation: teammates, delta: -6 }]
+    - id: b
+      effects: [{ relation: coach, delta: 5 }, { relation: teammates, delta: -3 }]
+    - id: c
+      effects: [{ attribute: workEthic, delta: 2 }]
+    - id: d
+      effects: [{ status: morale, delta: -3 }, { relation: teammates, delta: 3 }]

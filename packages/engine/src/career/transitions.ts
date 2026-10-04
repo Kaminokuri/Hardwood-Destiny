@@ -1,4 +1,5 @@
-import { balance } from '@hd/data';
+import { balance, getNationData } from '@hd/data';
+import { drawBirthPlace } from '../player/identity';
 import type { Rng } from '../core/rng';
 import { nextSeason } from '../core/season';
 import type { GameState } from '../core/state';
@@ -12,6 +13,7 @@ import { prospectScore, starsFor } from '../player/recruiting';
 import { transferTarget } from '../player/school';
 import { INITIAL_NCAA, collegeFor, tierForStars } from './college';
 import { amateurClubId, ensureWorld, isAmateurClub } from './europe';
+import { needsContractDecision } from './contracts';
 import { advanceWorld, type ClubResult } from './leagues';
 import { currencyOf, switchCurrency } from '../player/finances';
 import { phaseCurrency } from '../core/nation';
@@ -67,14 +69,33 @@ function leaveHighSchool(state: GameState, rng: Rng): void {
     return;
   }
 
+  enrollCollege(state, rng, target, state.recruiting.committedTeam);
+}
+
+/**
+ * Inscription à l'université (à la sortie du lycée, ou en venant d'Europe avec une bourse) :
+ * un non-qualifié passe par la fac communautaire, un joueur juste éligible fait un redshirt.
+ */
+function enrollCollege(
+  state: GameState,
+  rng: Rng,
+  target: 'power' | 'mid_major' | 'low_major' | 'd2' | 'juco',
+  teamId: string | undefined,
+): void {
+  // Un joueur venu d'ailleurs s'installe dans une région américaine (facs locales, adversaires).
+  const us = getNationData('US').places.regions;
+  if (!us.some((r) => r.code === state.player.identity.homeRegion)) {
+    state.player.identity.homeRegion = drawBirthPlace('US', rng).region;
+  }
   const eligibility = state.academics.eligibility ?? eligibilityOf(coreGpa(state.academics));
+  state.academics.eligibility = eligibility;
   let tier = target;
   // Non qualifié : pas de Division I ni II la première année, direction la fac communautaire.
   if (eligibility === 'nonqualifier' && tier !== 'juco') {
     tier = 'juco';
     addFlag(state, 'rerouted_juco');
   }
-  state.college = collegeFor(state, rng, tier, state.recruiting.committedTeam);
+  state.college = collegeFor(state, rng, tier, teamId);
   state.phase = 'ncaa';
   state.clock.yearIndex = 0;
   state.ncaa = { ...INITIAL_NCAA };
@@ -113,6 +134,8 @@ function toDraft(state: GameState): void {
  * éligibilité) quitte l'université dès la fin de l'intersaison, sans attendre l'été.
  */
 export function afterStep(state: GameState, stage: string): void {
+  // Europe : à l'intersaison, propositions de contrat si la saison suivante n'est pas réglée.
+  if (stage === 'postseason' && needsContractDecision(state)) addFlag(state, 'contract_decision');
   if (stage === 'postseason' && state.phase === 'nba') {
     markContractStatus(state);
     markSponsorInterest(state);
@@ -330,10 +353,38 @@ export function enterEuroPro(state: GameState): void {
 }
 
 /**
+ * Applique la décision de l'intersaison (club, niveau, contrat), ou part à l'université américaine.
+ * Renvoie faux si aucune décision n'avait été prise.
+ */
+function applyEuroMove(state: GameState, rng: Rng): boolean {
+  const europe = state.europe!;
+  const move = europe.next;
+  removeFlags(state, 'contract_decision');
+  if (!move) return false;
+  delete europe.next;
+  if (move.ncaa) {
+    removeFlags(state, 'fr_to_ncaa');
+    addFlag(state, 'moved_to_us');
+    enrollCollege(state, rng, move.ncaa.tier, move.ncaa.teamId);
+    return true;
+  }
+  const changedClub = move.clubId !== europe.clubId;
+  europe.clubId = move.clubId;
+  europe.level = move.level;
+  if (move.track) europe.track = move.track;
+  if (move.track === 'academy' && !isAmateurClub(move.clubId)) europe.formationClubId = move.clubId;
+  if (move.contract) europe.contract = move.contract;
+  else delete europe.contract;
+  if (changedClub) freshStart(state);
+  if (state.phase === 'fr_youth') enterEuroPro(state);
+  return true;
+}
+
+/**
  * Fin d'une saison chez les jeunes : passage dans la catégorie suivante. Après le Pôle Espoirs
  * (U15), le joueur retrouve son club ; à l'INSEP, il joue en NM1 avec le Pôle France.
  */
-function endYouthYear(state: GameState): void {
+function endYouthYear(state: GameState, rng: Rng): void {
   const europe = state.europe!;
   // Départ pour une prep school américaine : le parcours continue au lycée, aux États-Unis.
   if (state.flags.includes('fr_to_us') && state.school) {
@@ -352,12 +403,18 @@ function endYouthYear(state: GameState): void {
     if (europe.track === 'insep') {
       europe.clubId = 'eu.cfbb';
       europe.level = 'pro';
+    } else if (europe.track === 'academy') {
+      europe.level = 'u18_elite';
     } else {
-      europe.level = europe.track === 'academy' ? 'u18_elite' : 'u18';
+      // Saison des 17 ans : un bon amateur joue déjà en seniors (NM3) avec son club.
+      const overall = overallRating(state.player.attributes, state.player.position.primary);
+      europe.level = state.clock.yearIndex === U18_INDEX && overall >= 50 ? 'nm3' : 'u18';
     }
     return;
   }
-  // Fin des U18 : le centre de formation garde ses stagiaires en Espoirs ; un amateur joue en seniors.
+  // Fin des U18 : la décision de l'intersaison, sinon le centre de formation garde ses stagiaires
+  // en Espoirs et un amateur joue en seniors.
+  if (applyEuroMove(state, rng)) return;
   if (europe.track === 'academy' && !isAmateurClub(europe.clubId)) {
     europe.level = 'espoirs';
   } else if (europe.track === 'insep') {
@@ -370,11 +427,12 @@ function endYouthYear(state: GameState): void {
 }
 
 /** Fin d'une saison européenne : retraite (choisie, ou à 42 ans) ou saison suivante. */
-function endEuroYear(state: GameState): void {
+function endEuroYear(state: GameState, rng: Rng): void {
   const europe = state.europe!;
   if (europe.level === 'pro') europe.proSeasons += 1;
   if (ageAtSeasonStart(state) >= MAX_CAREER_AGE) exitCareer(state, 'retired', 'age');
   else if (state.flags.includes('retire')) exitCareer(state, 'retired', 'choice');
+  else applyEuroMove(state, rng);
   removeFlags(state, 'retire');
 }
 
@@ -415,9 +473,9 @@ export function endOfYear(state: GameState, rng: Rng): void {
   } else if (state.phase === 'nba') {
     endNbaYear(state);
   } else if (state.phase === 'fr_youth') {
-    endYouthYear(state);
+    endYouthYear(state, rng);
   } else if (state.phase === 'euro_pro') {
-    endEuroYear(state);
+    endEuroYear(state, rng);
   }
   syncCurrency(state);
 }

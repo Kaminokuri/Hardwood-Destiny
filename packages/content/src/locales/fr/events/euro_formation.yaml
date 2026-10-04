@@ -1,0 +1,351 @@
+# Europe : Espoirs, seniors amateurs, premiers pas chez les pros. Variables : {{club}}, {{city}}, {{target}}.
+fe:
+  espoirs_arrival:
+    title: Les Espoirs
+    text: "Te voilà en Espoirs avec {{club}} : l'antichambre de l'équipe première. Tu t'entraînes parfois avec les pros, tu joues le week-end avec les moins de 21 ans. Tout le monde ici rêve de la même chose."
+    options:
+      a:
+        label: Arriver le premier à chaque séance
+        result: Le coach des Espoirs remarque tout. Il le dira au coach des pros.
+      b:
+        label: Souder le groupe
+        result: Les Espoirs deviennent une bande. Vous jouerez les uns pour les autres.
+      c:
+        label: Te rapprocher d'un pro expérimenté
+        result: Il accepte de te conseiller. Une chance rare.
+      d:
+        label: Te transformer physiquement
+        result: Musculation, nutrition, sommeil. Tu construis un corps de pro.
+
+  pro_group:
+    title: Dans le groupe pro
+    text: "Le coach de l'équipe première t'a convoqué pour le match du week-end. Tu seras sur le banc, et peut-être sur le terrain."
+    options:
+      a:
+        label: Tout donner si tu entres, même trois minutes
+        success: Deux stops défensifs, un panier. Le coach te refera confiance.
+        failure: Tu entres, tu perds un ballon, tu ressors. Ce n'est que partie remise.
+      b:
+        label: Observer les pros depuis le banc
+        result: 'Tu notes tout : les appels, les gestes, les silences.'
+      c:
+        label: Être le premier à encourager
+        result: Le banc t'adore. Le coach aussi.
+      d:
+        label: Demander au coach quand tu joueras vraiment
+        success: '« Bientôt. Continue comme ça. » Il te fait entrer en fin de match.'
+        failure: "« Ce n'est pas toi qui décides. » Il ne t'appelle plus pendant un mois."
+
+  coach_meeting:
+    title: Entretien avec le coach des pros
+    text: "Le coach de l'équipe première te reçoit dans son bureau. « Je te vois avec nous l'an prochain si tu progresses sur un point. Lequel tu choisis ? »"
+    options:
+      a:
+        label: Le physique
+        result: Tu mets du muscle. Les contacts pros ne te font plus peur.
+      b:
+        label: Le tir
+        result: Tu deviens une vraie menace de loin.
+      c:
+        label: La défense
+        result: "« Ça, c'est ce que je voulais entendre. »"
+      d:
+        label: Lui dire que tu veux jouer ailleurs, tout de suite
+        result: Il encaisse. L'été prochain, tu regarderas d'autres options.
+
+  trophee_futur:
+    title: Le Trophée du Futur
+    text: 'Les phases finales du championnat Espoirs. Toute la Ligue est là, les recruteurs aussi. Un titre ici, et ton nom circulera partout.'
+    options:
+      a:
+        label: Prendre le match à ton compte
+        success: Tu portes ton équipe. Le titre se rapproche.
+        failure: Tu t'acharnes, mais la marche était trop haute ce soir.
+      b:
+        label: Attaquer le cercle sans relâche
+        success: 'Dunks, paniers en force : tu es injouable.'
+        failure: La défense resserre la raquette. Défaite.
+      c:
+        label: Faire briller tes coéquipiers
+        success: Tes passes font mal. Victoire collective.
+        failure: La circulation s'enraye. Défaite.
+      d:
+        label: Mettre le feu dans le vestiaire avant le match
+        result: L'équipe entre sur le terrain en fusion.
+
+  studies:
+    title: Les études
+    text: "Le basket ne dure pas toute une vie. Ton club propose d'aménager ton emploi du temps pour suivre des études à côté."
+    options:
+      a:
+        label: T'inscrire à la fac en parallèle
+        result: Des journées très longues, mais un diplôme en ligne de mire.
+      b:
+        label: Tout miser sur le basket
+        result: Tu fais un choix clair. Ta famille s'inquiète un peu.
+      c:
+        label: Passer tes diplômes d'entraîneur
+        result: Tu apprends le jeu de l'autre côté. Ton QI basket grimpe.
+      d:
+        label: Suivre une formation à distance
+        result: Un bon compromis, à ton rythme.
+
+  nm_job:
+    title: Le basket et le boulot
+    text: "En Nationale, le basket ne paie pas toutes les factures. Beaucoup de tes coéquipiers travaillent à côté. Comment t'organises-tu ?"
+    options:
+      a:
+        label: Trouver un job dans une salle de sport
+        result: Quelques heures par semaine. Ça paie le loyer.
+      b:
+        label: Vivre chichement et tout donner au basket
+        result: Pâtes et entraînement. Tu crois en ta chance.
+      c:
+        label: Encadrer les jeunes du club
+        result: Les gamins t'adorent, et le club te paie un peu.
+      d:
+        label: Passer tes diplômes d'entraîneur
+        result: Tu prépares l'après, tout en apprenant le jeu.
+
+  nm_scout:
+    title: Un recruteur dans la salle
+    text: "Le bruit court dans le vestiaire : un recruteur d'un club professionnel est dans les tribunes. Ce soir, il faut se montrer."
+    options:
+      a:
+        label: Faire parler ton adresse
+        success: Vingt-huit points. Le recruteur descend te serrer la main.
+        failure: Soirée sans. Il repart avant la fin.
+      b:
+        label: Montrer ton intensité défensive
+        success: Tu éteins ton vis-à-vis. Il note ton nom.
+        failure: Tu cours partout, sans réussite.
+      c:
+        label: Jouer collectif, comme d'habitude
+        result: Tu distribues les caviars. Ton équipe gagne.
+      d:
+        label: Ne pas y penser
+        result: Tu joues libéré. Tant pis pour le recruteur.
+
+  nm_veterans:
+    title: Les anciens
+    text: 'Dans le vestiaire, des trentenaires qui ont connu la Pro B, la Nationale, les blessures. Ils ont des histoires à raconter, et des leçons à donner.'
+    options:
+      a:
+        label: Écouter leurs conseils
+        result: Ils t'apprennent tous les vices du métier.
+      b:
+        label: Partager les après-matchs avec eux
+        result: Ils t'adoptent. Tu es le petit du vestiaire.
+      c:
+        label: T'entraîner avec eux en salle
+        result: Ils te font souffrir. Tu en ressors plus solide.
+      d:
+        label: Leur dire que tu vaux mieux que la Nationale
+        result: Ils rient jaune. L'ambiance se refroidit.
+
+  preseason:
+    title: La reprise
+    text: "Reprise de l'entraînement. Nouveaux visages, nouvelles ambitions. Le coach présente les objectifs de la saison."
+    options:
+      a:
+        label: Arriver affûté physiquement
+        result: Tu domines les tests physiques. Bon début.
+      b:
+        label: Apprendre vite les nouveaux systèmes
+        result: Le coach apprécie ta concentration.
+      c:
+        label: Accueillir les nouveaux joueurs
+        result: L'ambiance est bonne dès le premier jour.
+      d:
+        label: Reprendre en douceur
+        result: Tu ménages ton corps pour la saison.
+
+  last_shot:
+    title: Dernière possession
+    text: 'Égalité, sept secondes à jouer. Temps mort. Le coach dessine le dernier système et te regarde.'
+    options:
+      a:
+        label: Tir à mi-distance
+        success: Dedans au buzzer ! La salle explose.
+        failure: Ça ressort. Prolongation perdue.
+      b:
+        label: Attaquer le cercle
+        success: Tu finis dans le contact. Victoire !
+        failure: Contré. C'est fini.
+      c:
+        label: Servir le coéquipier démarqué
+        success: Passe parfaite, panier facile. Le coach exulte.
+        failure: Interception. Défaite.
+      d:
+        label: Prendre le tir à trois points
+        success: Ficelle ! Tout le banc te saute dessus.
+        failure: Trop court. Défaite d'un rien.
+
+  playoffs:
+    title: Les playoffs
+    text: "Playoffs. Chaque possession compte double, la salle est pleine, l'adversaire te connaît par cœur."
+    options:
+      a:
+        label: Prendre tes responsabilités
+        success: Tu fais la différence dans le dernier quart. Victoire.
+        failure: Tu tentes, ça ne passe pas. Défaite.
+      b:
+        label: Faire pleuvoir les tirs extérieurs
+        success: Quatre paniers primés. Récital.
+        failure: Le cercle ne t'aime pas ce soir.
+      c:
+        label: Tout miser sur la défense
+        success: L'adversaire étouffe. Vous passez.
+        failure: Vous défendez bien, l'attaque ne suit pas.
+      d:
+        label: Rassembler l'équipe avant le match
+        result: Tes mots portent le groupe, quoi qu'il arrive.
+
+  season_over:
+    title: Saison terminée
+    text: 'Votre saison est terminée. Les autres jouent encore les playoffs, toi tu as du temps devant toi.'
+    options:
+      a:
+        label: Retourner tout de suite à la salle
+        result: Tu reprends le travail pendant que les autres se reposent.
+      b:
+        label: Couper complètement
+        result: Repos total. Ton corps en avait besoin.
+      c:
+        label: Regarder les playoffs et analyser
+        result: Tu étudies les meilleurs. Tu comprends mieux le jeu.
+      d:
+        label: Passer du temps en famille
+        result: Ta famille te retrouve enfin.
+
+  contract_offers:
+    title: L'intersaison des contrats
+    text: "L'intersaison est là, ton avenir se décide. Ton agent a reçu des propositions. À toi de choisir."
+    results:
+      pro: 'Tu signes avec {{target}}. Un contrat professionnel, une nouvelle étape.'
+      stagiaire: 'Tu rejoins le centre de formation de {{target}}, en Espoirs.'
+      ncaa: 'Tu acceptes une bourse de {{target}}. Cap sur les États-Unis.'
+      amateur: 'Tu joueras en seniors avec {{target}}. Le basket continue.'
+      stay: 'Tu restes à {{target}}.'
+
+  offseason:
+    title: Le bilan de saison
+    text: 'Dernier entretien avec le coach avant les vacances. Il revient sur ta saison et te parle de la suivante.'
+    options:
+      a:
+        label: Prévoir un été de musculation
+        result: Programme établi. Tu reviendras plus fort.
+      b:
+        label: Lui assurer ta loyauté
+        result: Il apprécie. La confiance grandit.
+      c:
+        label: Penser d'abord au repos
+        result: Tu pars en vacances l'esprit léger.
+      d:
+        label: Lui dire que tu veux plus de minutes
+        result: Il prend note, sans rien promettre.
+
+  summer:
+    title: L'été
+    text: "Les vacances sont là. Certains partent au soleil, d'autres travaillent dans l'ombre. Et toi ?"
+    options:
+      a:
+        label: Engager un préparateur personnel
+        result: Un été de travail ciblé. Tu reviens transformé.
+      b:
+        label: Partir en vacances
+        result: Soleil, repos, rires. Tu recharges les batteries.
+      c:
+        label: Jouer les tournois d'été
+        success: Tu gagnes un grand tournoi de rue. Prime et réputation.
+        failure: Élimination rapide. Tant pis.
+      d:
+        label: Retourner à {{city}} voir les tiens
+        result: Retour aux sources. Ta famille est fière de toi.
+
+  media:
+    title: Les médias
+    text: 'Un journaliste veut faire ton portrait. Ta saison fait parler, et la presse locale adore les histoires de jeunes joueurs.'
+    options:
+      a:
+        label: Parler du collectif
+        result: Un portrait humble. Tes coéquipiers apprécient.
+      b:
+        label: Annoncer tes grandes ambitions
+        result: Gros titre. Le coach aurait préféré plus de discrétion.
+      c:
+        label: Rester sobre et remercier le club
+        result: Le club apprécie ta discrétion.
+      d:
+        label: Parler de ta famille et de ton parcours
+        result: Un bel article. Ta mère le fait encadrer.
+
+  knock:
+    title: Un coup
+    text: "Une cheville tordue à l'entraînement. Rien de grave selon le kiné, mais ça gonfle. Le match de samedi approche."
+    options:
+      a:
+        label: Te reposer quelques jours
+        result: Tu rates un match, mais ta cheville guérit.
+      b:
+        label: Jouer quand même
+        success: Tu tiens tout le match. Le coach admire ton courage.
+        failure: Ça lâche. Te voilà arrêté plusieurs semaines.
+      c:
+        label: Payer des soins supplémentaires
+        result: Le kiné fait des miracles. Tu reviens plus vite.
+      d:
+        label: Faire de la rééducation chaque soir
+        result: Tu soignes ta cheville et renforces tes appuis.
+
+  first_salary:
+    title: Le premier salaire
+    text: 'Ton premier vrai salaire de basketteur est tombé. Tu repenses à tes parents, aux trajets, aux sacrifices.'
+    options:
+      a:
+        label: Offrir un beau cadeau à ta mère
+        result: Elle pleure, toi aussi. Le plus beau jour de ta carrière, pour l'instant.
+      b:
+        label: Inviter toute la famille au restaurant
+        result: Une soirée inoubliable.
+      c:
+        label: Tout mettre de côté
+        result: Tu penses à l'avenir. Sage décision.
+      d:
+        label: Appeler tes parents pour les remercier
+        result: Des mots simples, qui valent de l'or.
+
+  night_out:
+    title: Une soirée en ville
+    text: "Des amis t'invitent à sortir ce soir. Demain, entraînement à 10 h."
+    options:
+      a:
+        label: Sortir jusqu'au bout de la nuit
+        result: Soirée géniale. L'entraînement, beaucoup moins.
+      b:
+        label: Passer en début de soirée
+        result: Tu profites, sans excès.
+      c:
+        label: Rester chez toi te reposer
+        result: Nuit complète. Tu es frais demain.
+      d:
+        label: Organiser une soirée avec l'équipe
+        result: Le groupe se resserre. Bonne ambiance.
+
+  locker_tension:
+    title: Tensions dans le vestiaire
+    text: "Les défaites s'enchaînent. Dans le vestiaire, ça s'accuse, ça boude. Un cadre lance une remarque cinglante sur les jeunes."
+    options:
+      a:
+        label: Prendre la parole devant tout le monde
+        success: Tes mots calment le jeu. Le groupe se ressoude.
+        failure: On ne t'écoute pas. Pire, on te reproche ton audace.
+      b:
+        label: En parler au coach en privé
+        result: Le coach recadre tout le monde. Certains te le reprochent.
+      c:
+        label: Répondre sur le terrain
+        result: Tu travailles plus dur que tout le monde.
+      d:
+        label: Laisser passer l'orage
+        result: Tu fais le dos rond. Ça finira par passer.

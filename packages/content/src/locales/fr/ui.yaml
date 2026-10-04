@@ -674,6 +674,17 @@ formation:
     trialsDetail: "Personne ne t'a appelé : à toi de te montrer"
     stay: 'Rester à {{club}}'
     stayDetail: Temps de jeu, liberté, tes potes
+  # Propositions de contrat en Europe.
+  euro:
+    proDetail: 'Contrat pro · {{amount}} par an · {{count}} saisons · {{league}}'
+    stagiaireDetail: 'Convention stagiaire · Espoirs Élite · {{amount}} par an'
+    ncaaTitle: Bourse universitaire aux États-Unis
+    ncaaGeneric: une université américaine
+    amateurDetail: 'Seniors amateurs · {{league}}'
+    stayEspoirs: 'Rester en Espoirs à {{club}}'
+    stayEspoirsDetail: Une saison de plus pour mûrir au centre de formation
+    stayPro: 'Prolonger à {{club}}'
+    formationClub: Club formateur
   context: '{{club}} · {{league}} · {{role}} · {{age}} ans'
   contextPreseason: '{{club}} · saison {{season}} · {{age}} ans'
 

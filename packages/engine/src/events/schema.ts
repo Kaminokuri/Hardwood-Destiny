@@ -265,6 +265,8 @@ export const EventSchema = z
         'youth_club_choice',
         /** France, 15 ans : INSEP, centres de formation, prep school américaine, rester amateur. */
         'academy_offers',
+        /** Europe : premier contrat pro, convention stagiaire, bourse NCAA, seniors amateurs. */
+        'euro_offers',
       ])
       .optional(),
     scene: z
