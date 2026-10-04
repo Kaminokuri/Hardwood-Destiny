@@ -11,6 +11,8 @@ export interface ChoiceOption<T extends string> {
   badgeTone?: 'favorable' | 'uncertain' | 'risky';
   /** Contenu supplémentaire (ex. notes d'un lycée). */
   extra?: ReactNode;
+  /** Logo affiché à côté du titre (équipe, université). */
+  icon?: ReactNode;
 }
 
 interface ChoiceListProps<T extends string> {
@@ -40,7 +42,10 @@ export function ChoiceList<T extends string>({
         >
           <span className="choice-key">{option.prefix ?? String.fromCharCode(65 + index)}</span>
           <span className="choice-body">
-            <strong>{option.title}</strong>
+            <strong className={option.icon ? 'logo-inline' : undefined}>
+              {option.icon}
+              {option.title}
+            </strong>
             {option.description && <span>{option.description}</span>}
             {option.extra}
             {option.badge && (

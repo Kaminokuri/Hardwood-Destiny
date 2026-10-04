@@ -678,6 +678,7 @@ game:
     uncertain: Incertain
     risky: Risqué
   unavailable: Non disponible
+  exhausted: 'Épuisé : risque de blessure'
   profile: Profil
   play: Jouer
   endTitle: À suivre…
@@ -1096,6 +1097,22 @@ stats:
   tpPct: '%3PTS'
   ftPct: '%LF'
 
+# Intitulés exacts des titres, selon la compétition (bilans de saison, palmarès, célébrations).
+titles:
+  won: '{{title}} !'
+  generic: 'Champion · {{league}}'
+  league:
+    fr_u15: Champion régional U15
+    fr_u15_elite: Champion de France U15 Élite
+    fr_u18: Champion régional U18
+    fr_u18_elite: Champion de France U18 Élite
+    fr_nm3: Champion de Nationale 3
+    fr_nm2: Champion de Nationale 2
+    fr_espoirs: Champion de France Espoirs
+    fr_nm1: Champion de Nationale 1
+    fr_elite2: Champion d'ÉLITE 2
+    fr_betclic: Champion de France (Betclic ÉLITE)
+
 season:
   summaryTitle: 'Bilan de saison {{year}}'
   record: '{{wins}} victoires, {{losses}} défaites'
@@ -1168,6 +1185,8 @@ errors:
 # Textes propres à une nation : remplacent la clé du même nom pour un joueur de cette nation.
 byNation:
   FR:
+    cast:
+      mentor: Ton éducateur
     creation:
       origin:
         birthPlaceHint: Tu commenceras au club de basket de ta ville.
@@ -1212,3 +1231,18 @@ euroPanel:
     aspirant: Convention aspirant
     stagiaire: Convention stagiaire
     pro: Contrat professionnel
+
+# Suivi du recrutement américain d'un jeune joueur européen.
+ncaaInterest:
+  title: Universités américaines
+  none: "Aucune université ne te suit pour l'instant. Progresse (une note autour de {{level}}) pour attirer les recruteurs américains."
+  unknown: Une université s'intéresse à toi…
+  knownDetail: Bourse possible cet été, si tu n'as pas signé de contrat pro
+  rumoredDetail: Un recruteur est venu te voir. Continue à progresser pour qu'elle se dévoile
+  hint: Une bourse universitaire n'est possible que sans contrat professionnel, jusqu'à 20 ans.
+
+# Célébration d'un titre.
+celebration:
+  kicker: '{{name}} soulève le trophée'
+  honours: 'Et en prime :'
+  continue: Savourer et continuer

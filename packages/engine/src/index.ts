@@ -74,6 +74,7 @@ export {
 } from './career/leagues';
 export { academyRequirement, type AcademyOffer, type YouthClubChoice } from './career/formation';
 export { clubCoach, type Coach } from './career/staff';
+export { ncaaEligible, ncaaInterest, type CollegeInterest } from './career/ncaaInterest';
 export { EURO_AWARDS, CUP_ROUNDS, type CupResult, type EuroAward } from './career/europeSeason';
 export { euroOffers, euroYearsLeft, proRequirement, type EuroOffer } from './career/contracts';
 

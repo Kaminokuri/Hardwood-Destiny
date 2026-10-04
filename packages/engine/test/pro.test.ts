@@ -10,8 +10,10 @@ import {
   prepareTurn,
   rookieScale,
   serialize,
+  Rng,
   type GameState,
 } from '../src';
+import { endOfYear } from '../src/career/transitions';
 import { gameOptions } from './fixtures';
 
 const event = (
@@ -185,5 +187,18 @@ describe('migration 0.8 → 0.9', () => {
     expect(migrated.clock.yearIndex).toBe(0);
     expect(migrated.pro.draftStock).toBe(0);
     expect(migrated.pending).toBeUndefined();
+  });
+});
+
+describe('G League vers la NBA', () => {
+  it('honore toujours un contrat NBA accepté à l’intersaison', () => {
+    const s = play(play(atDraft(), 'a'), 'a');
+    expect(s.phase).toBe('g_league');
+    s.flags.push('contract_nba');
+    for (const id of Object.keys(s.player.attributes) as (keyof typeof s.player.attributes)[]) {
+      s.player.attributes[id] = 40;
+    }
+    endOfYear(s, Rng.fromSeed('gl'));
+    expect(s.phase).toBe('nba');
   });
 });

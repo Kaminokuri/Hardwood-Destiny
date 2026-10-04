@@ -5,6 +5,29 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [2.0.1] « Kaio » — 2026-10-05
+
+Corrections et améliorations après les premiers tests avec un joueur français : titres célébrés, logos, suivi du recrutement américain et choix qui s'adaptent à la situation.
+
+### Corrigé
+
+- G League : il était impossible de rejoindre la NBA. L'option « signer en NBA » apparaissait dès un simple appel de 10 jours, mais le passage en NBA exigeait ensuite un niveau minimum : le joueur restait en G League sans explication. Le niveau est désormais vérifié au moment de l'offre, et un contrat NBA accepté mène toujours en NBA.
+- Libellés des titres : un titre européen s'affichait « Champion d'État ! ». Chaque titre porte maintenant son intitulé exact selon le pays et le niveau (« Champion de France Espoirs », « Champion de France U18 Élite », « Champion de France (Betclic ÉLITE) », « Champion · Liga ACB »…), dans les bilans de saison comme dans le palmarès ; le bilan d'une saison européenne est titré par sa compétition (« Bilan de saison Espoirs Élite »).
+- Statistiques plus crédibles : en Europe, un joueur très au-dessus de son championnat porte son équipe sans la rendre invincible (fini les 30 victoires sans défaite) ; les lancers francs tiennent compte de l'adresse générale et restent nettement au-dessus du tir à 3 points, lui-même moins dopé face aux défenses faibles.
+- Le personnage « coach AAU » devient « Ton éducateur » pour un joueur français ; l'événement des recruteurs universitaires américains montre un entraîneur.
+
+### Modifié
+
+- Équilibre préservé malgré ces changements (simulation de 800 carrières par profil et par nation) : le poids moyen des choix passe de 2 à 2,15 pour compenser l'effet de la forme, et les seuils des distinctions européennes sont un peu assouplis. Bon joueur français : NBA 68 %, All-Star 31 %, sélection A 41 %, médaille 34 %, carrière marquante 57 % ; bon joueur américain : NBA 96 %, All-Star 33 %.
+
+### Ajouté
+
+- Célébration des titres : un écran dédié, avec trophée et confettis, annonce l'intitulé exact de chaque titre gagné (championnat, coupe d'Europe, NBA, NCAA, médaille internationale) et les distinctions obtenues en même temps.
+- Logos des équipes partout : propositions de contrat et de transfert, offres de clubs et d'universités, récapitulatif des matchs, bilans de saison, profil et tableau de carrière. Les vrais logos se déposent à part, dans `packages/data/packs/real/logos/` (un fichier par équipe) ; sans fichier, un écusson aux couleurs de l'équipe, avec ses initiales, les remplace.
+- Suivi du recrutement américain pour un jeune joueur européen (profil) : les universités qui le suivent, avec nom et logo quand leur intérêt est connu, et un point d'interrogation quand il n'est que pressenti ; elles se dévoilent au fil des progrès.
+- Départ à l'université américaine depuis la France : la bourse de l'université intéressée figure désormais toujours parmi les propositions de l'été (elle pouvait disparaître derrière les offres des clubs), chaque année jusqu'à 20 ans tant qu'aucun contrat pro n'est signé.
+- Des choix qui s'adaptent : la réussite d'une option dépend de la relation avec le personnage de la scène (coach, coéquipiers, famille, éducateur), du rôle dans l'équipe pendant la saison et d'une forme du jour cachée, en plus du moral et de la fatigue ; les progressions varient selon la forme (un joueur épuisé ou démoralisé progresse nettement moins) ; forcer quand on est épuisé expose à une blessure, signalé sur l'option.
+
 ## [2.0.0] « Kaio » — 2026-10-04
 
 La France, deuxième nation jouable : de la saison des 14 ans au club de sa ville jusqu'à l'EuroLeague, la NBA et l'équipe de France, avec des chances de grande carrière comparables à celles d'un Américain.

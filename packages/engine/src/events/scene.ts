@@ -18,6 +18,8 @@ export interface SceneDescriptor {
   location: GameEvent['scene']['location'];
   mood: GameEvent['scene']['mood'];
   actors: SceneActor[];
+  /** Nation du joueur : les personnages se nomment selon le pays (éducateur plutôt que coach AAU). */
+  nation: string;
 }
 
 /** Morphologie des personnages secondaires (en attendant de vrais personnages générés). */
@@ -45,5 +47,10 @@ export function describeScene(state: GameState, scene: GameEvent['scene']): Scen
   const role =
     scene.with === 'parent' && identity.entourage === 'single_mother' ? 'mother' : scene.with;
   if (role) actors.push({ role, ...CAST_BODY[role] });
-  return { location: scene.location, mood: scene.mood, actors };
+  return {
+    location: scene.location,
+    mood: scene.mood,
+    actors,
+    nation: state.player.identity.nationality,
+  };
 }

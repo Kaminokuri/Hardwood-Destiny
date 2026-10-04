@@ -248,12 +248,16 @@ function playerContext(state: GameState, season: SeasonState): PlayerContext {
 /** Force de l'équipe ce soir : base + apport du joueur selon son temps de jeu. */
 function effectiveTeamRating(state: GameState, season: SeasonState): number {
   const share = MINUTES_BY_ROLE[season.role] / 32;
-  return (
-    season.teamRating +
+  const european = state.phase === 'euro_pro' || state.phase === 'fr_youth';
+  const raw =
     (playerOverall(state) - season.rosterRating) *
-      share *
-      (state.phase === 'euro_pro' ? balance.france.starImpact : balance.nba.starImpact)
-  );
+    share *
+    (state.phase === 'euro_pro' ? balance.france.starImpact : balance.nba.starImpact);
+  // En Europe, un joueur très au-dessus de son championnat (jeunes, Espoirs) porte son équipe
+  // sans la rendre invincible : son apport plafonne en douceur.
+  if (!european) return season.teamRating + raw;
+  const cap = balance.france.starCap;
+  return season.teamRating + cap * Math.tanh(raw / cap);
 }
 
 function applyFeatured(games: GameRecord[], effects: MatchEffects): GameRecord[] {

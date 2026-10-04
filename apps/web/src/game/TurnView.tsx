@@ -20,6 +20,7 @@ import type { TFunction } from 'i18next';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Badge';
+import { TeamLogo } from '../components/TeamLogo';
 import { ChoiceList, type ChoiceOption } from '../components/ChoiceList';
 import { ProfileBars } from '../components/ProfileBars';
 import { formatMoney, formatNumber } from '../money';
@@ -115,6 +116,7 @@ function offerOption(
     id,
     prefix: id.toUpperCase(),
     title: teamDisplayName(contract.teamId),
+    icon: <TeamLogo id={contract.teamId} label={teamDisplayName(contract.teamId)} size="sm" />,
     description: `${t(`pro.kinds.${contract.kind}`)} · ${t('pro.offerDetail', {
       amount: formatMoney(contract.salary),
       count: contract.years,
@@ -169,6 +171,7 @@ function youthClubOption(
   return {
     id,
     prefix: id.toUpperCase(),
+    icon: <TeamLogo id={choice.clubId} label={clubName(choice.clubId)} size="sm" />,
     title: named
       ? `${t(`formation.kinds.${choice.kind}`)} · ${clubName(choice.clubId)}`
       : t(`formation.kinds.${choice.kind}`),
@@ -198,6 +201,7 @@ function academyOption(
       return {
         ...base,
         title: t('formation.offers.insep'),
+        icon: <TeamLogo id="eu.cfbb" label={t('formation.offers.insep')} size="sm" />,
         description: t('formation.offers.insepDetail'),
         badge: '⭐',
         badgeTone: 'favorable',
@@ -206,6 +210,7 @@ function academyOption(
       return {
         ...base,
         title: names.clubName(offer.clubId),
+        icon: <TeamLogo id={offer.clubId} label={names.clubName(offer.clubId)} size="sm" />,
         description: t('formation.offers.academyDetail', {
           amount: formatMoney(offer.contract?.salary ?? 0, 'EUR'),
         }),
@@ -227,6 +232,7 @@ function academyOption(
       return {
         ...base,
         title: t('formation.offers.stay', { club: names.clubName(offer.clubId) }),
+        icon: <TeamLogo id={offer.clubId} label={names.clubName(offer.clubId)} size="sm" />,
         description: t('formation.offers.stayDetail'),
       };
   }
@@ -245,8 +251,15 @@ function euroOption(
   },
   t: TFunction,
 ): ChoiceOption<OptionView['id']> {
-  const base = { id, prefix: id.toUpperCase() };
   const club = labels.clubName(offer.clubId);
+  const logoId = offer.kind === 'ncaa' || offer.kind === 'nba' ? offer.teamId : offer.clubId;
+  const base = {
+    id,
+    prefix: id.toUpperCase(),
+    ...(offer.kind !== 'retire'
+      ? { icon: <TeamLogo id={logoId} label={labels.clubName(logoId)} size="sm" /> }
+      : {}),
+  };
   const salary = formatMoney(offer.contract?.salary ?? 0, 'EUR');
   const formation =
     offer.clubId && offer.clubId === formationClubId
@@ -410,6 +423,13 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
               id: o.id,
               prefix: o.id.toUpperCase(),
               title: college ? collegeName(o.commitTeam) : t(`tiers.${o.commit}`),
+              ...(college
+                ? {
+                    icon: (
+                      <TeamLogo id={o.commitTeam} label={collegeName(o.commitTeam)} size="sm" />
+                    ),
+                  }
+                : {}),
               description: college ? `${college.mascot} · ${t(`tiers.${o.commit}`)}` : undefined,
             };
           }
@@ -439,6 +459,13 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
                   id: o.id,
                   prefix: o.id.toUpperCase(),
                   title: collegeName(o.transfer.teamId),
+                  icon: (
+                    <TeamLogo
+                      id={o.transfer.teamId}
+                      label={collegeName(o.transfer.teamId)}
+                      size="sm"
+                    />
+                  ),
                   description: t(`colleges.tiers.${o.transfer.tier}`),
                   extra: <ProfileBars profile={o.transfer.profile} />,
                 }
@@ -464,6 +491,9 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
                   badge: `💰 ${formatMoney(o.cost, currencyOf(state.finances))}${o.odds ? ` · 🎲 ${t(`game.odds.${o.odds}`)}` : ''}`,
                   badgeTone: state.finances.cash >= o.cost ? undefined : ('risky' as const),
                 }
+              : {}),
+            ...(o.exhausted && o.available
+              ? { badge: `⚠️ ${t('game.exhausted')}`, badgeTone: 'risky' as const }
               : {}),
           };
         })}

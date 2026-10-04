@@ -6,7 +6,7 @@
     "potentialMean": 64,
     "potentialSpread": 10,
     "potentialMax": 99,
-    "choiceImpact": 2,
+    "choiceImpact": 2.15,
     "coachingWeight": 2,
     "ageCurve": [
       {
@@ -73,7 +73,7 @@
     "eurUsd": 1.15
   },
   "france": {
-    "_aide": "Filière française des jeunes (note générale nécessaire). poleOverall : Pôle Espoirs à 14 ans ; u15EliteOverall : équipe U15 Élite d'un club pro à 14 ans. À 15 ans : un centre de formation demande academyBase + (qualité du centre − 50) × academySlope (les meilleurs centres sont les plus sélectifs) ; insepOverall : Pôle France (INSEP) ; prepSchoolOverall : bourse d'une prep school américaine. Baisser une valeur rend la voie plus accessible. Contrats (à 18 ans et à chaque fin de contrat) : un club propose un contrat pro si le joueur peut tenir un rôle de rotation dans son effectif (force + rosterOffset + seuil de rotation), plus proContractMargin, moins youthBonusPerYear par année sous 21 ans ; il ne recrute un joueur de la division inférieure que s'il y était titulaire (star deux divisions en dessous) ; ncaaOverall : bourse d'une université américaine (sans contrat pro signé). rosterOffset : niveau des effectifs européens par rapport à la force du club (plus haut = rôles plus durs, comme rosterOffset en NBA). NBA depuis l'Europe : rightsOverall pour que l'équipe qui détient les droits de draft fasse signer le joueur ; freeAgentOverall (et un statut de star ou l'EuroLeague, jusqu'à freeAgentMaxAge ans) pour qu'un joueur jamais drafté soit recruté. starImpact : poids d'un bon joueur sur les résultats de son club en Europe (comme nba.starImpact) ; awardMargin : distinctions européennes plus difficiles (points de seuil ajoutés) ; cupDifficulty : niveau des coupes d'Europe (plus haut = titres plus rares) ; draftExposure : bonus de cote de draft d'un joueur d'un grand club européen (doublé en EuroLeague). La marge de progression des jeunes (youthBonusPerYear) compte jusqu'à 23 ans. youthTrust : confiance accordée par les coachs européens aux joueurs de 23 ans ou moins (points de rôle).",
+    "_aide": "Filière française des jeunes (note générale nécessaire). poleOverall : Pôle Espoirs à 14 ans ; u15EliteOverall : équipe U15 Élite d'un club pro à 14 ans. À 15 ans : un centre de formation demande academyBase + (qualité du centre − 50) × academySlope (les meilleurs centres sont les plus sélectifs) ; insepOverall : Pôle France (INSEP) ; prepSchoolOverall : bourse d'une prep school américaine. Baisser une valeur rend la voie plus accessible. Contrats (à 18 ans et à chaque fin de contrat) : un club propose un contrat pro si le joueur peut tenir un rôle de rotation dans son effectif (force + rosterOffset + seuil de rotation), plus proContractMargin, moins youthBonusPerYear par année sous 21 ans ; il ne recrute un joueur de la division inférieure que s'il y était titulaire (star deux divisions en dessous) ; ncaaOverall : bourse d'une université américaine (sans contrat pro signé). rosterOffset : niveau des effectifs européens par rapport à la force du club (plus haut = rôles plus durs, comme rosterOffset en NBA). NBA depuis l'Europe : rightsOverall pour que l'équipe qui détient les droits de draft fasse signer le joueur ; freeAgentOverall (et un statut de star ou l'EuroLeague, jusqu'à freeAgentMaxAge ans) pour qu'un joueur jamais drafté soit recruté. starImpact : poids d'un bon joueur sur les résultats de son club en Europe (comme nba.starImpact) ; awardMargin : distinctions européennes plus difficiles (points de seuil ajoutés) ; cupDifficulty : niveau des coupes d'Europe (plus haut = titres plus rares) ; draftExposure : bonus de cote de draft d'un joueur d'un grand club européen (doublé en EuroLeague). La marge de progression des jeunes (youthBonusPerYear) compte jusqu'à 23 ans. youthTrust : confiance accordée par les coachs européens aux joueurs de 23 ans ou moins (points de rôle). starCap : apport maximal d'un joueur aux résultats de son équipe en Europe (plafond progressif : une star porte son club sans le rendre invincible).",
     "poleOverall": 45,
     "u15EliteOverall": 47,
     "academyBase": 45.5,
@@ -88,10 +88,11 @@
     "freeAgentOverall": 76,
     "freeAgentMaxAge": 30,
     "starImpact": 1.6,
-    "awardMargin": 8,
+    "awardMargin": 4,
     "cupDifficulty": 0,
     "draftExposure": 4,
-    "youthTrust": 4
+    "youthTrust": 4,
+    "starCap": 8
   },
   "gLeague": {
     "_aide": "Niveau ou points par match qui attirent l'intérêt des équipes NBA en fin de saison de G League ; nbaContractMinOverall : niveau minimum pour signer un contrat NBA depuis la G League.",

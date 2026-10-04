@@ -2,6 +2,7 @@ import { sumLines, type GameRecord, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { perGame } from './format';
 import { useTeamName } from './useTeamName';
+import { TeamLogo } from '../components/TeamLogo';
 
 /** Récapitulatif des matchs joués pendant le tour. */
 export function WeekRecap({ state, games }: { state: GameState; games: GameRecord[] }) {
@@ -33,6 +34,7 @@ export function WeekRecap({ state, games }: { state: GameState; games: GameRecor
             </span>
             <span className="opponent">
               {roundLabel(g)}
+              <TeamLogo id={g.opponentId} label={teamName(g.opponentId)} size="sm" />{' '}
               {teamName(g.opponentId)}
               {g.featured && <em className="featured-tag">{t('game.featured')}</em>}
             </span>

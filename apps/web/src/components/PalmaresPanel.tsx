@@ -1,6 +1,6 @@
 import { careerHonours, groupHonours, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { useLeagueName } from '../game/useClubName';
+import { useLeagueName, useTitleName } from '../game/useClubName';
 
 const GROUP_TITLE = {
   title: 'honours.titles',
@@ -15,9 +15,11 @@ export function PalmaresPanel({ state }: { state: GameState }) {
   const groups = groupHonours(honours);
   const milestones = honours.filter((h) => h.category === 'milestone');
   const leagueName = useLeagueName();
+  const titleName = useTitleName();
   // Honneurs européens précisés par la ligue : « league_title:fr.betclic ».
   const label = (id: string) => {
     const [base, league] = id.split(':');
+    if (league && base === 'league_title') return titleName(league);
     if (league) return t(`honours.${base}`, { league: leagueName(league) });
     return t(`honours.${id}`, { defaultValue: '' }) || t(`awards.${id}`);
   };

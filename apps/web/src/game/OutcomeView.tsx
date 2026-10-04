@@ -1,5 +1,5 @@
 import { currencyOf, type Change, type GameEvent, type GameState, type Outcome } from '@hd/engine';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Badge';
 import { brandName, teamDisplayName } from '@hd/data';
@@ -14,6 +14,7 @@ import { WeekRecap } from './WeekRecap';
 import { TournamentPanel } from './TournamentPanel';
 import { useEventText } from './useEventText';
 import { useClubName } from './useClubName';
+import { TitleCelebration, useCelebration } from './TitleCelebration';
 
 interface OutcomeViewProps {
   state: GameState;
@@ -30,6 +31,8 @@ function isGood(change: Change): boolean {
 export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewProps) {
   const { t } = useTranslation();
   const text = useEventText(state);
+  const celebration = useCelebration(outcome);
+  const [celebrating, setCelebrating] = useState(celebration.titles.length > 0);
   const schoolName = useSchoolName(state);
   const collegeName = useCollegeName();
   const clubName = useClubName();
@@ -97,11 +100,14 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Enter' && !e.repeat) onContinue();
+      if (e.key !== 'Enter' || e.repeat) return;
+      // Entrée referme d'abord la célébration, puis passe au tour suivant.
+      if (celebrating) setCelebrating(false);
+      else onContinue();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onContinue]);
+  }, [onContinue, celebrating]);
 
   const label = (c: Change) =>
     c.kind === 'attribute'
@@ -112,6 +118,15 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
 
   return (
     <section className="turn">
+      {celebrating && (
+        <TitleCelebration
+          state={state}
+          titles={celebration.titles}
+          honours={celebration.honours}
+          teamId={celebration.teamId}
+          onClose={() => setCelebrating(false)}
+        />
+      )}
       <Badge
         label={t('game.choice', { number: String(outcome.turn).padStart(2, '0') })}
         title={text(`${event.id}.title`)}

@@ -1,7 +1,8 @@
 import type { SeasonRecord } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { names, teamDisplayName } from '@hd/data';
-import { useClubName, useLeagueName } from './useClubName';
+import { useClubName, useLeagueName, useTitleName } from './useClubName';
+import { TeamLogo } from '../components/TeamLogo';
 import { pct, perGame } from './format';
 import { useCollegeName } from './useCollegeName';
 
@@ -11,6 +12,7 @@ export function SeasonSummary({ summary }: { summary: SeasonRecord }) {
   const collegeName = useCollegeName();
   const clubName = useClubName();
   const leagueName = useLeagueName();
+  const titleName = useTitleName();
   const european = summary.phase === 'fr_youth' || summary.phase === 'euro_pro';
   const line = summary.totals;
   const { playoffs } = summary;
@@ -28,9 +30,12 @@ export function SeasonSummary({ summary }: { summary: SeasonRecord }) {
   return (
     <section className="panel season-summary">
       <h3 className="season-summary-title">
-        {t('season.summaryTitle', { year: t(`schoolYears.${summary.schoolYear}`) })}
+        {t('season.summaryTitle', {
+          year: european ? leagueName(summary.league) : t(`schoolYears.${summary.schoolYear}`),
+        })}
       </h3>
-      <p className="notice">
+      <p className="notice logo-inline">
+        {summary.teamId && <TeamLogo id={summary.teamId} size="sm" />}
         {european
           ? `${clubName(summary.teamId)} · ${leagueName(summary.league)}`
           : summary.phase === 'ncaa'
@@ -70,7 +75,7 @@ export function SeasonSummary({ summary }: { summary: SeasonRecord }) {
           <p className="notice">{t('euroSeason.rank', { rank: summary.rank })}</p>
           <p className={`playoffs ${playoffs.champion ? 'is-champion' : ''}`}>
             {playoffs.champion
-              ? t('euroSeason.champion', { league: leagueName(summary.league) })
+              ? t('titles.won', { title: titleName(summary.league) })
               : playoffs.qualified
                 ? t('euroSeason.eliminated', {
                     round: t(`euroSeason.rounds.${playoffs.roundReached}`),
@@ -128,7 +133,9 @@ export function SeasonSummary({ summary }: { summary: SeasonRecord }) {
       ) : (
         <p className={`playoffs ${playoffs.champion ? 'is-champion' : ''}`}>
           {playoffs.champion
-            ? t(summary.phase === 'g_league' ? 'season.gLeagueChampion' : 'season.champion')
+            ? european
+              ? t('titles.won', { title: titleName(summary.league) })
+              : t(summary.phase === 'g_league' ? 'season.gLeagueChampion' : 'season.champion')
             : playoffs.qualified
               ? t('season.playoffsRound', { round: playoffs.roundReached })
               : t('season.playoffsMissed')}

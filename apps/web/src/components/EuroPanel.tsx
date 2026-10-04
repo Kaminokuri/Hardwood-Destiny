@@ -3,6 +3,7 @@ import { euroLeague, euroYearsLeft, worldOf, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { useClubName, useLeagueName } from '../game/useClubName';
 import { formatMoney } from '../money';
+import { TeamLogo } from './TeamLogo';
 
 /** Carrière européenne dans le profil : club, ligue, coupe d'Europe et contrat (en euros). */
 export function EuroPanel({ state }: { state: GameState }) {
@@ -19,7 +20,10 @@ export function EuroPanel({ state }: { state: GameState }) {
       <dl className="profile-facts">
         <dt>{t('euroPanel.club')}</dt>
         <dd>
-          {clubName(europe.clubId)}
+          <span className="logo-inline">
+            <TeamLogo id={europe.clubId} label={clubName(europe.clubId)} size="sm" />
+            {clubName(europe.clubId)}
+          </span>
           <br />
           <small>
             {leagueName(euroLeague(state))}

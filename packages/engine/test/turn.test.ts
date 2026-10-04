@@ -104,8 +104,12 @@ describe('déroulé des tours', () => {
     const gained = after.player.attributes.threePoint - before.player.attributes.threePoint;
     const progressed =
       after.lastOutcome?.progression?.find((c) => c.id === 'threePoint')?.delta ?? 0;
-    // Le poids des choix est réglable (fichier d'équilibre) : +3 dans le contenu.
-    const chosen = Math.round(3 * balance.progression.choiceImpact);
+    // Le poids des choix est réglable (fichier d'équilibre) : +3 dans le contenu, modulé par la
+    // forme du joueur (±25 %).
+    const nominal = 3 * balance.progression.choiceImpact;
+    const chosen = after.lastOutcome?.changes.find((c) => c.id === 'threePoint')?.delta ?? 0;
+    expect(chosen).toBeGreaterThanOrEqual(Math.round(nominal * 0.75));
+    expect(chosen).toBeLessThanOrEqual(Math.round(nominal * 1.25));
     expect(gained).toBe(chosen + progressed);
     expect(after.lastOutcome?.changes).toEqual([
       { kind: 'attribute', id: 'threePoint', delta: chosen },
@@ -182,6 +186,35 @@ describe('tests de réussite', () => {
     even.player.attributes.threePoint = 50;
     even.status.morale = 50;
     even.status.fatigue = 0;
-    expect(successChance(even, check)).toBeCloseTo(0.5, 5);
+    // À niveau égal : 50 %, à la forme du jour près (±10 % au plus).
+    expect(Math.abs(successChance(even, check) - 0.5)).toBeLessThanOrEqual(0.1);
+  });
+});
+
+describe('choix qui s’adaptent au contexte', () => {
+  it('rend une même option plus sûre quand la relation avec le personnage est bonne', () => {
+    const check = { attributes: { threePoint: 1 }, difficulty: 50 };
+    const base = start();
+    base.player.attributes.threePoint = 50;
+    const trusted = JSON.parse(JSON.stringify(base)) as GameState;
+    trusted.relations.coach = 80;
+    const distrusted = JSON.parse(JSON.stringify(base)) as GameState;
+    distrusted.relations.coach = -80;
+    const scene = { with: 'coach' as const };
+    expect(successChance(trusted, check, scene)).toBeGreaterThan(
+      successChance(distrusted, check, scene) + 0.15,
+    );
+    // Hors de la présence du coach, la relation ne compte pas.
+    expect(successChance(trusted, check)).toBeCloseTo(successChance(distrusted, check), 5);
+  });
+
+  it('fait moins progresser un joueur épuisé', () => {
+    const fresh = start();
+    fresh.status.fatigue = 0;
+    const tired = JSON.parse(JSON.stringify(fresh)) as GameState;
+    tired.status.fatigue = 90;
+    const gain = (s: GameState) =>
+      choose(s, content, 'a').lastOutcome?.changes.find((c) => c.id === 'threePoint')?.delta ?? 0;
+    expect(gain(tired)).toBeLessThan(gain(fresh));
   });
 });

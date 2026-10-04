@@ -2,6 +2,7 @@ import { teamDisplayName } from '@hd/data';
 import { AWARDS, careerAwards, contractYearsLeft, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { formatMoney } from '../money';
+import { TeamLogo } from './TeamLogo';
 import { DraftResultLine } from '../game/DraftResultLine';
 
 /** Draft, contrat et équipe : la carrière professionnelle dans le profil. */
@@ -25,7 +26,10 @@ export function ProPanel({ state }: { state: GameState }) {
           <>
             <dt>{t('pro.contract')}</dt>
             <dd>
-              {t(`pro.kinds.${pro.contract.kind}`)} · {teamDisplayName(pro.contract.teamId)}
+              <span className="logo-inline">
+                <TeamLogo id={pro.contract.teamId} size="sm" />
+                {t(`pro.kinds.${pro.contract.kind}`)} · {teamDisplayName(pro.contract.teamId)}
+              </span>
               <br />
               <small>
                 {t('pro.salary', { amount: formatMoney(pro.contract.salary) })} ·{' '}

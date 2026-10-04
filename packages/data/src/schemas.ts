@@ -284,6 +284,7 @@ export const BalanceSchema = z.object({
     freeAgentMaxAge: z.number().int().min(20).max(40),
     starImpact: z.number().min(0).max(2),
     youthTrust: z.number().min(0).max(10),
+    starCap: z.number().min(1).max(30),
     awardMargin: z.number().min(-20).max(20),
     cupDifficulty: z.number().min(-10).max(10),
     draftExposure: z.number().min(0).max(5),

@@ -1,12 +1,12 @@
-import { balance, teams, type Team } from '@hd/data';
+import { balance, getNationData, teams, type Team } from '@hd/data';
 import { z } from 'zod';
 import { ageOn } from '../core/date';
 import type { Rng } from '../core/rng';
 import { seasonStartYear } from '../core/season';
 import type { GameState } from '../core/state';
 import { overallRating } from '../player/overall';
-import { prospectScore, starsFor } from '../player/recruiting';
-import { CollegeTierSchema, pickCollege, tierForStars } from './college';
+import { CollegeTierSchema } from './college';
+import { ncaaInterest } from './ncaaInterest';
 import { randomNbaTeam } from './pro';
 import {
   amateurClubId,
@@ -236,15 +236,16 @@ export function euroOffers(state: GameState, rng: Rng): EuroOffer[] {
       });
     }
   }
-  // Bourse universitaire américaine : seulement sans contrat pro signé.
-  if (youngEnough && !hasBeenPro(state) && overall >= balance.france.ncaaOverall) {
-    const stars = starsFor(prospectScore(state, overall, age, 0));
-    const tier = tierForStars(Math.max(2, stars));
-    const college =
-      tier === 'power' || tier === 'mid_major' || tier === 'low_major'
-        ? pickCollege(state, rng, tier)
-        : undefined;
-    offers.push({ kind: 'ncaa', tier, ...(college ? { teamId: college.id } : {}) });
+  // Bourse universitaire américaine : l'université qui s'intéresse au joueur et dont le nom est
+  // connu. Elle passe juste après le club formateur, pour ne jamais disparaître des propositions.
+  const scholarship = ncaaInterest(state).find((c) => c.known);
+  if (youngEnough && !hasBeenPro(state) && scholarship) {
+    const college = getNationData('US').colleges.find((c) => c.id === scholarship.teamId);
+    offers.splice(Math.min(offers.length, 1), 0, {
+      kind: 'ncaa',
+      tier: college?.tier ?? 'low_major',
+      teamId: scholarship.teamId,
+    });
   }
   // NBA : l'équipe qui détient ses droits de draft, ou une équipe qui recrute un agent libre
   // confirmé en Europe. Le club européen touche la clause de sortie.
@@ -347,6 +348,8 @@ export function needsContractDecision(state: GameState): boolean {
   if (!europe) return false;
   if (state.phase === 'fr_youth') return state.clock.yearIndex === 3;
   if (state.phase !== 'euro_pro') return false;
+  // Une université connue s'intéresse à un jeune sans contrat pro : la bourse est proposée chaque été.
+  if (ncaaInterest(state).some((c) => c.known)) return true;
   if (europe.level === 'espoirs')
     return (
       nextSeasonAge(state) >= 21 ||
@@ -359,6 +362,7 @@ export function needsContractDecision(state: GameState): boolean {
   // demande à partir écoute les propositions.
   const last = state.career.seasons.at(-1);
   const cup = ensureWorld(state).cups[europe.clubId];
+  // Une université américaine dont l'offre est connue : chaque été, la porte reste ouverte.
   return (
     nbaInterest(state) ||
     state.flags.includes('wants_out') ||

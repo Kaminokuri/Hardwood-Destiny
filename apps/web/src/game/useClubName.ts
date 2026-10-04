@@ -29,3 +29,13 @@ export function useLeagueName() {
     return names.leagues[league]?.name ?? league;
   };
 }
+
+/** Intitulé exact d'un titre de champion : « Champion de France Espoirs », « Champion · Liga ACB »… */
+export function useTitleName() {
+  const { t, i18n } = useTranslation();
+  const leagueName = useLeagueName();
+  return (league: string | undefined): string => {
+    const key = `titles.league.${(league ?? '').replace('.', '_')}`;
+    return i18n.exists(key) ? t(key) : t('titles.generic', { league: leagueName(league) });
+  };
+}

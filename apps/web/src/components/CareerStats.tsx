@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { pct, perGame } from '../game/format';
 import { useCollegeName } from '../game/useCollegeName';
 import { useSchoolName } from '../game/useSchoolName';
+import { TeamLogo } from './TeamLogo';
 import { useClubName, useLeagueName } from '../game/useClubName';
 
 type Phase = NonNullable<SeasonRecord['phase']>;
@@ -21,6 +22,8 @@ interface Row {
   key: string;
   season: string;
   team: string;
+  /** Identifiant de l'équipe (logo). */
+  teamId?: string;
   phase: Phase;
   level: string;
   line: StatLine;
@@ -76,6 +79,7 @@ export function CareerStats({ state }: { state: GameState }) {
       key: `${s.season}-${i}`,
       season: s.season,
       team: teamOf(phase, s.teamId, s.level, s.school ?? state.school),
+      ...(s.teamId ? { teamId: s.teamId } : {}),
       phase,
       level:
         phase === 'high_school'
@@ -146,7 +150,10 @@ export function CareerStats({ state }: { state: GameState }) {
                         <tr>
                           <th>{r.season}</th>
                           <td className="wiki-team">
-                            {r.team}
+                            <span className="logo-inline">
+                              {r.teamId && <TeamLogo id={r.teamId} label={r.team} size="sm" />}
+                              {r.team}
+                            </span>
                             {r.awards && (
                               <small className="season-awards">
                                 {r.awards.map((a) => t(`awards.${a}`)).join(' · ')}

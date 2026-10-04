@@ -3,15 +3,32 @@ import type { Change, GameState } from '../core/state';
 import { applyGpa } from '../player/academics';
 import { clampRating } from '../player/attributes';
 import { record as recordMoney } from '../player/finances';
+import type { Rng } from '../core/rng';
 import type { Effect } from './schema';
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
 /**
- * Applique des effets à l'état (modifié en place : l'appelant travaille sur une copie).
- * Renvoie les variations réellement appliquées, après bornage.
+ * Forme physique et mentale au moment d'un choix : un joueur épuisé progresse nettement moins,
+ * un joueur démoralisé aussi.
  */
-export function applyEffects(state: GameState, effects: readonly Effect[]): Change[] {
+export function conditionFactor(state: GameState): number {
+  const { fatigue, morale } = state.status;
+  const body = fatigue >= 80 ? 0.6 : fatigue >= 65 ? 0.85 : 1;
+  const mind = morale < 25 ? 0.7 : 1;
+  return body * mind;
+}
+
+/** Fatigue au-delà de laquelle forcer encore expose à une blessure. */
+export const EXHAUSTION = 75;
+
+/**
+ * Applique des effets à l'état (modifié en place : l'appelant travaille sur une copie).
+ * Renvoie les variations réellement appliquées, après bornage. Pour un choix du joueur (`rng`
+ * fourni), les progressions dépendent de sa forme du moment et varient un peu.
+ */
+export function applyEffects(state: GameState, effects: readonly Effect[], rng?: Rng): Change[] {
+  const condition = rng ? conditionFactor(state) : 1;
   const changes: Change[] = [];
   const record = (kind: Change['kind'], id: string, delta: number) => {
     if (delta === 0) return;
@@ -24,8 +41,9 @@ export function applyEffects(state: GameState, effects: readonly Effect[]): Chan
     if ('attribute' in effect) {
       // Les choix pèsent plus ou moins sur la progression selon le réglage d'équilibre.
       const before = state.player.attributes[effect.attribute];
+      const scale = effect.delta > 0 && rng ? condition * (0.75 + rng.float() * 0.5) : 1;
       const after = clampRating(
-        before + Math.round(effect.delta * balance.progression.choiceImpact),
+        before + Math.round(effect.delta * balance.progression.choiceImpact * scale),
       );
       state.player.attributes[effect.attribute] = after;
       record('attribute', effect.attribute, after - before);

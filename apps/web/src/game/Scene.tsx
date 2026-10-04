@@ -1,7 +1,7 @@
 import type { SceneDescriptor } from '@hd/engine';
-import { useTranslation } from 'react-i18next';
 import { PlayerFigure } from '../components/PlayerFigure';
 import { CAST_COLORS } from '../theme/cast';
+import { useNationText } from './nationText';
 
 /**
  * Contrat d'un rendu de scène : il reçoit un descripteur produit par le moteur. Le rendu 2D
@@ -11,7 +11,7 @@ export type SceneRenderer = (props: { scene: SceneDescriptor }) => React.ReactEl
 
 /** Rendu 2D : un décor selon le lieu, et les silhouettes des personnages. */
 export const Scene2D: SceneRenderer = ({ scene }) => {
-  const { t } = useTranslation();
+  const nt = useNationText(scene.nation);
   return (
     <div className={`scene scene-${scene.location} mood-${scene.mood}`}>
       <div className="scene-cast">
@@ -26,7 +26,7 @@ export const Scene2D: SceneRenderer = ({ scene }) => {
                 jerseyColor={colors?.jersey}
                 trimColor={colors?.trim}
               />
-              <figcaption>{actor.name ?? t(`cast.${actor.role}`)}</figcaption>
+              <figcaption>{actor.name ?? nt(`cast.${actor.role}`)}</figcaption>
             </figure>
           );
         })}

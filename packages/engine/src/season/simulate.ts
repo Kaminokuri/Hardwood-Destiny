@@ -70,12 +70,18 @@ export function simulateLine(rng: Rng, p: PlayerContext, opponentRating: number)
     0.25,
     0.7,
   );
-  const p3 = clamp(
-    (elite ? 0.34 : 0.3) + (a.threePoint - opponentRating) / 160 - tired,
-    0.12,
-    0.47,
+  // Face à des défenses bien plus faibles (jeunes, Espoirs), l'avantage s'émousse : même un très
+  // bon tireur reste autour de 40-45 % de loin.
+  const gap3 = a.threePoint - opponentRating;
+  const edge3 = gap3 > 10 ? 10 + (gap3 - 10) * 0.4 : gap3;
+  const p3 = clamp((elite ? 0.34 : 0.3) + edge3 / 160 - tired, 0.12, 0.45);
+  // Lancers francs : la technique de tir compte aussi, et un bon shooteur à 3 points est
+  // toujours nettement plus adroit sur la ligne.
+  const pft = clamp(
+    Math.max(0.55 + (a.freeThrow - 50) / 110 + (a.threePoint - 50) / 400, p3 + 0.15),
+    0.4,
+    0.93,
   );
-  const pft = clamp(0.48 + (a.freeThrow - 40) / 120, 0.3, 0.92);
   const twoPm = binomial(rng, twoPa, p2);
   const tpm = binomial(rng, tpa, p3);
   const ftm = binomial(rng, fta, pft);

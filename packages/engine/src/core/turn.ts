@@ -42,7 +42,7 @@ import {
 } from '../career/sponsors';
 import { nextSeason } from './season';
 import { record as recordLedger } from '../player/finances';
-import { applyEffects } from '../events/effects';
+import { EXHAUSTION, applyEffects } from '../events/effects';
 import type { CalendarStep, ContentPack, Effect, EventOption, GameEvent } from '../events/schema';
 import { selectEvent } from '../events/select';
 import { bodyAt } from '../player/growth';
@@ -130,6 +130,8 @@ export interface OptionView {
   academyOffer?: AcademyOffer;
   /** Option générée (Europe) : proposition de contrat. */
   euroOffer?: EuroOffer;
+  /** Le joueur est épuisé et l'option le fatigue encore : risque de blessure. */
+  exhausted?: boolean;
 }
 
 export type Odds = 'favorable' | 'uncertain' | 'risky';
@@ -327,12 +329,20 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
           available:
             (!o.requires || matches(o.requires, state, step)) &&
             (o.cost === undefined || state.finances.cash >= o.cost),
-          odds: o.check ? oddsOf(successChance(state, o.check)) : undefined,
+          odds: o.check ? oddsOf(successChance(state, o.check, event.scene)) : undefined,
           ...(o.cost ? { cost: o.cost } : {}),
+          ...(state.status.fatigue >= EXHAUSTION && addsFatigue(o.effects)
+            ? { exhausted: true }
+            : {}),
         },
       ];
     }),
   };
+}
+
+/** Fatigue ajoutée par des effets (un entraînement intense, une nuit blanche…). */
+function addsFatigue(effects: readonly Effect[]): boolean {
+  return effects.some((e) => 'status' in e && e.status === 'fatigue' && e.delta >= 6);
 }
 
 function matchEffectsOf(effects: readonly Effect[]): MatchEffects {
@@ -537,10 +547,17 @@ function playSeason(
  */
 function markProInterest(state: GameState, summary: SeasonRecord): void {
   const ppg = summary.totals.games > 0 ? summary.totals.pts / summary.totals.games : 0;
+  // Une équipe NBA ne propose un contrat qu'à un joueur qui a le niveau minimum : une offre
+  // affichée est toujours honorée.
+  // L'offre tient compte des progrès de l'intersaison et de l'été (environ deux points).
+  const ready = playerOverall(state) >= balance.gLeague.nbaContractMinOverall - 2;
+  // Un appel de 10 jours éveille l'intérêt d'une équipe, mais sans le niveau, pas d'offre de contrat.
+  if (!ready) state.flags = state.flags.filter((f) => f !== 'nba_interest');
   if (
-    playerOverall(state) >= balance.gLeague.nbaInterestOverall ||
-    ppg >= balance.gLeague.nbaInterestPpg ||
-    state.pro.callUps > 0
+    ready &&
+    (playerOverall(state) >= balance.gLeague.nbaInterestOverall ||
+      ppg >= balance.gLeague.nbaInterestPpg ||
+      state.pro.callUps > 0)
   )
     state.flags.push('nba_interest');
   const age = exactAgeOn(
@@ -586,10 +603,11 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   let success: boolean | null = null;
   const effects = [...option.effects];
   if (option.check) {
-    success = rng.float() < successChance(next, option.check);
+    success = rng.float() < successChance(next, option.check, view.event.scene);
     effects.push(...(success ? option.onSuccess : option.onFailure));
   }
-  const changes = applyEffects(next, effects);
+  const fatigueBefore = next.status.fatigue;
+  const changes = applyEffects(next, effects, rng);
 
   // Options générées : lycée choisi, engagement universitaire.
   let school: School | undefined;
@@ -654,6 +672,12 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   let contract: Contract | undefined;
   let trade: string | undefined;
   let injury: Outcome['injury'];
+  // Forcer quand on est déjà épuisé : le corps peut lâcher.
+  if (fatigueBefore >= EXHAUSTION && addsFatigue(effects) && rng.chance(0.3)) {
+    const hurt = inflictInjury(next, rng, 'minor');
+    injury = { severity: hurt.severity, games: hurt.games };
+    changes.push(...hurt.changes);
+  }
   if (view.event.dynamic === 'free_agency') {
     const offer = next.pending?.offers?.find((c) => c.id === optionId);
     next.flags = next.flags.filter((f) => f !== 'free_agent');
