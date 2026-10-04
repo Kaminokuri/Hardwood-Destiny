@@ -177,11 +177,19 @@ international:
     u19_world_cup: Coupe du monde U19
     world_cup: Coupe du monde FIBA
     olympics: Jeux olympiques
+    u16_eurobasket: EuroBasket U16
+    u18_eurobasket: EuroBasket U18
+    u20_eurobasket: EuroBasket U20
+    eurobasket: EuroBasket
   inText:
-    u17_world_cup: Coupe du monde U17
-    u19_world_cup: Coupe du monde U19
+    u17_world_cup: la Coupe du monde U17
+    u19_world_cup: la Coupe du monde U19
     world_cup: la Coupe du monde FIBA
     olympics: les Jeux olympiques
+    u16_eurobasket: l'EuroBasket U16
+    u18_eurobasket: l'EuroBasket U18
+    u20_eurobasket: l'EuroBasket U20
+    eurobasket: l'EuroBasket
   medals:
     gold: Médaille d'or !
     silver: Médaille d'argent
@@ -217,19 +225,36 @@ honours:
   u17_world_cup_gold: "Médaille d'or · Coupe du monde U17"
   u17_world_cup_silver: "Médaille d'argent · Coupe du monde U17"
   u17_world_cup_bronze: 'Médaille de bronze · Coupe du monde U17'
-  u17_world_cup_selection: 'Sélection Team USA · Coupe du monde U17'
+  u17_world_cup_selection: 'Sélection nationale · Coupe du monde U17'
   u19_world_cup_gold: "Médaille d'or · Coupe du monde U19"
   u19_world_cup_silver: "Médaille d'argent · Coupe du monde U19"
   u19_world_cup_bronze: 'Médaille de bronze · Coupe du monde U19'
-  u19_world_cup_selection: 'Sélection Team USA · Coupe du monde U19'
+  u19_world_cup_selection: 'Sélection nationale · Coupe du monde U19'
   world_cup_gold: "Médaille d'or · Coupe du monde FIBA"
   world_cup_silver: "Médaille d'argent · Coupe du monde FIBA"
   world_cup_bronze: 'Médaille de bronze · Coupe du monde FIBA'
-  world_cup_selection: 'Sélection Team USA · Coupe du monde FIBA'
+  world_cup_selection: 'Sélection nationale · Coupe du monde FIBA'
   olympics_gold: "Médaille d'or · Jeux olympiques"
   olympics_silver: "Médaille d'argent · Jeux olympiques"
   olympics_bronze: 'Médaille de bronze · Jeux olympiques'
-  olympics_selection: 'Sélection Team USA · Jeux olympiques'
+  olympics_selection: 'Sélection nationale · Jeux olympiques'
+  u16_eurobasket_gold: "Médaille d'or · EuroBasket U16"
+  u16_eurobasket_silver: "Médaille d'argent · EuroBasket U16"
+  u16_eurobasket_bronze: 'Médaille de bronze · EuroBasket U16'
+  u16_eurobasket_selection: 'Sélection nationale · EuroBasket U16'
+  u18_eurobasket_gold: "Médaille d'or · EuroBasket U18"
+  u18_eurobasket_silver: "Médaille d'argent · EuroBasket U18"
+  u18_eurobasket_bronze: 'Médaille de bronze · EuroBasket U18'
+  u18_eurobasket_selection: 'Sélection nationale · EuroBasket U18'
+  u20_eurobasket_gold: "Médaille d'or · EuroBasket U20"
+  u20_eurobasket_silver: "Médaille d'argent · EuroBasket U20"
+  u20_eurobasket_bronze: 'Médaille de bronze · EuroBasket U20'
+  u20_eurobasket_selection: 'Sélection nationale · EuroBasket U20'
+  eurobasket_gold: "Médaille d'or · EuroBasket"
+  eurobasket_silver: "Médaille d'argent · EuroBasket"
+  eurobasket_bronze: 'Médaille de bronze · EuroBasket'
+  eurobasket_selection: 'Sélection nationale · EuroBasket'
+  fr_capped: Première sélection en équipe de France A
   league_title: 'Champion · {{league}}'
   euro_mvp: 'MVP · {{league}}'
   euro_all_league: 'Cinq majeur · {{league}}'

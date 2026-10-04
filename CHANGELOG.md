@@ -39,6 +39,15 @@ Développement de la 2.0.0 « Kaio » : la France, deuxième nation jouable (enc
 - Après la NBA ou la G League, partir à l'étranger ne termine plus la carrière : elle continue dans un club européen (retour dans son club s'il est encore sous contrat), pour les Français comme pour les Américains, jusqu'à la retraite.
 - 8 événements : séances d'essai NBA, draft vue de loin, drafté au premier ou au second tour, non drafté, retour au club, inscription à la draft, retour en Europe.
 
+- Équipe de France : EuroBasket U16, U18 et U20, Coupes du monde U17 et U19 (les meilleurs jeunes de chaque génération, la détection, l'INSEP et le tournoi Next Generation aidant), puis l'équipe A pour l'EuroBasket, la Coupe du monde FIBA et les Jeux olympiques, en NBA comme en Europe. Adversaires européens à l'EuroBasket, mondiaux (Team USA compris) ailleurs ; une France forte, mais pas imbattable.
+- Fenêtres internationales : pendant la saison, les meilleurs joueurs évoluant en Europe sont appelés pour les matchs de qualification (première sélection au palmarès, et un atout pour les grands rendez-vous).
+- 8 événements : convocations des Bleuets (en France, en Europe, au lycée ou à l'université aux États-Unis) et des Bleus (en Europe, en NBA, en G League), fenêtre internationale.
+- Réglages de l'Équipe de France dans le fichier d'équilibre.
+
+### Modifié
+
+- Palmarès : les sélections sont désormais nommées « Sélection nationale » (Team USA ou équipe de France selon le joueur).
+
 ### Corrigé
 
 - Le recrutement universitaire américain n'apparaît plus dans le profil d'un joueur français resté en Europe.

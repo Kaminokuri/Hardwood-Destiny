@@ -8,8 +8,17 @@ import { computeRole } from '../season/role';
 import { simulateGame } from '../season/simulate';
 import { GameRecordSchema, addLines, EMPTY_LINE, type GameRecord } from '../season/types';
 
-/** Compétitions de sélections nationales jouées par Team USA. */
-export const TOURNAMENTS = ['u17_world_cup', 'u19_world_cup', 'world_cup', 'olympics'] as const;
+/** Compétitions de sélections nationales (Team USA, Équipe de France). */
+export const TOURNAMENTS = [
+  'u17_world_cup',
+  'u19_world_cup',
+  'world_cup',
+  'olympics',
+  'u16_eurobasket',
+  'u18_eurobasket',
+  'u20_eurobasket',
+  'eurobasket',
+] as const;
 export type TournamentId = (typeof TOURNAMENTS)[number];
 
 export const MedalSchema = z.enum(['gold', 'silver', 'bronze']);
@@ -33,47 +42,151 @@ export const InternationalStateSchema = z.object({
 });
 export type InternationalState = z.infer<typeof InternationalStateSchema>;
 
-/** Sélections adverses (codes de pays, noms dans les traductions). */
-const OPPONENTS = ['FR', 'RS', 'ES', 'AU', 'DE', 'GR', 'LT', 'SI', 'CA', 'AR', 'TR', 'NG'] as const;
+/** Sélections du monde entier (codes de pays, noms dans les traductions). */
+const WORLD = [
+  'US',
+  'FR',
+  'RS',
+  'ES',
+  'AU',
+  'DE',
+  'GR',
+  'LT',
+  'SI',
+  'CA',
+  'AR',
+  'TR',
+  'NG',
+] as const;
+/** Sélections européennes (EuroBasket). */
+const EUROPE = ['FR', 'RS', 'ES', 'DE', 'GR', 'LT', 'SI', 'TR', 'IT', 'LV', 'PL'] as const;
 
-/** Force de Team USA et de ses adversaires (échelle des attributs) selon la compétition. */
-const LEVELS: Record<TournamentId, { usa: number; field: number }> = {
-  u17_world_cup: { usa: 59, field: 52 },
-  u19_world_cup: { usa: 66, field: 58 },
-  world_cup: { usa: 83, field: 74 },
-  olympics: { usa: 85, field: 75 },
+const EUROPEAN_TOURNAMENTS = new Set<TournamentId>([
+  'u16_eurobasket',
+  'u18_eurobasket',
+  'u20_eurobasket',
+  'eurobasket',
+]);
+
+/** Programme d'une sélection : force de l'équipe et de ses adversaires selon la compétition. */
+const LEVELS: Record<string, Partial<Record<TournamentId, { usa: number; field: number }>>> = {
+  US: {
+    u17_world_cup: { usa: 59, field: 52 },
+    u19_world_cup: { usa: 66, field: 58 },
+    world_cup: { usa: 83, field: 74 },
+    olympics: { usa: 85, field: 75 },
+  },
+  FR: {
+    u16_eurobasket: { usa: 55, field: 53 },
+    u17_world_cup: { usa: 58, field: 56 },
+    u18_eurobasket: { usa: 60, field: 58 },
+    u19_world_cup: { usa: 64, field: 62 },
+    u20_eurobasket: { usa: 65, field: 63 },
+    eurobasket: { usa: 77, field: 75 },
+    world_cup: { usa: 77, field: 76 },
+    olympics: { usa: 78, field: 77 },
+  },
 };
 
-/** Tournoi organisé une année donnée, pour une catégorie d'âge. */
-function tournamentsOf(year: number): TournamentId[] {
+const levelOf = (nation: string, id: TournamentId) =>
+  LEVELS[nation]?.[id] ?? { usa: 70, field: 66 };
+
+/** Adversaires d'une sélection pour une compétition (sans elle-même). */
+function opponentsOf(nation: string, id: TournamentId): string[] {
+  const pool: readonly string[] = EUROPEAN_TOURNAMENTS.has(id) ? EUROPE : WORLD;
+  return pool.filter((code) => code !== nation);
+}
+
+/** Tournois organisés une année donnée, selon la nation (jeunes, puis seniors). */
+function tournamentsOf(nation: string, year: number): TournamentId[] {
   const list: TournamentId[] = [year % 2 === 0 ? 'u17_world_cup' : 'u19_world_cup'];
+  if (nation === 'FR') list.push('u16_eurobasket', 'u18_eurobasket', 'u20_eurobasket');
   if (year % 4 === 0) list.push('olympics');
   else if (year % 4 === 3) list.push('world_cup');
+  else if (year % 4 === 1 && nation === 'FR') list.push('eurobasket');
   return list;
 }
 
+/** Tournois de jeunes et limite d'âge (âge dans l'année de la compétition). */
+const YOUTH_AGE: Partial<Record<TournamentId, number>> = {
+  u16_eurobasket: 16,
+  u17_world_cup: 17,
+  u18_eurobasket: 18,
+  u19_world_cup: 19,
+  u20_eurobasket: 20,
+};
+export const isYouthTournament = (id: TournamentId) => id in YOUTH_AGE;
+
 const recentAwardBonus = (state: GameState) => {
-  const last = state.career.seasons.filter((s) => s.phase === 'nba').at(-1);
+  const last = state.career.seasons
+    .filter((s) => s.phase === 'nba' || s.phase === 'euro_pro')
+    .at(-1);
   const awards = last?.awards ?? [];
   return (
     (awards.includes('mvp') ? 10 : 0) +
     (awards.includes('all_nba') ? 6 : 0) +
-    (awards.includes('all_star') ? 4 : 0)
+    (awards.includes('all_star') ? 4 : 0) +
+    (awards.includes('euro_mvp') ? 5 : 0) +
+    (awards.includes('euro_all_league') ? 3 : 0) +
+    (awards.includes('euroleague_champion') ? 3 : 0)
   );
 };
+
+/**
+ * Équipe de France : les jeunes les plus forts de leur âge (détection, INSEP et tournoi Next
+ * Generation aident), puis l'élite des joueurs français, en NBA comme en Europe.
+ */
+function frenchInvite(state: GameState, year: number, age: number, overall: number) {
+  const rules = balance.international.fr;
+  const spotted =
+    (state.flags.includes('detected_ligue') ? 1 : 0) +
+    (state.europe?.track === 'insep' ? 2 : 0) +
+    (state.flags.includes('ngt_star') ? 2 : 0);
+  const youth: Record<string, number> = {
+    u16_eurobasket: rules.u16Overall,
+    u17_world_cup: rules.u17Overall,
+    u18_eurobasket: rules.u18Overall,
+    u19_world_cup: rules.u19Overall,
+    u20_eurobasket: rules.u20Overall,
+  };
+  const candidates = tournamentsOf('FR', year);
+  // Coupe du monde des jeunes d'abord, puis l'EuroBasket de sa catégorie d'âge.
+  const ordered = [
+    ...candidates.filter((id) => id.endsWith('world_cup') && id !== 'world_cup'),
+    ...candidates.filter((id) => id.endsWith('eurobasket') && id !== 'eurobasket'),
+  ];
+  for (const id of ordered) {
+    const limit = YOUTH_AGE[id]!;
+    if (age <= limit && age >= limit - 2 && overall + spotted >= youth[id]!) return id;
+  }
+  const senior = candidates.find((id) => !isYouthTournament(id));
+  const pro = ['euro_pro', 'nba', 'g_league'].includes(state.phase);
+  const capped = state.flags.includes('fr_capped') ? rules.cappedBonus : 0;
+  if (
+    senior &&
+    pro &&
+    age <= 36 &&
+    overall + recentAwardBonus(state) + capped >= rules.seniorScore
+  ) {
+    return senior;
+  }
+  return undefined;
+}
 
 /**
  * Convocation de l'été : les meilleurs jeunes (étoiles du recrutement, niveau) pour les Coupes du
  * monde U17 et U19, l'élite de la NBA pour la Coupe du monde FIBA et les Jeux olympiques.
  */
 export function nationalTeamInvite(state: GameState, year: number): TournamentId | undefined {
-  // Team USA ne convoque que des Américains (les autres sélections arrivent avec leur nation).
-  if (state.player.identity.nationality !== 'US') return undefined;
+  const nation = state.player.identity.nationality;
   const age = ageOn(state.player.identity.birthDate, `${year}-07-01`);
   const overall = overallRating(state.player.attributes, state.player.position.primary);
+  if (nation === 'FR') return frenchInvite(state, year, age, overall);
+  // Seules Team USA et l'Équipe de France ont un programme pour l'instant.
+  if (nation !== 'US') return undefined;
   const stars = state.recruiting.stars;
   const rules = balance.international;
-  for (const id of tournamentsOf(year)) {
+  for (const id of tournamentsOf('US', year)) {
     if (id === 'u17_world_cup' && state.phase === 'high_school' && age <= 17) {
       if (stars >= 5 || (stars >= 4 && overall >= rules.u17Overall)) return id;
     }
@@ -106,7 +219,11 @@ export function openNationalTeamInvite(state: GameState, year: number): void {
   if (!id) return;
   state.international.invite = { id, year };
   state.flags = state.flags.filter((f) => !f.startsWith('intl_'));
-  state.flags.push('intl_invite', `intl_${id}`);
+  state.flags.push(
+    'intl_invite',
+    `intl_${id}`,
+    isYouthTournament(id) ? 'intl_youth' : 'intl_senior',
+  );
 }
 
 /**
@@ -120,7 +237,8 @@ export function playTournament(
 ): TournamentRecord | undefined {
   const invite = state.international?.invite;
   if (!invite) return undefined;
-  const level = LEVELS[invite.id];
+  const nation = state.player.identity.nationality;
+  const level = levelOf(nation, invite.id);
   const overall = overallRating(state.player.attributes, state.player.position.primary);
   // Rôle dans la sélection : le niveau du joueur face aux autres sélectionnés, et le rôle
   // qu'il a choisi d'endosser (un leader ou un scoreur affirmé reçoit plus de ballons).
@@ -134,7 +252,7 @@ export function playTournament(
     fatigue: state.status.fatigue,
     gameMinutes: 40,
   };
-  const pool = [...OPPONENTS];
+  const pool = opponentsOf(nation, invite.id);
   const draw = (strength: number) => {
     const code = pool.splice(rng.int(0, pool.length - 1), 1)[0]!;
     return { id: `nat.${code}`, rating: level.field + strength + rng.normal(0, 2) };

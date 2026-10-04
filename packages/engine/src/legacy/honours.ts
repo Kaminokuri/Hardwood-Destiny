@@ -100,6 +100,7 @@ export function careerHonours(state: GameState): Honour[] {
       honours.push({ category: 'selection', id: 'team_usa' });
     }
   }
+  if (state.flags.includes('fr_capped')) honours.push({ category: 'milestone', id: 'fr_capped' });
   if (state.sponsors.signatureShoe) {
     honours.push({
       category: 'milestone',

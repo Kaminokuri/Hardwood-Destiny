@@ -1,8 +1,8 @@
-# Sélections nationales : convocations de Team USA (jeunes et seniors) — 1.2.
+# Sélections nationales : convocations de Team USA (jeunes et seniors, 1.2) et de l'Équipe de France (2.0).
 
 - id: i.youth_hs
   phase: high_school
-  when: { stage: [summer], flags: [intl_invite] }
+  when: { stage: [summer], flags: [intl_invite], nation: [US] }
   weight: 100000
   cooldown: 3
   scene: { location: arena, with: coach, mood: celebration }
@@ -30,7 +30,7 @@
 
 - id: i.youth_ncaa
   phase: ncaa
-  when: { stage: [summer], flags: [intl_invite] }
+  when: { stage: [summer], flags: [intl_invite], nation: [US] }
   weight: 100000
   cooldown: 3
   scene: { location: arena, with: coach, mood: celebration }
@@ -62,7 +62,7 @@
 
 - id: i.senior
   phase: nba
-  when: { stage: [summer], flags: [intl_invite] }
+  when: { stage: [summer], flags: [intl_invite], nation: [US] }
   weight: 100000
   cooldown: 3
   scene: { location: arena, with: coach, mood: celebration }
@@ -98,3 +98,244 @@
           { status: reputation, delta: -3 },
           { image: -2 },
         ]
+
+# --- Équipe de France ---
+
+- id: if.youth
+  phase: fr_youth
+  when: { stage: [summer], flags: [intl_invite, intl_youth], nation: [FR] }
+  weight: 100000
+  cooldown: 3
+  scene: { location: arena, with: coach, mood: celebration }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 48 }
+      onSuccess:
+        [{ nationalTeam: 3 }, { attribute: leadership, delta: 1 }, { status: fatigue, delta: 8 }]
+      onFailure: [{ nationalTeam: 1 }, { status: fatigue, delta: 8 }]
+    - id: b
+      check: { attributes: { finishing: 1, threePoint: 1 }, difficulty: 50 }
+      onSuccess:
+        [{ nationalTeam: 2 }, { status: reputation, delta: 3 }, { status: fatigue, delta: 8 }]
+      onFailure: [{ nationalTeam: 0 }, { status: fatigue, delta: 8 }]
+    - id: c
+      effects:
+        [{ nationalTeam: 2 }, { relation: teammates, delta: 5 }, { status: fatigue, delta: 6 }]
+    - id: d
+      effects:
+        [
+          { declineNationalTeam: true },
+          { status: fatigue, delta: -12 },
+          { status: reputation, delta: -2 },
+        ]
+
+- id: if.youth_euro
+  phase: euro_pro
+  when: { stage: [summer], flags: [intl_invite, intl_youth], nation: [FR] }
+  weight: 100000
+  cooldown: 3
+  scene: { location: arena, with: coach, mood: celebration }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 55 }
+      onSuccess:
+        [
+          { nationalTeam: 3 },
+          { attribute: leadership, delta: 1 },
+          { status: fatigue, delta: 8 },
+          { draftStock: 1 },
+        ]
+      onFailure: [{ nationalTeam: 1 }, { status: fatigue, delta: 8 }]
+    - id: b
+      check: { attributes: { finishing: 1, threePoint: 1 }, difficulty: 57 }
+      onSuccess:
+        [{ nationalTeam: 2 }, { status: reputation, delta: 3 }, { status: fatigue, delta: 8 }]
+      onFailure: [{ nationalTeam: 0 }, { status: fatigue, delta: 8 }]
+    - id: c
+      effects:
+        [{ nationalTeam: 2 }, { relation: teammates, delta: 5 }, { status: fatigue, delta: 6 }]
+    - id: d
+      effects:
+        [
+          { declineNationalTeam: true },
+          { status: fatigue, delta: -12 },
+          { status: reputation, delta: -2 },
+        ]
+
+- id: if.youth_hs
+  phase: high_school
+  when: { stage: [summer], flags: [intl_invite, intl_youth], nation: [FR] }
+  weight: 100000
+  cooldown: 3
+  scene: { location: arena, with: coach, mood: celebration }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 50 }
+      onSuccess:
+        [{ nationalTeam: 3 }, { attribute: leadership, delta: 1 }, { status: fatigue, delta: 8 }]
+      onFailure: [{ nationalTeam: 1 }, { status: fatigue, delta: 8 }]
+    - id: b
+      check: { attributes: { finishing: 1, threePoint: 1 }, difficulty: 52 }
+      onSuccess:
+        [{ nationalTeam: 2 }, { status: reputation, delta: 3 }, { status: fatigue, delta: 8 }]
+      onFailure: [{ nationalTeam: 0 }, { status: fatigue, delta: 8 }]
+    - id: c
+      effects:
+        [{ nationalTeam: 2 }, { relation: teammates, delta: 5 }, { status: fatigue, delta: 6 }]
+    - id: d
+      effects:
+        [
+          { declineNationalTeam: true },
+          { status: fatigue, delta: -12 },
+          { status: reputation, delta: -2 },
+        ]
+
+- id: if.youth_ncaa
+  phase: ncaa
+  when: { stage: [summer], flags: [intl_invite, intl_youth], nation: [FR] }
+  weight: 100000
+  cooldown: 3
+  scene: { location: arena, with: coach, mood: celebration }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 56 }
+      onSuccess:
+        [
+          { nationalTeam: 3 },
+          { attribute: leadership, delta: 1 },
+          { status: fatigue, delta: 8 },
+          { draftStock: 1 },
+        ]
+      onFailure: [{ nationalTeam: 1 }, { status: fatigue, delta: 8 }]
+    - id: b
+      check: { attributes: { finishing: 1, threePoint: 1 }, difficulty: 58 }
+      onSuccess:
+        [{ nationalTeam: 2 }, { status: reputation, delta: 3 }, { status: fatigue, delta: 8 }]
+      onFailure: [{ nationalTeam: 0 }, { status: fatigue, delta: 8 }]
+    - id: c
+      effects:
+        [{ nationalTeam: 2 }, { relation: teammates, delta: 5 }, { status: fatigue, delta: 6 }]
+    - id: d
+      effects:
+        [
+          { declineNationalTeam: true },
+          { status: fatigue, delta: -12 },
+          { status: reputation, delta: -2 },
+        ]
+
+- id: if.senior_euro
+  phase: euro_pro
+  when: { stage: [summer], flags: [intl_invite, intl_senior], nation: [FR] }
+  weight: 100000
+  cooldown: 3
+  scene: { location: arena, with: coach, mood: celebration }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 72 }
+      onSuccess:
+        [{ nationalTeam: 3 }, { attribute: leadership, delta: 1 }, { status: fatigue, delta: 8 }]
+      onFailure: [{ nationalTeam: 1 }, { status: fatigue, delta: 8 }]
+    - id: b
+      check: { attributes: { finishing: 1, threePoint: 1 }, difficulty: 74 }
+      onSuccess:
+        [{ nationalTeam: 2 }, { status: reputation, delta: 3 }, { status: fatigue, delta: 8 }]
+      onFailure: [{ nationalTeam: 0 }, { status: fatigue, delta: 8 }]
+    - id: c
+      effects:
+        [{ nationalTeam: 2 }, { relation: teammates, delta: 5 }, { status: fatigue, delta: 6 }]
+    - id: d
+      effects:
+        [
+          { declineNationalTeam: true },
+          { status: fatigue, delta: -12 },
+          { status: reputation, delta: -2 },
+        ]
+
+- id: if.senior_nba
+  phase: nba
+  when: { stage: [summer], flags: [intl_invite, intl_senior], nation: [FR] }
+  weight: 100000
+  cooldown: 3
+  scene: { location: arena, with: coach, mood: celebration }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 74 }
+      onSuccess:
+        [
+          { nationalTeam: 3 },
+          { attribute: leadership, delta: 1 },
+          { status: fatigue, delta: 8 },
+          { image: 4 },
+        ]
+      onFailure: [{ nationalTeam: 1 }, { status: fatigue, delta: 8 }]
+    - id: b
+      check: { attributes: { finishing: 1, threePoint: 1 }, difficulty: 76 }
+      onSuccess:
+        [{ nationalTeam: 2 }, { status: reputation, delta: 3 }, { status: fatigue, delta: 8 }]
+      onFailure: [{ nationalTeam: 0 }, { status: fatigue, delta: 8 }]
+    - id: c
+      effects:
+        [{ nationalTeam: 2 }, { relation: teammates, delta: 5 }, { status: fatigue, delta: 6 }]
+    - id: d
+      effects:
+        [
+          { declineNationalTeam: true },
+          { status: fatigue, delta: -12 },
+          { status: reputation, delta: -2 },
+        ]
+
+- id: if.senior_gl
+  phase: g_league
+  when: { stage: [summer], flags: [intl_invite, intl_senior], nation: [FR] }
+  weight: 100000
+  cooldown: 3
+  scene: { location: arena, with: coach, mood: celebration }
+  options:
+    - id: a
+      check: { attributes: { leadership: 1, composure: 1 }, difficulty: 70 }
+      onSuccess:
+        [{ nationalTeam: 3 }, { attribute: leadership, delta: 1 }, { status: fatigue, delta: 8 }]
+      onFailure: [{ nationalTeam: 1 }, { status: fatigue, delta: 8 }]
+    - id: b
+      check: { attributes: { finishing: 1, threePoint: 1 }, difficulty: 72 }
+      onSuccess:
+        [{ nationalTeam: 2 }, { status: reputation, delta: 3 }, { status: fatigue, delta: 8 }]
+      onFailure: [{ nationalTeam: 0 }, { status: fatigue, delta: 8 }]
+    - id: c
+      effects:
+        [{ nationalTeam: 2 }, { relation: teammates, delta: 5 }, { status: fatigue, delta: 6 }]
+    - id: d
+      effects:
+        [
+          { declineNationalTeam: true },
+          { status: fatigue, delta: -12 },
+          { status: reputation, delta: -2 },
+        ]
+
+- id: if.window
+  phase: euro_pro
+  when:
+    {
+      stage: [regular_season],
+      nation: [FR],
+      euroLevel: [pro],
+      overall: { min: 77 },
+      age: { min: 19 },
+    }
+  weight: 20
+  cooldown: 9
+  scene: { location: arena, with: coach, mood: celebration }
+  options:
+    - id: a
+      check: { attributes: { composure: 1, basketballIQ: 1 }, difficulty: 66 }
+      onSuccess:
+        [{ setFlag: fr_capped }, { status: reputation, delta: 6 }, { status: morale, delta: 6 }]
+      onFailure: [{ setFlag: fr_capped }, { status: reputation, delta: 2 }]
+    - id: b
+      effects:
+        [{ setFlag: fr_capped }, { relation: teammates, delta: 4 }, { status: fatigue, delta: 8 }]
+    - id: c
+      effects:
+        [{ setFlag: fr_capped }, { attribute: leadership, delta: 2 }, { status: fatigue, delta: 6 }]
+    - id: d
+      effects: [{ status: fatigue, delta: -10 }, { relation: coach, delta: 3 }]

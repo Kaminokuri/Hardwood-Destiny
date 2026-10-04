@@ -295,6 +295,15 @@ export const BalanceSchema = z.object({
     u19Overall: z.number().min(0).max(99),
     u19OpenOverall: z.number().min(0).max(99),
     seniorScore: z.number().min(0).max(150),
+    fr: z.object({
+      u16Overall: z.number().min(0).max(99),
+      u17Overall: z.number().min(0).max(99),
+      u18Overall: z.number().min(0).max(99),
+      u19Overall: z.number().min(0).max(99),
+      u20Overall: z.number().min(0).max(99),
+      seniorScore: z.number().min(0).max(150),
+      cappedBonus: z.number().min(0).max(20),
+    }),
   }),
   shop: z.object({
     _aide: Aide,

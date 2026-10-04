@@ -56,3 +56,156 @@ i:
       d:
         label: Décliner pour te reposer
         result: Ton corps te remercie. Certains fans un peu moins.
+
+# Équipe de France. Variables : {{tournament}}, {{year}}.
+if:
+  youth:
+    title: Les Bleuets
+    text: 'Le courrier de la Fédération est arrivé : tu es sélectionné en équipe de France jeunes pour {{tournament}} {{year}}. Le maillot bleu, le coq sur le cœur.'
+    options:
+      a:
+        label: Devenir le leader de ta génération
+        success: Les entraîneurs fédéraux te confient le brassard.
+        failure: Le groupe a déjà ses leaders. Tu restes dans le rang.
+      b:
+        label: Être l'arme offensive des Bleuets
+        success: Tu termines meilleur marqueur de l'équipe.
+        failure: La concurrence est rude, ton rôle se réduit.
+      c:
+        label: Jouer le rôle qu'on te donne
+        result: 'Discipliné et précieux : le staff adore.'
+      d:
+        label: Décliner pour te reposer cet été
+        result: Tu restes chez toi. La Fédération prend note.
+
+  youth_euro:
+    title: Les Bleuets
+    text: "Ton club te libère : tu es retenu avec l'équipe de France jeunes pour {{tournament}} {{year}}. Les recruteurs NBA suivront chaque match."
+    options:
+      a:
+        label: Devenir le leader de ta génération
+        success: Les entraîneurs fédéraux te confient le brassard.
+        failure: Le groupe a déjà ses leaders. Tu restes dans le rang.
+      b:
+        label: Être l'arme offensive des Bleuets
+        success: Tu termines meilleur marqueur de l'équipe.
+        failure: La concurrence est rude, ton rôle se réduit.
+      c:
+        label: Faire ce dont l'équipe a besoin
+        result: Tu apprends au contact des meilleurs de ta génération.
+      d:
+        label: Décliner pour préparer ta saison
+        result: Tu restes au club pour la préparation.
+
+  youth_hs:
+    title: L'appel des Bleuets
+    text: "Même de l'autre côté de l'Atlantique, la Fédération ne t'a pas oublié : te voilà convoqué pour {{tournament}} {{year}}. Retour au pays pour l'été."
+    options:
+      a:
+        label: Devenir le leader de ta génération
+        success: Les entraîneurs fédéraux te confient le brassard.
+        failure: Le groupe a déjà ses leaders. Tu restes dans le rang.
+      b:
+        label: Être l'arme offensive des Bleuets
+        success: Tu termines meilleur marqueur de l'équipe.
+        failure: La concurrence est rude, ton rôle se réduit.
+      c:
+        label: Jouer le rôle qu'on te donne
+        result: Tu retrouves le basket européen avec plaisir.
+      d:
+        label: Rester aux États-Unis cet été
+        result: Tu restes pour les camps américains.
+
+  youth_ncaa:
+    title: L'appel des Bleuets
+    text: "La Fédération te convoque pour {{tournament}} {{year}}. Ton université te laisse partir pour l'été."
+    options:
+      a:
+        label: Devenir le leader de ta génération
+        success: Les entraîneurs fédéraux te confient le brassard.
+        failure: Le groupe a déjà ses leaders. Tu restes dans le rang.
+      b:
+        label: Être l'arme offensive des Bleuets
+        success: Tu termines meilleur marqueur de l'équipe.
+        failure: La concurrence est rude, ton rôle se réduit.
+      c:
+        label: Faire ce dont l'équipe a besoin
+        result: Tu apprends au contact des meilleurs de ta génération.
+      d:
+        label: Rester sur le campus
+        result: Tu prépares ta saison universitaire.
+
+  senior_euro:
+    title: L'équipe de France
+    text: "Le sélectionneur t'appelle : tu fais partie des douze pour {{tournament}} {{year}}. La Marseillaise, le maillot bleu, tout un pays derrière vous."
+    options:
+      a:
+        label: Être un leader des Bleus
+        success: Le vestiaire te suit. Tu portes l'équipe de France.
+        failure: Trop de cadres, pas assez de ballons pour un seul leader.
+      b:
+        label: Être le premier scoreur
+        success: Tu portes l'attaque française.
+        failure: Les autres cadres veulent aussi le ballon.
+      c:
+        label: Accepter un rôle de soldat
+        result: 'Défense, rebonds, énergie : tu fais le sale boulot.'
+      d:
+        label: Décliner pour te reposer
+        result: Ton corps te remercie. Certains supporters un peu moins.
+
+  senior_nba:
+    title: L'équipe de France
+    text: "Après ta saison NBA, le sélectionneur t'appelle pour {{tournament}} {{year}}. Les Bleus comptent sur toi."
+    options:
+      a:
+        label: Être un leader des Bleus
+        success: Le vestiaire te suit. Tu portes l'équipe de France.
+        failure: Trop de cadres, pas assez de ballons pour un seul leader.
+      b:
+        label: Être le premier scoreur
+        success: Tu portes l'attaque française.
+        failure: Les autres cadres veulent aussi le ballon.
+      c:
+        label: Accepter un rôle de soldat
+        result: 'Défense, rebonds, énergie : tu fais le sale boulot.'
+      d:
+        label: Décliner pour préparer ta saison NBA
+        result: Ta franchise est soulagée. Les supporters français, moins.
+
+  senior_gl:
+    title: L'équipe de France
+    text: "Surprise : le sélectionneur t'appelle pour {{tournament}} {{year}}. L'occasion de te montrer."
+    options:
+      a:
+        label: Être un leader des Bleus
+        success: Le vestiaire te suit. Tu portes l'équipe de France.
+        failure: Trop de cadres, pas assez de ballons pour un seul leader.
+      b:
+        label: Être le premier scoreur
+        success: Tu portes l'attaque française.
+        failure: Les autres cadres veulent aussi le ballon.
+      c:
+        label: Accepter un rôle de soldat
+        result: Tu fais le sale boulot avec fierté.
+      d:
+        label: Décliner pour travailler ton jeu
+        result: Tu restes concentré sur ton objectif NBA.
+
+  window:
+    title: La fenêtre internationale
+    text: "Pendant la trêve de la saison, l'équipe de France joue ses matchs de qualification. Les joueurs NBA ne sont pas libérés : le sélectionneur appelle les meilleurs joueurs évoluant en Europe. Ton téléphone sonne."
+    options:
+      a:
+        label: Saisir ta chance avec les Bleus
+        success: Tu brilles pour ta première sélection. Le sélectionneur s'en souviendra.
+        failure: Tu es nerveux, mais tu as porté le maillot bleu. Une première, pour toujours.
+      b:
+        label: Te fondre dans le collectif
+        result: Tu joues simple et juste. Les cadres apprécient.
+      c:
+        label: Prendre la parole dans le vestiaire
+        result: Pour une première, tu oses. Le groupe respecte ton caractère.
+      d:
+        label: Décliner pour te reposer
+        result: Tu restes au club. Le sélectionneur en appellera un autre.

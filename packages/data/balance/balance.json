@@ -95,11 +95,20 @@
     "nbaContractMinOverall": 68
   },
   "international": {
-    "_aide": "Sélections Team USA. u17Overall et u19Overall : niveau demandé à une recrue 4 étoiles (les 5 étoiles sont toujours appelées) ; u19OpenOverall : niveau qui suffit sans étoiles. seniorScore : niveau plus bonus des distinctions récentes pour la Coupe du monde et les Jeux olympiques.",
+    "_aide": "Sélections Team USA. u17Overall et u19Overall : niveau demandé à une recrue 4 étoiles (les 5 étoiles sont toujours appelées) ; u19OpenOverall : niveau qui suffit sans étoiles. seniorScore : niveau plus bonus des distinctions récentes pour la Coupe du monde et les Jeux olympiques. fr : Équipe de France. u16Overall à u20Overall : niveau demandé pour l'EuroBasket U16, la Coupe du monde U17, l'EuroBasket U18, la Coupe du monde U19 et l'EuroBasket U20 (la détection, l'INSEP et le tournoi Next Generation aident) ; seniorScore : niveau plus bonus des distinctions pour l'EuroBasket, la Coupe du monde et les Jeux ; cappedBonus : bonus d'un joueur déjà appelé lors des fenêtres internationales. Le niveau des fenêtres internationales est fixé dans l'événement if.window (note 77).",
     "u17Overall": 55,
     "u19Overall": 63,
     "u19OpenOverall": 71,
-    "seniorScore": 87
+    "seniorScore": 87,
+    "fr": {
+      "u16Overall": 56,
+      "u17Overall": 59,
+      "u18Overall": 62,
+      "u19Overall": 65,
+      "u20Overall": 68,
+      "seniorScore": 90,
+      "cappedBonus": 2
+    }
   },
   "shop": {
     "_aide": "Boutique : prix en jetons, force des avantages de carrière (appliqués au départ d'une carrière libre, jamais au Défi du jour) et récompenses. reputation : bonus de réputation de « Déjà repéré » ; cash : dollars de « Cuillère d'argent » ; allAttributes : bonus de « Talent précoce » sur chaque attribut ; potential : bonus de « Pépite » ; injuryProneness : baisse du risque de blessure de « Corps d'acier » ; mentalAttribute : bonus de « Leader né » et « Bourreau de travail ».",

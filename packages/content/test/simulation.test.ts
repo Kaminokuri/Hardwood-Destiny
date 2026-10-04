@@ -219,7 +219,8 @@ describe('simulation de carrières, du lycée à la retraite', () => {
       (e) =>
         e.phase !== 'fr_youth' &&
         e.phase !== 'euro_pro' &&
-        !e.when.flags?.some((f) => f === 'from_europe' || f === 'withdrew_draft'),
+        !e.when.flags?.some((f) => f === 'from_europe' || f === 'withdrew_draft') &&
+        (!e.when.nation || e.when.nation.includes('US')),
     );
     for (const event of american) {
       if (!rare.has(event.id)) expect(seen.has(event.id), event.id).toBe(true);
