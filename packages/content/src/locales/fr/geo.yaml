@@ -52,6 +52,27 @@ usStates:
   WI: Wisconsin
   WY: Wyoming
 
+# Régions françaises (codes de data/nations/fr/places.json).
+frRegions:
+  IDF: Île-de-France
+  ARA: Auvergne-Rhône-Alpes
+  NAQ: Nouvelle-Aquitaine
+  OCC: Occitanie
+  HDF: Hauts-de-France
+  GES: Grand Est
+  PAC: Provence-Alpes-Côte d'Azur
+  PDL: Pays de la Loire
+  BRE: Bretagne
+  NOR: Normandie
+  BFC: Bourgogne-Franche-Comté
+  CVL: Centre-Val de Loire
+  COR: Corse
+  GUA: Guadeloupe
+  MTQ: Martinique
+  GUY: Guyane
+  REU: La Réunion
+  MAY: Mayotte
+
 countries:
   US: États-Unis
   FR: France

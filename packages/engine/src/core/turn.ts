@@ -59,6 +59,15 @@ import { develop } from '../player/progression';
 import { commitChoices, prospectScore, updateRecruiting, type Tier } from '../player/recruiting';
 import { schoolChoices, transferTarget, type School } from '../player/school';
 import { euroCoaching, euroExposure } from '../career/europe';
+import {
+  acceptAcademyOffer,
+  academyOffers,
+  joinYouthClub,
+  trialsChance,
+  youthClubChoices,
+  type AcademyOffer,
+  type YouthClubChoice,
+} from '../career/formation';
 import { MINUTES_BY_ROLE } from '../season/role';
 import { objectiveEffects } from '../season/objectives';
 import {
@@ -105,6 +114,10 @@ export interface OptionView {
   offer?: FreeAgencyOffer;
   /** Option générée : offre d'une marque, ou négociation. */
   sponsorOffer?: SponsorOffer;
+  /** Option générée (France, 14 ans) : club de la saison. */
+  youthClub?: YouthClubChoice;
+  /** Option générée (France, 15 ans) : proposition du carrefour. */
+  academyOffer?: AcademyOffer;
 }
 
 export type Odds = 'favorable' | 'uncertain' | 'risky';
@@ -177,6 +190,10 @@ function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
     const later = step?.stage === 'offseason' || step?.stage === 'summer';
     const start = later ? nextSeason(state.clock.season) : state.clock.season;
     state.pending.sponsorOffers = sponsorOffers(state, rng, start);
+  } else if (event.dynamic === 'youth_club_choice') {
+    state.pending.youthClubs = youthClubChoices(state);
+  } else if (event.dynamic === 'academy_offers') {
+    state.pending.academyOffers = academyOffers(state, rng);
   }
 }
 
@@ -263,6 +280,22 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
       if (event.dynamic === 'free_agency') {
         const offer = state.pending?.offers?.find((c) => c.id === o.id);
         return offer ? [{ id: o.id, available: true, offer }] : [];
+      }
+      if (event.dynamic === 'youth_club_choice') {
+        const choice = state.pending?.youthClubs?.find((c) => c.id === o.id);
+        return choice ? [{ id: o.id, available: !choice.locked, youthClub: choice }] : [];
+      }
+      if (event.dynamic === 'academy_offers') {
+        const offer = state.pending?.academyOffers?.find((c) => c.id === o.id);
+        if (!offer) return [];
+        return [
+          {
+            id: o.id,
+            available: true,
+            academyOffer: offer,
+            ...(offer.kind === 'trials' ? { odds: oddsOf(trialsChance(state)) } : {}),
+          },
+        ];
       }
       if (event.dynamic === 'transfer_portal') {
         const choice = state.pending?.transfers?.find((c) => c.id === o.id);
@@ -500,6 +533,28 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
       else delete next.recruiting.committedTeam;
       next.flags.push('committed');
       commitment = choice.teamId ?? choice.target;
+    }
+  }
+  // France : club de la saison des 14 ans, puis carrefour des 15 ans.
+  let club: string | undefined;
+  let formation: string | undefined;
+  if (view.event.dynamic === 'youth_club_choice') {
+    const choice = next.pending?.youthClubs?.find((c) => c.id === optionId);
+    if (choice) {
+      joinYouthClub(next, choice);
+      club = choice.clubId;
+      formation = choice.kind;
+    }
+  } else if (view.event.dynamic === 'academy_offers') {
+    const offer = next.pending?.academyOffers?.find((c) => c.id === optionId);
+    if (offer) {
+      const result = acceptAcademyOffer(next, offer, rng);
+      club = result.joined;
+      formation = offer.kind;
+      if (result.success !== undefined) {
+        success = result.success;
+        formation = result.success ? 'trials_success' : 'trials_failure';
+      }
     }
   }
   // Transfer portal : le joueur rejoindra sa nouvelle université à la prochaine saison.
@@ -780,6 +835,8 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     overall: { before: overallBefore, after: playerOverall(next) },
     ...(school ? { school } : {}),
     ...(college ? { college } : {}),
+    ...(club ? { club } : {}),
+    ...(formation ? { formation } : {}),
     ...(draft ? { draft } : {}),
     ...(contract ? { contract } : {}),
     ...(trade ? { trade } : {}),

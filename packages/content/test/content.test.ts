@@ -42,6 +42,16 @@ describe('contenu narratif', () => {
     for (const event of content.events) {
       expect(lookup('events', `${event.id}.title`), `${event.id}.title`).toBeTypeOf('string');
       expect(lookup('events', `${event.id}.text`), `${event.id}.text`).toBeTypeOf('string');
+      if (event.dynamic === 'youth_club_choice' || event.dynamic === 'academy_offers') {
+        // Filière française : un texte de résultat par voie choisie.
+        expect(lookup('events', `${event.id}.results`), `${event.id}.results`).toBeTypeOf('object');
+        if (event.dynamic === 'academy_offers') {
+          expect(lookup('events', `${event.id}.textQuiet`), `${event.id}.textQuiet`).toBeTypeOf(
+            'string',
+          );
+        }
+        continue;
+      }
       if (event.dynamic) {
         // Options générées par le moteur : un seul texte de résultat, avec variables.
         expect(lookup('events', `${event.id}.result`), `${event.id}.result`).toBeTypeOf('string');

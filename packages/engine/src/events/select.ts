@@ -27,8 +27,14 @@ function isAvailable(
 }
 
 /**
- * Choisit le prochain événement : d'abord les suites programmées arrivées à échéance,
- * sinon un tirage pondéré (poids × rareté, pénalisé par le nombre d'apparitions).
+ * Au-delà de ce poids, un événement est une décision de calendrier incontournable (choix du lycée,
+ * draft, carrefour des 15 ans…) : il passe avant les suites programmées, qui attendent le tour suivant.
+ */
+const CRITICAL_WEIGHT = 10_000;
+
+/**
+ * Choisit le prochain événement : d'abord les décisions de calendrier, puis les suites programmées
+ * arrivées à échéance, sinon un tirage pondéré (poids × rareté, pénalisé par le nombre d'apparitions).
  */
 export function selectEvent(
   state: GameState,
@@ -36,6 +42,15 @@ export function selectEvent(
   rng: Rng,
 ): GameEvent | undefined {
   const byId = new Map(content.events.map((e) => [e.id, e]));
+
+  const critical = content.events.filter(
+    (e) => !e.followUpOnly && e.weight >= CRITICAL_WEIGHT && isAvailable(e, state, content),
+  );
+  if (critical.length > 0) {
+    return rng.weighted(
+      critical.map((event) => ({ value: event, weight: selectionWeight(event, state) })),
+    );
+  }
 
   const due = state.story.queue
     .filter((q) => q.dueTurn <= state.clock.turnNumber)

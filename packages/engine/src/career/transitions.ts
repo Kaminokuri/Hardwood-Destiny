@@ -335,6 +335,17 @@ export function enterEuroPro(state: GameState): void {
  */
 function endYouthYear(state: GameState): void {
   const europe = state.europe!;
+  // Départ pour une prep school américaine : le parcours continue au lycée, aux États-Unis.
+  if (state.flags.includes('fr_to_us') && state.school) {
+    removeFlags(state, 'fr_to_us');
+    addFlag(state, 'school_chosen');
+    addFlag(state, 'moved_to_us');
+    state.phase = 'high_school';
+    state.clock.yearIndex = Math.min(state.clock.yearIndex + 1, SENIOR_INDEX);
+    state.player.identity.homeRegion = state.school.region;
+    freshStart(state);
+    return;
+  }
   if (state.clock.yearIndex < U18_INDEX) {
     state.clock.yearIndex += 1;
     if (europe.track === 'pole') europe.track = 'amateur';

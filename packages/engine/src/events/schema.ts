@@ -255,7 +255,17 @@ export const EventSchema = z
      * contenu servent alors de gabarit (identifiants a-d, textes génériques).
      */
     dynamic: z
-      .enum(['school_choice', 'commitment', 'transfer_portal', 'free_agency', 'sponsor_offer'])
+      .enum([
+        'school_choice',
+        'commitment',
+        'transfer_portal',
+        'free_agency',
+        'sponsor_offer',
+        /** France, 14 ans : club de la saison (club de la ville, grand club, Pôle Espoirs, U15 Élite). */
+        'youth_club_choice',
+        /** France, 15 ans : INSEP, centres de formation, prep school américaine, rester amateur. */
+        'academy_offers',
+      ])
       .optional(),
     scene: z
       .object({

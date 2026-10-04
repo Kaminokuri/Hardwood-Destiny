@@ -1,4 +1,4 @@
-import type { Change, GameEvent, GameState, Outcome } from '@hd/engine';
+import { currencyOf, type Change, type GameEvent, type GameState, type Outcome } from '@hd/engine';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Badge';
@@ -13,6 +13,7 @@ import { SeasonSummary } from './SeasonSummary';
 import { WeekRecap } from './WeekRecap';
 import { TournamentPanel } from './TournamentPanel';
 import { useEventText } from './useEventText';
+import { useClubName } from './useClubName';
 
 interface OutcomeViewProps {
   state: GameState;
@@ -31,16 +32,27 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
   const text = useEventText(state);
   const schoolName = useSchoolName(state);
   const collegeName = useCollegeName();
+  const clubName = useClubName();
   const base = `${event.id}.options.${outcome.optionId}`;
+  // Filière française : un texte par voie choisie (club, INSEP, centre, prep school, essais…).
+  const formationLabel = outcome.formation
+    ? outcome.school && outcome.formation === 'prep_school'
+      ? schoolName(outcome.school)
+      : outcome.club
+        ? clubName(outcome.club)
+        : t('formation.offers.trials')
+    : '';
   // Négociation avec les marques : réussie (surenchère) ou échouée (les marques se retirent).
   const negotiated = event.dynamic === 'sponsor_offer' && outcome.success !== null;
   const resultKey = negotiated
     ? `${event.id}.${outcome.success ? 'resultNegotiated' : 'resultNoDeal'}`
-    : event.dynamic
-      ? `${event.id}.result`
-      : outcome.success === null
-        ? `${base}.result`
-        : `${base}.${outcome.success ? 'success' : 'failure'}`;
+    : outcome.formation
+      ? `${event.id}.results.${outcome.formation}`
+      : event.dynamic
+        ? `${event.id}.result`
+        : outcome.success === null
+          ? `${base}.result`
+          : `${base}.${outcome.success ? 'success' : 'failure'}`;
   // Engagement : une université précise (« ncaa.… ») ou un niveau / une voie de repli.
   const commitmentLabel = outcome.commitment
     ? outcome.commitment.startsWith('ncaa.')
@@ -67,14 +79,16 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
       : '';
   const resultParams = {
     school: outcome.school ? schoolName(outcome.school) : '',
-    target: commitmentLabel || transferLabel || freeAgencyLabel || sponsorLabel,
+    target: formationLabel || commitmentLabel || transferLabel || freeAgencyLabel || sponsorLabel,
   };
   const chosenLabel = negotiated
     ? t('sponsors.negotiate')
     : event.dynamic
-      ? outcome.school
-        ? schoolName(outcome.school)
-        : commitmentLabel || transferLabel || freeAgencyLabel || sponsorLabel
+      ? formationLabel
+        ? formationLabel
+        : outcome.school
+          ? schoolName(outcome.school)
+          : commitmentLabel || transferLabel || freeAgencyLabel || sponsorLabel
       : text(`${base}.label`);
 
   useEffect(() => {
@@ -193,7 +207,7 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         <ul className="changes changes-secondary">
           {outcome.money && outcome.money.delta !== 0 && (
             <li className={outcome.money.delta > 0 ? 'change-good' : 'change-bad'}>
-              💰 {formatMoneyDelta(outcome.money.delta)}
+              💰 {formatMoneyDelta(outcome.money.delta, currencyOf(state.finances))}
             </li>
           )}
           {outcome.stars && (

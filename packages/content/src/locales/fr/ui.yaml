@@ -72,9 +72,9 @@ quests:
 shop:
   title: Boutique
   tokens: '{{count}} jeton(s)'
-  intro: "Gagne des jetons avec les quêtes et ta série de jours joués, puis débloque des avantages et des maillots. Le Défi du jour ignore les avantages : il reste identique pour tous."
+  intro: 'Gagne des jetons avec les quêtes et ta série de jours joués, puis débloque des avantages et des maillots. Le Défi du jour ignore les avantages : il reste identique pour tous.'
   perksTitle: Avantages de carrière
-  perksNote: "Un coup de pouce au départ de tes prochaines carrières libres. Équipés : {{count}}/{{max}}."
+  perksNote: 'Un coup de pouce au départ de tes prochaines carrières libres. Équipés : {{count}}/{{max}}.'
   jerseysTitle: Maillots
   jerseysNote: Pure personnalisation, sans effet sur le jeu.
   upgradesTitle: Améliorations
@@ -271,6 +271,8 @@ careerTable:
     ncaa: NCAA
     g_league: G League
     nba: NBA
+    fr_youth: Jeunes
+    euro_pro: Europe
 
 badges:
   title: Badges
@@ -632,6 +634,48 @@ game:
 teams:
   highSchool: '{{city}} High'
   communityCollege: '{{city}} College'
+  # Clubs amateurs français : nom généré à partir de la ville (variante stable pour chaque ville).
+  amateur:
+    '0': '{{city}} Basket'
+    '1': 'US {{city}}'
+    '2': 'AS {{city}} Basket'
+    '3': 'Basket Club {{city}}'
+
+# Championnats européens (les ligues professionnelles prennent leur nom dans le pack de noms).
+leagues:
+  fr_u15: U15 Région
+  fr_u15_elite: U15 Élite
+  fr_u18: U18 Région
+  fr_u18_elite: U18 Élite
+  fr_nm3: NM3
+  fr_nm2: NM2
+  fr_espoirs: Espoirs Élite
+
+# Filière française des jeunes : choix du club (14 ans) et carrefour (15 ans).
+formation:
+  kinds:
+    home_club: Le club de ta ville
+    top_club: Le grand club de la région
+    pole: Pôle Espoirs
+    u15_elite: U15 Élite
+  details:
+    home_club: U15 Région · tes potes, du temps de jeu
+    top_club: U15 Région · plus de concurrence, plus de niveau
+    pole: Internat et entraînement chaque jour · ton club le week-end
+    u15_elite: Centre de formation d'un club professionnel
+  locked: Niveau insuffisant
+  offers:
+    insep: Pôle France (INSEP)
+    insepDetail: NM1 contre des adultes · bac · le meilleur encadrement du pays
+    academyDetail: 'Convention aspirant · {{amount}} par an · U18 Élite'
+    prep_school: Prep school aux États-Unis
+    prepDetail: Bourse complète · lycée américain
+    trials: Tenter des essais dans un centre
+    trialsDetail: "Personne ne t'a appelé : à toi de te montrer"
+    stay: 'Rester à {{club}}'
+    stayDetail: Temps de jeu, liberté, tes potes
+  context: '{{club}} · {{league}} · {{role}} · {{age}} ans'
+  contextPreseason: '{{club}} · saison {{season}} · {{age}} ans'
 
 colleges:
   generic:
@@ -973,6 +1017,10 @@ season:
   current: Saison en cours
 
 schoolYears:
+  u15: U15
+  u16: U16
+  u17: U17
+  u18: U18
   draft: Draft
   pro: Pro
   postgrad: Post-bac
@@ -1025,3 +1073,17 @@ dev:
 errors:
   saveCorrupted: 'Ta sauvegarde est illisible ou incompatible : elle ne peut pas être reprise.'
   saveObsolete: 'Ta carrière a été créée avec une version trop ancienne du jeu : elle ne peut pas être reprise.'
+
+# Textes propres à une nation : remplacent la clé du même nom pour un joueur de cette nation.
+byNation:
+  FR:
+    creation:
+      origin:
+        birthPlaceHint: Tu commenceras au club de basket de ta ville.
+    entourages:
+      aau_mentor:
+        label: Éducateur de quartier
+        description: "L'éducateur du city stade, qui croit en toi plus que personne. Bonus : QI basket, dribble, tir à 3 points."
+      former_player_brother:
+        label: Grand frère ancien joueur
+        description: 'Il a joué en Nationale et te transmet tout. Bonus : QI basket, tir, défense.'

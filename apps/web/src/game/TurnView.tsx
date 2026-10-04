@@ -3,7 +3,11 @@ import {
   teamAmbition,
   ageOn,
   seasonStartDate,
+  currencyOf,
+  euroLeague,
+  type AcademyOffer,
   type FreeAgencyOffer,
+  type YouthClubChoice,
   type SponsorOffer,
   type GameState,
   type OptionView,
@@ -21,6 +25,7 @@ import { brandName, names, teamDisplayName } from '@hd/data';
 import { useCollegeName } from './useCollegeName';
 import { Scene } from './Scene';
 import { useEventText } from './useEventText';
+import { useClubName, useLeagueName } from './useClubName';
 
 interface TurnViewProps {
   state: GameState;
@@ -28,10 +33,32 @@ interface TurnViewProps {
   onChoose: (optionId: string) => void;
 }
 
-export function contextLine(state: GameState, schoolYear: string | undefined, t: TFunction) {
+interface Labels {
+  club: (id: string | undefined) => string;
+  league: (id: string | undefined) => string;
+}
+
+export function contextLine(
+  state: GameState,
+  schoolYear: string | undefined,
+  t: TFunction,
+  labels: Labels,
+) {
   const date = state.clock.date ?? seasonStartDate(state.clock.season);
   const age = ageOn(state.player.identity.birthDate, date);
   const year = schoolYear ? t(`schoolYears.${schoolYear}`) : '';
+  if ((state.phase === 'fr_youth' || state.phase === 'euro_pro') && state.europe) {
+    const club = labels.club(state.europe.clubId);
+    return state.season
+      ? t('formation.context', {
+          year,
+          club,
+          league: labels.league(state.season.league ?? euroLeague(state)),
+          role: t(`roles.${state.season.role}`),
+          age,
+        })
+      : t('formation.contextPreseason', { year, club, season: state.clock.season, age });
+  }
   if (state.phase === 'draft') {
     return t('pro.draftContext', { year: state.clock.date?.slice(0, 4) ?? '', age });
   }
@@ -127,14 +154,95 @@ function sponsorOption(
   };
 }
 
+/** France, 14 ans : club de la saison (verrouillé si le niveau ne suffit pas). */
+function youthClubOption(
+  id: OptionView['id'],
+  choice: YouthClubChoice,
+  available: boolean,
+  clubName: (id: string) => string,
+  t: TFunction,
+): ChoiceOption<OptionView['id']> {
+  const named = choice.kind === 'top_club' || choice.kind === 'u15_elite';
+  return {
+    id,
+    prefix: id.toUpperCase(),
+    title: named
+      ? `${t(`formation.kinds.${choice.kind}`)} · ${clubName(choice.clubId)}`
+      : t(`formation.kinds.${choice.kind}`),
+    description:
+      choice.kind === 'home_club'
+        ? `${clubName(choice.clubId)} · ${t(`formation.details.${choice.kind}`)}`
+        : t(`formation.details.${choice.kind}`),
+    disabled: !available,
+    ...(available ? {} : { badge: t('formation.locked'), badgeTone: 'risky' as const }),
+  };
+}
+
+/** France, 15 ans : une proposition du carrefour. */
+function academyOption(
+  id: OptionView['id'],
+  offer: AcademyOffer,
+  odds: OptionView['odds'],
+  names: {
+    clubName: (id: string | undefined) => string;
+    schoolName: (school: NonNullable<AcademyOffer['school']>) => string;
+  },
+  t: TFunction,
+): ChoiceOption<OptionView['id']> {
+  const base = { id, prefix: id.toUpperCase() };
+  switch (offer.kind) {
+    case 'insep':
+      return {
+        ...base,
+        title: t('formation.offers.insep'),
+        description: t('formation.offers.insepDetail'),
+        badge: '⭐',
+        badgeTone: 'favorable',
+      };
+    case 'academy':
+      return {
+        ...base,
+        title: names.clubName(offer.clubId),
+        description: t('formation.offers.academyDetail', {
+          amount: formatMoney(offer.contract?.salary ?? 0, 'EUR'),
+        }),
+      };
+    case 'prep_school':
+      return {
+        ...base,
+        title: `${t('formation.offers.prep_school')} · ${offer.school ? names.schoolName(offer.school) : ''}`,
+        description: t('formation.offers.prepDetail'),
+      };
+    case 'trials':
+      return {
+        ...base,
+        title: t('formation.offers.trials'),
+        description: t('formation.offers.trialsDetail'),
+        ...(odds ? { badge: `🎲 ${t(`game.odds.${odds}`)}`, badgeTone: odds } : {}),
+      };
+    case 'stay':
+      return {
+        ...base,
+        title: t('formation.offers.stay', { club: names.clubName(offer.clubId) }),
+        description: t('formation.offers.stayDetail'),
+      };
+  }
+}
+
 /** Écran « CHOIX n » : bandeau, contexte, scène, narration et options A–D. */
 export function TurnView({ state, view, onChoose }: TurnViewProps) {
   const { t, i18n } = useTranslation();
   const text = useEventText(state);
   const schoolName = useSchoolName(state);
   const collegeName = useCollegeName();
+  const clubName = useClubName();
+  const leagueName = useLeagueName();
   const [selected, setSelected] = useState<OptionView['id'] | undefined>();
   const { event } = view;
+  // Carrefour des 15 ans sans aucune proposition : le texte d'introduction change.
+  const quiet =
+    event.dynamic === 'academy_offers' &&
+    !view.options.some((o) => o.academyOffer && !['trials', 'stay'].includes(o.academyOffer.kind));
 
   // Raccourcis clavier : A-D pour choisir, Entrée pour valider.
   useEffect(() => {
@@ -155,7 +263,9 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
         label={t('game.choice', { number: String(view.number).padStart(2, '0') })}
         title={text(`${event.id}.title`)}
       />
-      <p className="context-line">{contextLine(state, view.step.schoolYear, t)}</p>
+      <p className="context-line">
+        {contextLine(state, view.step.schoolYear, t, { club: clubName, league: leagueName })}
+      </p>
       {state.season?.objective && !state.season.playoffs && (
         <p className="objective-line">
           🎯 {t('objectives.title')} :{' '}
@@ -166,9 +276,11 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
       )}
       <Scene scene={describeScene(state, event.scene)} />
       <p className="caption">
-        {i18n.exists(`events:${event.id}.variants.${view.step.schoolYear}`)
-          ? text(`${event.id}.variants.${view.step.schoolYear}`)
-          : text(`${event.id}.text`)}
+        {quiet
+          ? text(`${event.id}.textQuiet`)
+          : i18n.exists(`events:${event.id}.variants.${view.step.schoolYear}`)
+            ? text(`${event.id}.variants.${view.step.schoolYear}`)
+            : text(`${event.id}.text`)}
       </p>
       {event.dynamic === 'free_agency' && !view.options.some((o) => o.offer?.contract) && (
         <p className="notice notice-error">{t('pro.noOffer')}</p>
@@ -211,6 +323,10 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
             };
           }
           if (o.offer) return offerOption(o.id, o.offer, t);
+          if (o.youthClub) return youthClubOption(o.id, o.youthClub, o.available, clubName, t);
+          if (o.academyOffer) {
+            return academyOption(o.id, o.academyOffer, o.odds, { clubName, schoolName }, t);
+          }
           if (o.sponsorOffer) return sponsorOption(o.id, o.sponsorOffer, o.odds, t);
           if (view.event.dynamic === 'transfer_portal') {
             return o.transfer
@@ -240,7 +356,7 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
             badgeTone: o.available ? o.odds : undefined,
             ...(o.cost
               ? {
-                  badge: `💰 ${formatMoney(o.cost)}${o.odds ? ` · 🎲 ${t(`game.odds.${o.odds}`)}` : ''}`,
+                  badge: `💰 ${formatMoney(o.cost, currencyOf(state.finances))}${o.odds ? ` · 🎲 ${t(`game.odds.${o.odds}`)}` : ''}`,
                   badgeTone: state.finances.cash >= o.cost ? undefined : ('risky' as const),
                 }
               : {}),

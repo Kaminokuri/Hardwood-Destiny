@@ -1,0 +1,278 @@
+# France, filière des jeunes. Variables : {{club}} (club actuel), {{city}}, {{target}} (club ou lycée rejoint).
+fy:
+  club_choice:
+    title: Ta saison des 14 ans
+    text: "La rentrée approche. À la maison, on étale les options sur la table : rester avec tes potes au club de {{city}}, rejoindre le grand club du coin, ou viser plus haut si les éducateurs t'ont repéré. Une chose est sûre : cette saison compte."
+    results:
+      home_club: 'Tu restes au club de toujours, {{target}}. Les mêmes potes, le même gymnase, et un rôle à prendre.'
+      top_club: 'Tu signes à {{target}}. Plus de concurrence, plus de niveau, et des trajets en plus.'
+      pole: 'Tu entres au Pôle Espoirs : collège et entraînement tous les jours en semaine, ton club le week-end.'
+      u15_elite: "Tu rejoins l'équipe U15 Élite de {{target}}. Un vrai club pro, avec ses exigences."
+
+  first_training:
+    title: Premier entraînement
+    text: "Nouveau groupe, nouveaux visages. Certains se connaissent depuis le mini-basket. Le coach siffle la fin de l'échauffement et te jauge du regard."
+    options:
+      a:
+        label: Rester après la séance pour shooter
+        result: Les lumières s'éteignent une à une, sauf au-dessus de ton panier. Le coach le remarque.
+      b:
+        label: Lancer les vannes dans le vestiaire
+        result: En dix minutes, tout le monde connaît ton surnom. Le groupe t'adopte.
+      c:
+        label: Défier le meilleur joueur en un-contre-un
+        success: Tu le crosses, il s'assoit. Le gymnase explose. On a retenu ton nom.
+        failure: Il te contre trois fois de suite. Leçon d'humilité, prise avec le sourire.
+      d:
+        label: Demander au coach ce qu'il attend de toi
+        result: "« Défendre, courir, et ne jamais baisser les bras. » Au moins, c'est clair."
+
+  detection:
+    title: Les détections
+    text: 'Le conseiller technique du comité départemental est dans les tribunes, carnet à la main. Trois matchs pour se faire repérer et entrer dans la sélection du département.'
+    options:
+      a:
+        label: Jouer simple et faire jouer les autres
+        success: Ton jeu propre et intelligent tape dans l'œil. Tu es retenu dans la sélection départementale.
+        failure: Trop discret. Le carnet reste fermé quand tu as le ballon.
+      b:
+        label: Prendre feu au scoring pour te montrer
+        success: Vingt-six points et deux tirs de loin dans le money time. Impossible de passer à côté.
+        failure: Tu forces, tu perds des ballons, ton coach te sort. Raté pour cette fois.
+      c:
+        label: Défendre comme un chien sur le meilleur adverse
+        success: "Tu l'éteins complètement. Les techniciens adorent les défenseurs : te voilà sélectionné."
+        failure: Tu te bats, mais il marque quand même. Tu progresses, au moins.
+      d:
+        label: Rester dans ton coin, intimidé
+        result: Tu regardes passer l'occasion. Il y aura d'autres détections... peut-être.
+
+  inter_comites:
+    title: Le Tournoi Inter-Comités
+    text: "Le TIC : les meilleures sélections départementales de la région s'affrontent pendant trois jours. Les techniciens de la ligue y choisissent les futurs pensionnaires des pôles et les cibles des centres de formation."
+    options:
+      a:
+        label: Prendre le leadership de l'équipe
+        success: Tu diriges, tu parles, tu gagnes. Ton nom remonte jusqu'à la ligue régionale.
+        failure: L'équipe ne te suit pas vraiment. Tu apprends ce que veut dire être leader.
+      b:
+        label: Être le scoreur de l'équipe
+        success: Meilleur marqueur du tournoi. Les centres de formation commencent à appeler chez toi.
+        failure: La défense adverse t'a ciblé. Journée compliquée.
+      c:
+        label: Être le défenseur que personne ne passe
+        success: Ta défense est la référence du tournoi. On parle de toi à la ligue.
+        failure: Tu cours partout et finis lessivé. Une expérience quand même.
+      d:
+        label: Profiter de l'ambiance avec ton équipe
+        result: Trois jours inoubliables, des fous rires à l'hôtel. Tu reviens avec des amis pour la vie.
+
+  pole_life:
+    title: L'internat du Pôle
+    text: 'Lever 6 h 45, cours, entraînement, devoirs, extinction des feux. Au Pôle Espoirs, la semaine est réglée comme une horloge. Le soir, dans la chambre, {{city}} te paraît loin.'
+    options:
+      a:
+        label: Ne rater aucune séance de musculation du matin
+        result: Tes jambes brûlent, mais ton corps change. Tu le sens dans les contacts.
+      b:
+        label: Souder le groupe des internes
+        result: Soirées cartes, chambrage, entraide pour les devoirs. L'internat devient une deuxième famille.
+      c:
+        label: Appeler ta famille tous les soirs
+        result: Ces quinze minutes au téléphone te tiennent debout. Ta mère compte les jours avec toi.
+      d:
+        label: Faire le mur pour un tournoi de rue
+        success: Personne ne t'a vu. Et tu as retourné le playground.
+        failure: Le surveillant t'attendait au retour. Avertissement, et coach furieux.
+
+  elite_life:
+    title: Le niveau U15 Élite
+    text: "En U15 Élite, tout le monde était la star de son ancien club. Ici, les minutes se gagnent à l'entraînement, et le coach du centre de formation note tout."
+    options:
+      a:
+        label: Accepter un rôle de défenseur pour gagner ta place
+        result: Tu fais le sale boulot. Le coach apprécie, et tes minutes augmentent.
+      b:
+        label: Rester voir les pros s'entraîner après ta séance
+        result: Tu observes, tu notes, tu copies. Tu rentres tard, mais avec des idées plein la tête.
+      c:
+        label: Aller réclamer plus de temps de jeu
+        success: "« J'aime ton caractère. Montre-le sur le terrain. » Il te donne ta chance."
+        failure: '« Ici, on ne réclame pas, on mérite. » La discussion tourne court.'
+      d:
+        label: Assurer au collège pour garder ta place au centre
+        result: Les profs sont surpris, tes parents rassurés. Le centre aime les élèves sérieux.
+
+  amateur_coach:
+    title: Le coach bénévole
+    text: 'Ton coach entraîne au club depuis trente ans, bénévole, après sa journée de travail. Il connaît le basket par cœur, et il croit en toi plus que toi-même.'
+    options:
+      a:
+        label: Boire chacun de ses conseils
+        result: Fondamentaux, placement, lecture du jeu. Tu comprends pourquoi on le respecte autant.
+      b:
+        label: Préférer les vidéos de skills sur internet
+        result: Tes dribbles sont plus flashy. Ton coach, lui, soupire un peu.
+      c:
+        label: L'aider à entraîner les mini-poussins
+        result: Tu découvres l'autre côté du sifflet. Les petits t'adorent, et tu apprends à diriger.
+      d:
+        label: Lui donner un coup de main pour le matériel
+        result: Ranger les ballons, gonfler les vessies, fermer le gymnase. Il n'oubliera pas.
+
+  city_stade:
+    title: Au city stade
+    text: 'Le terrain du quartier, grillage tordu, filets en chaîne. Les grands sont là, et ça joue dur. Le basket de rue, sans arbitre, sans excuse.'
+    options:
+      a:
+        label: Réclamer ta place dans le match des grands
+        success: Tu tiens le choc et tu plantes le panier de la gagne. Respect gagné.
+        failure: Tu te fais bousculer, puis renvoyer sur le côté. Tu reviendras plus costaud.
+      b:
+        label: Travailler tes moves dans ton coin
+        result: Crossover, step-back, finitions main faible. Des heures à répéter.
+      c:
+        label: Organiser un tournoi de quartier
+        result: Trente joueurs, une enceinte, des maillots dépareillés. Tout le quartier parle de toi.
+      d:
+        label: Filmer tes plus beaux paniers pour les réseaux
+        result: La vidéo tourne dans tout le département. Un peu moins de travail, beaucoup plus de vues.
+
+  nba_night:
+    title: Match NBA à 2 h du matin
+    text: 'Un énorme match NBA cette nuit, en direct à 2 h. Ton réveil est prêt. Demain, il y a cours à 8 h.'
+    options:
+      a:
+        label: Te lever et le regarder en entier
+        result: Fin de match légendaire, tu étouffes tes cris dans l'oreiller. Journée difficile, mais quel souvenir.
+      b:
+        label: Regarder les résumés au petit-déjeuner
+        result: Tu vois les plus belles actions en trois minutes. Raisonnable.
+      c:
+        label: Étudier le replay d'un joueur à ton poste
+        result: Tu décortiques ses placements, ses appels, ses lectures. Tu comprends mieux le jeu.
+      d:
+        label: Dormir, tout simplement
+        result: Huit heures de sommeil. Ton corps te remercie.
+
+  growth_pains:
+    title: Douleurs de croissance
+    text: 'Tes genoux te font mal à chaque saut. Le médecin parle de croissance, et conseille de lever le pied quelques semaines.'
+    options:
+      a:
+        label: Écouter le médecin et te reposer
+        result: Tu ronges ton frein en tribune, mais tes genoux se calment.
+      b:
+        label: Serrer les dents et continuer à jouer
+        success: Tu tiens bon et ton coach admire ta résistance.
+        failure: Ça lâche. Te voilà arrêté pour de bon quelques semaines.
+      c:
+        label: Payer des séances de kiné
+        result: Le kiné te soulage et t'apprend des exercices pour la suite.
+      d:
+        label: Faire des étirements et du renforcement chaque soir
+        result: Une routine qui soulage tes genoux et te rend plus solide.
+
+  parents_trips:
+    title: Les trajets
+    text: "Entraînements, matchs le week-end, tournois : tes parents enchaînent les kilomètres pour toi. Ce soir, ta mère s'est endormie sur le canapé en t'attendant."
+    options:
+      a:
+        label: Les remercier sincèrement
+        result: "« On le fait parce qu'on y croit. » Tu ne l'oublieras pas."
+      b:
+        label: Apprendre à y aller seul en bus et en train
+        result: Une heure de transport, mais tu gagnes en autonomie et tes parents soufflent.
+      c:
+        label: Organiser un covoiturage avec un coéquipier
+        result: Les trajets deviennent des moments entre potes. Les deux familles s'entraident.
+      d:
+        label: Proposer de lâcher un entraînement par semaine
+        result: Tes parents respirent un peu, toi aussi. Mais tu perds un peu de rythme.
+
+  last_shot:
+    title: Dernière possession
+    text: "Égalité, 8 secondes à jouer. Temps mort. Le coach dessine le système sur son ardoise et te regarde : « C'est pour toi. »"
+    options:
+      a:
+        label: Tir à mi-distance en tête de raquette
+        success: Ficelle au buzzer ! Tes coéquipiers te sautent dessus.
+        failure: Ça tourne autour du cercle et ça ressort. Défaite d'un rien.
+      b:
+        label: Attaquer le cercle de toutes tes forces
+        success: Tu finis dans le contact, le ballon roule et tombe. Victoire !
+        failure: Contré au dernier moment. Les adversaires exultent.
+      c:
+        label: Attirer deux défenseurs et servir le partenaire seul
+        success: Passe parfaite, panier facile. Le coach lève le poing.
+        failure: La passe est interceptée. Fin du match.
+      d:
+        label: Prendre le tir à trois points
+        success: Dedans ! Le gymnase devient fou.
+        failure: Trop long. Le ballon rebondit sur l'arceau, et c'est fini.
+
+  finals:
+    title: Les phases finales
+    text: 'Phase finale de la saison. Gymnase plein, familles dans les gradins, banderoles faites main. Un match pour aller au bout.'
+    options:
+      a:
+        label: Prendre le match à ton compte
+        success: Tu portes l'équipe sur ton dos. Victoire et cris de joie.
+        failure: Tu tentes tout, mais l'adversaire était plus fort ce soir.
+      b:
+        label: Faire pleuvoir les tirs extérieurs
+        success: Quatre paniers de loin dans le dernier quart. Récital.
+        failure: Le cercle est trop petit ce soir. Défaite.
+      c:
+        label: Tout miser sur la défense
+        success: Interceptions, contres, l'adversaire craque. Vous gagnez !
+        failure: Vous défendez bien, mais l'attaque ne suit pas.
+      d:
+        label: Encourager les coéquipiers depuis le terrain
+        result: Ton énergie porte le groupe, quoi qu'il arrive au tableau d'affichage.
+
+  brevet:
+    title: Le brevet
+    text: "Fin de troisième : le brevet arrive. Tes parents te rappellent qu'un centre de formation regarde aussi les bulletins. Le terrain, lui, t'appelle tous les soirs."
+    options:
+      a:
+        label: Réviser sérieusement chaque soir
+        result: Fiches, annales, fatigue. Mais tu te sens prêt, et tes profs le voient.
+      b:
+        label: Basket d'abord, on verra bien
+        result: Ton tir progresse. Tes notes, un peu moins.
+      c:
+        label: Trouver un équilibre entre les deux
+        result: Ni parfait ni catastrophique. Tes parents apprécient l'effort.
+      d:
+        label: Prendre des cours particuliers
+        result: Un étudiant t'aide à remettre de l'ordre dans tes maths. Ça paie.
+
+  crossroads:
+    title: Le carrefour des 15 ans
+    text: "Juin. Le téléphone sonne plus que d'habitude. Les éducateurs, les centres de formation, parfois même des recruteurs étrangers : ta saison n'est pas passée inaperçue. Ce choix va dessiner les trois prochaines années de ta vie."
+    textQuiet: "Juin. Le téléphone reste silencieux : aucun centre de formation ne s'est manifesté. Rien n'est joué pour autant. Tu peux forcer le destin lors d'essais, ou continuer à grandir dans ton club."
+    results:
+      insep: "Tu intègres le Pôle France, à l'INSEP. Le bac et le basket au plus haut niveau, dès la rentrée en NM1 contre des adultes."
+      academy: 'Tu signes une convention aspirant avec {{target}}. Bienvenue au centre de formation.'
+      prep_school: "Direction les États-Unis : {{target}} t'offre une bourse. Nouveau pays, nouvelle langue, nouveau basket."
+      trials_success: "Les essais sont concluants : {{target}} t'ouvre les portes de son centre de formation."
+      trials_failure: "Les essais n'ont rien donné. Tu restes dans ton club, avec une rage nouvelle."
+      stay: 'Tu restes à {{target}}. Pas de centre de formation, mais du temps de jeu, tes potes, et toute la liberté de progresser à ta façon.'
+
+  summer:
+    title: L'été du grand saut
+    text: 'Les vacances sont là. Dans quelques semaines, tout change. Comment passes-tu cet été ?'
+    options:
+      a:
+        label: Partir en camp de basket
+        result: Une semaine intensive avec des entraîneurs réputés. Tu reviens transformé.
+      b:
+        label: Partir en vacances avec ta famille
+        result: Plage, rires, repos. Tu recharges les batteries avant la grande rentrée.
+      c:
+        label: Shooter seul au city stade tous les matins
+        result: Cinq cents tirs par jour. Ta mécanique devient automatique.
+      d:
+        label: Passer l'été chez tes grands-parents
+        result: Loin du bruit, entouré des tiens. Tu repars apaisé, prêt à tout.

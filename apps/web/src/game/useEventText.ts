@@ -4,12 +4,14 @@ import type { GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { frenchTypography } from '../typography';
 import { useDraftProjection } from './useDraft';
+import { useClubName } from './useClubName';
 
 /** Traduit les textes d'un événement avec les variables du joueur ({{firstName}}, {{city}}…). */
 export function useEventText(state: GameState) {
   const { t } = useTranslation();
   const { identity } = state.player;
   const projection = useDraftProjection(state);
+  const clubName = useClubName();
   const teamId = state.college?.teamId;
   const params = {
     firstName: identity.firstName,
@@ -21,6 +23,7 @@ export function useEventText(state: GameState) {
         : (names.colleges[teamId]?.name ?? '')
       : '',
     projection: t(`draft.${projection}`),
+    club: clubName(state.europe?.clubId),
     tournament: state.international?.invite
       ? t(`international.inText.${state.international.invite.id}`)
       : '',

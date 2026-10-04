@@ -151,7 +151,13 @@ export const MILESTONES: Record<string, (c: GameState) => boolean> = {
 it('quêtes', () => {
   const random = Array.from({ length: N }, (_, i) => play(`Q${i}`, false));
   const good = Array.from({ length: N }, (_, i) => play(`Q${i}`, true));
-  const share = (list: GameState[], test: (c: GameState) => boolean) => (list.filter(test).length / list.length) * 100;
-  const rows = QUESTS.map((q) => `| ${q.tier} | ${q.id} | ${share(random, q.test).toFixed(1)} % | ${share(good, q.test).toFixed(1)} % |`);
-  console.log(['', '| Niveau | Quête | Hasard | Bon joueur |', '|---|---|---|---|', ...rows].join('\n'));
+  const share = (list: GameState[], test: (c: GameState) => boolean) =>
+    (list.filter(test).length / list.length) * 100;
+  const rows = QUESTS.map(
+    (q) =>
+      `| ${q.tier} | ${q.id} | ${share(random, q.test).toFixed(1)} % | ${share(good, q.test).toFixed(1)} % |`,
+  );
+  console.log(
+    ['', '| Niveau | Quête | Hasard | Bon joueur |', '|---|---|---|---|', ...rows].join('\n'),
+  );
 });

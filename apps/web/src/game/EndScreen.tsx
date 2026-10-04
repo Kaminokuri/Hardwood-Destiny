@@ -3,6 +3,9 @@ import {
   careerEpilogue,
   careerId,
   careerScore,
+  convert,
+  currencyOf,
+  homeCurrency,
   challengeStars,
   challengeValue,
   profileStats,
@@ -98,8 +101,18 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
         <h3 className="season-summary-title">{t('end.planB')}</h3>
         <p className="caption">{t(`end.reconversion.${epilogue.reconversion}`)}</p>
         <ul className="changes changes-secondary">
-          <li>💰 {t('end.earned', { amount: formatMoney(epilogue.earned) })}</li>
-          <li>🏦 {t('end.cash', { amount: formatMoney(epilogue.cash) })}</li>
+          <li>
+            💰{' '}
+            {t('end.earned', {
+              amount: formatMoney(
+                convert(epilogue.earned, 'USD', homeCurrency(state.player.identity.nationality)),
+                homeCurrency(state.player.identity.nationality),
+              ),
+            })}
+          </li>
+          <li>
+            🏦 {t('end.cash', { amount: formatMoney(epilogue.cash, currencyOf(state.finances)) })}
+          </li>
           {epilogue.degree && <li>🎓 {t('end.degree')}</li>}
           {epilogue.signatureShoe && (
             <li>👟 {t('sponsors.endSignature', { brand: brandName(epilogue.signatureShoe) })}</li>

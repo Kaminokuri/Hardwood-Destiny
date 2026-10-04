@@ -31,12 +31,17 @@ Plan validé le 2026-10-04 : la France, deuxième nation jouable, aussi riche qu
 | Statut | Étape                                                                                                                                    | Build   |
 | ------ | ---------------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | ✅     | Socle multi-nations : filières par nation, phases françaises, monde des ligues européennes simulé, euros, données (lieux, noms, clubs)   | broly.1 |
-| 📋     | Création française et formation : club amateur, Pôle Espoirs, carrefour des 15 ans (INSEP, centre de formation, amateur, prep school US) | broly.2 |
+| ✅     | Création française et formation : club amateur, Pôle Espoirs, carrefour des 15 ans (INSEP, centre de formation, amateur, prep school US) | broly.2 |
 | 📋     | Formation 15-20 ans : U18 Élite, NM1 avec l'INSEP, Espoirs, contrats aspirant et stagiaire, premier contrat pro                          | broly.3 |
 | 📋     | Pro en France et en Europe : Betclic ÉLITE, ÉLITE 2, coupes d'Europe, transferts, clubs étrangers, vraies personnes (packs)              | broly.4 |
 | 📋     | Voies vers la NBA : draft depuis l'Europe, draft-and-stash, NCAA, G League, retour en Europe (aussi pour les Américains)                 | broly.5 |
 | 📋     | Équipe de France : EuroBasket U16, U18, U20, Coupes du monde U17 et U19, fenêtres FIBA, Coupe du monde, JO, EuroBasket                   | broly.6 |
 | 📋     | Quêtes, badges et défi du jour valables pour les deux nations, équilibrage France, France jouable                                        | broly.7 |
+
+Idées notées pendant le développement de la France :
+
+- Afficher la moyenne scolaire sur 20 pour un joueur français (le moteur garde l'échelle américaine).
+- Vrais clubs amateurs (en plus des noms générés) pour les plus grandes villes.
 
 ## Méta-jeu, modes et compétitions (idées du 2026-10-02)
 

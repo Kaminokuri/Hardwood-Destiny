@@ -1,4 +1,4 @@
-import { cityName, nations } from '@hd/data';
+import { cityName, hasNationData, nations } from '@hd/data';
 import {
   EntourageSchema,
   FamilyBackgroundSchema,
@@ -19,6 +19,7 @@ import { ChoiceList } from '../components/ChoiceList';
 import { DiceButton } from '../components/DiceButton';
 import { Stepper } from '../components/Stepper';
 import { flagEmoji } from '../flags';
+import { useNationText, useRegionName } from '../game/nationText';
 
 interface CreationScreenProps {
   onCancel: () => void;
@@ -31,7 +32,17 @@ type Step = (typeof STEPS)[number];
 const BACKGROUNDS = FamilyBackgroundSchema.options;
 const LIFESTYLES = LifestyleSchema.options;
 const ENTOURAGES = EntourageSchema.options;
-const PLAYABLE = nations.filter((n) => n.playable).map((n) => n.code);
+/**
+ * Nations proposées : celles qui sont publiées. En développement, `?nation=FR` ajoute une nation en
+ * cours de construction pour la tester (jamais dans le jeu publié).
+ */
+const preview =
+  import.meta.env.DEV && typeof window !== 'undefined'
+    ? new URLSearchParams(window.location.search).get('nation')
+    : null;
+const PLAYABLE = nations
+  .filter((n) => n.playable || (preview !== null && n.code === preview && hasNationData(n.code)))
+  .map((n) => n.code);
 /** Une seule nation jouable : l'étape « Nationalité » n'a pas lieu d'être (rien d'injouable n'est montré). */
 const ACTIVE_STEPS: readonly Step[] =
   PLAYABLE.length > 1 ? STEPS : STEPS.filter((s) => s !== 'nationality');
@@ -59,7 +70,9 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
     [choices.nationality, seed, nameAttempt],
   );
   const birthCity = cityName(choices.nationality, identity.birthPlace.cityId);
-  const birthRegion = t(`geo:usStates.${identity.birthPlace.region}`);
+  const regionName = useRegionName();
+  const nt = useNationText(choices.nationality);
+  const birthRegion = regionName(choices.nationality, identity.birthPlace.region);
 
   const current: Step = ACTIVE_STEPS[step]!;
   const set = <K extends keyof Choices>(key: K, value: Choices[K]) =>
@@ -145,13 +158,11 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
               columns
               value={choices.nationality}
               onChange={(code) => set('nationality', code)}
-              options={nations
-                .filter((n) => n.playable)
-                .map((n) => ({
-                  id: n.code,
-                  prefix: flagEmoji(n.code),
-                  title: t(`geo:countries.${n.code}`),
-                }))}
+              options={PLAYABLE.map((code) => ({
+                id: code,
+                prefix: flagEmoji(code),
+                title: t(`geo:countries.${code}`),
+              }))}
             />
           </>
         )}
@@ -177,7 +188,7 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
               <p className="reveal-main">
                 {t('creation.origin.birthPlace', { city: birthCity, region: birthRegion })}
               </p>
-              <p className="notice">{t('creation.origin.birthPlaceHint')}</p>
+              <p className="notice">{nt('creation.origin.birthPlaceHint')}</p>
             </div>
             <h3 className="panel-subtitle">{t('creation.origin.background')}</h3>
             <ChoiceList
@@ -215,8 +226,8 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
               onChange={(e) => set('entourage', e)}
               options={ENTOURAGES.map((e) => ({
                 id: e,
-                title: t(`entourages.${e}.label`),
-                description: t(`entourages.${e}.description`),
+                title: nt(`entourages.${e}.label`),
+                description: nt(`entourages.${e}.description`),
               }))}
             />
           </>
@@ -245,7 +256,7 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
               <dt>{t('creation.steps.lifestyle')}</dt>
               <dd>{t(`lifestyles.${choices.lifestyle}.label`)}</dd>
               <dt>{t('creation.steps.entourage')}</dt>
-              <dd>{t(`entourages.${choices.entourage}.label`)}</dd>
+              <dd>{nt(`entourages.${choices.entourage}.label`)}</dd>
             </dl>
           </div>
         )}

@@ -51,6 +51,7 @@ export {
   EuroContractSchema,
   EuropeStateSchema,
   amateurClubId,
+  amateurClubVariant,
   isAmateurClub,
   euroLeague,
   worldOf,
@@ -71,6 +72,7 @@ export {
   type Cup,
   type WorldState,
 } from './career/leagues';
+export { academyRequirement, type AcademyOffer, type YouthClubChoice } from './career/formation';
 
 export {
   ATTRIBUTE_GROUPS,

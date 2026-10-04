@@ -27,6 +27,8 @@ export const TeamSchema = z.object({
     country: z.string().length(2),
     /** État américain, province canadienne… (code). */
     region: z.string(),
+    /** Ville (identifiant de data/nations/<pays>/places.json), si elle y figure. */
+    cityId: z.string().optional(),
   }),
   colors: z.object({ primary: HexColor, secondary: HexColor }),
   affiliateId: TeamIdSchema.optional(),
@@ -258,6 +260,15 @@ export const BalanceSchema = z.object({
   }),
   legacy: z.object({ _aide: Aide, hallOfFame: z.number().min(1) }),
   economy: z.object({ _aide: Aide, eurUsd: z.number().min(0.5).max(2) }),
+  france: z.object({
+    _aide: Aide,
+    poleOverall: z.number().min(0).max(99),
+    u15EliteOverall: z.number().min(0).max(99),
+    academyBase: z.number().min(0).max(99),
+    academySlope: z.number().min(0).max(1),
+    insepOverall: z.number().min(0).max(99),
+    prepSchoolOverall: z.number().min(0).max(99),
+  }),
   gLeague: z.object({
     _aide: Aide,
     nbaInterestOverall: z.number().min(30).max(99),

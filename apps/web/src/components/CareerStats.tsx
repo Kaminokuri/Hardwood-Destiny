@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { pct, perGame } from '../game/format';
 import { useCollegeName } from '../game/useCollegeName';
 import { useSchoolName } from '../game/useSchoolName';
+import { useClubName, useLeagueName } from '../game/useClubName';
 
 type Phase = NonNullable<SeasonRecord['phase']>;
 
@@ -50,21 +51,25 @@ export function CareerStats({ state }: { state: GameState }) {
   const { t } = useTranslation();
   const collegeName = useCollegeName();
   const schoolName = useSchoolName(state);
+  const clubName = useClubName();
+  const leagueName = useLeagueName();
   const teamOf = (
     phase: Phase,
     teamId: string | undefined,
     level: string,
     school: Pick<School, 'id' | 'kind' | 'cityId'> | undefined = state.school,
   ) =>
-    phase === 'ncaa'
-      ? collegeName(teamId)
-      : (phase === 'g_league' || phase === 'nba') && teamId
-        ? teamDisplayName(teamId)
-        : phase === 'high_school'
-          ? school
-            ? schoolName(school)
-            : t(`levels.${level}`)
-          : t(`levels.${level}`);
+    phase === 'fr_youth' || phase === 'euro_pro'
+      ? clubName(teamId)
+      : phase === 'ncaa'
+        ? collegeName(teamId)
+        : (phase === 'g_league' || phase === 'nba') && teamId
+          ? teamDisplayName(teamId)
+          : phase === 'high_school'
+            ? school
+              ? schoolName(school)
+              : t(`levels.${level}`)
+            : t(`levels.${level}`);
   const rows: Row[] = state.career.seasons.map((s, i) => {
     const phase = s.phase ?? 'high_school';
     return {
@@ -75,7 +80,9 @@ export function CareerStats({ state }: { state: GameState }) {
       level:
         phase === 'high_school'
           ? `${t('careerTable.levels.high_school')} · ${t(`levels.${s.level}`)}`
-          : t(`careerTable.levels.${phase}`),
+          : s.league
+            ? leagueName(s.league)
+            : t(`careerTable.levels.${phase}`),
       line: s.totals,
       ...(s.playoffTotals && s.playoffTotals.games > 0 ? { playoffs: s.playoffTotals } : {}),
       ...(s.awards?.length ? { awards: s.awards } : {}),
@@ -84,7 +91,9 @@ export function CareerStats({ state }: { state: GameState }) {
   // Une saison terminée (playoffs joués) figure déjà dans les saisons passées.
   if (state.season && !state.season.playoffs && state.season.games.length > 0) {
     const phase =
-      (['ncaa', 'g_league', 'nba'] as const).find((p) => p === state.phase) ?? 'high_school';
+      (['ncaa', 'g_league', 'nba', 'fr_youth', 'euro_pro'] as const).find(
+        (p) => p === state.phase,
+      ) ?? 'high_school';
     rows.push({
       key: 'current',
       season: `${state.clock.season} *`,
@@ -94,11 +103,15 @@ export function CareerStats({ state }: { state: GameState }) {
           ? state.college?.teamId
           : phase === 'g_league'
             ? state.pro.gLeagueTeamId
-            : state.pro.contract?.teamId,
+            : phase === 'fr_youth' || phase === 'euro_pro'
+              ? state.europe?.clubId
+              : state.pro.contract?.teamId,
         state.season.level,
       ),
       phase,
-      level: t(`careerTable.levels.${phase}`),
+      level: state.season.league
+        ? leagueName(state.season.league)
+        : t(`careerTable.levels.${phase}`),
       line: sumLines(state.season.games),
     });
   }

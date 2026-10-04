@@ -1,4 +1,4 @@
-import { STATUS_IDS, type GameState } from '@hd/engine';
+import { STATUS_IDS, currencyOf, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { formatMoney } from '../money';
 
@@ -17,7 +17,9 @@ export function StatusBar({ state }: { state: GameState }) {
         </div>
       ))}
       <div className="gauge gauge-cash">
-        <span className="gauge-value">💰 {formatMoney(state.finances.cash)}</span>
+        <span className="gauge-value">
+          💰 {formatMoney(state.finances.cash, currencyOf(state.finances))}
+        </span>
       </div>
       <div className="gauge gauge-gpa">
         <span className="gauge-label">GPA</span>

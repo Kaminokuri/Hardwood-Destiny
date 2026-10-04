@@ -72,6 +72,33 @@ export function initialEurope(state: GameState): EuropeState {
   };
 }
 
+const frPlaces = () => getNationData('FR').places;
+
+function cityOf(cityId: string) {
+  for (const region of frPlaces().regions) {
+    const city = region.cities.find((c) => c.id === cityId);
+    if (city) return { region, city };
+  }
+  return undefined;
+}
+
+/**
+ * Bonus de niveau d'un club amateur selon la taille de sa ville : le club d'une grande ville
+ * attire les meilleurs jeunes du coin (Paris ≈ +2,6, une ville de 20 000 habitants ≈ −1,4).
+ */
+export function amateurStrengthBonus(clubId: string): number {
+  const found = cityOf(clubId.replace(/^am\./, ''));
+  if (!found) return 0;
+  return Math.round((Math.log10(found.city.population) - 5) * 2 * 10) / 10;
+}
+
+/** Variante de nom d'un club amateur (« US … », « … Basket »…), stable pour une ville donnée. */
+export function amateurClubVariant(clubId: string, variants = 4): number {
+  let hash = 0;
+  for (const char of clubId) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return hash % variants;
+}
+
 /** Monde européen de la partie (créé à la première saison qui en a besoin). */
 export function ensureWorld(state: GameState): WorldState {
   state.world ??= initWorld(state.clock.season);
@@ -156,7 +183,11 @@ export function euroSeasonSetup(state: GameState, rng: Rng): EuroSeasonSetup {
   const base = LEVEL_STRENGTH[europe.level];
   const elite = europe.level === 'u15_elite' || europe.level === 'u18_elite';
   const academyBonus = (id: string) => (academyOf(id) - 70) * 0.05;
-  const team = base + (elite || europe.level === 'espoirs' ? academyBonus(europe.clubId) : 0);
+  const team =
+    base +
+    (elite || europe.level === 'espoirs'
+      ? academyBonus(europe.clubId)
+      : amateurStrengthBonus(europe.clubId));
   const pool =
     elite || europe.level === 'espoirs'
       ? academyOpponents(state, europe.level)
@@ -167,7 +198,10 @@ export function euroSeasonSetup(state: GameState, rng: Rng): EuroSeasonSetup {
     league,
     opponents: pool.map((id) => ({
       id,
-      rating: elite || europe.level === 'espoirs' ? base + academyBonus(id) : rng.normal(base, 5),
+      rating:
+        elite || europe.level === 'espoirs'
+          ? base + academyBonus(id)
+          : rng.normal(base + amateurStrengthBonus(id), 4),
     })),
   };
 }

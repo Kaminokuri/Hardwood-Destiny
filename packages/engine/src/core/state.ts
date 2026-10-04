@@ -14,6 +14,7 @@ import { InternationalStateSchema, TournamentRecordSchema } from '../career/inte
 import { SponsorContractSchema, SponsorOfferSchema, SponsorsStateSchema } from '../career/sponsors';
 import { EuropeStateSchema } from '../career/europe';
 import { WorldStateSchema } from '../career/leagues';
+import { AcademyOfferSchema, YouthClubChoiceSchema } from '../career/formation';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
 export const SCHEMA_VERSION = 11;
@@ -87,6 +88,10 @@ export const OutcomeSchema = z.object({
       penalty: z.number().int().optional(),
     })
     .optional(),
+  /** Europe : club rejoint pendant le tour (club amateur, centre de formation, INSEP). */
+  club: z.string().optional(),
+  /** France : voie choisie (club de la saison des 14 ans, proposition du carrefour des 15 ans). */
+  formation: z.string().optional(),
   /** Engagement universitaire pris pendant le tour. */
   commitment: z.string().optional(),
   /** Nouvelles offres universitaires reçues pendant le tour. */
@@ -174,6 +179,10 @@ export const GameStateSchema = z.object({
       offers: z.array(FreeAgencyOfferSchema).optional(),
       /** Options générées : offres des marques. */
       sponsorOffers: z.array(SponsorOfferSchema).optional(),
+      /** Options générées (France, 14 ans) : clubs de la saison. */
+      youthClubs: z.array(YouthClubChoiceSchema).optional(),
+      /** Options générées (France, 15 ans) : propositions du carrefour. */
+      academyOffers: z.array(AcademyOfferSchema).optional(),
     })
     .nullable()
     .optional(),

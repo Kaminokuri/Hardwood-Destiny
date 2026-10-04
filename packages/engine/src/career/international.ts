@@ -67,6 +67,8 @@ const recentAwardBonus = (state: GameState) => {
  * monde U17 et U19, l'élite de la NBA pour la Coupe du monde FIBA et les Jeux olympiques.
  */
 export function nationalTeamInvite(state: GameState, year: number): TournamentId | undefined {
+  // Team USA ne convoque que des Américains (les autres sélections arrivent avec leur nation).
+  if (state.player.identity.nationality !== 'US') return undefined;
   const age = ageOn(state.player.identity.birthDate, `${year}-07-01`);
   const overall = overallRating(state.player.attributes, state.player.position.primary);
   const stars = state.recruiting.stars;

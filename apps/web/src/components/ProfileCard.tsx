@@ -8,6 +8,7 @@ import {
   type GameState,
 } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
+import { useNationText, useRegionName } from '../game/nationText';
 import {
   formatHeight,
   formatHeightImperial,
@@ -25,8 +26,10 @@ interface ProfileCardProps {
 /** Fiche « PROFIL DE DÉPART » façon vidéo de référence : « 14 ANS 1M78 70 KG ». */
 export function ProfileCard({ state }: ProfileCardProps) {
   const { t } = useTranslation();
+  const regionName = useRegionName();
   const { player, clock } = state;
   const { identity, body, attributes } = player;
+  const nt = useNationText(identity.nationality);
   const position = player.position.primary;
   const age = ageOn(identity.birthDate, clock.date ?? seasonStartDate(clock.season));
   const badge = clock.turnNumber === 0 ? t('profile.badge') : t('profile.badgeCurrent');
@@ -67,14 +70,14 @@ export function ProfileCard({ state }: ProfileCardProps) {
             <dt>{t('profile.birthPlace')}</dt>
             <dd>
               {cityName(identity.nationality, identity.birthPlace.cityId)},{' '}
-              {t(`geo:usStates.${identity.birthPlace.region}`)}
+              {regionName(identity.nationality, identity.birthPlace.region)}
             </dd>
             <dt>{t('profile.background')}</dt>
             <dd>{t(`backgrounds.${identity.background}.label`)}</dd>
             <dt>{t('profile.lifestyle')}</dt>
             <dd>{t(`lifestyles.${identity.lifestyle}.label`)}</dd>
             <dt>{t('profile.entourage')}</dt>
-            <dd>{t(`entourages.${identity.entourage}.label`)}</dd>
+            <dd>{nt(`entourages.${identity.entourage}.label`)}</dd>
             <dt>{t('profile.hand')}</dt>
             <dd>{t(`hand.${identity.hand}`)}</dd>
           </dl>

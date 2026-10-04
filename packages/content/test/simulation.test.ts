@@ -214,7 +214,9 @@ describe('simulation de carrières, du lycée à la retraite', () => {
       'sp.tabloid',
       'sp.gala',
     ]);
-    for (const event of content.events) {
+    // Carrières américaines : les événements de la filière européenne ont leurs propres tests.
+    const american = content.events.filter((e) => e.phase !== 'fr_youth' && e.phase !== 'euro_pro');
+    for (const event of american) {
       if (!rare.has(event.id)) expect(seen.has(event.id), event.id).toBe(true);
     }
   });

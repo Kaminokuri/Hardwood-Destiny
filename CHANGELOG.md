@@ -15,6 +15,14 @@ Développement de la 2.0.0 « Kaio » : la France, deuxième nation jouable (enc
 - Euros : l'argent est en euros en Europe et converti au changement de continent ; les gains de carrière restent additionnés en dollars (taux réglable dans le fichier d'équilibre).
 - Données françaises : 18 régions (Outre-mer compris) et 137 villes pondérées par la population (INSEE), viviers du basket surpondérés ; noms et prénoms reflétant la diversité du pays ; contrats aspirant, stagiaire et pro.
 - Conditions d'événements : nation, filière, niveau joué en Europe, ligue, coupe d'Europe, saisons pros en Europe.
+- Saison des 14 ans en France : choix du club (club de sa ville, grand club de la région, Pôle Espoirs, U15 Élite d'un club pro proche, ces deux derniers selon le niveau), championnat contre les clubs des villes de la région, détections (sélection départementale, Tournoi Inter-Comités), internat du Pôle, coach bénévole, city stade, matchs NBA la nuit, brevet… 16 événements.
+- Carrefour des 15 ans : Pôle France (INSEP), centres de formation avec convention aspirant (les meilleurs sont les plus sélectifs, la détection aide), bourse d'une prep school américaine (la carrière continue alors au lycée aux États-Unis), essais pour qui n'a pas d'offre, ou rester dans son club.
+- Création d'un joueur français : régions françaises, éducateur de quartier au lieu du coach AAU ; noms des clubs amateurs générés à partir de la ville.
+- Réglages de la filière française dans le fichier d'équilibre (Pôle Espoirs, U15 Élite, centres de formation, INSEP, prep school).
+
+### Corrigé
+
+- Une suite d'événement programmée ne peut plus prendre la place d'une décision de calendrier (draft, choix du lycée, carrefour des 15 ans…) : elle attend le tour suivant.
 
 ## [1.3.0] « Jackie Chun » — 2026-10-03
 

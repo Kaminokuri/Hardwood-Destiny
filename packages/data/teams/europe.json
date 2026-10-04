@@ -22,7 +22,8 @@
       "leagueId": "fr.betclic",
       "location": {
         "country": "FR",
-        "region": "ARA"
+        "region": "ARA",
+        "cityId": "ara.villeurbanne"
       },
       "colors": {
         "primary": "#000000",
@@ -39,7 +40,8 @@
       "leagueId": "fr.betclic",
       "location": {
         "country": "FR",
-        "region": "IDF"
+        "region": "IDF",
+        "cityId": "idf.paris"
       },
       "colors": {
         "primary": "#111111",
@@ -55,7 +57,8 @@
       "leagueId": "fr.betclic",
       "location": {
         "country": "FR",
-        "region": "ARA"
+        "region": "ARA",
+        "cityId": "ara.bourg-en-bresse"
       },
       "colors": {
         "primary": "#E2001A",
@@ -71,7 +74,8 @@
       "leagueId": "fr.betclic",
       "location": {
         "country": "FR",
-        "region": "PDL"
+        "region": "PDL",
+        "cityId": "pdl.le-mans"
       },
       "colors": {
         "primary": "#E85D04",
@@ -87,7 +91,8 @@
       "leagueId": "fr.betclic",
       "location": {
         "country": "FR",
-        "region": "IDF"
+        "region": "IDF",
+        "cityId": "idf.nanterre"
       },
       "colors": {
         "primary": "#00843D",
@@ -103,7 +108,8 @@
       "leagueId": "fr.betclic",
       "location": {
         "country": "FR",
-        "region": "GES"
+        "region": "GES",
+        "cityId": "ges.strasbourg"
       },
       "colors": {
         "primary": "#C8102E",
@@ -119,7 +125,8 @@
       "leagueId": "fr.betclic",
       "location": {
         "country": "FR",
-        "region": "BFC"
+        "region": "BFC",
+        "cityId": "bfc.chalon-sur-saone"
       },
       "colors": {
         "primary": "#D0021B",
@@ -135,7 +142,8 @@
       "leagueId": "fr.betclic",
       "location": {
         "country": "FR",
-        "region": "GES"
+        "region": "GES",
+        "cityId": "ges.nancy"
       },
       "colors": {
         "primary": "#00843D",
@@ -151,7 +159,8 @@
       "leagueId": "fr.betclic",
       "location": {
         "country": "FR",
-        "region": "BFC"
+        "region": "BFC",
+        "cityId": "bfc.dijon"
       },
       "colors": {
         "primary": "#E4002B",
@@ -166,7 +175,8 @@
       "leagueId": "fr.betclic",
       "location": {
         "country": "FR",
-        "region": "PDL"
+        "region": "PDL",
+        "cityId": "pdl.cholet"
       },
       "colors": {
         "primary": "#E30613",
@@ -181,7 +191,8 @@
       "leagueId": "fr.betclic",
       "location": {
         "country": "FR",
-        "region": "HDF"
+        "region": "HDF",
+        "cityId": "hdf.gravelines"
       },
       "colors": {
         "primary": "#FFD100",
@@ -196,7 +207,8 @@
       "leagueId": "fr.betclic",
       "location": {
         "country": "FR",
-        "region": "NAQ"
+        "region": "NAQ",
+        "cityId": "naq.limoges"
       },
       "colors": {
         "primary": "#00843D",
@@ -211,7 +223,8 @@
       "leagueId": "fr.betclic",
       "location": {
         "country": "FR",
-        "region": "NAQ"
+        "region": "NAQ",
+        "cityId": "naq.pau"
       },
       "colors": {
         "primary": "#007A3D",
@@ -226,7 +239,8 @@
       "leagueId": "fr.betclic",
       "location": {
         "country": "FR",
-        "region": "ARA"
+        "region": "ARA",
+        "cityId": "ara.roanne"
       },
       "colors": {
         "primary": "#D71920",
@@ -241,7 +255,8 @@
       "leagueId": "fr.betclic",
       "location": {
         "country": "FR",
-        "region": "NAQ"
+        "region": "NAQ",
+        "cityId": "naq.perigueux"
       },
       "colors": {
         "primary": "#E30613",
@@ -256,7 +271,8 @@
       "leagueId": "fr.betclic",
       "location": {
         "country": "FR",
-        "region": "HDF"
+        "region": "HDF",
+        "cityId": "hdf.saint-quentin"
       },
       "colors": {
         "primary": "#0055A4",
@@ -271,7 +287,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "PAC"
+        "region": "PAC",
+        "cityId": "pac.antibes"
       },
       "colors": {
         "primary": "#002F6C",
@@ -286,7 +303,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "PDL"
+        "region": "PDL",
+        "cityId": "pdl.nantes"
       },
       "colors": {
         "primary": "#FFD100",
@@ -301,7 +319,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "NOR"
+        "region": "NOR",
+        "cityId": "nor.caen"
       },
       "colors": {
         "primary": "#E30613",
@@ -331,7 +350,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "HDF"
+        "region": "HDF",
+        "cityId": "hdf.denain"
       },
       "colors": {
         "primary": "#0055A4",
@@ -346,7 +366,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "CVL"
+        "region": "CVL",
+        "cityId": "cvl.blois"
       },
       "colors": {
         "primary": "#00A0DF",
@@ -361,7 +382,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "NAQ"
+        "region": "NAQ",
+        "cityId": "naq.la-rochelle"
       },
       "colors": {
         "primary": "#FFD100",
@@ -376,7 +398,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "GES"
+        "region": "GES",
+        "cityId": "ges.strasbourg"
       },
       "colors": {
         "primary": "#E30613",
@@ -391,7 +414,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "NOR"
+        "region": "NOR",
+        "cityId": "nor.le-havre"
       },
       "colors": {
         "primary": "#0055A4",
@@ -406,7 +430,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "ARA"
+        "region": "ARA",
+        "cityId": "ara.saint-etienne"
       },
       "colors": {
         "primary": "#00843D",
@@ -421,7 +446,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "CVL"
+        "region": "CVL",
+        "cityId": "cvl.orleans"
       },
       "colors": {
         "primary": "#E4002B",
@@ -436,7 +462,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "GES"
+        "region": "GES",
+        "cityId": "ges.reims"
       },
       "colors": {
         "primary": "#C8A44D",
@@ -451,7 +478,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "NAQ"
+        "region": "NAQ",
+        "cityId": "naq.poitiers"
       },
       "colors": {
         "primary": "#E30613",
@@ -466,7 +494,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "NOR"
+        "region": "NOR",
+        "cityId": "nor.evreux"
       },
       "colors": {
         "primary": "#0055A4",
@@ -481,7 +510,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "BRE"
+        "region": "BRE",
+        "cityId": "bre.quimper"
       },
       "colors": {
         "primary": "#FFD100",
@@ -496,7 +526,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "IDF"
+        "region": "IDF",
+        "cityId": "idf.levallois-perret"
       },
       "colors": {
         "primary": "#00205B",
@@ -511,7 +542,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "NOR"
+        "region": "NOR",
+        "cityId": "nor.rouen"
       },
       "colors": {
         "primary": "#E30613",
@@ -526,7 +558,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "ARA"
+        "region": "ARA",
+        "cityId": "ara.vichy"
       },
       "colors": {
         "primary": "#00843D",
@@ -541,7 +574,8 @@
       "leagueId": "fr.elite2",
       "location": {
         "country": "FR",
-        "region": "PAC"
+        "region": "PAC",
+        "cityId": "pac.toulon"
       },
       "colors": {
         "primary": "#E30613",
@@ -556,7 +590,8 @@
       "leagueId": "fr.nm1",
       "location": {
         "country": "FR",
-        "region": "HDF"
+        "region": "HDF",
+        "cityId": "hdf.dunkerque"
       },
       "colors": {
         "primary": "#1D3A6E",
@@ -571,7 +606,8 @@
       "leagueId": "fr.nm1",
       "location": {
         "country": "FR",
-        "region": "GES"
+        "region": "GES",
+        "cityId": "ges.charleville-mezieres"
       },
       "colors": {
         "primary": "#1D3A6E",
@@ -586,7 +622,8 @@
       "leagueId": "fr.nm1",
       "location": {
         "country": "FR",
-        "region": "PAC"
+        "region": "PAC",
+        "cityId": "pac.fos-sur-mer"
       },
       "colors": {
         "primary": "#1D3A6E",
@@ -646,7 +683,8 @@
       "leagueId": "fr.nm1",
       "location": {
         "country": "FR",
-        "region": "ARA"
+        "region": "ARA",
+        "cityId": "ara.lyon"
       },
       "colors": {
         "primary": "#1D3A6E",
@@ -661,7 +699,8 @@
       "leagueId": "fr.nm1",
       "location": {
         "country": "FR",
-        "region": "BFC"
+        "region": "BFC",
+        "cityId": "bfc.besancon"
       },
       "colors": {
         "primary": "#1D3A6E",
@@ -736,7 +775,8 @@
       "leagueId": "fr.nm1",
       "location": {
         "country": "FR",
-        "region": "GES"
+        "region": "GES",
+        "cityId": "ges.mulhouse"
       },
       "colors": {
         "primary": "#1D3A6E",
@@ -751,7 +791,8 @@
       "leagueId": "fr.nm1",
       "location": {
         "country": "FR",
-        "region": "PDL"
+        "region": "PDL",
+        "cityId": "pdl.angers"
       },
       "colors": {
         "primary": "#1D3A6E",
@@ -766,7 +807,8 @@
       "leagueId": "fr.nm1",
       "location": {
         "country": "FR",
-        "region": "CVL"
+        "region": "CVL",
+        "cityId": "cvl.tours"
       },
       "colors": {
         "primary": "#1D3A6E",
@@ -796,7 +838,8 @@
       "leagueId": "fr.nm1",
       "location": {
         "country": "FR",
-        "region": "CVL"
+        "region": "CVL",
+        "cityId": "cvl.chartres"
       },
       "colors": {
         "primary": "#1D3A6E",
@@ -841,7 +884,8 @@
       "leagueId": "fr.nm1",
       "location": {
         "country": "FR",
-        "region": "OCC"
+        "region": "OCC",
+        "cityId": "occ.toulouse"
       },
       "colors": {
         "primary": "#1D3A6E",
@@ -856,7 +900,8 @@
       "leagueId": "fr.nm1",
       "location": {
         "country": "FR",
-        "region": "BRE"
+        "region": "BRE",
+        "cityId": "bre.rennes"
       },
       "colors": {
         "primary": "#1D3A6E",
@@ -886,7 +931,8 @@
       "leagueId": "fr.nm1",
       "location": {
         "country": "FR",
-        "region": "OCC"
+        "region": "OCC",
+        "cityId": "occ.tarbes"
       },
       "colors": {
         "primary": "#1D3A6E",
@@ -901,7 +947,8 @@
       "leagueId": "fr.nm1",
       "location": {
         "country": "FR",
-        "region": "NAQ"
+        "region": "NAQ",
+        "cityId": "naq.bordeaux"
       },
       "colors": {
         "primary": "#1D3A6E",
@@ -916,7 +963,8 @@
       "leagueId": "fr.nm1",
       "location": {
         "country": "FR",
-        "region": "BRE"
+        "region": "BRE",
+        "cityId": "bre.lorient"
       },
       "colors": {
         "primary": "#1D3A6E",
@@ -931,7 +979,8 @@
       "leagueId": "fr.nm1",
       "location": {
         "country": "FR",
-        "region": "PDL"
+        "region": "PDL",
+        "cityId": "pdl.laval"
       },
       "colors": {
         "primary": "#1D3A6E",
@@ -946,7 +995,8 @@
       "leagueId": "fr.nm1",
       "location": {
         "country": "FR",
-        "region": "IDF"
+        "region": "IDF",
+        "cityId": "idf.paris"
       },
       "colors": {
         "primary": "#002654",
