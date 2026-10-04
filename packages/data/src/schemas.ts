@@ -67,6 +67,11 @@ export const PersonSchema = z.object({
 });
 export type Person = z.infer<typeof PersonSchema>;
 
+export const PeopleFileSchema = z.object({
+  meta: DatasetMetaSchema,
+  people: z.array(PersonSchema),
+});
+
 /** Pack de noms : tout ce qui est un nom propre réel, isolé pour pouvoir être remplacé. */
 /** Catégories de sponsors : un seul contrat actif par catégorie. */
 export const SponsorCategorySchema = z.enum([
@@ -115,6 +120,8 @@ export const NamePackSchema = z.object({
   schools: z.record(z.string(), z.string()).default({}),
   colleges: z.record(z.string(), z.object({ name: z.string(), mascot: z.string() })).default({}),
   brands: z.record(z.string(), z.string()).default({}),
+  /** Salles des clubs (identifiant du club → nom de la salle). */
+  venues: z.record(z.string(), z.string()).default({}),
 });
 export type NamePack = z.infer<typeof NamePackSchema>;
 

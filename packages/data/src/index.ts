@@ -11,6 +11,7 @@ import usCollegesFile from '../nations/us/colleges.json';
 import frNamesFile from '../nations/fr/names.json';
 import frPlacesFile from '../nations/fr/places.json';
 import brandsFile from '../brands/brands.json';
+import frPeopleFile from '../people/fr.json';
 import balanceFile from '../balance/balance.json';
 import {
   BalanceSchema,
@@ -20,6 +21,7 @@ import {
   CollegesFileSchema,
   HighSchoolsFileSchema,
   NamesFileSchema,
+  PeopleFileSchema,
   NationsFileSchema,
   PlacesFileSchema,
   type Balance,
@@ -29,6 +31,7 @@ import {
   type NamePack,
   type NationEntry,
   type Names,
+  type Person,
   type Places,
   type Team,
 } from './schemas';
@@ -129,6 +132,19 @@ export function getNationData(code: string): NationData {
   const data = nationData[code];
   if (!data) throw new Error(`Nation non jouable : ${code}`);
   return data;
+}
+
+/** Personnes réelles (entraîneurs, agents, dirigeants…), sans nom : les noms sont dans le pack. */
+export const people: readonly Person[] = load(
+  PeopleFileSchema,
+  frPeopleFile,
+  'people/fr.json',
+).people;
+
+/** Nom complet d'une personne réelle : « Tony Parker ». */
+export function personName(id: string): string {
+  const entry = names.people[id];
+  return entry ? `${entry.first} ${entry.last}` : id;
 }
 
 /** Pack de noms actif. Changer de pack = changer cette ligne. */

@@ -27,7 +27,7 @@ import { clubRating, leagueOf } from './leagues';
 
 export const EuroOfferSchema = z.object({
   id: z.enum(['a', 'b', 'c', 'd']),
-  kind: z.enum(['pro', 'stagiaire', 'ncaa', 'amateur', 'stay']),
+  kind: z.enum(['pro', 'stagiaire', 'ncaa', 'amateur', 'stay', 'retire']),
   clubId: z.string().optional(),
   level: EuroLevelSchema.optional(),
   contract: EuroContractSchema.optional(),
@@ -121,6 +121,13 @@ function frenchClubs(state: GameState): Team[] {
   return teams.filter((t) => ids.includes(t.id) && !t.tags?.includes('federal'));
 }
 
+/** Clubs professionnels européens : la pyramide française et les grands clubs étrangers. */
+function proClubs(state: GameState): Team[] {
+  const world = ensureWorld(state);
+  const ids = new Set(Object.values(world.leagues).flat());
+  return teams.filter((t) => ids.has(t.id) && t.level === 'euro' && !t.tags?.includes('federal'));
+}
+
 /** Échelon d'une ligue : seniors amateurs et Espoirs, NM1, ÉLITE 2, Betclic ÉLITE, étranger. */
 const LADDER: Record<string, number> = { 'fr.nm1': 1, 'fr.elite2': 2, 'fr.betclic': 3 };
 const ladderOf = (league: string | undefined) => (league ? (LADDER[league] ?? 4) : 0);
@@ -186,10 +193,11 @@ export function euroOffers(state: GameState, rng: Rng): EuroOffer[] {
     }
   }
   // Autres clubs : les plus forts qui veulent du joueur.
-  const wanting = clubs
+  const wanting = proClubs(state)
     .filter(
       (t) =>
         t.id !== formation?.id &&
+        t.id !== europe.clubId &&
         overall >= proRequirement(state, t.id, age) &&
         canClimb(state, t.id),
     )
@@ -235,6 +243,8 @@ export function euroOffers(state: GameState, rng: Rng): EuroOffer[] {
         : undefined;
     offers.push({ kind: 'ncaa', tier, ...(college ? { teamId: college.id } : {}) });
   }
+  // En fin de carrière, on peut choisir de raccrocher.
+  if (age >= 32) offers.splice(Math.min(offers.length, 2), 0, { kind: 'retire' });
   const kept = offers.slice(0, 3);
   kept.push(fallbackOffer(state, age));
   const ids = ['a', 'b', 'c'] as const;
@@ -246,13 +256,19 @@ function fallbackOffer(state: GameState, age: number): Omit<EuroOffer, 'id'> {
   const europe = state.europe!;
   if (europe.level === 'espoirs' && age <= 20)
     return { kind: 'stay', clubId: europe.clubId, level: 'espoirs' };
-  if (europe.level === 'pro' && europe.contract?.kind === 'pro' && !isAmateurClub(europe.clubId)) {
-    // Fin de contrat sans meilleure offre : le club propose de prolonger à l'identique.
+  const pro =
+    europe.level === 'pro' && europe.contract?.kind === 'pro' && !isAmateurClub(europe.clubId);
+  // Encore sous contrat (sollicité en cours de contrat) : rester, sans rien changer.
+  if (pro && euroYearsLeft(europe.contract!, state.clock.season) > 1) {
+    return { kind: 'stay', clubId: europe.clubId, level: 'pro' };
+  }
+  // Fin de contrat : le club propose de prolonger s'il compte encore sur le joueur.
+  if (pro && overallOf(state) >= proRequirement(state, europe.clubId, age) - 2) {
     return {
       kind: 'stay',
       clubId: europe.clubId,
       level: 'pro',
-      contract: proContract(state, europe.clubId, 2),
+      contract: proContract(state, europe.clubId, age >= 31 ? 1 : 2),
     };
   }
   const home = isAmateurClub(europe.clubId)
@@ -265,7 +281,11 @@ function fallbackOffer(state: GameState, age: number): Omit<EuroOffer, 'id'> {
 /** Le joueur choisit une proposition : elle s'appliquera au début de la saison suivante. */
 export function acceptEuroOffer(state: GameState, offer: EuroOffer): void {
   const europe = state.europe!;
-  state.flags = state.flags.filter((f) => f !== 'contract_decision');
+  state.flags = state.flags.filter((f) => f !== 'contract_decision' && f !== 'wants_out');
+  if (offer.kind === 'retire') {
+    state.flags.push('retire');
+    return;
+  }
   if (offer.kind === 'ncaa' && offer.tier) {
     europe.next = {
       clubId: europe.clubId,
@@ -299,5 +319,10 @@ export function needsContractDecision(state: GameState): boolean {
       euroYearsLeft(europe.contract, state.clock.season) <= 1
     );
   if (!europe.contract || europe.contract.kind !== 'pro') return true;
-  return euroYearsLeft(europe.contract, state.clock.season) <= 1;
+  if (euroYearsLeft(europe.contract, state.clock.season) <= 1) return true;
+  // En cours de contrat : une star d'un club hors EuroLeague est sollicitée, et un joueur qui
+  // demande à partir écoute les propositions.
+  const last = state.career.seasons.at(-1);
+  const cup = ensureWorld(state).cups[europe.clubId];
+  return state.flags.includes('wants_out') || (last?.role === 'star' && cup !== 'euroleague');
 }

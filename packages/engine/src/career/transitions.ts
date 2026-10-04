@@ -375,7 +375,10 @@ function applyEuroMove(state: GameState, rng: Rng): boolean {
   if (move.track === 'academy' && !isAmateurClub(move.clubId)) europe.formationClubId = move.clubId;
   if (move.contract) europe.contract = move.contract;
   else delete europe.contract;
-  if (changedClub) freshStart(state);
+  if (changedClub) {
+    freshStart(state);
+    if (move.level === 'pro') addFlag(state, 'new_club');
+  }
   if (state.phase === 'fr_youth') enterEuroPro(state);
   return true;
 }
@@ -430,6 +433,7 @@ function endYouthYear(state: GameState, rng: Rng): void {
 function endEuroYear(state: GameState, rng: Rng): void {
   const europe = state.europe!;
   if (europe.level === 'pro') europe.proSeasons += 1;
+  removeFlags(state, 'new_club', 'euro_extended');
   if (ageAtSeasonStart(state) >= MAX_CAREER_AGE) exitCareer(state, 'retired', 'age');
   else if (state.flags.includes('retire')) exitCareer(state, 'retired', 'choice');
   else applyEuroMove(state, rng);

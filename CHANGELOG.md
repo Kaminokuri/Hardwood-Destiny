@@ -26,8 +26,16 @@ Développement de la 2.0.0 « Kaio » : la France, deuxième nation jouable (enc
 - Salaires européens versés en euros (convention, contrat pro), petits boulots possibles en seniors amateurs.
 - Forces des clubs européens recalées sur l'échelle NBA (Betclic ÉLITE environ 62-71, grands clubs d'EuroLeague jusqu'à 73) ; nouveaux réglages de contrats dans le fichier d'équilibre (effectifs, marge, bonus des jeunes, bourse universitaire).
 
+- Saisons pros en Europe : classement de la saison régulière (le club du joueur garde son vrai bilan face aux autres clubs simulés), playoffs pour les huit premiers en séries (quarts au meilleur des 3, demies et finale au meilleur des 5), parcours en coupe d'Europe (EuroLeague, EuroCup, BCL, FIBA Europe Cup) jusqu'au Final Four et au titre.
+- Distinctions des ligues européennes : MVP, cinq majeur, meilleur jeune, meilleur défenseur, aux seuils de la NBA décalés selon le niveau de la ligue ; titres et trophées au palmarès (« Champion · Betclic ÉLITE », « Vainqueur de l'EuroLeague »…).
+- Transferts : les grands clubs étrangers d'EuroLeague entrent dans le marché, une star d'un club hors EuroLeague (ou un joueur qui demande à partir) est sollicitée en cours de contrat, prolongations anticipées, choix de prendre sa retraite à partir de 32 ans.
+- 20 événements de la carrière pro : présentation à la presse, bureau du coach, derby, soirées d'EuroLeague et de coupe d'Europe, coéquipier américain, brassard de capitaine, supporters, Leaders Cup, Coupe de France, vie à l'étranger, prolongation, course au MVP, blessure, appel de l'EuroLeague, salaires en retard, transmission aux jeunes, corps qui vieillit, maintien, course au titre.
+- Vraies personnes : les entraîneurs confirmés pour 2026-27 (ASVEL, JL Bourg, Paris, Saint-Quentin) dans un fichier séparé, noms dans le pack ; les autres clubs ont des entraîneurs générés, qui changent au fil des saisons. Salles des clubs de Betclic ÉLITE. Nouvelles variables de texte {{coach}} et {{arena}}.
+- Profil : panneau « Carrière en Europe » (club, ligue, coupe d'Europe, contrat en euros) ; bilan de saison européen (rang, playoffs, coupe d'Europe).
+
 ### Corrigé
 
+- Le recrutement universitaire américain n'apparaît plus dans le profil d'un joueur français resté en Europe.
 - Un joueur venu d'Europe qui rejoint une université américaine de second niveau s'installe dans une région des États-Unis (il n'avait plus d'adversaires).
 - Une suite d'événement programmée ne peut plus prendre la place d'une décision de calendrier (draft, choix du lycée, carrefour des 15 ans…) : elle attend le tour suivant.
 

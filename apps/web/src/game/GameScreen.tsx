@@ -12,6 +12,7 @@ import { AcademicsPanel } from '../components/AcademicsPanel';
 import { CareerStats } from '../components/CareerStats';
 import { CollegePanel } from '../components/CollegePanel';
 import { ProPanel } from '../components/ProPanel';
+import { EuroPanel } from '../components/EuroPanel';
 import { PalmaresPanel } from '../components/PalmaresPanel';
 import { SponsorsPanel } from '../components/SponsorsPanel';
 import { FinancesPanel } from '../components/FinancesPanel';
@@ -93,6 +94,7 @@ export function GameScreen({
       {tab === 'profile' ? (
         <>
           <ProfileCard state={state} />
+          <EuroPanel state={state} />
           <ProPanel state={state} />
           <PalmaresPanel state={state} />
           <SponsorsPanel state={state} />
@@ -132,6 +134,7 @@ export function GameScreen({
         <section className="turn">
           <h2 className="screen-title">{t('game.endTitle')}</h2>
           <p className="caption">{t('game.endText')}</p>
+          <EuroPanel state={state} />
           <ProPanel state={state} />
           {state.college && <CollegePanel state={state} />}
           <AcademicsPanel state={state} />

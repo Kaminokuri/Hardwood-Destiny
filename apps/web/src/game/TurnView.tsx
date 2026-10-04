@@ -287,6 +287,12 @@ function euroOption(
           league: labels.leagueName(`fr.${offer.level ?? 'nm2'}`),
         }),
       };
+    case 'retire':
+      return {
+        ...base,
+        title: t('formation.euro.retire'),
+        description: t('formation.euro.retireDetail'),
+      };
     case 'stay':
       return offer.level === 'espoirs'
         ? {

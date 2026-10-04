@@ -368,3 +368,4 @@ fy:
       ncaa: 'Tu acceptes une bourse de {{target}}. Direction les États-Unis et le basket universitaire.'
       amateur: 'Tu joueras en seniors avec {{target}}. Le basket amateur, et la porte toujours ouverte.'
       stay: 'Tu restes à {{target}}. Une saison de plus pour grandir.'
+      retire: 'Tu mets un terme à ta carrière.'

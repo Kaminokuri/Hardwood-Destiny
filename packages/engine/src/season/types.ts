@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ObjectiveSchema } from './objectives';
+import { CupResultSchema } from '../career/europeSeason';
 
 export const RoleSchema = z.enum(['bench', 'rotation', 'starter', 'star']);
 export type Role = z.infer<typeof RoleSchema>;
@@ -98,6 +99,8 @@ export const SeasonStateSchema = z.object({
   objective: ObjectiveSchema.optional(),
   /** Europe : ligue de l'équipe (« fr.u18_elite », « fr.betclic »…). */
   league: z.string().optional(),
+  /** Europe : rang final de la saison régulière. */
+  rank: z.number().int().min(1).optional(),
 });
 export type SeasonState = z.infer<typeof SeasonStateSchema>;
 
@@ -114,6 +117,10 @@ export const SeasonRecordSchema = z.object({
   teamId: z.string().optional(),
   /** Europe : ligue de la saison (« fr.u18_elite », « fr.betclic »…). */
   league: z.string().optional(),
+  /** Europe : rang final de la saison régulière. */
+  rank: z.number().int().min(1).optional(),
+  /** Europe : parcours en coupe d'Europe. */
+  cup: CupResultSchema.optional(),
   /** Lycée de la saison (les lycées locaux n'ont pas d'identifiant dans le pack de noms). */
   school: z
     .object({ id: z.string(), kind: z.enum(['real', 'local']), cityId: z.string().optional() })

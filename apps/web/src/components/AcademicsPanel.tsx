@@ -14,6 +14,11 @@ export function AcademicsPanel({ state }: { state: GameState }) {
   const { t } = useTranslation();
   const schoolName = useSchoolName(state);
   const { academics, recruiting, school } = state;
+  // Recrutement universitaire américain : seulement pour qui passe par le lycée aux États-Unis.
+  const recruited =
+    state.player.identity.nationality === 'US' ||
+    state.phase === 'high_school' ||
+    recruiting.stars > 0;
   const offersByTier = TIERS.map((tier) => ({
     tier,
     count: recruiting.offers.filter((o) => o.tier === tier).length,
@@ -48,13 +53,17 @@ export function AcademicsPanel({ state }: { state: GameState }) {
             <dd>{t(`eligibility.${academics.eligibility}`)}</dd>
           </>
         )}
-        <dt>{t('recruiting.offers')}</dt>
-        <dd>
-          <Stars count={recruiting.stars} />{' '}
-          {offersByTier.length === 0
-            ? t('recruiting.noOffers')
-            : offersByTier.map((o) => `${t(`tiers.short.${o.tier}`)} ×${o.count}`).join(' · ')}
-        </dd>
+        {recruited && (
+          <>
+            <dt>{t('recruiting.offers')}</dt>
+            <dd>
+              <Stars count={recruiting.stars} />{' '}
+              {offersByTier.length === 0
+                ? t('recruiting.noOffers')
+                : offersByTier.map((o) => `${t(`tiers.short.${o.tier}`)} ×${o.count}`).join(' · ')}
+            </dd>
+          </>
+        )}
         {recruiting.committed && (
           <>
             <dt />

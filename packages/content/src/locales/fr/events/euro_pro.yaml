@@ -1,0 +1,355 @@
+# Europe, carrière pro. Variables : {{club}}, {{coach}}, {{arena}}, {{city}}.
+ep:
+  new_club:
+    title: La présentation
+    text: 'Conférence de presse dans les salons de {{arena}}. Maillot de {{club}} sur les épaules, flashs des photographes. {{coach}} te présente aux journalistes.'
+    options:
+      a:
+        label: Parler du projet collectif
+        result: Discours humble et sincère. Les supporters adoptent tout de suite leur recrue.
+      b:
+        label: Promettre un titre
+        result: Gros titres dans la presse. Les anciens du vestiaire tiquent un peu.
+      c:
+        label: Saluer tes nouveaux coéquipiers
+        result: Tu cites chacun d'eux. Le vestiaire apprécie l'attention.
+      d:
+        label: Dire que tu es là pour travailler
+        result: '« Exactement ce que je voulais entendre », glisse {{coach}}.'
+
+  coach_trust:
+    title: Le bureau du coach
+    text: "{{coach}} t'attend dans son bureau, la vidéo du dernier match sur l'écran. « On doit parler de ton rôle. »"
+    options:
+      a:
+        label: Accepter le rôle qu'il te donne
+        result: Tu fais ce qu'on attend de toi. La confiance s'installe.
+      b:
+        label: Réclamer un rôle plus important
+        success: "« D'accord. Je te donne les clés ce week-end. »"
+        failure: Le ton monte. Tu ressors avec l'envie d'aller voir ailleurs.
+      c:
+        label: Lui demander ce qui te manque
+        result: Il te détaille trois points précis. Tu sais quoi travailler.
+      d:
+        label: Parler du groupe plutôt que de toi
+        result: Il apprécie ton état d'esprit.
+
+  derby:
+    title: Le derby
+    text: "Le derby de la saison à {{arena}}. Toute la région est là, les deux kops se répondent depuis l'échauffement."
+    options:
+      a:
+        label: Prendre le match en main
+        success: Tu marques les paniers décisifs. La salle chavire.
+        failure: Soirée frustrante. L'adversaire l'emporte.
+      b:
+        label: Éteindre leur meilleur joueur
+        success: Il ne passe jamais. Victoire au mental.
+        failure: Il trouve la faille. Défaite.
+      c:
+        label: Faire briller tes coéquipiers
+        result: Tu distribues, tout le monde marque. Victoire collective.
+      d:
+        label: Répondre au public adverse
+        result: Sifflets toute la soirée. La presse en parle, {{coach}} un peu moins.
+
+  euroleague_night:
+    title: Soirée d'EuroLeague
+    text: "Déplacement chez un géant d'EuroLeague. Quinze mille fans, des fumigènes, des chants à vous glacer le sang. Les recruteurs NBA sont dans les tribunes."
+    options:
+      a:
+        label: Prendre les tirs qui comptent
+        success: Tu plantes trois paniers primés sous les sifflets. Les recruteurs prennent des notes.
+        failure: L'ambiance te paralyse. Soirée oubliable.
+      b:
+        label: Défendre sur leur star
+        success: Tu la limites à huit points. Tout le continent en parle.
+        failure: Elle te fait la leçon. Tu apprends.
+      c:
+        label: Absorber l'expérience
+        result: Tu comprends ce qu'est le plus haut niveau européen.
+      d:
+        label: Souder l'équipe dans la tempête
+        result: Le groupe tient bon ensemble, quoi qu'il arrive.
+
+  cup_night:
+    title: Soirée européenne
+    text: "Match de coupe d'Europe en milieu de semaine. Long voyage, adversaire inconnu, et une qualification en jeu."
+    options:
+      a:
+        label: Te montrer sur la scène européenne
+        success: Grosse performance. Ton nom circule hors de France.
+        failure: Fatigue du voyage, soirée sans.
+      b:
+        label: Apprendre à découvrir un autre basket
+        result: Un autre style, d'autres codes. Tu enrichis ton jeu.
+      c:
+        label: Te ménager pour le championnat
+        result: Tu gères tes efforts. {{coach}} n'apprécie qu'à moitié.
+      d:
+        label: Profiter du voyage avec l'équipe
+        result: Ces déplacements soudent le groupe.
+
+  american_teammate:
+    title: L'Américain
+    text: "Ton coéquipier américain a joué en NBA et en EuroLeague. Il a tout vu, tout connu, et il t'a à la bonne."
+    options:
+      a:
+        label: Lui demander de te prendre sous son aile
+        result: Il te transmet ses secrets, de la lecture du jeu à la récupération.
+      b:
+        label: Lui voler ses moves
+        result: Après les séances, vous enchaînez les un-contre-un. Tu progresses.
+      c:
+        label: Lui faire découvrir la ville
+        result: Vous devenez amis. L'ambiance du vestiaire s'en ressent.
+      d:
+        label: T'inspirer de son professionnalisme
+        result: 'Diététique, musculation, sommeil : tu copies sa routine.'
+
+  captain:
+    title: Le brassard
+    text: "Avant la reprise, {{coach}} réunit le groupe. « Cette saison, notre capitaine, c'est toi. »"
+    options:
+      a:
+        label: Accepter avec fierté
+        result: Tu portes le brassard. Le vestiaire te suit.
+      b:
+        label: Proposer de le partager avec un ancien
+        result: Geste apprécié. Le groupe est uni.
+      c:
+        label: Accepter et prendre la parole en public
+        result: Tu deviens le visage du club. Ça demande de l'énergie.
+      d:
+        label: Refuser, tu préfères parler sur le terrain
+        result: '{{coach}} est déçu, mais respecte ton choix.'
+
+  fans:
+    title: Les supporters
+    text: "Ton nom est chanté par toute la salle. Après le match, une foule t'attend à la sortie pour des photos et des autographes."
+    options:
+      a:
+        label: Prendre le temps avec chacun
+        result: Une heure de selfies. Les fans t'adorent.
+      b:
+        label: Organiser une séance de dédicaces
+        result: File d'attente interminable. Ta cote monte, ta fatigue aussi.
+      c:
+        label: Mettre en avant toute l'équipe
+        result: Tu fais venir tes coéquipiers. Belle image.
+      d:
+        label: Rentrer te reposer
+        result: Tu salues de loin. La récupération d'abord.
+
+  leaders_cup:
+    title: La Leaders Cup
+    text: "Février : les meilleurs clubs de la première partie de saison s'affrontent pendant un week-end pour la Leaders Cup. Trois matchs pour un trophée."
+    options:
+      a:
+        label: Porter l'équipe
+        success: Vous gagnez des matchs couperets. Ton leadership fait la différence.
+        failure: Élimination frustrante.
+      b:
+        label: Faire parler ton adresse
+        success: Récital de tirs. Le public est debout.
+        failure: Le cercle se ferme. Défaite.
+      c:
+        label: Jouer pour le collectif
+        result: Tu fais tourner. L'équipe joue juste.
+      d:
+        label: Te reposer pour le championnat
+        result: '{{coach}} te fait souffler. Pas de trophée pour toi.'
+
+  french_cup:
+    title: La Coupe de France
+    text: "Coupe de France dans un petit gymnase surchauffé. L'équipe de division inférieure rêve de l'exploit, et tout le village est venu."
+    options:
+      a:
+        label: Tuer le match tôt
+        success: Tu plies l'affaire en vingt minutes. Pas de surprise.
+        failure: Exploit des petits ! Vous êtes éliminés.
+      b:
+        label: Prendre le temps pour les enfants après le match
+        result: Photos, maillots signés, sourires. Une belle soirée.
+      c:
+        label: Montrer l'exemple en défense
+        success: Ton intensité donne le ton. Qualification.
+        failure: L'adversaire y croit jusqu'au bout et l'emporte.
+      d:
+        label: Laisser jouer les remplaçants
+        result: Repos bienvenu.
+
+  abroad:
+    title: La vie à l'étranger
+    text: 'Nouveau pays, nouvelle langue. Les supermarchés, les panneaux, les blagues du vestiaire : tout est différent. Le basket, lui, reste le même.'
+    options:
+      a:
+        label: Apprendre la langue avec tes coéquipiers
+        result: Tes premières phrases font rire tout le vestiaire. Tu t'intègres.
+      b:
+        label: Faire venir ta famille
+        result: La maison se remplit. Tu te sens chez toi.
+      c:
+        label: Te concentrer sur le système du coach
+        result: Tu comprends vite ce qu'on attend de toi sur le terrain.
+      d:
+        label: Avoir le mal du pays
+        result: La France te manque. Ton agent le sait.
+
+  extension:
+    title: La prolongation
+    text: "Le club veut te garder. Ton agent pose l'offre sur la table : prolongation, avec un salaire revalorisé."
+    options:
+      a:
+        label: Prolonger de deux saisons
+        result: Tu t'engages durablement. Le club et les supporters sont ravis.
+      b:
+        label: Prolonger d'une saison
+        result: Un compromis. Tu gardes de la liberté.
+      c:
+        label: Refuser et regarder ailleurs
+        result: Ton agent va sonder le marché.
+      d:
+        label: Remettre la discussion à plus tard
+        result: Rien ne presse. On en reparlera.
+
+  mvp_race:
+    title: La course au MVP
+    text: 'Ton nom revient dans toutes les discussions pour le titre de MVP. Les journalistes te suivent partout.'
+    options:
+      a:
+        label: Remercier l'équipe à chaque interview
+        result: Humble et apprécié. Tes coéquipiers jouent pour toi.
+      b:
+        label: Viser le titre ouvertement
+        success: Tu enchaînes les grosses performances. Le trophée se rapproche.
+        failure: Tu forces ton jeu, l'équipe en pâtit.
+      c:
+        label: Ignorer le bruit
+        result: Tu restes concentré sur le travail.
+      d:
+        label: Savourer le moment
+        result: Tu profites. C'est une belle saison.
+
+  injury:
+    title: La blessure
+    text: "Ton genou a tourné à l'atterrissage. Le médecin du club parle de plusieurs semaines. Les playoffs approchent."
+    options:
+      a:
+        label: Suivre le protocole à la lettre
+        result: Tu manqueras quelques matchs, mais tu reviendras à 100 %.
+      b:
+        label: Jouer avec une genouillère
+        success: Tu tiens. Le vestiaire salue ton courage.
+        failure: Le genou lâche pour de bon. Longue absence.
+      c:
+        label: Payer un spécialiste réputé
+        result: Diagnostic précis, retour plus rapide.
+      d:
+        label: Rentrer te soigner en famille
+        result: Les tiens t'entourent pendant la convalescence.
+
+  euroleague_interest:
+    title: L'appel de l'EuroLeague
+    text: "Ton agent t'appelle, surexcité : un club d'EuroLeague a demandé ton dossier. Ici, {{coach}} compte sur toi."
+    options:
+      a:
+        label: Dire à ton agent d'avancer
+        result: Le dossier est ouvert. L'été pourrait tout changer.
+      b:
+        label: Rester fidèle à ton club
+        result: Le club l'apprend et t'en est reconnaissant.
+      c:
+        label: Te servir de l'intérêt pour prolonger
+        result: Le club met une prolongation sur la table, mieux payée.
+      d:
+        label: Ne pas t'emballer et travailler
+        result: Tu restes concentré. Les bonnes choses arriveront.
+
+  unpaid:
+    title: Les salaires en retard
+    text: "Les salaires ne tombent plus. Le président parle de difficultés passagères, d'un investisseur qui arrive. Dans le vestiaire, l'inquiétude monte."
+    options:
+      a:
+        label: Rester solidaire du groupe
+        result: Vous serrez les rangs. Ces moments forgent un vestiaire.
+      b:
+        label: Demander à ton agent de te trouver une porte de sortie
+        result: Tu prépares ton départ.
+      c:
+        label: Aider le coéquipier le plus en difficulté
+        result: Tu avances de l'argent à un jeune père de famille. Le vestiaire ne l'oubliera pas.
+      d:
+        label: Faire confiance au club
+        result: Tu restes. Pourvu que le président dise vrai.
+
+  young_mentor:
+    title: Le jeune du centre
+    text: "Un jeune du centre de formation te suit partout à l'entraînement. Il te rappelle quelqu'un : toi, il y a dix ans."
+    options:
+      a:
+        label: Le prendre sous ton aile
+        result: Tu lui transmets ce qu'on t'a appris. Le vestiaire voit un leader.
+      b:
+        label: Le signaler à {{coach}}
+        result: Le coach apprécie ton regard.
+      c:
+        label: Le défier en un-contre-un
+        result: Il te fait transpirer. Ça te garde jeune.
+      d:
+        label: Garder ton énergie pour toi
+        result: Tu te concentres sur ta récupération.
+
+  veteran_body:
+    title: Le corps qui vieillit
+    text: "La reprise fait plus mal qu'avant. Tes genoux grincent, la récupération prend plus de temps. Il faut s'adapter."
+    options:
+      a:
+        label: Engager un préparateur spécialisé
+        result: Programme adapté, tu retrouves de l'énergie.
+      b:
+        label: Jouer plus intelligemment, moins vite
+        result: Tu compenses la vitesse par la lecture du jeu.
+      c:
+        label: Lever le pied en présaison
+        result: Tu te préserves. {{coach}} s'inquiète un peu.
+      d:
+        label: Travailler encore plus dur
+        result: Tu refuses de vieillir. Ton corps proteste.
+
+  relegation:
+    title: Le maintien
+    text: "Le club est dans la zone rouge. Chaque match est une finale, et la peur s'installe dans le vestiaire."
+    options:
+      a:
+        label: Prendre la parole avant le match
+        success: Tes mots réveillent le groupe. Victoire vitale.
+        failure: Rien n'y fait. Encore une défaite.
+      b:
+        label: Travailler plus que jamais
+        result: Tu donnes l'exemple. {{coach}} apprécie.
+      c:
+        label: Penser déjà à ton avenir ailleurs
+        result: Ton agent prépare le terrain. Le vestiaire le sent.
+      d:
+        label: Garder le sourire dans la tempête
+        result: Ton optimisme fait du bien à tout le monde.
+
+  title_race:
+    title: La course au titre
+    text: 'Vous êtes en tête du championnat. Chaque victoire rapproche du titre, chaque défaite fait parler.'
+    options:
+      a:
+        label: Prendre le dernier tir quand ça compte
+        success: Dedans ! Une victoire qui sent le titre.
+        failure: Raté. La course est relancée.
+      b:
+        label: Garder le groupe concentré
+        result: Personne ne s'enflamme. Vous avancez.
+      c:
+        label: Gérer ton physique pour les playoffs
+        result: Tu te préserves pour le sprint final.
+      d:
+        label: Annoncer que vous serez champions
+        result: Les médias adorent. {{coach}} beaucoup moins.

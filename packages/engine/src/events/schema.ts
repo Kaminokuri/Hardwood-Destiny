@@ -150,6 +150,8 @@ export const EffectSchema = z.union([
   z.object({ draftStock: z.number() }).strict(),
   /** Appel en NBA : contrat de 10 jours (salaire versé, compteur d'appels). */
   z.object({ callUp: z.literal(true) }).strict(),
+  /** Europe : prolongation du contrat en cours (saisons ajoutées, salaire revalorisé de 15 %). */
+  z.object({ euroExtension: z.number().int().min(1).max(4) }).strict(),
   /** Prolongation de contrat NBA, en part de la valeur sur le marché (ex. 0.9). */
   z.object({ extension: z.number().min(0.5).max(1.2) }).strict(),
   /** Transfert vers une autre équipe NBA (choisie par le moteur). */

@@ -1,6 +1,7 @@
 import type { SeasonRecord } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { teamDisplayName } from '@hd/data';
+import { names, teamDisplayName } from '@hd/data';
+import { useClubName, useLeagueName } from './useClubName';
 import { pct, perGame } from './format';
 import { useCollegeName } from './useCollegeName';
 
@@ -8,6 +9,9 @@ import { useCollegeName } from './useCollegeName';
 export function SeasonSummary({ summary }: { summary: SeasonRecord }) {
   const { t } = useTranslation();
   const collegeName = useCollegeName();
+  const clubName = useClubName();
+  const leagueName = useLeagueName();
+  const european = summary.phase === 'fr_youth' || summary.phase === 'euro_pro';
   const line = summary.totals;
   const { playoffs } = summary;
   const cells: [string, string][] = [
@@ -27,11 +31,13 @@ export function SeasonSummary({ summary }: { summary: SeasonRecord }) {
         {t('season.summaryTitle', { year: t(`schoolYears.${summary.schoolYear}`) })}
       </h3>
       <p className="notice">
-        {summary.phase === 'ncaa'
-          ? collegeName(summary.teamId)
-          : (summary.phase === 'nba' || summary.phase === 'g_league') && summary.teamId
-            ? teamDisplayName(summary.teamId)
-            : t(`levels.${summary.level}`)}{' '}
+        {european
+          ? `${clubName(summary.teamId)} · ${leagueName(summary.league)}`
+          : summary.phase === 'ncaa'
+            ? collegeName(summary.teamId)
+            : (summary.phase === 'nba' || summary.phase === 'g_league') && summary.teamId
+              ? teamDisplayName(summary.teamId)
+              : t(`levels.${summary.level}`)}{' '}
         · {summary.redshirt ? t('ncaa.redshirt') : t(`roles.${summary.role}`)} ·{' '}
         {t('season.record', { wins: summary.wins, losses: summary.losses })}
       </p>
@@ -59,7 +65,38 @@ export function SeasonSummary({ summary }: { summary: SeasonRecord }) {
           ))}
         </ul>
       )}
-      {summary.phase === 'nba' ? (
+      {european && summary.rank !== undefined ? (
+        <>
+          <p className="notice">{t('euroSeason.rank', { rank: summary.rank })}</p>
+          <p className={`playoffs ${playoffs.champion ? 'is-champion' : ''}`}>
+            {playoffs.champion
+              ? t('euroSeason.champion', { league: leagueName(summary.league) })
+              : playoffs.qualified
+                ? t('euroSeason.eliminated', {
+                    round: t(`euroSeason.rounds.${playoffs.roundReached}`),
+                  })
+                : t('euroSeason.missed')}
+          </p>
+          {summary.cup && (
+            <p className={`notice ${summary.cup.round === 'champion' ? 'notice-highlight' : ''}`}>
+              {t('euroSeason.cupLine', {
+                cup: names.leagues[summary.cup.id]?.name ?? summary.cup.id,
+                result: t(`euroSeason.cup.${summary.cup.round}`),
+              })}
+            </p>
+          )}
+          {summary.playoffTotals && summary.playoffTotals.games > 0 && (
+            <p className="notice">
+              {t('nba.playoffLine', {
+                pts: perGame(summary.playoffTotals, 'pts'),
+                reb: perGame(summary.playoffTotals, 'reb'),
+                ast: perGame(summary.playoffTotals, 'ast'),
+                games: summary.playoffTotals.games,
+              })}
+            </p>
+          )}
+        </>
+      ) : summary.phase === 'nba' ? (
         <>
           <p className={`playoffs ${playoffs.champion ? 'is-champion' : ''}`}>
             {playoffs.champion

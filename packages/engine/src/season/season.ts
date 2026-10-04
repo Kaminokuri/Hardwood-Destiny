@@ -5,6 +5,7 @@ import { NO_PASS_NO_PLAY_GPA } from '../player/academics';
 import { isInjured, passInjuryGame } from '../career/injury';
 import { NBA_ROSTER_OFFSET, NBA_TEAM_MEAN } from '../career/nba';
 import { euroSeasonSetup } from '../career/europe';
+import { EURO_PLAYOFF_ROUNDS, EURO_SERIES_WINS, playoffOpponent } from '../career/europeSeason';
 import { hostNation } from '../core/nation';
 import { overallRating } from '../player/overall';
 import { MINUTES_BY_ROLE, computeRole } from './role';
@@ -418,6 +419,59 @@ export function playNbaPlayoffs(
   return games;
 }
 
+/**
+ * Playoffs d'une ligue pro européenne, du tour `from` au tour `to` : quarts au meilleur des 3,
+ * demies et finale au meilleur des 5, contre les clubs classés en face.
+ */
+export function playEuroPlayoffs(
+  state: GameState,
+  rng: Rng,
+  effects: MatchEffects,
+  from: number,
+  to: number,
+): GameRecord[] {
+  const season = state.season!;
+  const qualified = state.flags.includes('playoffs_qualified');
+  season.playoffs ??= { qualified, roundReached: 0, champion: false };
+  const playoffs = season.playoffs;
+  if (!playoffs.qualified || state.flags.includes('playoffs_out') || playoffs.champion) return [];
+  const games: GameRecord[] = [];
+  let pendingEffects = effects.result !== undefined || Object.keys(effects.stats).length > 0;
+  for (let round = from; round <= Math.min(to, EURO_PLAYOFF_ROUNDS); round++) {
+    playoffs.roundReached = round;
+    const opponent = playoffOpponent(state, season.league ?? '', season.rank ?? 8, round, rng);
+    const needed = EURO_SERIES_WINS[round - 1]!;
+    let wins = 0;
+    let losses = 0;
+    while (wins < needed && losses < needed) {
+      const sitting = isInjured(state);
+      let game = simulateGame(
+        rng,
+        playerContext(state, season),
+        sitting ? season.teamRating : effectiveTeamRating(state, season),
+        opponent,
+        round,
+        sitting,
+      );
+      if (pendingEffects && !sitting && (wins === needed - 1 || losses === needed - 1)) {
+        game = applyFeatured([game], effects)[0]!;
+        pendingEffects = false;
+      }
+      passInjuryGame(state);
+      games.push(game);
+      if (game.win) wins++;
+      else losses++;
+    }
+    if (losses === needed) {
+      state.flags.push('playoffs_out');
+      break;
+    }
+    if (round === EURO_PLAYOFF_ROUNDS) playoffs.champion = true;
+  }
+  season.games.push(...games);
+  return games;
+}
+
 export function totals(games: readonly GameRecord[]): StatLine {
   return games.reduce((sum, g) => addLines(sum, g.line), { ...EMPTY_LINE });
 }
@@ -444,8 +498,9 @@ export function finishSeason(state: GameState, schoolYear: string): SeasonRecord
           : phase === 'fr_youth' || phase === 'euro_pro'
             ? state.europe?.clubId
             : undefined;
-  // En NBA, les statistiques de carrière sont celles de la saison régulière ; les playoffs à part.
-  const nba = phase === 'nba';
+  // En NBA (et chez les pros en Europe), les statistiques de carrière sont celles de la saison
+  // régulière ; les playoffs à part.
+  const nba = phase === 'nba' || (phase === 'euro_pro' && state.europe?.level === 'pro');
   const playoffGames = season.games.filter((g) => g.playoffRound);
   const result: SeasonRecord = {
     season: state.clock.season,
@@ -453,6 +508,7 @@ export function finishSeason(state: GameState, schoolYear: string): SeasonRecord
     phase,
     ...(teamId ? { teamId } : {}),
     ...(season.league ? { league: season.league } : {}),
+    ...(season.rank ? { rank: season.rank } : {}),
     ...(phase === 'high_school' && state.school
       ? {
           school: {

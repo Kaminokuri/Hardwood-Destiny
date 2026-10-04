@@ -49,7 +49,14 @@ export function careerHonours(state: GameState): Honour[] {
       });
     }
     if (s.playoffs.champion) {
-      const id = phase === 'nba' ? 'nba_champion' : TITLE[phase];
+      // Europe : titre de la ligue de la saison (« league_title:fr.betclic »).
+      const european = phase === 'fr_youth' || phase === 'euro_pro';
+      const id =
+        phase === 'nba'
+          ? 'nba_champion'
+          : european && s.league
+            ? `league_title:${s.league}`
+            : TITLE[phase];
       if (id) honours.push({ category: 'title', id, season: s.season, teamId: s.teamId });
     }
     if (phase === 'nba' && !nbaDebut) {
@@ -58,7 +65,13 @@ export function careerHonours(state: GameState): Honour[] {
     }
     for (const award of s.awards ?? []) {
       if (award === 'champion') continue;
-      honours.push({ category: 'award', id: award, season: s.season, teamId: s.teamId });
+      // Coupe d'Europe gagnée : un titre ; distinction d'une ligue européenne : précisée par la ligue.
+      if (award.endsWith('_champion')) {
+        honours.push({ category: 'title', id: award, season: s.season, teamId: s.teamId });
+      } else {
+        const id = award.startsWith('euro_') && s.league ? `${award}:${s.league}` : award;
+        honours.push({ category: 'award', id, season: s.season, teamId: s.teamId });
+      }
     }
   }
   const draft = state.pro.draft;

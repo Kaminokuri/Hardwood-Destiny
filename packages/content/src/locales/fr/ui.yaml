@@ -230,6 +230,15 @@ honours:
   olympics_silver: "Médaille d'argent · Jeux olympiques"
   olympics_bronze: 'Médaille de bronze · Jeux olympiques'
   olympics_selection: 'Sélection Team USA · Jeux olympiques'
+  league_title: 'Champion · {{league}}'
+  euro_mvp: 'MVP · {{league}}'
+  euro_all_league: 'Cinq majeur · {{league}}'
+  euro_young: 'Meilleur jeune · {{league}}'
+  euro_dpoy: 'Meilleur défenseur · {{league}}'
+  euroleague_champion: Vainqueur de l'EuroLeague
+  eurocup_champion: Vainqueur de l'EuroCup
+  bcl_champion: Vainqueur de la Basketball Champions League
+  fiba_europe_cup_champion: Vainqueur de la FIBA Europe Cup
 
 score:
   title: Points de carrière
@@ -685,6 +694,8 @@ formation:
     stayEspoirsDetail: Une saison de plus pour mûrir au centre de formation
     stayPro: 'Prolonger à {{club}}'
     formationClub: Club formateur
+    retire: Prendre ta retraite
+    retireDetail: Raccrocher les baskets à la fin de la saison
   context: '{{club}} · {{league}} · {{role}} · {{age}} ans'
   contextPreseason: '{{club}} · saison {{season}} · {{age}} ans'
 
@@ -823,6 +834,14 @@ awards:
   sixth_man: Meilleur 6e homme
   champion: Champion NBA
   finals_mvp: MVP des Finales
+  euro_mvp: MVP du championnat
+  euro_all_league: Cinq majeur du championnat
+  euro_young: Meilleur jeune du championnat
+  euro_dpoy: Meilleur défenseur du championnat
+  euroleague_champion: Vainqueur de l'EuroLeague
+  eurocup_champion: Vainqueur de l'EuroCup
+  bcl_champion: Vainqueur de la BCL
+  fiba_europe_cup_champion: Vainqueur de la FIBA Europe Cup
   earned: 'Distinction : {{award}} !'
 
 nba:
@@ -1098,3 +1117,37 @@ byNation:
       former_player_brother:
         label: Grand frère ancien joueur
         description: 'Il a joué en Nationale et te transmet tout. Bonus : QI basket, tir, défense.'
+
+# Personnages des textes quand aucun nom n'est connu.
+people:
+  coachGeneric: ton coach
+  arenaGeneric: la salle
+
+# Saison européenne : classement, playoffs, coupe d'Europe.
+euroSeason:
+  rank: '{{rank}}e de la saison régulière'
+  champion: 'Champion · {{league}} !'
+  eliminated: 'Éliminé en {{round}}'
+  missed: Pas qualifié pour les playoffs
+  rounds:
+    '1': quart de finale
+    '2': demi-finale
+    '3': finale
+  cup:
+    groups: 'Éliminé en phase de groupes'
+    playoffs: 'Éliminé en playoffs'
+    semi: 'Éliminé au Final Four'
+    final: 'Finaliste'
+    champion: 'Vainqueur !'
+  cupLine: '{{cup}} : {{result}}'
+
+euroPanel:
+  title: Carrière en Europe
+  club: Club
+  contract: Contrat
+  seasons: Saisons pros
+  kinds:
+    amateur: Licence amateur
+    aspirant: Convention aspirant
+    stagiaire: Convention stagiaire
+    pro: Contrat professionnel

@@ -811,7 +811,24 @@
       "short": "VIR"
     }
   },
-  "people": {},
+  "people": {
+    "p.tony-parker": {
+      "first": "Tony",
+      "last": "Parker"
+    },
+    "p.freddy-fauthoux": {
+      "first": "Freddy",
+      "last": "Fauthoux"
+    },
+    "p.maxime-lefevre": {
+      "first": "Maxime",
+      "last": "Lefèvre"
+    },
+    "p.raphael-pascual": {
+      "first": "Raphaël",
+      "last": "Pascual"
+    }
+  },
   "schools": {
     "hs.montverde": "Montverde Academy",
     "hs.img": "IMG Academy",
@@ -1616,5 +1633,23 @@
     "brand.kia": "Kia",
     "brand.state_farm": "State Farm",
     "brand.tag_heuer": "TAG Heuer"
+  },
+  "venues": {
+    "eu.asvel": "Astroballe",
+    "eu.boulazac": "Le Palio",
+    "eu.bourg": "Ekinox",
+    "eu.chalon": "Le Colisée",
+    "eu.cholet": "La Meilleraie",
+    "eu.dijon": "Palais des Sports Jean-Michel Geoffroy",
+    "eu.gravelines": "Stade des Flandres",
+    "eu.le-mans": "Antarès",
+    "eu.limoges": "Beaublanc",
+    "eu.nancy": "Palais des Sports Jean Weille",
+    "eu.nanterre": "Palais des Sports Maurice Thorez",
+    "eu.paris": "Adidas Arena",
+    "eu.pau": "Palais des Sports de Pau",
+    "eu.roanne": "Halle André Vacheresse",
+    "eu.strasbourg": "Rhénus Sport",
+    "eu.saint-quentin": "Palais des Sports Pierre Ratte"
   }
 }

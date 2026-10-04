@@ -227,6 +227,7 @@ fe:
       ncaa: 'Tu acceptes une bourse de {{target}}. Cap sur les États-Unis.'
       amateur: 'Tu joueras en seniors avec {{target}}. Le basket continue.'
       stay: 'Tu restes à {{target}}.'
+      retire: "C'est décidé : cette saison sera ta dernière. Une page se tourne."
 
   offseason:
     title: Le bilan de saison

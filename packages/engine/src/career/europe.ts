@@ -174,6 +174,18 @@ function academyOpponents(state: GameState, level: EuroLevel): string[] {
     .filter((id) => id !== state.europe?.clubId && (level === 'espoirs' || academyOf(id) >= 50));
 }
 
+/**
+ * Adversaires d'un club pro dans sa ligue. Une ligue étrangère peu fournie dans les données joue
+ * contre l'ensemble des grands clubs européens.
+ */
+export function leagueOpponents(world: WorldState, league: string, clubId: string): string[] {
+  const pool = (world.leagues[league] ?? []).filter((id) => id !== clubId);
+  if (pool.length >= 6) return pool;
+  return Object.entries(world.cups)
+    .filter(([id, cup]) => cup === 'euroleague' && id !== clubId)
+    .map(([id]) => id);
+}
+
 export interface EuroSeasonSetup {
   team: number;
   roster: number;
@@ -189,7 +201,7 @@ export function euroSeasonSetup(state: GameState, rng: Rng): EuroSeasonSetup {
   if (europe.level === 'pro') {
     const world = ensureWorld(state);
     const team = clubRating(world, europe.clubId);
-    const pool = (world.leagues[league] ?? []).filter((id) => id !== europe.clubId);
+    const pool = leagueOpponents(world, league, europe.clubId);
     return {
       team,
       roster: team + EURO_ROSTER_OFFSET,

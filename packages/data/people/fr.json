@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "season": "2026-27",
+    "updatedAt": "2026-10-04",
+    "sources": [
+      "https://www.basketeurope.com/lancement-ce-vendredi-de-la-saison-2026-27-de-betclic-elite/",
+      "https://www.bebasket.fr/tous-les-transferts-et-les-effectifs-des-clubs-de-betclic-elite-pour-la-saison-2026-27"
+    ],
+    "notes": "Personnes réelles (adultes uniquement) et leurs rattachements par saison, sans aucun nom : les noms sont dans le pack de noms. Seuls les rattachements confirmés par les sources sont saisis ; les autres postes sont tenus par des personnages générés. À compléter et revérifier chaque saison."
+  },
+  "people": [
+    {
+      "id": "p.tony-parker",
+      "kind": "staff",
+      "affiliations": [
+        {
+          "season": "2026-27",
+          "teamId": "eu.asvel",
+          "role": "head_coach"
+        }
+      ]
+    },
+    {
+      "id": "p.freddy-fauthoux",
+      "kind": "staff",
+      "affiliations": [
+        {
+          "season": "2026-27",
+          "teamId": "eu.bourg",
+          "role": "head_coach"
+        }
+      ]
+    },
+    {
+      "id": "p.maxime-lefevre",
+      "kind": "staff",
+      "affiliations": [
+        {
+          "season": "2026-27",
+          "teamId": "eu.paris",
+          "role": "head_coach"
+        }
+      ]
+    },
+    {
+      "id": "p.raphael-pascual",
+      "kind": "staff",
+      "affiliations": [
+        {
+          "season": "2026-27",
+          "teamId": "eu.saint-quentin",
+          "role": "head_coach"
+        }
+      ]
+    }
+  ]
+}

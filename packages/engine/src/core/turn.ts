@@ -69,12 +69,21 @@ import {
   type YouthClubChoice,
 } from '../career/formation';
 import { acceptEuroOffer, euroOffers, type EuroOffer } from '../career/contracts';
+import {
+  euroAwards,
+  leagueRosterLevel,
+  playsEuroPro,
+  regularSeasonRank,
+  simulateCup,
+} from '../career/europeSeason';
+import { worldOf } from '../career/europe';
 import { MINUTES_BY_ROLE } from '../season/role';
 import { objectiveEffects } from '../season/objectives';
 import {
   atLargeBid,
   finishSeason,
   playCollegePostseason,
+  playEuroPlayoffs,
   playNbaPlayoffs,
   playPlayoffs,
   playRegularGames,
@@ -83,7 +92,7 @@ import {
   startSeason,
   type MatchEffects,
 } from '../season/season';
-import { totals as sumLines } from '../season/season';
+import { totals as sumLines, record as seasonRecordOf } from '../season/season';
 import type { GameRecord, SeasonRecord } from '../season/types';
 import { gamesForTurn, turnDate } from './calendar';
 import { clone } from './clone';
@@ -420,6 +429,48 @@ function nbaPostseason(
   return { games, summary, ...(awards.length > 0 ? { awards } : {}) };
 }
 
+/**
+ * Playoffs d'une ligue pro européenne : quarts et demies, puis la finale ; bilan, coupe d'Europe et
+ * distinctions à la fin.
+ */
+function euroPostseason(
+  state: GameState,
+  step: CalendarStep,
+  rng: Rng,
+  effects: MatchEffects,
+): SeasonTurn {
+  const first = state.clock.turnInStep === 0;
+  const games = first
+    ? playEuroPlayoffs(state, rng, effects, 1, 2)
+    : playEuroPlayoffs(state, rng, effects, 3, 3);
+  const out = !state.season?.playoffs?.qualified || state.flags.includes('playoffs_out');
+  if (first && !out) state.flags.push('playoffs_deep');
+  if (out && !state.flags.includes('playoffs_over')) state.flags.push('playoffs_over');
+  if (state.clock.turnInStep < step.turns - 1) return { games };
+  const season = state.season!;
+  const summary = finishSeason(state, step.schoolYear);
+  const awards: string[] = [];
+  if (summary.playoffs.champion && !state.flags.includes('euro_champion')) {
+    state.flags.push('euro_champion');
+  }
+  // Coupe d'Europe : le parcours dépend de la force de l'équipe, portée par le joueur.
+  const cup = worldOf(state).cups[state.europe!.clubId];
+  if (cup) {
+    const share = MINUTES_BY_ROLE[season.role] / 32;
+    const strength = season.teamRating + (playerOverall(state) - season.rosterRating) * share * 0.5;
+    summary.cup = simulateCup(cup, strength, rng);
+    if (summary.cup.round === 'champion') awards.push(`${cup}_champion`);
+  }
+  const league = season.league ?? '';
+  awards.push(...euroAwards(state, summary, leagueRosterLevel(state, league), rng));
+  if (awards.length > 0) summary.awards = [...(summary.awards ?? []), ...awards];
+  for (const award of awards) {
+    if (!state.flags.includes(`award_${award}`)) state.flags.push(`award_${award}`);
+  }
+  state.career.seasons.push(summary);
+  return { games, summary, ...(awards.length > 0 ? { awards } : {}) };
+}
+
 /** Matchs du tour selon la phase de la saison. */
 function playSeason(
   state: GameState,
@@ -429,6 +480,9 @@ function playSeason(
 ): SeasonTurn {
   if (step.stage === 'postseason' && state.phase === 'nba' && state.season) {
     return nbaPostseason(state, step, rng, effects);
+  }
+  if (step.stage === 'postseason' && playsEuroPro(state) && state.season) {
+    return euroPostseason(state, step, rng, effects);
   }
   if (step.stage === 'regular_season') {
     state.season ??= startSeason(state, rng, step.games ?? 0, step.yearIndex);
@@ -440,7 +494,18 @@ function playSeason(
       state.flags = state.flags.filter((f) => !end.includes(f));
       if (state.phase === 'ncaa')
         state.flags.push(atLargeBid(state) ? 'march_madness' : 'no_tournament');
-      else state.flags.push(qualifies(state.season) ? 'playoffs_qualified' : 'playoffs_missed');
+      else if (playsEuroPro(state)) {
+        // Europe : les huit premiers du classement disputent les playoffs.
+        const { wins, losses } = seasonRecordOf(state.season);
+        const rank = regularSeasonRank(
+          state,
+          state.season.league ?? '',
+          wins / Math.max(1, wins + losses),
+          rng,
+        );
+        state.season.rank = rank;
+        state.flags.push(rank <= 8 ? 'playoffs_qualified' : 'playoffs_missed');
+      } else state.flags.push(qualifies(state.season) ? 'playoffs_qualified' : 'playoffs_missed');
     }
     return turn;
   }
@@ -693,6 +758,11 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
       next.relations.coach = 0;
       next.relations.teammates = 0;
       next.flags.push('traded');
+    } else if ('euroExtension' in effect && next.europe?.contract?.kind === 'pro') {
+      const current = next.europe.contract;
+      current.years += effect.euroExtension;
+      current.salary = Math.round((current.salary * 1.15) / 1_000) * 1_000;
+      next.flags.push('euro_extended');
     } else if ('injure' in effect) {
       const hurt = inflictInjury(next, rng, effect.injure);
       injury = { severity: hurt.severity, games: hurt.games };
