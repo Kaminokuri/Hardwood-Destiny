@@ -246,21 +246,7 @@ export function euroOffers(state: GameState, rng: Rng): EuroOffer[] {
   }
   // NBA : l'équipe qui détient ses droits de draft, ou une équipe qui recrute un agent libre
   // confirmé en Europe. Le club européen touche la clause de sortie.
-  const { rightsOverall, freeAgentOverall, freeAgentMaxAge } = balance.france;
-  const lastSeason = state.career.seasons.at(-1);
-  // Les équipes NBA recrutent en Europe les joueurs d'EuroLeague et les stars des grandes ligues.
-  const topLeague = ladderOf(leagueOf(ensureWorld(state), europe.clubId)) >= 3;
-  const proven =
-    ensureWorld(state).cups[europe.clubId] === 'euroleague' ||
-    (lastSeason?.role === 'star' && topLeague);
-  const withRights = state.flags.includes('nba_rights') && overall >= rightsOverall && age <= 31;
-  const freeAgent =
-    !state.pro.draft &&
-    age >= 22 &&
-    age <= freeAgentMaxAge &&
-    overall >= freeAgentOverall &&
-    proven;
-  if (withRights || freeAgent) {
+  if (nbaInterest(state)) {
     const teamId = state.pro.draft?.teamId ?? randomNbaTeam(rng);
     offers.unshift({ kind: 'nba', teamId });
   }
@@ -331,6 +317,28 @@ export function acceptEuroOffer(state: GameState, offer: EuroOffer): void {
   if (offer.kind === 'pro') state.flags.push('signed_pro');
 }
 
+/**
+ * Intérêt de la NBA pour un joueur d'Europe : l'équipe qui détient ses droits de draft, ou une
+ * équipe qui recrute un joueur jamais drafté, joueur d'EuroLeague ou star d'une grande ligue.
+ */
+export function nbaInterest(state: GameState): boolean {
+  const europe = state.europe;
+  if (!europe) return false;
+  const { rightsOverall, freeAgentOverall, freeAgentMaxAge } = balance.france;
+  const overall = overallOf(state);
+  const age = nextSeasonAge(state);
+  if (state.flags.includes('nba_rights')) return overall >= rightsOverall && age <= 31;
+  if (state.pro.draft || age < 22 || age > freeAgentMaxAge || overall < freeAgentOverall) {
+    return false;
+  }
+  const world = ensureWorld(state);
+  const topLeague = ladderOf(leagueOf(world, europe.clubId)) >= 3;
+  return (
+    world.cups[europe.clubId] === 'euroleague' ||
+    (state.career.seasons.at(-1)?.role === 'star' && topLeague)
+  );
+}
+
 /** Faut-il décider de la saison suivante à cette intersaison ? */
 export function needsContractDecision(state: GameState): boolean {
   const europe = state.europe;
@@ -349,10 +357,8 @@ export function needsContractDecision(state: GameState): boolean {
   // demande à partir écoute les propositions.
   const last = state.career.seasons.at(-1);
   const cup = ensureWorld(state).cups[europe.clubId];
-  const nbaCalling =
-    state.flags.includes('nba_rights') && overallOf(state) >= balance.gLeague.nbaContractMinOverall;
   return (
-    nbaCalling ||
+    nbaInterest(state) ||
     state.flags.includes('wants_out') ||
     (last?.role === 'star' && cup !== 'euroleague')
   );
