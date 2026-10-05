@@ -7,6 +7,13 @@ sp:
     resultNegotiated: '{{target}} surenchérit pour te convaincre. Contrat signé, et revalorisé.'
     resultNoDeal: 'Les marques se lassent de tes exigences et se retirent. Pas de contrat cette fois.'
 
+  offers_euro:
+    title: Les premières marques
+    text: "Ton nom circule dans les salles de France et d'Europe. Ton agent a reçu des propositions : des marques veulent t'associer à leur image. Pas les montants de la NBA, mais une vraie reconnaissance."
+    result: "C'est signé : {{target}}."
+    resultNegotiated: '{{target}} fait un effort pour te convaincre. Contrat signé, et revalorisé.'
+    resultNoDeal: 'Les marques trouvent tes exigences trop élevées et se retirent. Pas de contrat cette fois.'
+
   shoot:
     title: Le tournage
     text: 'Journée de tournage pour une publicité de {{brand}}. Caméras, maquillage, et quinze prises pour une phrase.'

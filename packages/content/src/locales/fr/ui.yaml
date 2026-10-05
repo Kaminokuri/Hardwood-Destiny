@@ -278,6 +278,7 @@ honours:
   euro_all_league: 'Cinq majeur · {{league}}'
   euro_young: 'Meilleur jeune · {{league}}'
   euro_dpoy: 'Meilleur défenseur · {{league}}'
+  euro_all_star: 'All-Star · {{league}}'
   euroleague_champion: Vainqueur de l'EuroLeague
   eurocup_champion: Vainqueur de l'EuroCup
   bcl_champion: Vainqueur de la Basketball Champions League
@@ -770,6 +771,11 @@ formation:
     stayEspoirs: 'Rester en Espoirs à {{club}}'
     stayEspoirsDetail: Une saison de plus pour mûrir au centre de formation
     stayPro: 'Prolonger à {{club}}'
+    loanTitle: 'Prêt · {{club}}'
+    loanDetail: 'Une saison comme titulaire en {{league}}, puis retour dans ton club'
+    stayLoan: 'Rester à {{club}} et gagner ta place'
+    stayLoanDetail: 'Pas de prêt : tu te bats pour des minutes à l’entraînement'
+    loanBadge: Temps de jeu
     formationClub: Club formateur
     retire: Prendre ta retraite
     retireDetail: Raccrocher les baskets à la fin de la saison
@@ -826,6 +832,8 @@ teamChange:
     g_league: Direction la G League
     europe: Cap sur l'Europe
     club: Nouveau club
+    loan: Prêté pour une saison
+    loan_return: Retour de prêt
     college: Cap sur l'université
     college_transfer: Nouvelle université
     school: Nouveau lycée
@@ -942,10 +950,15 @@ awards:
   euro_all_league: Cinq majeur du championnat
   euro_young: Meilleur jeune du championnat
   euro_dpoy: Meilleur défenseur du championnat
+  euro_all_star: All-Star du championnat
   euroleague_champion: Vainqueur de l'EuroLeague
   eurocup_champion: Vainqueur de l'EuroCup
   bcl_champion: Vainqueur de la BCL
   fiba_europe_cup_champion: Vainqueur de la FIBA Europe Cup
+  euroleague_final_four_mvp: MVP du Final Four de l'EuroLeague
+  eurocup_finals_mvp: MVP des finales de l'EuroCup
+  bcl_final_four_mvp: MVP du Final Four de la BCL
+  fiba_europe_cup_finals_mvp: MVP des finales de la FIBA Europe Cup
   earned: 'Distinction : {{award}} !'
 
 nba:
@@ -1132,6 +1145,11 @@ academicsPanel:
   school: Lycée
   ineligible: "Moyenne sous 2,0 : tu n'as pas pu jouer cette semaine."
   gpaChange: 'Moyenne {{before}} → {{after}}'
+  # Scolarité en France : moyenne générale sur 20.
+  grade: Moyenne générale
+  gradeValue: '{{grade}}/20'
+  gauge: GPA
+  gaugeFr: Moy.
 
 levels:
   varsity: Varsity
@@ -1281,10 +1299,12 @@ euroSeason:
     final: 'Finaliste'
     champion: 'Vainqueur !'
   cupLine: '{{cup}} : {{result}}'
+  cupStats: '{{pts}} pts, {{reb}} reb, {{ast}} passes en {{games}} matchs'
 
 euroPanel:
   title: Carrière en Europe
   club: Club
+  loanFrom: 'Prêté par {{club}}'
   contract: Contrat
   seasons: Saisons pros
   kinds:

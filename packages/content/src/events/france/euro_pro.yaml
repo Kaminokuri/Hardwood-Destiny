@@ -428,3 +428,144 @@
       effects: [{ clearFlag: back_from_us }, { attribute: leadership, delta: 2 }]
     - id: d
       effects: [{ clearFlag: back_from_us }, { setFlag: wants_out }, { status: morale, delta: -2 }]
+
+- id: ep.all_star_game
+  phase: euro_pro
+  when: { stage: [regular_season], euroLevel: [pro], flags: [euro_all_star] }
+  weight: 5000
+  cooldown: 8
+  scene: { location: arena, with: rival, mood: celebration }
+  options:
+    - id: a
+      check: { attributes: { dunk: 1, vertical: 1 }, difficulty: 72 }
+      onSuccess:
+        [
+          { clearFlag: euro_all_star },
+          { award: dunk_contest },
+          { status: reputation, delta: 8 },
+          { money: 5000 },
+        ]
+      onFailure: [{ clearFlag: euro_all_star }, { status: reputation, delta: 1 }]
+    - id: b
+      check: { attributes: { threePoint: 2, composure: 1 }, difficulty: 74 }
+      onSuccess:
+        [
+          { clearFlag: euro_all_star },
+          { award: three_point_contest },
+          { status: reputation, delta: 7 },
+          { money: 5000 },
+        ]
+      onFailure: [{ clearFlag: euro_all_star }, { status: morale, delta: -2 }]
+    - id: c
+      check: { attributes: { finishing: 1, composure: 1 }, difficulty: 70 }
+      onSuccess:
+        [{ clearFlag: euro_all_star }, { award: all_star_mvp }, { status: reputation, delta: 10 }]
+      onFailure:
+        [
+          { clearFlag: euro_all_star },
+          { status: reputation, delta: 3 },
+          { status: fatigue, delta: 5 },
+        ]
+    - id: d
+      effects:
+        [
+          { clearFlag: euro_all_star },
+          { status: morale, delta: 6 },
+          { status: fatigue, delta: -10 },
+          { relation: teammates, delta: 3 },
+        ]
+
+- id: ep.trophy_night
+  phase: euro_pro
+  when: { stage: [offseason, summer], flags: [euro_trophies] }
+  weight: 5000
+  cooldown: 8
+  scene: { location: press_room, with: reporter, mood: celebration }
+  options:
+    - id: a
+      effects:
+        [
+          { clearFlag: euro_trophies },
+          { relation: teammates, delta: 6 },
+          { relation: coach, delta: 4 },
+          { status: reputation, delta: 3 },
+        ]
+    - id: b
+      effects:
+        [{ clearFlag: euro_trophies }, { relation: family, delta: 8 }, { status: morale, delta: 6 }]
+    - id: c
+      check: { attributes: { composure: 1, leadership: 1 }, difficulty: 62 }
+      onSuccess: [{ clearFlag: euro_trophies }, { status: reputation, delta: 8 }]
+      onFailure:
+        [
+          { clearFlag: euro_trophies },
+          { status: reputation, delta: 2 },
+          { relation: teammates, delta: -3 },
+        ]
+    - id: d
+      effects: [{ clearFlag: euro_trophies }, { attribute: workEthic, delta: 1 }]
+
+- id: ep.loan
+  phase: euro_pro
+  when:
+    {
+      stage: [offseason],
+      flags: [loan_candidate],
+      notFlags: [contract_decision, on_loan, declared_draft],
+    }
+  weight: 5000
+  cooldown: 9
+  dynamic: loan_offers
+  scene: { location: coach_office, with: coach, mood: calm }
+  options:
+    - { id: a, effects: [] }
+    - { id: b, effects: [] }
+    - { id: c, effects: [] }
+    - { id: d, effects: [] }
+
+- id: ep.loan_life
+  phase: euro_pro
+  when: { stage: [regular_season], flags: [on_loan] }
+  weight: 14
+  cooldown: 20
+  scene: { location: arena, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { composure: 1, finishing: 1 }, difficulty: 60 }
+      onSuccess:
+        [
+          { status: reputation, delta: 5 },
+          { gameStat: pts, delta: 6 },
+          { status: morale, delta: 4 },
+        ]
+      onFailure: [{ status: morale, delta: -3 }]
+    - id: b
+      effects: [{ relation: teammates, delta: 6 }, { gameStat: ast, delta: 4 }]
+    - id: c
+      effects: [{ attribute: leadership, delta: 1 }, { relation: coach, delta: 4 }]
+    - id: d
+      effects: [{ status: morale, delta: -2 }, { setFlag: wants_out }]
+
+- id: ep.loan_return
+  phase: euro_pro
+  when: { stage: [preseason], flags: [back_from_loan] }
+  weight: 400
+  cooldown: 9
+  scene: { location: locker_room, with: coach, mood: celebration }
+  options:
+    - id: a
+      effects:
+        [{ clearFlag: back_from_loan }, { relation: coach, delta: 8 }, { status: morale, delta: 3 }]
+    - id: b
+      check: { attributes: { leadership: 1, workEthic: 1 }, difficulty: 60 }
+      onSuccess:
+        [
+          { clearFlag: back_from_loan },
+          { relation: coach, delta: 12 },
+          { status: reputation, delta: 3 },
+        ]
+      onFailure: [{ clearFlag: back_from_loan }, { relation: teammates, delta: -3 }]
+    - id: c
+      effects: [{ clearFlag: back_from_loan }, { relation: teammates, delta: 6 }]
+    - id: d
+      effects: [{ clearFlag: back_from_loan }, { setFlag: wants_out }]

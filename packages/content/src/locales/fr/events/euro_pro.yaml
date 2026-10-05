@@ -387,3 +387,85 @@ ep:
       d:
         label: Ne penser qu'à repartir en NBA
         result: Tu gardes la NBA en tête. Ton agent le sait.
+
+  all_star_game:
+    title: L'All-Star Game
+    text: 'Fin décembre, salle comble pour le match des étoiles du championnat. Les meilleurs joueurs de la saison sont réunis, et tu en fais partie : le public scande ton nom pendant la présentation.'
+    options:
+      a:
+        label: Participer au concours de dunks
+        success: Un dunk par-dessus la mascotte. Note parfaite, le trophée est pour toi.
+        failure: Raté au dernier essai. La salle t'applaudit quand même.
+      b:
+        label: Participer au concours de tirs à 3 points
+        success: Dernier rack parfait. Tu remportes le concours.
+        failure: Éliminé au premier tour, les mains froides.
+      c:
+        label: Jouer le match à fond pour le titre de MVP
+        success: Tu fais le show des deux côtés du terrain. Trophée de MVP du match !
+        failure: Un autre joueur te vole la vedette. Tu as tout donné.
+      d:
+        label: Profiter de la fête avec les fans
+        result: Selfies, sourires et un week-end loin de la pression. Tu repars reposé.
+
+  trophy_night:
+    title: La soirée des trophées
+    text: "Smoking de rigueur : la ligue récompense les meilleurs joueurs de la saison lors d'une soirée de gala. Ton nom est appelé, tu montes sur scène sous les applaudissements."
+    options:
+      a:
+        label: Remercier tes coéquipiers et le staff
+        result: Un discours sincère. Tes coéquipiers t'acclament depuis leur table.
+      b:
+        label: Dédier ce trophée à ta famille
+        result: Ta famille, émue, filme chaque seconde. Un souvenir pour toujours.
+      c:
+        label: Annoncer que tu vises encore plus haut
+        success: Ton discours fait le tour des réseaux. Tout le monde attend la suite.
+        failure: Ta phrase est mal comprise. Certains te trouvent arrogant.
+      d:
+        label: Écourter la soirée pour reprendre l'entraînement
+        result: Le trophée sur l'étagère, et retour à la salle dès le lendemain matin.
+
+  loan:
+    title: Un prêt pour jouer
+    text: "{{coach}} te reçoit dans son bureau. « Tu as du talent, mais pour progresser il te faut des minutes, de vraies minutes chez les seniors. Des clubs d'ÉLITE 2 et de NM1 te veulent comme titulaire. Un an de prêt pour jouer, puis tu reviens chez nous. »"
+    result: "C'est décidé : {{target}}."
+    results:
+      loan: 'Prêt signé : une saison à {{target}}, avec des minutes et des responsabilités.'
+      stay: 'Tu restes à {{target}} pour gagner ta place. Il faudra la mériter à chaque entraînement.'
+
+  loan_life:
+    title: Le coach est dans la salle
+    text: "Ce soir, une silhouette familière au premier rang de la tribune : l'entraîneur de ton club prêteur est venu te voir jouer."
+    options:
+      a:
+        label: Lui montrer ce que tu vaux
+        success: Grosse performance. Il repart avec le sourire et quelques notes sur son carnet.
+        failure: Soirée compliquée, tu forces trop. Il a vu tes limites.
+      b:
+        label: Faire briller tes coéquipiers
+        result: Tu joues juste, l'équipe tourne. On parle de ta maturité.
+      c:
+        label: Prendre la parole dans le vestiaire
+        result: Tu t'imposes comme un leader, même en prêt.
+      d:
+        label: Lui faire comprendre que tu veux partir ailleurs
+        result: Le message est passé. Ton agent écoutera les offres.
+
+  loan_return:
+    title: Retour de prêt
+    text: "Une saison de prêt plus tard, te revoilà à {{club}}. Le vestiaire découvre un joueur qui a pris de l'assurance, et {{coach}} t'attend au tournant."
+    options:
+      a:
+        label: Remercier le coach pour ce prêt
+        result: Il apprécie. Il te promet une vraie chance.
+      b:
+        label: Réclamer une place dans le cinq
+        success: Ton ambition convainc. Le coach te donne ta chance d'entrée.
+        failure: Les anciens trouvent que tu vas un peu vite en besogne.
+      c:
+        label: Retrouver les copains du vestiaire
+        result: Accolades et souvenirs. Tu reprends ta place dans le groupe.
+      d:
+        label: Demander à partir pour de bon
+        result: Ton agent est prévenu. Tu écoutes les offres l'été prochain.

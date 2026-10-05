@@ -80,3 +80,16 @@ export function coreGpa(academics: Academics): number {
   const years = academics.yearGpas.length > 0 ? academics.yearGpas : [academics.gpa];
   return round2(years.reduce((a, b) => a + b, 0) / years.length);
 }
+
+/**
+ * Le joueur est-il scolarisé en France (collège, lycée, pôle, centre de formation) ? Sa moyenne
+ * s'affiche alors sur 20 ; aux États-Unis (prep school, université), en GPA.
+ */
+export function usesFrenchGrades(state: GameState): boolean {
+  return state.phase === 'fr_youth' || state.phase === 'euro_pro';
+}
+
+/** Moyenne sur 20 équivalente à un GPA (4,0 → 20 ; 2,0 → 11 ; 0 → 2). */
+export function frenchGrade(gpa: number): number {
+  return Math.round(clamp(2 + gpa * 4.5, 0, 20) * 10) / 10;
+}

@@ -31,6 +31,8 @@ interface Row {
   level: string;
   line: StatLine;
   playoffs?: StatLine;
+  /** Coupe d'Europe : nom de la compétition et statistiques. */
+  cup?: { name: string; line: StatLine };
   awards?: string[];
 }
 
@@ -93,6 +95,9 @@ export function CareerStats({ state }: { state: GameState }) {
             : t(`careerTable.levels.${phase}`),
       line: s.totals,
       ...(s.playoffTotals && s.playoffTotals.games > 0 ? { playoffs: s.playoffTotals } : {}),
+      ...(s.cup?.line && s.cup.line.games > 0
+        ? { cup: { name: leagueName(s.cup.id), line: s.cup.line } }
+        : {}),
       ...(s.awards?.length ? { awards: s.awards } : {}),
     };
   });
@@ -185,6 +190,13 @@ export function CareerStats({ state }: { state: GameState }) {
                               <th />
                               <td colSpan={2}>{t('careerTable.playoffs')}</td>
                               <Cells line={r.playoffs} />
+                            </tr>
+                          )}
+                          {r.cup && (
+                            <tr className="wiki-playoffs">
+                              <th />
+                              <td colSpan={2}>{r.cup.name}</td>
+                              <Cells line={r.cup.line} />
                             </tr>
                           )}
                         </Fragment>

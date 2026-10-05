@@ -1,10 +1,25 @@
 # Sponsors : contrats de marques, obligations, image, modèle signature, ruptures.
+# Europe : les marques font une offre en cours de saison, au plus une fois toutes les deux saisons
+# (le seul tour d'avant-saison et d'été y est précieux pour la progression).
 
 - id: sp.offers
   phase: nba
   when: { stage: [preseason, offseason, summer], flags: [sponsor_interest] }
   weight: 3000
   cooldown: 3
+  dynamic: sponsor_offer
+  scene: { location: coach_office, with: agent, mood: celebration }
+  options:
+    - { id: a, effects: [] }
+    - { id: b, effects: [] }
+    - { id: c, effects: [] }
+    - { id: d, effects: [] }
+
+- id: sp.offers_euro
+  phase: euro_pro
+  when: { stage: [regular_season], flags: [sponsor_interest] }
+  weight: 40
+  cooldown: 20
   dynamic: sponsor_offer
   scene: { location: coach_office, with: agent, mood: celebration }
   options:

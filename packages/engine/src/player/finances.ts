@@ -158,11 +158,13 @@ export function cashFlow(
   if (euro && (state.phase === 'fr_youth' || state.phase === 'euro_pro')) {
     record(f, turn, 'salary', Math.round((euro.salary * EURO_NET_RATE[euro.kind]) / turnsPerYear));
   }
-  if (state.phase === 'nba') {
+  if (state.phase === 'nba' || state.phase === 'euro_pro') {
     // Sponsors : contrats de marques, et royalties d'un modèle signature.
     const income = sponsorIncome(state);
     record(f, turn, 'sponsors', Math.round((income.contracts * SPONSOR_NET_RATE) / turnsPerYear));
     record(f, turn, 'royalties', Math.round((income.royalties * SPONSOR_NET_RATE) / turnsPerYear));
+  }
+  if (state.phase === 'nba') {
     // Train de vie : maison, voitures, entourage… selon le style de vie du joueur.
     const net = contract ? (contract.salary * NET_RATE[contract.kind]) / turnsPerYear : 0;
     const spending = Math.min(

@@ -14,6 +14,8 @@ const ICON: Record<TeamChange['kind'], string> = {
   g_league: '🏀',
   europe: '✈️',
   club: '🧳',
+  loan: '⏱️',
+  loan_return: '🏠',
   college: '🎓',
   college_transfer: '🎓',
   school: '🏫',

@@ -97,6 +97,8 @@ export const BrandSchema = z.object({
   minAppeal: z.number().min(0).max(100),
   /** Générosité par rapport au marché (1 = prix du marché). */
   payFactor: z.number().positive(),
+  /** Marchés où la marque recrute des joueurs (« US », « EU ») ; absent = partout. */
+  markets: z.array(z.enum(['US', 'EU'])).optional(),
   /** La marque propose des modèles signature. */
   signature: z.boolean().default(false),
 });
@@ -266,7 +268,12 @@ export const BalanceSchema = z.object({
     sixthManPoints: z.number().min(0).max(40),
   }),
   legacy: z.object({ _aide: Aide, hallOfFame: z.number().min(1) }),
-  economy: z.object({ _aide: Aide, eurUsd: z.number().min(0.5).max(2) }),
+  economy: z.object({
+    _aide: Aide,
+    eurUsd: z.number().min(0.5).max(2),
+    euroSponsorAppeal: z.number().min(-30).max(30),
+    euroSponsorFactor: z.number().min(0).max(1),
+  }),
   france: z.object({
     _aide: Aide,
     poleOverall: z.number().min(0).max(99),
@@ -286,6 +293,7 @@ export const BalanceSchema = z.object({
     youthTrust: z.number().min(0).max(10),
     starCap: z.number().min(1).max(30),
     awardMargin: z.number().min(-20).max(20),
+    allStarMargin: z.number().min(0).max(40),
     cupDifficulty: z.number().min(-10).max(10),
     draftExposure: z.number().min(0).max(5),
   }),

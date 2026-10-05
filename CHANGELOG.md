@@ -5,6 +5,29 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [2.1.0] « Ranfan » — 2026-10-06
+
+L'Europe vivante : la carrière européenne devient aussi riche en temps forts que la NBA. All-Star Game de Betclic ÉLITE, soirée des trophées, statistiques et MVP en coupe d'Europe, sponsors, prêts de jeunes, et moyenne scolaire sur 20 pour un joueur français.
+
+### Ajouté
+
+- All-Star Game de Betclic ÉLITE : à mi-saison, les meilleurs joueurs du championnat sont sélectionnés (environ 24 sur 200). Un joueur retenu vit son week-end des étoiles (concours de dunks, de tirs à 3 points, titre de MVP du match ou simple fête avec les fans). La sélection figure dans le bilan de saison, le palmarès et les points de carrière.
+- Soirée des trophées : un joueur récompensé en fin de saison européenne (MVP, cinq majeur, meilleur jeune, meilleur défenseur) est invité au gala de la ligue et choisit son discours.
+- Statistiques individuelles en coupe d'Europe : matchs joués selon le parcours (34 matchs de saison régulière en EuroLeague, phases plus courtes ailleurs, séries et Final Four), production un peu moindre face à une opposition plus relevée. Elles apparaissent dans le bilan de saison et dans le tableau de carrière.
+- Sponsors en Europe : un joueur d'équipe première d'un club pro européen attire désormais les marques, qui lui font une offre en cours de saison (au plus une fois toutes les deux saisons). Popularité propre à l'Europe (rôle, distinctions, championnat, EuroLeague), contrats en euros bien plus modestes qu'en NBA (de quelques milliers d'euros à environ 130 000 € par an pour une star d'EuroLeague), sans modèle signature ; certaines marques restent réservées au marché américain. Un contrat signé en Europe continue d'être versé, converti en dollars, après un départ en NBA.
+- Prêts : un jeune de 21 ans ou moins peu utilisé en Betclic ÉLITE peut être prêté une saison à un club d'ÉLITE 2 ou de NM1 où il sera titulaire (plus de temps de jeu, encadrement plus modeste), ou rester se battre pour sa place. Le club prêteur garde son contrat, vient le voir jouer, puis le récupère (« Retour de prêt »). Le profil indique « Prêté par ».
+- Prêts de stagiaires : un stagiaire de 20 ans ou moins qui joue en Espoirs peut aussi être prêté une saison, d'abord en NM1 (ou en ÉLITE 2 s'il en a le niveau), pour découvrir le basket senior. Il revient ensuite en Espoirs dans son club formateur, toujours sous convention. Le prêt n'est proposé que si un club où le joueur serait titulaire existe vraiment.
+- MVP du Final Four : un joueur qui remporte une coupe d'Europe peut être élu MVP de la phase finale (Final Four de l'EuroLeague ou de la BCL, finales de l'EuroCup ou de la FIBA Europe Cup). Ses chances dépendent de son rôle et de sa production en coupe. Le trophée figure au bilan de saison, au palmarès et dans les points de carrière.
+- Moyenne scolaire sur 20 pour un joueur scolarisé en France (profil, jauge, résultats des choix) ; le GPA reste affiché aux États-Unis (prep school, université).
+
+### Technique
+
+- Un événement peut appartenir à plusieurs phases (`phase: [nba, euro_pro]`).
+- Équilibre : `france.allStarMargin`, `economy.euroSponsorAppeal`, `economy.euroSponsorFactor` ; marchés des marques (`markets`).
+- Simulation des nations : nouveaux jalons « All-Star du championnat », « Lauréat de la soirée des trophées », « Prêt proposé », « Prêté une saison », « MVP du Final Four » et « Contrat de sponsoring signé en Europe ». Fréquences validées : All-Star du championnat dans environ 46 % des carrières, prêts environ 14 % (bon joueur), sponsors en Europe environ 75 %, MVP du Final Four environ 10 % ; équilibre France / États-Unis inchangé.
+- Nouvel événement dynamique `loan_offers` ; nouvelle sorte de proposition `loan`.
+- Comprend les corrections des versions 2.0.2 à 2.0.4. Les concours et le titre de MVP de l'All-Star Game de Betclic ÉLITE sont inscrits au palmarès ; les prêts et retours de prêt ont leur annonce de changement d'équipe.
+
 ## [2.0.4] « Kaio » — 2026-10-05
 
 Les grands moments d'une carrière mieux mis en scène : changements d'équipe, distinctions de l'All-Star Weekend et parcours en sélection nationale.

@@ -8,6 +8,7 @@ import { formatMoney, formatMoneyDelta } from '../money';
 import { describeScene } from '@hd/engine';
 import { Scene } from './Scene';
 import { DraftResultLine } from './DraftResultLine';
+import { useGrade } from './grade';
 import { useLedgerLabel } from './ledger';
 import { useQuietFocus } from './useQuietFocus';
 import { useSchoolName } from './useSchoolName';
@@ -41,6 +42,7 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
   const [announcing, setAnnouncing] = useState(!!outcome.teamChange);
   const teamName = useAnyTeamName(state);
   const schoolName = useSchoolName(state);
+  const grade = useGrade(state);
   const ledgerLabel = useLedgerLabel(state);
   const continueRef = useQuietFocus<HTMLButtonElement>();
   const collegeName = useCollegeName();
@@ -270,8 +272,8 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
           {outcome.gpa && Math.abs(outcome.gpa.after - outcome.gpa.before) >= 0.05 && (
             <li className={outcome.gpa.after > outcome.gpa.before ? 'change-good' : 'change-bad'}>
               {t('academicsPanel.gpaChange', {
-                before: outcome.gpa.before.toFixed(2).replace('.', ','),
-                after: outcome.gpa.after.toFixed(2).replace('.', ','),
+                before: grade.format(outcome.gpa.before),
+                after: grade.format(outcome.gpa.after),
               })}
             </li>
           )}

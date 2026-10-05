@@ -136,6 +136,8 @@ export {
   REDSHIRT_GPA,
   NO_PASS_NO_PLAY_GPA,
   coreGpa,
+  frenchGrade,
+  usesFrenchGrades,
   type Academics,
   type Focus,
   type Eligibility,

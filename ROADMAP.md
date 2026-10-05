@@ -5,18 +5,15 @@ Suivi des idées et des évolutions prévues. Le détail des étapes jusqu'à la
 
 Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 
-## Où en est-on ? (mise à jour du 2026-10-05)
+## Où en est-on ? (mise à jour du 2026-10-06)
 
 - ✅ **Terminé** : Version 1 « Carrière USA » (1.0 « Shenron »), Version 2 « International » avec la
-  France jouable (2.0 « Kaio »), correctifs 2.0.1 (titres, logos, recrutement américain, choix selon
-  le contexte, G League), 2.0.2 (argent, effets, défilement, dossiers des logos) , 2.0.3
-  (confort sur téléphone et tablette) et 2.0.4 (changements d'équipe, distinctions de l'All-Star
-  Weekend, carrière internationale).
-- 🚧 **En cours** : 2.1 « Ranfan », l'Europe vivante (All-Star Game, soirée des trophées, stats de
-  coupe, sponsors, prêts, moyenne sur 20). Développée sur `develop` ; reste la validation de
-  l'équilibre et les retours de test.
+  France jouable (2.0 « Kaio », correctifs 2.0.1 à 2.0.4), 2.1 « Ranfan », l'Europe vivante
+  (All-Star Game, soirée des trophées, stats et MVP en coupe d'Europe, sponsors, prêts, moyenne
+  sur 20).
+- 🚧 **En cours** : partage de carrière (prochaine étape, choisie le 2026-10-06).
 - 📋 **À faire ensuite** : à choisir parmi les idées des sections ci-dessous, notamment celles des
-  testeurs (partage de carrière, mode Flash, dépenses en carrière, mode 3x3).
+  testeurs (mode Flash, dépenses en carrière, mode 3x3).
 
 ## Version 1 — Carrière USA (0.x → 1.0 « Shenron », livrée)
 
@@ -51,7 +48,7 @@ Plan validé le 2026-10-04 : la France, deuxième nation jouable, aussi riche qu
 | ✅     | Équipe de France : EuroBasket U16, U18, U20, Coupes du monde U17 et U19, fenêtres FIBA, Coupe du monde, JO, EuroBasket                   | broly.6 |
 | ✅     | Quêtes, badges et défi du jour valables pour les deux nations, équilibrage France, France jouable                                        | broly.7 |
 
-## Version 2.1 — L'Europe vivante (2.1 « Ranfan », en cours)
+## Version 2.1 — L'Europe vivante (2.1 « Ranfan », livrée)
 
 Choisie le 2026-10-05 : rendre la carrière européenne aussi vivante que la NBA. Développée sur `develop`.
 
@@ -59,15 +56,15 @@ Choisie le 2026-10-05 : rendre la carrière européenne aussi vivante que la NBA
 | ------ | ------------------------------------------------------------------------------------------------------------ | ------- |
 | ✅     | Temps forts : All-Star Game de Betclic ÉLITE, soirée des trophées, statistiques en coupe d'Europe ; sponsors | broly.1 |
 | ✅     | Prêts de jeunes en ÉLITE 2 ou NM1, moyenne scolaire sur 20 pour un joueur scolarisé en France                | broly.2 |
-| 🚧     | Validation de l'équilibre (All-Star du championnat, prêts, sponsors) et retours de test                      | —       |
+| ✅     | Extras : prêts de stagiaires en NM1, MVP du Final Four en coupe d'Europe                                     | broly.6 |
+| ✅     | Validation de l'équilibre (All-Star du championnat, prêts, sponsors, MVP du Final Four)                      | 2.1.0   |
 
 Idées notées (France et Europe) :
 
 - 💡 Vrais clubs amateurs (en plus des noms générés) pour les plus grandes villes.
 - 📋 Compléter les vraies personnes (entraîneurs des 12 autres clubs de Betclic ÉLITE, agents, dirigeants, coéquipiers) dès que des sources fiables les confirment.
-- 💡 All-Star Game dans d'autres championnats européens qui en organisent un.
-- 💡 MVP du Final Four pour un joueur décisif en coupe d'Europe.
-- 💡 Prêts de stagiaires (Espoirs) en NM1, et prêts à l'étranger.
+- 💡 Prêts à l'étranger.
+- 💡 All-Star Game dans d'autres championnats européens, s'ils le relancent (aujourd'hui arrêté en Italie, en Allemagne, en Turquie, en Lituanie et en Grèce).
 - 💡 Vie de sponsor en Europe (tournages, posts, marques rivales) sans prendre la place des événements de progression.
 - 💡 Autres nations européennes (Espagne, Serbie, Allemagne…) sur le modèle de la France.
 
@@ -75,7 +72,7 @@ Idées notées (France et Europe) :
 
 | Statut | Idée                 | Notes                                                                                                                                                                    |
 | ------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 💡     | Partage de carrière  | En fin de partie, partager facilement sa carrière : image récapitulative (palmarès, stats, moments forts), lien, texte prêt à coller                                     |
+| 🚧     | Partage de carrière  | En fin de partie, partager facilement sa carrière : image récapitulative (palmarès, stats, moments forts), lien, texte prêt à coller                                     |
 | 💡     | Mode Flash           | Une carrière plus courte pour ceux qui trouvent le mode principal un peu long (le mode actuel reste la référence) : moins de tours par saison, saisons regroupées        |
 | 💡     | Dépenses en carrière | Plus de façons de dépenser son argent pour qu'il compte vraiment : achats, investissements, entourage (agent, préparateur, chef), préparation, maison, projets familiaux |
 | 💡     | Mode 3x3             | Un mode centré sur le basket 3x3, discipline olympique : circuit FIBA 3x3, équipes de quatre, sélection pour les Jeux                                                    |

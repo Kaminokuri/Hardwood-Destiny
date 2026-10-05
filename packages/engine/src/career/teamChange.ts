@@ -23,6 +23,8 @@ export const TeamChangeSchema = z.object({
     'g_league',
     'europe',
     'club',
+    'loan',
+    'loan_return',
     'college',
     'college_transfer',
     'school',
@@ -129,7 +131,14 @@ export function detectTeamChange(
   // Premier lycée et premier club de jeunes : déjà annoncés par le choix lui-même.
   if (!before.team && (state.phase === 'high_school' || state.phase === 'fr_youth'))
     return undefined;
-  const kind = trade ? 'trade' : kindOf(before.phase, state.phase);
+  const base = trade ? 'trade' : kindOf(before.phase, state.phase);
+  // Europe : un prêt d'une saison, ou le retour dans le club prêteur.
+  const kind =
+    base === 'club' && state.europe?.loan
+      ? 'loan'
+      : base === 'club' && state.flags.includes('back_from_loan')
+        ? 'loan_return'
+        : base;
   const role = expectedRole(state);
   const nba = state.phase === 'nba' || state.phase === 'g_league' ? state.pro.contract : undefined;
   const euro = state.phase === 'euro_pro' ? state.europe?.contract : undefined;

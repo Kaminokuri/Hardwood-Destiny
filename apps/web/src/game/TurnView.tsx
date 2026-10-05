@@ -149,7 +149,7 @@ function sponsorOption(
     prefix: id.toUpperCase(),
     title: `${brandName(contract.brandId)} · ${t(`sponsors.categories.${contract.category}`)}`,
     description: `${t('sponsors.offerDetail', {
-      amount: formatMoney(contract.annual),
+      amount: formatMoney(contract.annual, contract.currency),
       count: contract.years,
     })} · ${t(`sponsors.obligations.${contract.obligations}`)}`,
     ...(contract.signature
@@ -239,7 +239,7 @@ function academyOption(
   }
 }
 
-/** Europe : une proposition de contrat (pro, stagiaire, bourse NCAA, amateur, rester). */
+/** Europe : une proposition de contrat (pro, stagiaire, bourse NCAA, amateur, prêt, rester). */
 function euroOption(
   id: OptionView['id'],
   offer: EuroOffer,
@@ -251,6 +251,8 @@ function euroOption(
     clubLeague: (id: string | undefined) => string | undefined;
   },
   t: TFunction,
+  /** Proposition de prêt : « rester » veut dire se battre pour sa place. */
+  loanContext = false,
 ): ChoiceOption<OptionView['id']> {
   const club = labels.clubName(offer.clubId);
   const logoId = offer.kind === 'ncaa' || offer.kind === 'nba' ? offer.teamId : offer.clubId;
@@ -309,6 +311,16 @@ function euroOption(
         badge: '⭐ NBA',
         badgeTone: 'favorable',
       };
+    case 'loan':
+      return {
+        ...base,
+        title: t('formation.euro.loanTitle', { club }),
+        description: t('formation.euro.loanDetail', {
+          league: labels.leagueName(labels.clubLeague(offer.clubId)),
+        }),
+        badge: t('formation.euro.loanBadge'),
+        badgeTone: 'favorable',
+      };
     case 'retire':
       return {
         ...base,
@@ -316,6 +328,13 @@ function euroOption(
         description: t('formation.euro.retireDetail'),
       };
     case 'stay':
+      if (loanContext) {
+        return {
+          ...base,
+          title: t('formation.euro.stayLoan', { club }),
+          description: t('formation.euro.stayLoanDetail'),
+        };
+      }
       return offer.level === 'espoirs'
         ? {
             ...base,
@@ -459,6 +478,7 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
                 clubLeague: (id) => (id ? leagueOf(worldOf(state), id) : undefined),
               },
               t,
+              view.event.dynamic === 'loan_offers',
             );
           }
           if (o.academyOffer) {
