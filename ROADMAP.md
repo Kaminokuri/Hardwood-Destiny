@@ -3,7 +3,7 @@
 Suivi des idées et des évolutions prévues. Le détail des étapes jusqu'à la 1.0 est dans
 [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md).
 
-Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
+Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré · ❌ abandonné
 
 ## Où en est-on ? (mise à jour du 2026-10-06)
 
@@ -13,8 +13,7 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
   sur 20), 2.2 « Giran », le partage de carrière (carte image et défi entre amis).
 - 🚧 **En cours** : rien pour l'instant, prochaine étape à choisir.
 - 📋 **À faire ensuite** : à choisir parmi les idées des sections ci-dessous, notamment celles des
-  testeurs (mode Flash, dépenses en carrière, mode 3x3), et le partage depuis la galerie des
-  carrières passées.
+  testeurs (dépenses en carrière) et le partage depuis la galerie des carrières passées.
 
 ## Version 1 — Carrière USA (0.x → 1.0 « Shenron », livrée)
 
@@ -74,9 +73,7 @@ Idées notées (France et Europe) :
 | Statut | Idée                 | Notes                                                                                                                                                                    |
 | ------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | ✅     | Partage de carrière  | En fin de partie, partager facilement sa carrière : image récapitulative (palmarès, stats, moments forts), lien, texte prêt à coller                                     |
-| 💡     | Mode Flash           | Une carrière plus courte pour ceux qui trouvent le mode principal un peu long (le mode actuel reste la référence) : moins de tours par saison, saisons regroupées        |
 | 💡     | Dépenses en carrière | Plus de façons de dépenser son argent pour qu'il compte vraiment : achats, investissements, entourage (agent, préparateur, chef), préparation, maison, projets familiaux |
-| 💡     | Mode 3x3             | Un mode centré sur le basket 3x3, discipline olympique : circuit FIBA 3x3, équipes de quatre, sélection pour les Jeux                                                    |
 | 💡     | Skills Challenge     | Troisième concours de l'All-Star Weekend (dribble, passe, tir), à inscrire au palmarès comme les deux autres                                                             |
 
 ## Méta-jeu, modes et compétitions (idées du 2026-10-02)
@@ -97,7 +94,7 @@ Ordre d'intégration proposé ; les dépendances sont indiquées entre parenthè
 | ✅     | Quêtes et séries                  | 1.3 ✅        | Quêtes du jour (facile, moyenne, difficile), défi de la semaine, défi légendaire, série de jours joués avec jokers et paliers                                |
 | ✅     | Boutique                          | 1.3 ✅        | Avantages de carrière (2 équipés au plus, jamais au Défi du jour), maillots, jokers de série ; prix et force réglables dans balance.json                     |
 | 💡     | Mode Histoire                     | 1.x           | Revivre la carrière d'une légende NBA et faire mieux qu'elle ; données dans les packs de noms (dépend des points pour comparer les scores)                   |
-| 💡     | Duel entre amis                   | 1.x           | Même graine et même départ, le meilleur score gagne, via un code de partie à partager (dépend des points)                                                    |
+| ✅     | Duel entre amis                   | 2.2 ✅        | Lien de défi en fin de carrière : même joueur, même graine, sans avantage de boutique ; le meilleur score gagne                                              |
 | 💡     | Mode Manager                      | après 2.0     | Après la carrière, diriger une équipe : presque un jeu à part entière (dépend d'une ligue NBA simulée)                                                       |
 
 ## Refonte graphique (idée du 2026-10-02)
@@ -139,3 +136,10 @@ Ordre d'intégration proposé ; les dépendances sont indiquées entre parenthè
 | 💡     | Reconversion jouable                  | Prolonger la partie en coach, consultant ou dirigeant après la retraite                                 |
 | 💡     | Classement all-time                   | Comparer la carrière aux légendes réelles (points, titres, MVP)                                         |
 | 💡     | Rendu 3D                              | Style low-poly de la vidéo de référence (React Three Fiber)                                             |
+
+## Abandonné
+
+| Statut | Idée       | Notes                                                          |
+| ------ | ---------- | -------------------------------------------------------------- |
+| ❌     | Mode Flash | Carrière courte proposée par un testeur ; écarté le 2026-10-06 |
+| ❌     | Mode 3x3   | Mode centré sur le basket 3x3 olympique ; écarté le 2026-10-06 |
