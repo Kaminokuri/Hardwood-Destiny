@@ -127,65 +127,68 @@ export function CareerStats({ state }: { state: GameState }) {
       {rows.length === 0 ? (
         <p className="notice">{t('season.noSeason')}</p>
       ) : (
-        <div className="table-scroll">
-          <table className="wiki-table">
-            <thead>
-              <tr>
-                <th>{t('careerTable.season')}</th>
-                <th>{t('careerTable.team')}</th>
-                <th>{t('careerTable.level')}</th>
-                {COLUMNS.map((k) => (
-                  <th key={k}>{t(`stats.${k}`)}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {phases.map((phase) => {
-                const list = rows.filter((r) => r.phase === phase);
-                const total = list.reduce((sum, r) => addLines(sum, r.line), { ...EMPTY_LINE });
-                return (
-                  <Fragment key={phase}>
-                    {list.map((r) => (
-                      <Fragment key={r.key}>
-                        <tr>
-                          <th>{r.season}</th>
-                          <td className="wiki-team">
-                            <span className="logo-inline">
-                              {r.teamId && <TeamLogo id={r.teamId} label={r.team} size="sm" />}
-                              {r.team}
-                            </span>
-                            {r.awards && (
-                              <small className="season-awards">
-                                {r.awards.map((a) => t(`awards.${a}`)).join(' · ')}
-                              </small>
-                            )}
-                          </td>
-                          <td>{r.level}</td>
-                          <Cells line={r.line} />
-                        </tr>
-                        {r.playoffs && (
-                          <tr className="wiki-playoffs">
-                            <th />
-                            <td colSpan={2}>{t('careerTable.playoffs')}</td>
-                            <Cells line={r.playoffs} />
+        <>
+          <p className="table-hint">{t('careerTable.swipeHint')}</p>
+          <div className="table-scroll">
+            <table className="wiki-table">
+              <thead>
+                <tr>
+                  <th>{t('careerTable.season')}</th>
+                  <th>{t('careerTable.team')}</th>
+                  <th>{t('careerTable.level')}</th>
+                  {COLUMNS.map((k) => (
+                    <th key={k}>{t(`stats.${k}`)}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {phases.map((phase) => {
+                  const list = rows.filter((r) => r.phase === phase);
+                  const total = list.reduce((sum, r) => addLines(sum, r.line), { ...EMPTY_LINE });
+                  return (
+                    <Fragment key={phase}>
+                      {list.map((r) => (
+                        <Fragment key={r.key}>
+                          <tr>
+                            <th>{r.season}</th>
+                            <td className="wiki-team">
+                              <span className="logo-inline">
+                                {r.teamId && <TeamLogo id={r.teamId} label={r.team} size="sm" />}
+                                {r.team}
+                              </span>
+                              {r.awards && (
+                                <small className="season-awards">
+                                  {r.awards.map((a) => t(`awards.${a}`)).join(' · ')}
+                                </small>
+                              )}
+                            </td>
+                            <td>{r.level}</td>
+                            <Cells line={r.line} />
                           </tr>
-                        )}
-                      </Fragment>
-                    ))}
-                    {list.length > 1 && (
-                      <tr className="wiki-total">
-                        <th colSpan={3}>
-                          {t('careerTable.total')} · {t(`careerTable.levels.${phase}`)}
-                        </th>
-                        <Cells line={total} />
-                      </tr>
-                    )}
-                  </Fragment>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                          {r.playoffs && (
+                            <tr className="wiki-playoffs">
+                              <th />
+                              <td colSpan={2}>{t('careerTable.playoffs')}</td>
+                              <Cells line={r.playoffs} />
+                            </tr>
+                          )}
+                        </Fragment>
+                      ))}
+                      {list.length > 1 && (
+                        <tr className="wiki-total">
+                          <th colSpan={3}>
+                            {t('careerTable.total')} · {t(`careerTable.levels.${phase}`)}
+                          </th>
+                          <Cells line={total} />
+                        </tr>
+                      )}
+                    </Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </section>
   );

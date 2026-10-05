@@ -1,6 +1,6 @@
 {
   "name": "hardwood-destiny",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "private": true,
   "type": "module",
   "description": "Simulateur de carrière de basketteur par choix successifs.",
@@ -14,6 +14,7 @@
   "scripts": {
     "content": "pnpm --filter @hd/content build",
     "dev": "pnpm content && pnpm --filter @hd/web dev",
+    "dev:mobile": "pnpm content && pnpm --filter @hd/web dev --host",
     "build": "pnpm content && pnpm --filter @hd/web build",
     "test": "pnpm content && vitest run",
     "test:watch": "vitest",

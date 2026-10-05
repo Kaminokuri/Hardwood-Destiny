@@ -1,0 +1,145 @@
+/* Téléphones et tablettes : lisibilité, zones tactiles, place pour les choix. */
+
+/* Écrans à encoche (viewport-fit=cover) : le contenu évite l'encoche en paysage. */
+.app {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* La scène suit la hauteur de l'écran : les choix restent proches, même en paysage. */
+.scene {
+  height: clamp(130px, 30vh, 240px);
+}
+
+/* Écrans tactiles : des cibles d'au moins 44 px, comme le recommandent Apple et Google. */
+@media (pointer: coarse) {
+  .tabs button,
+  .menu-button,
+  .shop-buy,
+  .dice,
+  .stepper-item button {
+    min-height: 44px;
+  }
+  .quest-reroll {
+    min-height: 44px;
+    padding-block: 12px;
+  }
+  .mode-secondary {
+    min-height: 44px;
+  }
+}
+
+/* Indication « glisse pour voir les statistiques », utile seulement quand le tableau déborde. */
+.table-hint {
+  display: none;
+  margin: 0 0 6px;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  /* Le parquet décoratif reste en bas de l'écran pendant le défilement : sur un téléphone, presque
+     tout le contenu passait dessus (or sur bois, texte clair sur bois). La salle reste dans la nuit. */
+  .app::before {
+    background:
+      conic-gradient(
+        from 168deg at 50% -8%,
+        transparent 0deg,
+        rgba(255, 244, 214, 0.1) 8deg,
+        rgba(255, 244, 214, 0.1) 16deg,
+        transparent 24deg
+      ),
+      radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1.6px) 0 0 / 14px 14px,
+      radial-gradient(ellipse 90% 40% at 50% 70%, var(--haze), transparent 70%),
+      linear-gradient(to bottom, var(--night-950) 0%, var(--night-800) 55%, var(--night-700) 100%);
+  }
+
+  /* Valider un choix, continuer : le bouton reste à portée de pouce en bas de l'écran. */
+  .turn .actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin: 8px 0 0;
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(to bottom, transparent, var(--night-950) 35%);
+  }
+  .turn .actions .button {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  /* Tableau de carrière : la saison reste visible pendant qu'on fait glisser les statistiques. */
+  .career-stats tbody th,
+  .career-stats thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--night-800);
+  }
+  .table-hint {
+    display: block;
+  }
+}
+
+@media (max-width: 560px) {
+  .scene {
+    height: clamp(120px, 24vh, 200px);
+  }
+  .stage {
+    padding: 12px 12px 0;
+  }
+
+  /* Barre d'état compacte : deux colonnes alignées (libellé, jauge, valeur). */
+  .game-nav {
+    gap: 8px;
+  }
+  .status-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+    width: 100%;
+  }
+  .gauge {
+    grid-template-columns: auto 1fr 26px;
+  }
+  .gauge-cash,
+  .gauge-gpa {
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
+
+  /* En-tête du profil : la silhouette se fait plus étroite pour laisser la place à la fiche. */
+  .profile-hero {
+    grid-template-columns: 84px 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  /* Fiches du profil : un libellé long ne réduit plus la valeur à une colonne étroite. */
+  .profile-facts {
+    grid-template-columns: minmax(6.5rem, 40%) 1fr;
+    font-size: 0.875rem;
+  }
+
+  /* Bilan de saison : huit statistiques sur deux lignes au lieu de quatre. */
+  .stat-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .stat-grid div {
+    padding: 6px 2px;
+  }
+
+  .quest-tier {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .tabs button {
+    padding: 6px 12px;
+  }
+  .scene {
+    height: clamp(120px, 26vh, 180px);
+  }
+}

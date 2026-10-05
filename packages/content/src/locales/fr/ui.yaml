@@ -300,6 +300,7 @@ score:
 
 careerTable:
   tableTitle: Carrière saison par saison
+  swipeHint: 'Fais glisser le tableau pour voir les statistiques →'
   season: Saison
   team: Équipe
   level: Niveau
