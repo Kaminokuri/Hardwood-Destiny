@@ -260,3 +260,11 @@
   font-size: 1rem;
   padding: 8px 16px;
 }
+
+/* Défi d'un ami : au-dessus des modes, aux couleurs de l'invitation */
+.mode-duel {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto 16px;
+  border-color: var(--gold);
+}

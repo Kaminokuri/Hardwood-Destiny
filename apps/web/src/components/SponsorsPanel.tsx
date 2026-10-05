@@ -43,7 +43,11 @@ export function SponsorsPanel({ state }: { state: GameState }) {
                   {c.signature && ` · ⭐ ${t('sponsors.signature')}`}
                   <br />
                   <small>
-                    {t('sponsors.offerDetail', { amount: formatMoney(c.annual, c.currency), count: c.years })} ·{' '}
+                    {t('sponsors.offerDetail', {
+                      amount: formatMoney(c.annual, c.currency),
+                      count: c.years,
+                    })}{' '}
+                    ·{' '}
                     {start > year
                       ? t('sponsors.upcoming', { season: c.startSeason })
                       : t('sponsors.yearsLeft', { count: start + c.years - year })}{' '}

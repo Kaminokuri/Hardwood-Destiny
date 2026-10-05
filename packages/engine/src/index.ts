@@ -222,6 +222,7 @@ export {
   PROFILE_SLOT,
   ProfileSchema,
   careerId,
+  careerYears,
   emptyProfile,
   isCareerOver,
   profileStats,
@@ -291,3 +292,4 @@ export {
   teamOf,
   type TeamChange,
 } from './career/teamChange';
+export { DuelSchema, duelOutcome, duelSetup, type Duel } from './modes/duel';

@@ -1,11 +1,26 @@
-import { BADGES, profileStats, type DailyChallenge, type Profile } from '@hd/engine';
+import {
+  BADGES,
+  profileStats,
+  type DailyChallenge,
+  type GameState,
+  type Profile,
+} from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { flagEmoji } from '../flags';
 import type { SaveStatus } from '../useIronmanSave';
+import type { DuelInvite } from '../share/duelLink';
 
 interface HomeScreenProps {
   careerStatus: SaveStatus;
   dailyStatus: SaveStatus;
+  /** Défi reçu d'un ami, pas encore lancé. */
+  duelInvite?: DuelInvite | undefined;
+  /** Le lien de défi ouvert est abîmé. */
+  duelInvalid?: boolean;
+  /** Défi d'un ami en cours. */
+  ongoingDuel?: GameState | undefined;
+  onDuel: () => void;
+  onDismissDuel: () => void;
   profile: Profile;
   challenge: DailyChallenge;
   /** Commencer ou reprendre la carrière. */
@@ -23,10 +38,63 @@ interface HomeScreenProps {
 
 const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(3 - n);
 
+/** Défi d'un ami : le joueur à rejouer et le score à battre. */
+function DuelCard({
+  invite,
+  ongoing,
+  onDuel,
+  onDismiss,
+}: {
+  invite: DuelInvite | undefined;
+  ongoing: GameState | undefined;
+  onDuel: () => void;
+  onDismiss: () => void;
+}) {
+  const { t } = useTranslation();
+  const duel = invite?.duel ?? ongoing?.meta.duel;
+  const identity = invite?.setup.identity ?? ongoing?.player.identity;
+  const setup = invite?.setup;
+  if (!duel || !identity) return null;
+  const name = `${identity.firstName} ${identity.lastName}`;
+  return (
+    <article className="mode-card mode-duel">
+      <span className="mode-label">{t('duel.cardLabel')}</span>
+      {setup && (
+        <div className="mode-chips">
+          <span>{flagEmoji(setup.nationality)}</span>
+          <span>{t(`positions.${setup.position}.short`)}</span>
+          <span>{t(`backgrounds.${setup.background}.label`)}</span>
+          <span>{t(`lifestyles.${setup.lifestyle}.label`)}</span>
+        </div>
+      )}
+      <p>
+        <strong>{t('duel.invite', { from: duel.from, score: duel.score, name })}</strong>
+      </p>
+      {duel.legacy && (
+        <p className="notice">{t('duel.legacy', { legacy: t(`end.legacy.${duel.legacy}`) })}</p>
+      )}
+      <p className="notice">{t('duel.rules')}</p>
+      <button className="button" onClick={onDuel}>
+        {invite ? t('duel.accept') : t('duel.resume')}
+      </button>
+      {invite && (
+        <button className="button button-ghost mode-secondary" onClick={onDismiss}>
+          {t('duel.dismiss')}
+        </button>
+      )}
+    </article>
+  );
+}
+
 /** Menu d'accueil : un mode de jeu par carte, puis le profil (badges, galerie). */
 export function HomeScreen({
   careerStatus,
   dailyStatus,
+  duelInvite,
+  duelInvalid,
+  ongoingDuel,
+  onDuel,
+  onDismissDuel,
   profile,
   challenge,
   onCareer,
@@ -56,6 +124,16 @@ export function HomeScreen({
           ? t('home.stats', { ...stats, total: BADGES.length + 1 })
           : t('home.noStats')}
       </p>
+
+      {duelInvalid && <p className="notice notice-error">{t('duel.invalid')}</p>}
+      {(duelInvite || ongoingDuel) && (
+        <DuelCard
+          invite={duelInvite}
+          ongoing={ongoingDuel}
+          onDuel={onDuel}
+          onDismiss={onDismissDuel}
+        />
+      )}
 
       <div className="mode-grid">
         <article className="mode-card mode-career">
