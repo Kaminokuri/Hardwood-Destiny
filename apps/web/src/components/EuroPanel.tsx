@@ -28,6 +28,12 @@ export function EuroPanel({ state }: { state: GameState }) {
           <small>
             {leagueName(euroLeague(state))}
             {cup && ` · ${names.leagues[cup]?.name ?? cup}`}
+            {europe.loan && (
+              <>
+                <br />
+                {t('euroPanel.loanFrom', { club: clubName(europe.loan.parentClubId) })}
+              </>
+            )}
           </small>
         </dd>
         {contract && (

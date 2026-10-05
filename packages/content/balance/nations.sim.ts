@@ -82,6 +82,13 @@ const MILESTONES: [string, string, (c: GameState) => boolean][] = [
       topEuro(c).some((s) => s.playoffs.champion) ||
       euroPro(c).some((s) => (s.awards ?? []).some((a) => a.endsWith('_champion'))),
   ],
+  ['loan_offered', 'Prêt proposé (jeune peu utilisé en ÉLITE)', (c) => !!c.story.seen['ep.loan']],
+  ['loan', 'Prêté une saison (ÉLITE 2 ou NM1)', (c) => c.flags.includes('was_loaned')],
+  [
+    'euro_sponsor',
+    'Contrat de sponsoring signé en Europe',
+    (c) => c.sponsors.contracts.some((s) => s.currency === 'EUR'),
+  ],
   ['drafted', 'Drafté', (c) => !!c.pro.draft],
   ['nba', 'Joue en NBA', (c) => nba(c).length > 0],
   ['nba_career', 'Vraie carrière NBA (5 saisons ou plus)', (c) => nba(c).length >= 5],
@@ -96,7 +103,9 @@ const MILESTONES: [string, string, (c: GameState) => boolean][] = [
     'Lauréat de la soirée des trophées (MVP, cinq majeur, jeune, défenseur)',
     (c) =>
       euroPro(c).some((s) =>
-        (s.awards ?? []).some((a) => ['euro_mvp', 'euro_all_league', 'euro_young', 'euro_dpoy'].includes(a)),
+        (s.awards ?? []).some((a) =>
+          ['euro_mvp', 'euro_all_league', 'euro_young', 'euro_dpoy'].includes(a),
+        ),
       ),
   ],
   [

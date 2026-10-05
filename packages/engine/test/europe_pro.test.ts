@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { EMPTY_LINE, Rng, newGame, type GameState } from '../src';
-import { euroOffers, acceptEuroOffer, needsContractDecision } from '../src/career/contracts';
+import {
+  euroOffers,
+  acceptEuroOffer,
+  loanOffers,
+  needsContractDecision,
+} from '../src/career/contracts';
 import {
   cupLine,
   euroAllStarSelection,
@@ -236,6 +241,44 @@ describe('contrats en Europe', () => {
     acceptEuroOffer(s, { id: 'c', kind: 'retire' });
     endOfYear(s, Rng.fromSeed('retraite'));
     expect(s.phase).toBe('retired');
+  });
+});
+
+describe('prêts', () => {
+  /** Jeune de 20 ans sous contrat pro de trois ans à l'ASVEL, trop juste pour jouer. */
+  function young(): GameState {
+    const s = pro(62, 'eu.asvel', 20);
+    s.europe!.contract = { ...s.europe!.contract!, years: 3 };
+    return s;
+  }
+
+  it('propose des clubs d’ÉLITE 2 ou de NM1 où le joueur serait titulaire, ou de rester', () => {
+    const s = young();
+    const offers = loanOffers(s, Rng.fromSeed('pret'));
+    const loans = offers.filter((o) => o.kind === 'loan');
+    expect(loans.length).toBeGreaterThan(0);
+    const lower = [...(s.world!.leagues['fr.elite2'] ?? []), ...(s.world!.leagues['fr.nm1'] ?? [])];
+    for (const loan of loans) expect(lower).toContain(loan.clubId);
+    expect(offers.at(-1)).toMatchObject({ id: 'd', kind: 'stay', clubId: 'eu.asvel' });
+  });
+
+  it('envoie le joueur une saison en prêt, puis le ramène dans son club', () => {
+    const s = young();
+    const loan = loanOffers(s, Rng.fromSeed('pret')).find((o) => o.kind === 'loan')!;
+    acceptEuroOffer(s, loan);
+    endOfYear(s, Rng.fromSeed('fin-1'));
+    expect(s.europe!.clubId).toBe(loan.clubId);
+    expect(s.europe!.loan).toEqual({ parentClubId: 'eu.asvel' });
+    expect(s.europe!.contract?.clubId).toBe('eu.asvel');
+    expect(s.flags).toContain('on_loan');
+    // En prêt, le club prêteur garde la main : pas de mercato pour le joueur.
+    expect(needsContractDecision(s)).toBe(false);
+    endOfYear(s, Rng.fromSeed('fin-2'));
+    expect(s.europe!.clubId).toBe('eu.asvel');
+    expect(s.europe!.loan).toBeUndefined();
+    expect(s.flags).toContain('back_from_loan');
+    expect(s.flags).not.toContain('on_loan');
+    expect(s.flags).not.toContain('new_club');
   });
 });
 

@@ -455,6 +455,11 @@ function applyEuroMove(state: GameState, rng: Rng): boolean {
   removeFlags(state, 'contract_decision');
   if (!move) return false;
   delete europe.next;
+  // Départ en NBA ou en NCAA pendant un prêt : le prêt s'arrête là.
+  if (move.nbaTeamId || move.ncaa) {
+    delete europe.loan;
+    removeFlags(state, 'on_loan');
+  }
   if (move.nbaTeamId) {
     // Contrat NBA : les droits de draft (contrat rookie) ou un contrat d'agent libre.
     const draft = state.pro.draft;
@@ -479,6 +484,15 @@ function applyEuroMove(state: GameState, rng: Rng): boolean {
     return true;
   }
   const changedClub = move.clubId !== europe.clubId;
+  // Prêt : le joueur rejoint son club d'accueil ; à la fin, il revient dans le club prêteur.
+  if (move.loanFrom) {
+    europe.loan = { parentClubId: move.loanFrom };
+    addFlag(state, 'on_loan');
+    addFlag(state, 'was_loaned');
+  } else {
+    delete europe.loan;
+    removeFlags(state, 'on_loan');
+  }
   europe.clubId = move.clubId;
   europe.level = move.level;
   if (move.track) europe.track = move.track;
@@ -487,7 +501,8 @@ function applyEuroMove(state: GameState, rng: Rng): boolean {
   else delete europe.contract;
   if (changedClub) {
     freshStart(state);
-    if (move.level === 'pro') addFlag(state, 'new_club');
+    if (move.loanReturn) addFlag(state, 'back_from_loan');
+    else if (move.level === 'pro') addFlag(state, 'new_club');
   }
   if (state.phase === 'fr_youth') enterEuroPro(state);
   return true;
@@ -543,8 +558,30 @@ function endYouthYear(state: GameState, rng: Rng): void {
 function endEuroYear(state: GameState, rng: Rng): void {
   const europe = state.europe!;
   if (europe.level === 'pro') europe.proSeasons += 1;
-  removeFlags(state, 'new_club', 'euro_extended', 'euro_all_star', 'euro_trophies');
+  removeFlags(
+    state,
+    'new_club',
+    'euro_extended',
+    'euro_all_star',
+    'euro_trophies',
+    'back_from_loan',
+  );
   syncSponsorFlags(state);
+  // Fin de prêt sans autre décision : retour dans le club prêteur, toujours sous contrat.
+  const loan = europe.loan;
+  if (
+    loan &&
+    !europe.next &&
+    europe.contract &&
+    euroYearsLeft(europe.contract, state.clock.season) > 0
+  ) {
+    europe.next = {
+      clubId: loan.parentClubId,
+      level: 'pro',
+      contract: europe.contract,
+      loanReturn: true,
+    };
+  }
   if (ageAtSeasonStart(state) >= MAX_CAREER_AGE) exitCareer(state, 'retired', 'age');
   else if (state.flags.includes('retire')) exitCareer(state, 'retired', 'choice');
   else applyEuroMove(state, rng);

@@ -270,6 +270,8 @@ export const EventSchema = z
         'academy_offers',
         /** Europe : premier contrat pro, convention stagiaire, bourse NCAA, seniors amateurs. */
         'euro_offers',
+        /** Europe : prêt d'un jeune joueur peu utilisé en ÉLITE 2 ou en NM1. */
+        'loan_offers',
       ])
       .optional(),
     scene: z

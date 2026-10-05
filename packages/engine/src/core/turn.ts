@@ -68,7 +68,7 @@ import {
   type AcademyOffer,
   type YouthClubChoice,
 } from '../career/formation';
-import { acceptEuroOffer, euroOffers, type EuroOffer } from '../career/contracts';
+import { acceptEuroOffer, euroOffers, loanOffers, type EuroOffer } from '../career/contracts';
 import {
   cupLine,
   euroAllStarSelection,
@@ -214,6 +214,8 @@ function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
     state.pending.academyOffers = academyOffers(state, rng);
   } else if (event.dynamic === 'euro_offers') {
     state.pending.euroOffers = euroOffers(state, rng);
+  } else if (event.dynamic === 'loan_offers') {
+    state.pending.euroOffers = loanOffers(state, rng);
   }
 }
 
@@ -305,7 +307,7 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
         const choice = state.pending?.youthClubs?.find((c) => c.id === o.id);
         return choice ? [{ id: o.id, available: !choice.locked, youthClub: choice }] : [];
       }
-      if (event.dynamic === 'euro_offers') {
+      if (event.dynamic === 'euro_offers' || event.dynamic === 'loan_offers') {
         const offer = state.pending?.euroOffers?.find((c) => c.id === o.id);
         return offer ? [{ id: o.id, available: true, euroOffer: offer }] : [];
       }
@@ -659,7 +661,7 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
       club = choice.clubId;
       formation = choice.kind;
     }
-  } else if (view.event.dynamic === 'euro_offers') {
+  } else if (view.event.dynamic === 'euro_offers' || view.event.dynamic === 'loan_offers') {
     const offer = next.pending?.euroOffers?.find((c) => c.id === optionId);
     if (offer) {
       acceptEuroOffer(next, offer);

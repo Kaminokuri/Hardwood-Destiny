@@ -4,12 +4,14 @@ import {
   advanceWorld,
   convert,
   currencyOf,
+  frenchGrade,
   hostNation,
   initWorld,
   isAmateurClub,
   leagueOf,
   newGame,
   rollIdentity,
+  usesFrenchGrades,
   type GameState,
 } from '../src';
 import { endOfYear } from '../src/career/transitions';
@@ -158,5 +160,23 @@ describe('monnaies', () => {
     expect(hostNation(s)).toBe('FR');
     s.phase = 'high_school';
     expect(hostNation(s)).toBe('US');
+  });
+});
+
+describe('moyenne scolaire sur 20', () => {
+  it('s’affiche sur 20 pour un joueur scolarisé en France, en GPA aux États-Unis', () => {
+    const fr = newGame(frGameOptions);
+    expect(usesFrenchGrades(fr)).toBe(true);
+    expect(usesFrenchGrades(newGame(gameOptions))).toBe(false);
+    // Un Français parti en prep school américaine retrouve le GPA.
+    fr.phase = 'high_school';
+    expect(usesFrenchGrades(fr)).toBe(false);
+  });
+
+  it('convertit le GPA en note sur 20, bornée', () => {
+    expect(frenchGrade(4)).toBe(20);
+    expect(frenchGrade(2)).toBe(11);
+    expect(frenchGrade(0)).toBe(2);
+    expect(frenchGrade(3.2)).toBeGreaterThan(frenchGrade(3.1));
   });
 });

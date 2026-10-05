@@ -749,6 +749,11 @@ formation:
     stayEspoirs: 'Rester en Espoirs à {{club}}'
     stayEspoirsDetail: Une saison de plus pour mûrir au centre de formation
     stayPro: 'Prolonger à {{club}}'
+    loanTitle: 'Prêt · {{club}}'
+    loanDetail: 'Une saison comme titulaire en {{league}}, puis retour dans ton club'
+    stayLoan: 'Rester à {{club}} et gagner ta place'
+    stayLoanDetail: 'Pas de prêt : tu te bats pour des minutes à l’entraînement'
+    loanBadge: Temps de jeu
     formationClub: Club formateur
     retire: Prendre ta retraite
     retireDetail: Raccrocher les baskets à la fin de la saison
@@ -1075,6 +1080,11 @@ academicsPanel:
   school: Lycée
   ineligible: "Moyenne sous 2,0 : tu n'as pas pu jouer cette semaine."
   gpaChange: 'Moyenne {{before}} → {{after}}'
+  # Scolarité en France : moyenne générale sur 20.
+  grade: Moyenne générale
+  gradeValue: '{{grade}}/20'
+  gauge: GPA
+  gaugeFr: Moy.
 
 levels:
   varsity: Varsity
@@ -1227,6 +1237,7 @@ euroSeason:
 euroPanel:
   title: Carrière en Europe
   club: Club
+  loanFrom: 'Prêté par {{club}}'
   contract: Contrat
   seasons: Saisons pros
   kinds:

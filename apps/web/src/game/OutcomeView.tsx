@@ -7,6 +7,7 @@ import { formatMoney, formatMoneyDelta } from '../money';
 import { describeScene } from '@hd/engine';
 import { Scene } from './Scene';
 import { DraftResultLine } from './DraftResultLine';
+import { useGrade } from './grade';
 import { useSchoolName } from './useSchoolName';
 import { useCollegeName } from './useCollegeName';
 import { SeasonSummary } from './SeasonSummary';
@@ -34,6 +35,7 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
   const celebration = useCelebration(outcome);
   const [celebrating, setCelebrating] = useState(celebration.titles.length > 0);
   const schoolName = useSchoolName(state);
+  const grade = useGrade(state);
   const collegeName = useCollegeName();
   const clubName = useClubName();
   const base = `${event.id}.options.${outcome.optionId}`;
@@ -244,8 +246,8 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
           {outcome.gpa && Math.abs(outcome.gpa.after - outcome.gpa.before) >= 0.05 && (
             <li className={outcome.gpa.after > outcome.gpa.before ? 'change-good' : 'change-bad'}>
               {t('academicsPanel.gpaChange', {
-                before: outcome.gpa.before.toFixed(2).replace('.', ','),
-                after: outcome.gpa.after.toFixed(2).replace('.', ','),
+                before: grade.format(outcome.gpa.before),
+                after: grade.format(outcome.gpa.after),
               })}
             </li>
           )}

@@ -1,18 +1,15 @@
 import { TIERS, coreGpa, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
+import { useGrade } from '../game/grade';
 import { useSchoolName } from '../game/useSchoolName';
 import { ProfileBars } from './ProfileBars';
 import { Stars } from './Stars';
-
-const gpaFormat = new Intl.NumberFormat('fr-FR', {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
 
 /** Lycée, scolarité et recrutement, dans le profil. */
 export function AcademicsPanel({ state }: { state: GameState }) {
   const { t } = useTranslation();
   const schoolName = useSchoolName(state);
+  const grade = useGrade(state);
   const { academics, recruiting, school } = state;
   // Recrutement universitaire américain : seulement pour qui passe par le lycée aux États-Unis.
   const recruited =
@@ -35,14 +32,11 @@ export function AcademicsPanel({ state }: { state: GameState }) {
         </div>
       )}
       <dl className="profile-facts">
-        <dt>{t('academicsPanel.gpa')}</dt>
-        <dd className={academics.gpa < 2 ? 'is-danger' : academics.gpa < 2.3 ? 'is-warning' : ''}>
-          {gpaFormat.format(academics.gpa)}
-          {academics.yearGpas.length > 0 && (
-            <small>
-              {' '}
-              · {t('academicsPanel.core', { gpa: gpaFormat.format(coreGpa(academics)) })}
-            </small>
+        <dt>{grade.label}</dt>
+        <dd className={grade.tone(academics.gpa)}>
+          {grade.format(academics.gpa)}
+          {!grade.french && academics.yearGpas.length > 0 && (
+            <small> · {t('academicsPanel.core', { gpa: grade.format(coreGpa(academics)) })}</small>
           )}
         </dd>
         <dt>{t('academicsPanel.focus')}</dt>

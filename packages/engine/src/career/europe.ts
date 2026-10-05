@@ -53,6 +53,10 @@ export const EuroMoveSchema = z.object({
   contract: EuroContractSchema.optional(),
   /** Contrat NBA signé depuis l'Europe (équipe). */
   nbaTeamId: z.string().optional(),
+  /** Prêt d'une saison : club prêteur, qui garde le contrat. */
+  loanFrom: z.string().optional(),
+  /** Retour de prêt dans le club prêteur. */
+  loanReturn: z.boolean().optional(),
   ncaa: z
     .object({
       tier: z.enum(['power', 'mid_major', 'low_major', 'd2', 'juco']),
@@ -74,6 +78,8 @@ export const EuropeStateSchema = z.object({
   proSeasons: z.number().int().min(0),
   /** Saison suivante, décidée à l'intersaison. */
   next: EuroMoveSchema.optional(),
+  /** Prêt en cours : le club prêteur (propriétaire du contrat). */
+  loan: z.object({ parentClubId: z.string() }).optional(),
 });
 export type EuropeState = z.infer<typeof EuropeStateSchema>;
 

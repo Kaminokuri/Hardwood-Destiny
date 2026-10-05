@@ -53,6 +53,8 @@ function smartPick(view: Extract<TurnView, { kind: 'event' }>, rng: Rng, state: 
       const e = o.euroOffer;
       if (e.kind === 'nba') return 20;
       if (e.kind === 'retire') return -10;
+      // Un jeune qui ne joue pas part en prêt pour avoir des minutes.
+      if (e.kind === 'loan') return 9;
       if (e.kind === 'pro' || (e.kind === 'stay' && e.level === 'pro'))
         return 8 + (e.contract?.salary ?? 0) / 100_000;
       return { stagiaire: 6, stay: 5, ncaa: 4, amateur: 1 }[e.kind] ?? 0;

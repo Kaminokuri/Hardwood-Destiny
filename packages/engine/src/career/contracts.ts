@@ -28,7 +28,7 @@ import { clubRating, leagueOf } from './leagues';
 
 export const EuroOfferSchema = z.object({
   id: z.enum(['a', 'b', 'c', 'd']),
-  kind: z.enum(['pro', 'stagiaire', 'ncaa', 'amateur', 'stay', 'retire', 'nba']),
+  kind: z.enum(['pro', 'stagiaire', 'ncaa', 'amateur', 'stay', 'retire', 'nba', 'loan']),
   clubId: z.string().optional(),
   level: EuroLevelSchema.optional(),
   contract: EuroContractSchema.optional(),
@@ -270,7 +270,8 @@ function fallbackOffer(state: GameState, age: number): Omit<EuroOffer, 'id'> {
     europe.level === 'pro' && europe.contract?.kind === 'pro' && !isAmateurClub(europe.clubId);
   // Encore sous contrat (sollicité en cours de contrat) : rester, sans rien changer.
   if (pro && euroYearsLeft(europe.contract!, state.clock.season) > 1) {
-    return { kind: 'stay', clubId: europe.clubId, level: 'pro' };
+    // En prêt : rester, c'est rentrer dans le club prêteur.
+    return { kind: 'stay', clubId: europe.loan?.parentClubId ?? europe.clubId, level: 'pro' };
   }
   // Fin de contrat : le club propose de prolonger s'il compte encore sur le joueur.
   if (pro && overallOf(state) >= proRequirement(state, europe.clubId, age) - 2) {
@@ -300,6 +301,16 @@ export function acceptEuroOffer(state: GameState, offer: EuroOffer): void {
     europe.next = { clubId: europe.clubId, level: europe.level, nbaTeamId: offer.teamId };
     return;
   }
+  if (offer.kind === 'loan' && offer.clubId) {
+    // Prêt d'une saison : le contrat reste celui du club prêteur, qui récupère le joueur ensuite.
+    europe.next = {
+      clubId: offer.clubId,
+      level: 'pro',
+      ...(europe.contract ? { contract: europe.contract } : {}),
+      loanFrom: europe.loan?.parentClubId ?? europe.clubId,
+    };
+    return;
+  }
   if (offer.kind === 'ncaa' && offer.tier) {
     europe.next = {
       clubId: europe.clubId,
@@ -316,6 +327,7 @@ export function acceptEuroOffer(state: GameState, offer: EuroOffer): void {
     level: offer.level ?? europe.level,
     ...(offer.kind === 'stagiaire' ? { track: 'academy' as const } : {}),
     ...(contract ? { contract } : {}),
+    ...(europe.loan && offer.clubId === europe.loan.parentClubId ? { loanReturn: true } : {}),
   };
   if (offer.kind === 'pro') state.flags.push('signed_pro');
 }
@@ -342,6 +354,48 @@ export function nbaInterest(state: GameState): boolean {
   );
 }
 
+/**
+ * Prêt d'un jeune joueur peu utilisé en Betclic ÉLITE : des clubs d'ÉLITE 2 (ou de NM1) où il
+ * serait titulaire l'accueillent une saison pour qu'il joue. Il peut aussi rester se battre.
+ */
+export function loanOffers(state: GameState, rng: Rng): EuroOffer[] {
+  const europe = state.europe!;
+  const world = ensureWorld(state);
+  const overall = overallOf(state);
+  // Titulaire probable : niveau du joueur face à l'effectif du club, avec la confiance faite aux jeunes.
+  const fits = (id: string) =>
+    overall + balance.france.youthTrust - (clubRating(world, id) + EURO_ROSTER_OFFSET) >=
+    balance.roles.starter - 2;
+  const pick = (league: string, exclude: string[]) => {
+    const clubs = (world.leagues[league] ?? []).filter(
+      (id) =>
+        fits(id) &&
+        !exclude.includes(id) &&
+        !teams.find((t) => t.id === id)?.tags?.includes('federal'),
+    );
+    if (clubs.length === 0) return undefined;
+    // Les clubs les plus ambitieux d'abord : le meilleur niveau où le joueur jouera vraiment.
+    return rng.weighted(
+      clubs.map((id) => ({ value: id, weight: Math.exp(clubRating(world, id) / 3) })),
+    );
+  };
+  const loans: string[] = [];
+  for (const league of ['fr.elite2', 'fr.elite2', 'fr.nm1']) {
+    if (loans.length >= 2) break;
+    const club = pick(league, loans);
+    if (club) loans.push(club);
+  }
+  const ids = ['a', 'b', 'c'] as const;
+  const offers: EuroOffer[] = loans.map((clubId, i) => ({
+    id: ids[i]!,
+    kind: 'loan',
+    clubId,
+    level: 'pro',
+  }));
+  offers.push({ id: 'd', kind: 'stay', clubId: europe.clubId, level: 'pro' });
+  return offers;
+}
+
 /** Faut-il décider de la saison suivante à cette intersaison ? */
 export function needsContractDecision(state: GameState): boolean {
   const europe = state.europe;
@@ -358,6 +412,8 @@ export function needsContractDecision(state: GameState): boolean {
     );
   if (!europe.contract || europe.contract.kind !== 'pro') return true;
   if (euroYearsLeft(europe.contract, state.clock.season) <= 1) return true;
+  // En prêt : le club prêteur récupère son joueur, sauf si la NBA le réclame.
+  if (europe.loan) return nbaInterest(state);
   // En cours de contrat : une star d'un club hors EuroLeague est sollicitée, et un joueur qui
   // demande à partir écoute les propositions.
   const last = state.career.seasons.at(-1);
