@@ -23,11 +23,18 @@ import { ShopScreen } from './screens/ShopScreen';
 import { JerseyContext } from './theme/JerseyContext';
 import { CAST_COLORS, JERSEY_COLORS } from './theme/cast';
 import { IndexedDbStorage } from './storage';
+import {
+  loadPendingDuel,
+  readDuelFromLocation,
+  savePendingDuel,
+  type DuelInvite,
+} from './share/duelLink';
 import { useIronmanSave } from './useIronmanSave';
 import { useProfile } from './useProfile';
 import { APP_CODENAME, APP_VERSION } from './version';
 
-type Page = 'home' | 'career' | 'create' | 'daily' | 'badges' | 'gallery' | 'quests' | 'shop';
+type Page =
+  'home' | 'career' | 'create' | 'daily' | 'duel' | 'badges' | 'gallery' | 'quests' | 'shop';
 
 /** Date locale du joueur (AAAA-MM-JJ) : le Défi du jour change à minuit. */
 function localDate(): string {
@@ -40,10 +47,19 @@ export function App() {
   const storage = useMemo(() => new IndexedDbStorage(), []);
   const career = useIronmanSave(storage);
   const daily = useIronmanSave(storage, 'daily');
+  const duel = useIronmanSave(storage, 'duel');
+  // Défi reçu par un lien (« ?defi=… »), ou gardé d'une visite précédente.
+  const [duelLink] = useState(() => readDuelFromLocation());
+  const [invite, setInvite] = useState<DuelInvite | undefined>(() =>
+    duelLink && duelLink !== 'invalid' ? duelLink : loadPendingDuel(),
+  );
+  useEffect(() => savePendingDuel(invite), [invite]);
   const { profile, record, remember, update } = useProfile(storage);
   const [page, setPage] = useState<Page>('home');
   /** Confirmation en attente avant une action irréversible. */
-  const [dialog, setDialog] = useState<'overwrite' | 'abandonCareer' | 'abandonDaily' | null>(null);
+  const [dialog, setDialog] = useState<
+    'overwrite' | 'abandonCareer' | 'abandonDaily' | 'abandonDuel' | 'overwriteDuel' | null
+  >(null);
   const today = useMemo(() => localDate(), []);
   const challenge = useMemo(() => dailyChallenge(today), [today]);
 
@@ -64,6 +80,14 @@ export function App() {
     },
     [daily, record, update, today],
   );
+  const commitDuel = useCallback(
+    async (state: GameState) => {
+      await duel.commit(state);
+      await update((p) => touchStreak(p, today).profile);
+      if (isCareerOver(state)) await record(state);
+    },
+    [duel, record, update, today],
+  );
   useEffect(() => {
     if (career.status.kind === 'ready' && isCareerOver(career.status.state)) {
       void record(career.status.state);
@@ -78,6 +102,22 @@ export function App() {
   }, [daily, today, record]);
 
   const home = () => setPage('home');
+
+  const ongoingDuel =
+    duel.status.kind === 'ready' && !isCareerOver(duel.status.state)
+      ? duel.status.state
+      : undefined;
+  /** Lance le défi reçu (dans son propre emplacement : la carrière en cours n'est pas touchée). */
+  const startDuel = async (next: DuelInvite) => {
+    await duel.startCareer(next.setup, next.seed, { duel: next.duel });
+    setInvite(undefined);
+    setPage('duel');
+  };
+  const onDuel = () => {
+    if (!invite) return setPage('duel');
+    if (ongoingDuel) return setDialog('overwriteDuel');
+    void startDuel(invite);
+  };
 
   /**
    * Lance une nouvelle carrière (et écrase l'ancienne, mode Ironman). Les événements de la carrière
@@ -147,6 +187,18 @@ export function App() {
         onHome={home}
       />
     );
+  } else if (page === 'duel' && duel.status.kind === 'ready') {
+    screen = (
+      <GameScreen
+        state={duel.status.state}
+        profile={profile}
+        commit={commitDuel}
+        onAbandon={() => setDialog('abandonDuel')}
+        onNewCareer={() => void duel.abandonCareer().then(home)}
+        onBadges={() => setPage('badges')}
+        onHome={home}
+      />
+    );
   } else if (page === 'daily' && daily.status.kind === 'ready') {
     screen = (
       <GameScreen
@@ -164,6 +216,11 @@ export function App() {
       <HomeScreen
         careerStatus={career.status}
         dailyStatus={daily.status}
+        duelInvite={invite}
+        duelInvalid={duelLink === 'invalid'}
+        ongoingDuel={ongoingDuel}
+        onDuel={onDuel}
+        onDismissDuel={() => setInvite(undefined)}
         profile={profile}
         challenge={challenge}
         onCareer={() => setPage(career.status.kind === 'ready' ? 'career' : 'create')}
@@ -185,8 +242,9 @@ export function App() {
     );
   }
 
-  const dialogName = ongoingCareer
-    ? `${ongoingCareer.player.identity.firstName} ${ongoingCareer.player.identity.lastName}`
+  const named = dialog === 'overwriteDuel' ? ongoingDuel : ongoingCareer;
+  const dialogName = named
+    ? `${named.player.identity.firstName} ${named.player.identity.lastName}`
     : '';
 
   return (
@@ -206,6 +264,8 @@ export function App() {
               const action = dialog;
               setDialog(null);
               if (action === 'overwrite') setPage('create');
+              else if (action === 'overwriteDuel' && invite) void startDuel(invite);
+              else if (action === 'abandonDuel') void duel.abandonCareer().then(home);
               else if (action === 'abandonCareer') {
                 const state = career.status.kind === 'ready' ? career.status.state : undefined;
                 void (state ? remember(state) : Promise.resolve())

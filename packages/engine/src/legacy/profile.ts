@@ -130,7 +130,8 @@ export function isCareerOver(state: GameState): boolean {
   return state.phase === 'retired' || state.phase === 'overseas';
 }
 
-function careerYears(state: GameState): string {
+/** Années de la carrière : « 2026-2049 ». */
+export function careerYears(state: GameState): string {
   const first = state.career.seasons[0]?.season ?? state.clock.season;
   const last = state.pro.exit?.season ?? state.clock.season;
   return `${seasonStartYear(first)}-${seasonStartYear(last)}`;

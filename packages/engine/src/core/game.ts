@@ -8,6 +8,7 @@ import { INITIAL_PRO } from '../career/pro';
 import { INITIAL_SPONSORS } from '../career/sponsors';
 import { isValidBirthPlace } from '../player/identity';
 import { PlayerSetupSchema, type PlayerSetup } from '../player/player';
+import type { Duel } from '../modes/duel';
 import { INITIAL_STATUS, initialRelations } from './initial';
 import { Rng } from './rng';
 import { FIRST_SEASON } from './season';
@@ -29,6 +30,8 @@ export interface NewGameOptions {
   now: string;
   /** Défi associé à la partie (Défi du jour). */
   challenge?: Challenge;
+  /** Défi lancé par un ami (score à battre). */
+  duel?: Duel;
   /** Événements déjà vécus dans les carrières précédentes (mémoire du profil). */
   familiarity?: Record<string, number>;
   /** Avantages de carrière équipés (boutique) : jamais pour un défi. */
@@ -41,6 +44,7 @@ export function newGame({
   gameVersion,
   now,
   challenge,
+  duel,
   familiarity,
   perks,
 }: NewGameOptions): GameState {
@@ -63,6 +67,7 @@ export function newGame({
       createdAt: now,
       mode: 'ironman',
       ...(challenge ? { challenge } : {}),
+      ...(duel ? { duel } : {}),
     },
     rng: { seed, state: rng.snapshot() },
     clock: { season: FIRST_SEASON, turnNumber: 0, yearIndex: 0, stepIndex: 0, turnInStep: 0 },

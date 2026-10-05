@@ -5,6 +5,21 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [2.2.0] « Giran » — 2026-10-06
+
+Le partage de carrière : une carte à envoyer à ses amis, et un lien pour qu'ils tentent de faire mieux avec le même joueur.
+
+### Ajouté
+
+- Partage de carrière : en fin de partie, une carte image aux couleurs du jeu (1080 × 1350, format des réseaux sociaux). Elle reprend le nom, la nation, le poste, les années de carrière, l'héritage, quatre chiffres clés, les quatre faits marquants les plus prestigieux et les points de carrière. Bouton « Partager » sur téléphone (partage natif avec l'image), « Enregistrer l'image », « Copier le lien du défi » et « Copier le texte » prêt à coller.
+- Défi entre amis : le lien partagé ouvre le jeu sur une carte « Défi d'un ami ». L'ami repart du même joueur et de la même graine, sans avantage de boutique ni mémoire des carrières passées, et tente de battre le score. Le défi a son propre emplacement de sauvegarde : il n'efface jamais la carrière en cours. En fin de partie, le résultat est affiché (défi relevé, égalité ou raté). Un lien abîmé est signalé ; un défi reçu mais pas encore lancé est gardé si la page est rechargée.
+- Défi du jour : la carte se partage aussi, avec un lien vers le jeu (tout le monde a déjà le même départ).
+
+### Technique
+
+- Adresse publique du jeu : `https://hardwood-destiny.matheo-fauvel.fr` (`apps/web/src/share/duelLink.ts`).
+- Lien de défi sans serveur : joueur, graine et score encodés dans le paramètre `?defi=` (base64url, validé à la lecture).
+
 ## [2.1.0] « Ranfan » — 2026-10-06
 
 L'Europe vivante : la carrière européenne devient aussi riche en temps forts que la NBA. All-Star Game de Betclic ÉLITE, soirée des trophées, statistiques et MVP en coupe d'Europe, sponsors, prêts de jeunes, et moyenne scolaire sur 20 pour un joueur français.

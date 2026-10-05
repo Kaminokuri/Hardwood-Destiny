@@ -170,3 +170,32 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
+
+/* Partage de carrière */
+.share-preview {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 12px auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.share-actions .button {
+  text-decoration: none;
+}
+
+/* Défi d'un ami : résultat */
+.duel-won {
+  border-color: var(--gold);
+}
+.duel-lost {
+  border-color: var(--color-bad);
+}

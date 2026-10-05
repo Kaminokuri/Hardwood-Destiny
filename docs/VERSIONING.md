@@ -85,9 +85,10 @@ n'est qu'un épisode.)
 |         |             |     | 1.2     | Nam         |
 |         |             |     | 1.3     | Jackie Chun |
 |         |             |     | 2.1     | Ranfan      |
+|         |             |     | 2.2     | Giran       |
 
 Les versions suivantes continueront la liste (ordre approximatif, à vérifier au moment de nommer) :
-Giran, Bacterian, Général Blue, Arale, Upa, Bora, Tao Pai Pai, Karin,
+Bacterian, Général Blue, Arale, Upa, Bora, Tao Pai Pai, Karin,
 Baba la voyante, Tenshinhan, Chaozu, Piccolo Daimaô, Tambourine, Yajirobe, Kami-sama, Mr. Popo, Piccolo,
 Raditz, Gohan, Nappa, Vegeta, Freezer, Trunks, C-18, Cell, Buu…
 

@@ -8,6 +8,19 @@ const GROUP_TITLE = {
   selection: 'honours.selections',
 };
 
+/** Intitulé d'un honneur du palmarès, précisé par la ligue pour l'Europe (« league_title:fr.betclic »). */
+export function useHonourLabel() {
+  const { t } = useTranslation();
+  const leagueName = useLeagueName();
+  const titleName = useTitleName();
+  return (id: string) => {
+    const [base, league] = id.split(':');
+    if (league && base === 'league_title') return titleName(league);
+    if (league) return t(`honours.${base}`, { league: leagueName(league) });
+    return t(`honours.${id}`, { defaultValue: '' }) || t(`awards.${id}`);
+  };
+}
+
 /** Palmarès complet : titres, distinctions, sélections, puis les jalons de la carrière. */
 export function PalmaresPanel({ state }: { state: GameState }) {
   const { t } = useTranslation();
@@ -17,15 +30,7 @@ export function PalmaresPanel({ state }: { state: GameState }) {
   const groups = all.filter((g) => !g.national);
   const national = all.filter((g) => g.national);
   const milestones = honours.filter((h) => h.category === 'milestone');
-  const leagueName = useLeagueName();
-  const titleName = useTitleName();
-  // Honneurs européens précisés par la ligue : « league_title:fr.betclic ».
-  const label = (id: string) => {
-    const [base, league] = id.split(':');
-    if (league && base === 'league_title') return titleName(league);
-    if (league) return t(`honours.${base}`, { league: leagueName(league) });
-    return t(`honours.${id}`, { defaultValue: '' }) || t(`awards.${id}`);
-  };
+  const label = useHonourLabel();
   const milestoneLabel = (id: string, detail: Record<string, string | number> = {}) =>
     id === 'drafted'
       ? t('honours.drafted', {

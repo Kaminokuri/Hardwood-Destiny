@@ -124,6 +124,10 @@ shop:
       description: Pardonne un jour manqué sans perdre ta série.
 
 dialogs:
+  overwriteDuel:
+    title: Remplacer le défi en cours ?
+    message: 'Tu as déjà un défi en cours avec {{name}}. Relever le nouveau défi effacera celui-ci.'
+    confirm: Relever le nouveau défi
   cancel: Annuler
   overwrite:
     title: Écraser ta carrière en cours ?
@@ -132,6 +136,10 @@ dialogs:
   abandonCareer:
     title: Abandonner ta carrière ?
     message: 'Mode Ironman : ta carrière sera définitivement perdue. Cette action est irréversible.'
+    confirm: Oui, abandonner
+  abandonDuel:
+    title: Abandonner le défi de ton ami ?
+    message: Le défi en cours sera perdu. Tu pourras le relever à nouveau avec le même lien.
     confirm: Oui, abandonner
   abandonDaily:
     title: Abandonner le défi du jour ?
@@ -823,6 +831,48 @@ ncaa:
   tournamentReached: 'March Madness : {{round}}'
   champion: Champion NCAA !
   conferenceChampion: Champion de conférence
+
+share:
+  title: Partage ta carrière
+  intro: Envoie ta carte à tes amis. Avec le lien, ils repartent du même joueur et tentent de battre ton score.
+  introDaily: Envoie ta carte à tes amis pour comparer vos résultats du Défi du jour.
+  kicker: Fin de carrière
+  points: pts de carrière
+  footerDuel: Relève mon défi sur
+  footerDaily: Joue au Défi du jour sur
+  previewAlt: 'Carte de fin de carrière de {{name}}'
+  rendering: Préparation de la carte…
+  share: Partager
+  download: Enregistrer l'image
+  copyLink: Copier le lien du défi
+  copySite: Copier le lien du jeu
+  copyText: Copier le texte
+  copied: Copié !
+  text: '🏀 Fin de carrière pour {{name}} dans Hardwood Destiny : {{legacy}}, {{score}} points. Tu fais mieux avec le même joueur ? {{url}}'
+  textDaily: '🏀 Mon Défi du jour dans Hardwood Destiny : {{name}}, {{legacy}}, {{score}} points. À toi de jouer : {{url}}'
+  stats:
+    nbaSeasons: Saisons NBA
+    nbaPoints: Points en NBA
+    average: Moyenne NBA
+    euroSeasons: Saisons pro en Europe
+    titles: Titres
+    awards: Distinctions
+    medals: Médailles A
+
+duel:
+  cardLabel: Défi d'un ami
+  invite: 'Un ami a fini sa carrière avec {{name}} : {{score}} points. Fais mieux avec le même joueur !'
+  legacy: 'Son héritage : {{legacy}}'
+  accept: Relever le défi
+  resume: Reprendre le défi
+  dismiss: Ignorer
+  rules: Même joueur, même départ, sans avantage de boutique. À toi de faire de meilleurs choix.
+  resultTitle: Défi d'un ami
+  target: 'Score à battre : {{score}} points'
+  won: Défi relevé ! Tu fais mieux que ton ami.
+  tied: 'Égalité parfaite avec ton ami !'
+  lost: 'Raté : ton ami garde l''avantage. Retente ta chance !'
+  invalid: Ce lien de défi est incomplet ou abîmé.
 
 teamChange:
   titles:

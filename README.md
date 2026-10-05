@@ -4,7 +4,7 @@ Simulateur de carrière de basketteur par choix successifs : de 14 ans jusqu'à 
 parquet de ton premier club jusqu'à la légende.
 
 À chaque tour, une situation et quatre choix. Sauvegarde unique en mode Ironman : chaque choix est
-définitif. Version actuelle : **2.1.0 « Ranfan »** ([nouveautés](CHANGELOG.md)).
+définitif. Version actuelle : **2.2.0 « Giran »** ([nouveautés](CHANGELOG.md)).
 
 ## Le jeu
 
@@ -32,6 +32,9 @@ définitif. Version actuelle : **2.1.0 « Ranfan »** ([nouveautés](CHANGELOG.m
 
 **Suivi de carrière** : palmarès (titres, distinctions, équipe nationale, jalons), tableau saison par
 saison façon Wikipédia, carrière internationale, points de carrière.
+
+**Partage** : en fin de carrière, une carte image à envoyer à ses amis et un lien de défi pour qu'ils
+tentent de battre ton score avec le même joueur.
 
 **Modes et méta-jeu** : Carrière, Défi du jour (même joueur et même objectif pour tout le monde),
 quêtes et séries de jours joués, boutique d'avantages, 44 badges jusqu'au Platine, galerie des
@@ -102,6 +105,6 @@ affiche un écusson généré aux couleurs de l'équipe. La liste des logos manq
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` avec un nom de code Dragon Ball par version (règles :
 [docs/VERSIONING.md](docs/VERSIONING.md)). La branche `main` porte la dernière version publiée ;
-`develop` prépare la suivante (versions « Broly »), actuellement le partage de carrière.
+`develop` prépare la suivante (versions « Broly »).
 
 Évolutions : [CHANGELOG.md](CHANGELOG.md) · Feuille de route et idées : [ROADMAP.md](ROADMAP.md)

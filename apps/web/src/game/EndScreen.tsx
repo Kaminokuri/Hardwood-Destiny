@@ -8,6 +8,7 @@ import {
   homeCurrency,
   challengeStars,
   challengeValue,
+  duelOutcome,
   profileStats,
   type GameState,
   type Profile,
@@ -23,6 +24,7 @@ import { ProPanel } from '../components/ProPanel';
 import { brandName } from '@hd/data';
 import { formatMoney, formatNumber } from '../money';
 import { perGame } from './format';
+import { SharePanel } from '../share/SharePanel';
 
 interface EndScreenProps {
   state: GameState;
@@ -142,6 +144,20 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
           <p className="notice">{t(`modes.daily.kinds.${state.meta.challenge.objective}`)}</p>
         </section>
       )}
+      {state.meta.duel && (
+        <section
+          className={`panel score-panel duel-result duel-${duelOutcome(score.total, state.meta.duel)}`}
+        >
+          <h3 className="season-summary-title">{t('duel.resultTitle')}</h3>
+          <p className="legacy-name">
+            {t(`duel.${duelOutcome(score.total, state.meta.duel)}`, { from: state.meta.duel.from })}
+          </p>
+          <p className="notice">
+            {t('duel.target', { from: state.meta.duel.from, score: state.meta.duel.score })} ·{' '}
+            {t('score.total', { points: score.total })}
+          </p>
+        </section>
+      )}
       <section className="panel score-panel">
         <h3 className="season-summary-title">{t('score.title')}</h3>
         <p className="legacy-name">
@@ -183,6 +199,7 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
             </ul>
           </section>
         )}
+      <SharePanel state={state} />
       <PalmaresPanel state={state} />
       <ProPanel state={state} />
       {state.college && <CollegePanel state={state} />}
@@ -193,7 +210,7 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
           🏅 {t('home.badges')}
         </button>
         <button className="button" onClick={onNewCareer}>
-          {state.meta.challenge ? t('modes.menu') : t('end.newCareer')}
+          {state.meta.challenge || state.meta.duel ? t('modes.menu') : t('end.newCareer')}
         </button>
       </div>
     </section>
