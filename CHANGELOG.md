@@ -5,7 +5,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
-Développement de la 2.2 : le partage de carrière.
+## [2.2.0] « Giran » — 2026-10-06
+
+Le partage de carrière : une carte à envoyer à ses amis, et un lien pour qu'ils tentent de faire mieux avec le même joueur.
 
 ### Ajouté
 

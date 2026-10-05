@@ -10,10 +10,11 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 - ✅ **Terminé** : Version 1 « Carrière USA » (1.0 « Shenron »), Version 2 « International » avec la
   France jouable (2.0 « Kaio », correctifs 2.0.1 à 2.0.4), 2.1 « Ranfan », l'Europe vivante
   (All-Star Game, soirée des trophées, stats et MVP en coupe d'Europe, sponsors, prêts, moyenne
-  sur 20).
-- 🚧 **En cours** : partage de carrière (prochaine étape, choisie le 2026-10-06).
+  sur 20), 2.2 « Giran », le partage de carrière (carte image et défi entre amis).
+- 🚧 **En cours** : rien pour l'instant, prochaine étape à choisir.
 - 📋 **À faire ensuite** : à choisir parmi les idées des sections ci-dessous, notamment celles des
-  testeurs (mode Flash, dépenses en carrière, mode 3x3).
+  testeurs (mode Flash, dépenses en carrière, mode 3x3), et le partage depuis la galerie des
+  carrières passées.
 
 ## Version 1 — Carrière USA (0.x → 1.0 « Shenron », livrée)
 
@@ -72,7 +73,7 @@ Idées notées (France et Europe) :
 
 | Statut | Idée                 | Notes                                                                                                                                                                    |
 | ------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 🚧     | Partage de carrière  | En fin de partie, partager facilement sa carrière : image récapitulative (palmarès, stats, moments forts), lien, texte prêt à coller                                     |
+| ✅     | Partage de carrière  | En fin de partie, partager facilement sa carrière : image récapitulative (palmarès, stats, moments forts), lien, texte prêt à coller                                     |
 | 💡     | Mode Flash           | Une carrière plus courte pour ceux qui trouvent le mode principal un peu long (le mode actuel reste la référence) : moins de tours par saison, saisons regroupées        |
 | 💡     | Dépenses en carrière | Plus de façons de dépenser son argent pour qu'il compte vraiment : achats, investissements, entourage (agent, préparateur, chef), préparation, maison, projets familiaux |
 | 💡     | Mode 3x3             | Un mode centré sur le basket 3x3, discipline olympique : circuit FIBA 3x3, équipes de quatre, sélection pour les Jeux                                                    |
