@@ -4,7 +4,7 @@ Simulateur de carrière de basketteur par choix successifs : de 14 ans jusqu'à 
 parquet de ton premier club jusqu'à la légende.
 
 À chaque tour, une situation et quatre choix. Sauvegarde unique en mode Ironman : chaque choix est
-définitif. Version actuelle : **2.0.4 « Kaio »** ([nouveautés](CHANGELOG.md)).
+définitif. Version actuelle : **2.1.0 « Ranfan »** ([nouveautés](CHANGELOG.md)).
 
 ## Le jeu
 
@@ -15,7 +15,8 @@ définitif. Version actuelle : **2.0.4 « Kaio »** ([nouveautés](CHANGELOG.md)
 - **France** : club amateur, Pôle Espoirs, carrefour des 15 ans (INSEP, centre de formation, prep
   school américaine), Espoirs, premier contrat pro. Ensuite Betclic ÉLITE, ÉLITE 2, coupes d'Europe
   et grands clubs étrangers, dans un monde des ligues qui évolue (montées, descentes, clubs qui se
-  renforcent). La NBA reste accessible : draft depuis l'Europe, université américaine ou agent libre.
+  renforcent), avec All-Star Game, soirée des trophées, MVP du Final Four, sponsors et prêts de
+  jeunes. La NBA reste accessible : draft depuis l'Europe, université américaine ou agent libre.
 
 **Une carrière complète**
 
@@ -101,6 +102,6 @@ affiche un écusson généré aux couleurs de l'équipe. La liste des logos manq
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` avec un nom de code Dragon Ball par version (règles :
 [docs/VERSIONING.md](docs/VERSIONING.md)). La branche `main` porte la dernière version publiée ;
-`develop` prépare la suivante (versions « Broly »), actuellement la 2.1 « Ranfan », l'Europe vivante.
+`develop` prépare la suivante (versions « Broly »), actuellement le partage de carrière.
 
 Évolutions : [CHANGELOG.md](CHANGELOG.md) · Feuille de route et idées : [ROADMAP.md](ROADMAP.md)

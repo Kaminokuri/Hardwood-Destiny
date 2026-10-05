@@ -5,7 +5,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
-Développement de la 2.1 « l'Europe vivante ».
+## [2.1.0] « Ranfan » — 2026-10-06
+
+L'Europe vivante : la carrière européenne devient aussi riche en temps forts que la NBA. All-Star Game de Betclic ÉLITE, soirée des trophées, statistiques et MVP en coupe d'Europe, sponsors, prêts de jeunes, et moyenne scolaire sur 20 pour un joueur français.
 
 ### Ajouté
 
@@ -22,9 +24,9 @@ Développement de la 2.1 « l'Europe vivante ».
 
 - Un événement peut appartenir à plusieurs phases (`phase: [nba, euro_pro]`).
 - Équilibre : `france.allStarMargin`, `economy.euroSponsorAppeal`, `economy.euroSponsorFactor` ; marchés des marques (`markets`).
-- Simulation des nations : nouveaux jalons « All-Star du championnat », « Lauréat de la soirée des trophées », « Prêt proposé », « Prêté une saison » et « Contrat de sponsoring signé en Europe ».
+- Simulation des nations : nouveaux jalons « All-Star du championnat », « Lauréat de la soirée des trophées », « Prêt proposé », « Prêté une saison », « MVP du Final Four » et « Contrat de sponsoring signé en Europe ». Fréquences validées : All-Star du championnat dans environ 46 % des carrières, prêts environ 14 % (bon joueur), sponsors en Europe environ 75 %, MVP du Final Four environ 10 % ; équilibre France / États-Unis inchangé.
 - Nouvel événement dynamique `loan_offers` ; nouvelle sorte de proposition `loan`.
-- Report des corrections de la 2.0.2 (argent détaillé, prix des dépenses, défilement, dossiers des logos), de la 2.0.3 (confort sur téléphone et tablette) et de la 2.0.4 (changements d'équipe, distinctions, carrière internationale). Les concours et le titre de MVP de l'All-Star Game de Betclic ÉLITE sont inscrits au palmarès ; les prêts et retours de prêt ont leur annonce.
+- Comprend les corrections des versions 2.0.2 à 2.0.4. Les concours et le titre de MVP de l'All-Star Game de Betclic ÉLITE sont inscrits au palmarès ; les prêts et retours de prêt ont leur annonce de changement d'équipe.
 
 ## [2.0.4] « Kaio » — 2026-10-05
 

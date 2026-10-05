@@ -1,11 +1,11 @@
 {
   "name": "hardwood-destiny",
-  "version": "2.1.0-broly.6",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "description": "Simulateur de carrière de basketteur par choix successifs.",
   "hardwood": {
-    "codename": "Broly"
+    "codename": "Ranfan"
   },
   "packageManager": "pnpm@12.8.1",
   "engines": {
