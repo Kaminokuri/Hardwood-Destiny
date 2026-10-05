@@ -148,11 +148,11 @@ ep:
     options:
       a:
         label: Porter l'équipe
-        success: Vous gagnez des matchs couperets. Ton leadership fait la différence.
+        success: Vous gagnez les matchs couperets et soulevez la Leaders Cup. Ton leadership fait la différence.
         failure: Élimination frustrante.
       b:
         label: Faire parler ton adresse
-        success: Récital de tirs. Le public est debout.
+        success: Récital de tirs en finale, le public est debout. La Leaders Cup est pour vous !
         failure: Le cercle se ferme. Défaite.
       c:
         label: Jouer pour le collectif

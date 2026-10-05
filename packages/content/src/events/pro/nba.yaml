@@ -239,16 +239,19 @@
   options:
     - id: a
       check: { attributes: { dunk: 1, vertical: 1 }, difficulty: 82 }
-      onSuccess: [{ status: reputation, delta: 12 }, { money: 50000 }]
+      onSuccess: [{ award: dunk_contest }, { status: reputation, delta: 12 }, { money: 50000 }]
       onFailure: [{ status: reputation, delta: 2 }]
     - id: b
       check: { attributes: { threePoint: 2, composure: 1 }, difficulty: 84 }
-      onSuccess: [{ status: reputation, delta: 10 }, { money: 50000 }]
+      onSuccess:
+        [{ award: three_point_contest }, { status: reputation, delta: 10 }, { money: 50000 }]
       onFailure: [{ status: morale, delta: -2 }]
     - id: c
       effects: [{ status: fatigue, delta: -20 }, { relation: family, delta: 6 }]
     - id: d
-      effects: [{ status: reputation, delta: 6 }, { relation: teammates, delta: 4 }]
+      check: { attributes: { finishing: 1, composure: 1, leadership: 1 }, difficulty: 84 }
+      onSuccess: [{ award: all_star_mvp }, { status: reputation, delta: 14 }]
+      onFailure: [{ status: reputation, delta: 4 }, { relation: teammates, delta: 4 }]
 
 - id: n.injury_return
   phase: nba

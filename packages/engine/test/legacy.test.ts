@@ -11,6 +11,7 @@ import {
   recordCareer,
   type GameState,
 } from '../src';
+import { applyEffects } from '../src/events/effects';
 import { gameOptions } from './fixtures';
 
 const line = {
@@ -78,6 +79,50 @@ describe('palmarès et points de carrière', () => {
     const { total, lines } = careerScore(legend());
     expect(total).toBeGreaterThan(150);
     expect(lines.find((l) => l.id === 'award_mvp')?.points).toBe(20);
+  });
+});
+
+describe('distinctions annexes et sélections nationales', () => {
+  it('inscrit au palmarès les concours gagnés (effet « award »)', () => {
+    const s = legend();
+    delete s.season;
+    applyEffects(s, [{ award: 'three_point_contest' }, { award: 'all_star_mvp' }]);
+    const last = s.career.seasons.at(-1)!;
+    expect(last.awards).toEqual(expect.arrayContaining(['three_point_contest', 'all_star_mvp']));
+    const honours = careerHonours(s)
+      .filter((h) => h.category === 'award')
+      .map((h) => h.id);
+    expect(honours).toEqual(expect.arrayContaining(['three_point_contest', 'all_star_mvp']));
+    expect(careerScore(s).lines.find((l) => l.id === 'all_star_events')?.points).toBe(6);
+  });
+
+  it('retrouve dans l’historique les concours gagnés avant la 2.0.4', () => {
+    const s = legend();
+    // Deuxième week-end des étoiles : concours à 3 points gagné ; premier : dunks raté.
+    s.log.push(
+      { turn: 40, eventId: 'n.all_star_weekend', optionId: 'a', success: false },
+      { turn: 52, eventId: 'n.all_star_weekend', optionId: 'b', success: true },
+    );
+    const contest = careerHonours(s).find((h) => h.id === 'three_point_contest');
+    expect(contest?.season).toBe('2032-33');
+    expect(careerHonours(s).some((h) => h.id === 'dunk_contest')).toBe(false);
+  });
+
+  it('range les médailles et sélections dans une section nationale', () => {
+    const s = legend();
+    s.international = {
+      tournaments: [
+        { id: 'u17_world_cup', year: 2029, medal: 'gold', games: [], role: 'star' },
+        { id: 'world_cup', year: 2035, games: [], role: 'starter' },
+      ],
+    };
+    const national = careerHonours(s).filter((h) => h.national);
+    expect(national.map((h) => h.id)).toEqual(['u17_world_cup_gold', 'world_cup_selection']);
+    expect(
+      careerHonours(s)
+        .filter((h) => !h.national)
+        .some((h) => h.id.startsWith('u17')),
+    ).toBe(false);
   });
 });
 

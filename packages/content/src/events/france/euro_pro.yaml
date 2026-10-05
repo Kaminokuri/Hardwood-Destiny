@@ -157,11 +157,23 @@
   options:
     - id: a
       check: { attributes: { leadership: 1, composure: 1 }, difficulty: 64 }
-      onSuccess: [{ setFlag: leaders_cup }, { status: reputation, delta: 6 }, { gameResult: win }]
+      onSuccess:
+        [
+          { setFlag: leaders_cup },
+          { award: leaders_cup_champion },
+          { status: reputation, delta: 6 },
+          { gameResult: win },
+        ]
       onFailure: [{ gameResult: loss }, { status: morale, delta: -3 }]
     - id: b
       check: { attributes: { threePoint: 1, midRange: 1 }, difficulty: 65 }
-      onSuccess: [{ setFlag: leaders_cup }, { gameStat: pts, delta: 6 }, { gameResult: win }]
+      onSuccess:
+        [
+          { setFlag: leaders_cup },
+          { award: leaders_cup_champion },
+          { gameStat: pts, delta: 6 },
+          { gameResult: win },
+        ]
       onFailure: [{ gameResult: loss }]
     - id: c
       effects: [{ relation: teammates, delta: 5 }, { gameStat: ast, delta: 4 }]
@@ -426,15 +438,28 @@
   options:
     - id: a
       check: { attributes: { dunk: 1, vertical: 1 }, difficulty: 72 }
-      onSuccess: [{ clearFlag: euro_all_star }, { status: reputation, delta: 8 }, { money: 5000 }]
+      onSuccess:
+        [
+          { clearFlag: euro_all_star },
+          { award: dunk_contest },
+          { status: reputation, delta: 8 },
+          { money: 5000 },
+        ]
       onFailure: [{ clearFlag: euro_all_star }, { status: reputation, delta: 1 }]
     - id: b
       check: { attributes: { threePoint: 2, composure: 1 }, difficulty: 74 }
-      onSuccess: [{ clearFlag: euro_all_star }, { status: reputation, delta: 7 }, { money: 5000 }]
+      onSuccess:
+        [
+          { clearFlag: euro_all_star },
+          { award: three_point_contest },
+          { status: reputation, delta: 7 },
+          { money: 5000 },
+        ]
       onFailure: [{ clearFlag: euro_all_star }, { status: morale, delta: -2 }]
     - id: c
       check: { attributes: { finishing: 1, composure: 1 }, difficulty: 70 }
-      onSuccess: [{ clearFlag: euro_all_star }, { status: reputation, delta: 10 }]
+      onSuccess:
+        [{ clearFlag: euro_all_star }, { award: all_star_mvp }, { status: reputation, delta: 10 }]
       onFailure:
         [
           { clearFlag: euro_all_star },

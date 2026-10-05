@@ -4,6 +4,13 @@ import { matches } from '../events/conditions';
 import { currentStep, phaseCalendar } from '../events/context';
 import { transferChoices, type CollegeState } from '../career/college';
 import { afterStep, endOfYear, enterGLeague } from '../career/transitions';
+import {
+  detectTeamChange,
+  teamOf,
+  tradeCounterpart,
+  tradeReason,
+  type TeamChange,
+} from '../career/teamChange';
 import { runDraft } from '../career/draftNight';
 import { healInjury, inflictInjury, rollInjury } from '../career/injury';
 import {
@@ -351,7 +358,10 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
  * tes parents »). Il est affiché, exigé pour choisir l'option, et débité une seule fois.
  */
 export function optionCost(option: EventOption): number {
-  const spent = option.effects.reduce((sum, e) => sum + ('money' in e && e.money < 0 ? -e.money : 0), 0);
+  const spent = option.effects.reduce(
+    (sum, e) => sum + ('money' in e && e.money < 0 ? -e.money : 0),
+    0,
+  );
   return (option.cost ?? 0) + spent;
 }
 
@@ -630,10 +640,13 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   const next = clone(state);
   const rng = Rng.restore(next.rng.state);
   const overallBefore = playerOverall(next);
+  // Équipe au début du tour (ou dernière équipe connue, pendant la draft) : un changement sera annoncé.
+  const teamBefore = { team: teamOf(next) ?? next.lastTeamId, phase: next.phase };
   const cashBefore = next.finances.cash;
   // Prix de l'option : payé une fois, avec l'événement comme raison (« Acheter une maison… »).
   const price = optionCost(option);
-  if (price > 0) recordMoney(next.finances, next.clock.turnNumber + 1, `cost:${view.event.id}`, -price);
+  if (price > 0)
+    recordMoney(next.finances, next.clock.turnNumber + 1, `cost:${view.event.id}`, -price);
 
   let success: boolean | null = null;
   // Les dépenses certaines sont comprises dans le prix : elles ne sont pas débitées une seconde fois.
@@ -707,6 +720,7 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   // Free agency : contrat signé, ou sortie (étranger, retraite).
   let contract: Contract | undefined;
   let trade: string | undefined;
+  let tradeInfo: Pick<TeamChange, 'reason' | 'counterpart'> | undefined;
   let injury: Outcome['injury'];
   // Forcer quand on est déjà épuisé : le corps peut lâcher.
   if (fatigueBefore >= EXHAUSTION && addsFatigue(effects) && rng.chance(0.3)) {
@@ -808,9 +822,13 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
       next.flags = next.flags.filter((f) => f !== 'extension_eligible');
     } else if ('trade' in effect && next.pro.contract) {
       // Transfert : nouvelle équipe, nouveau vestiaire, nouvelle ambition.
+      const oldStrength = next.season?.teamRating ?? next.pro.teamRating;
+      const previousRole = next.season?.role;
+      tradeInfo = { counterpart: tradeCounterpart(next) };
       trade = tradeDestination(next, rng);
       next.pro.contract.teamId = trade;
       const strength = teamStrength(rng);
+      tradeInfo.reason = tradeReason(previousRole, oldStrength, strength, ageNow(next));
       if (next.season) {
         next.season.teamRating = strength;
         next.season.rosterRating = strength + NBA_ROSTER_OFFSET;
@@ -974,6 +992,7 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     (q) => !(q.eventId === view.event.id && q.dueTurn <= next.clock.turnNumber),
   );
   next.log.push({ turn, eventId: view.event.id, optionId, success });
+  const eventAwards = effects.flatMap((e) => ('award' in e ? [e.award] : []));
 
   const outcome: Outcome = {
     turn,
@@ -995,7 +1014,9 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     ...(tournament ? { tournament } : {}),
     ...(sponsor ? { sponsor } : {}),
     ...(injury ? { injury } : {}),
-    ...(seasonTurn.awards ? { awards: seasonTurn.awards } : {}),
+    ...(seasonTurn.awards || eventAwards.length > 0
+      ? { awards: [...eventAwards, ...(seasonTurn.awards ?? [])] }
+      : {}),
     ...(commitment ? { commitment } : {}),
     ...(newOffers.length > 0 ? { newOffers } : {}),
     ...(stars ? { stars } : {}),
@@ -1022,6 +1043,11 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   if (upcoming?.stage === 'regular_season' && !next.season) {
     next.season = startSeason(next, rng, upcoming.games ?? 0, upcoming.yearIndex);
   }
+  // Changement d'équipe pendant le tour (transfert, signature, nouvelle saison ailleurs) : annoncé.
+  const teamChange = detectTeamChange(teamBefore, next, tradeInfo);
+  if (teamChange) outcome.teamChange = teamChange;
+  const teamNow = teamOf(next);
+  if (teamNow) next.lastTeamId = teamNow;
   drawNext(next, content, rng);
   next.rng.state = rng.snapshot();
   return next;

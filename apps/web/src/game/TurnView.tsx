@@ -29,6 +29,7 @@ import { brandName, names, teamDisplayName } from '@hd/data';
 import { useCollegeName } from './useCollegeName';
 import { Scene } from './Scene';
 import { useEventText } from './useEventText';
+import { useNationalTeam } from './national';
 import { useClubName, useLeagueName } from './useClubName';
 
 interface TurnViewProps {
@@ -355,6 +356,7 @@ function euroOption(
 /** Écran « CHOIX n » : bandeau, contexte, scène, narration et options A–D. */
 export function TurnView({ state, view, onChoose }: TurnViewProps) {
   const { t, i18n } = useTranslation();
+  const nationalTeam = useNationalTeam(state);
   const text = useEventText(state);
   const schoolName = useSchoolName(state);
   const collegeName = useCollegeName();
@@ -380,6 +382,9 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
     return () => window.removeEventListener('keydown', onKey);
   }, [view.options, selected, onChoose]);
 
+  // Convocation en sélection : l'événement propose de disputer le tournoi de l'été.
+  const convocation = event.options.some((o) => o.effects.some((e) => 'nationalTeam' in e));
+
   return (
     <section className="turn">
       <Badge
@@ -395,6 +400,13 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
           {t(`objectives.${state.season.objective.kind}`, {
             target: String(state.season.objective.target).replace('.', ','),
           })}
+        </p>
+      )}
+      {convocation && state.international?.invite && (
+        <p className="convocation-banner">
+          📣 {t('international.convocation', { team: nationalTeam })} ·{' '}
+          {t(`international.tournaments.${state.international.invite.id}`)}{' '}
+          {state.international.invite.year}
         </p>
       )}
       <Scene scene={describeScene(state, event.scene)} />

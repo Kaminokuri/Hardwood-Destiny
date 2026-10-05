@@ -49,6 +49,19 @@ export function careerScore(state: GameState): { total: number; lines: ScoreLine
   add('nba_points', (epilogue.nbaTotals.pts / 1000) * 2);
   for (const [award, n] of Object.entries(epilogue.awards))
     add(`award_${award}`, AWARD_POINTS[award as Award] * n);
+  // All-Star Weekend : concours et MVP du match des étoiles.
+  const ALL_STAR_EVENTS: Record<string, number> = {
+    dunk_contest: 2,
+    three_point_contest: 2,
+    all_star_mvp: 4,
+  };
+  add(
+    'all_star_events',
+    seasons.reduce(
+      (sum, s) => sum + (s.awards ?? []).reduce((a, id) => a + (ALL_STAR_EVENTS[id] ?? 0), 0),
+      0,
+    ),
+  );
   if (epilogue.legacy === 'hall_of_fame') add('hall_of_fame', 30);
   // Europe : formation, saisons pros (selon le niveau), titres, coupes et distinctions.
   if (state.flags.includes('joined_insep')) add('formation', 6);
@@ -82,6 +95,7 @@ export function careerScore(state: GameState): { total: number; lines: ScoreLine
     euro_young: 3,
     euro_dpoy: 4,
     euro_all_star: 2,
+    leaders_cup_champion: 3,
     euroleague_champion: 15,
     eurocup_champion: 6,
     bcl_champion: 6,

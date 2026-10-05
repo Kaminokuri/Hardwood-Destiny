@@ -200,12 +200,30 @@ international:
     '2': Demi-finale
     final: Finale
     bronze: Match pour la 3e place
+  team: Team USA
+  panelTitle: Carrière internationale
+  medalShort:
+    gold: Médaille d'or
+    silver: Médaille d'argent
+    bronze: Médaille de bronze
+  youth: Chez les jeunes
+  senior: Équipe A
+  summary: '{{youth}} chez les jeunes · {{senior}} en équipe A · {{medals}} médaille(s)'
+  tournamentCount_one: '{{count}} compétition'
+  tournamentCount_other: '{{count}} compétitions'
+  tournamentLine: '{{games}} matchs · {{pts}} pts, {{reb}} reb, {{ast}} pd'
+  convocation: 'Convocation · {{team}}'
+  decisive: 'Le match décisif'
+  decisiveLine: '{{round}} contre {{team}} : {{result}} {{score}} · {{pts}} pts'
+  win: victoire
+  loss: défaite
 
 honours:
   title: Palmarès
   titles: Titres
   awards: Distinctions
   selections: Sélections
+  national: Équipe nationale
   milestones: Jalons
   none: Aucun titre pour l'instant.
   count: '{{count}} ×'
@@ -264,6 +282,7 @@ honours:
   euroleague_champion: Vainqueur de l'EuroLeague
   eurocup_champion: Vainqueur de l'EuroCup
   bcl_champion: Vainqueur de la Basketball Champions League
+  leaders_cup_champion: Vainqueur de la Leaders Cup
   fiba_europe_cup_champion: Vainqueur de la FIBA Europe Cup
 
 score:
@@ -287,6 +306,7 @@ score:
   award_all_nba: All-NBA
   award_roy: Rookie de l'année
   award_all_star: All-Star
+  all_star_events: Concours et MVP du All-Star Weekend
   award_sixth_man: Meilleur 6e homme
   hall_of_fame: Hall of Fame
   signature_shoe: Chaussure signature
@@ -314,6 +334,7 @@ careerTable:
     nba: NBA
     fr_youth: Jeunes
     euro_pro: Europe
+    international: Sélections
 
 badges:
   title: Badges
@@ -803,6 +824,30 @@ ncaa:
   champion: Champion NCAA !
   conferenceChampion: Champion de conférence
 
+teamChange:
+  titles:
+    trade: Transféré !
+    signed: Nouveau contrat
+    nba: Bienvenue en NBA
+    g_league: Direction la G League
+    europe: Cap sur l'Europe
+    club: Nouveau club
+    loan: Prêté pour une saison
+    loan_return: Retour de prêt
+    college: Cap sur l'université
+    college_transfer: Nouvelle université
+    school: Nouveau lycée
+  from: 'Tu quittes {{team}}'
+  role: 'Rôle attendu : {{role}}'
+  counterpart: 'En échange : {{name}} rejoint ton ancienne équipe'
+  contract: 'Contrat : {{amount}} par an · {{count}} saison(s)'
+  reasons:
+    minutes: Tu manquais de temps de jeu. Ton agent a obtenu un nouveau départ.
+    contender: Une équipe qui vise le titre voulait un joueur comme toi.
+    rebuild: Ton équipe se reconstruit et mise sur la jeunesse.
+    salary: Raisons financières. Ton équipe devait libérer de la masse salariale.
+  continue: C'est parti
+
 pro:
   panelTitle: Carrière pro
   draftResult: '{{round}} tour, {{pick}}e choix · {{team}}'
@@ -897,6 +942,10 @@ awards:
   sixth_man: Meilleur 6e homme
   champion: Champion NBA
   finals_mvp: MVP des Finales
+  dunk_contest: Vainqueur du concours de dunks
+  three_point_contest: Vainqueur du concours à 3 points
+  all_star_mvp: MVP du All-Star Game
+  leaders_cup_champion: Vainqueur de la Leaders Cup
   euro_mvp: MVP du championnat
   euro_all_league: Cinq majeur du championnat
   euro_young: Meilleur jeune du championnat
@@ -1209,6 +1258,8 @@ errors:
 # Textes propres à une nation : remplacent la clé du même nom pour un joueur de cette nation.
 byNation:
   FR:
+    international:
+      team: Équipe de France
     cast:
       mentor: Ton éducateur
     creation:
