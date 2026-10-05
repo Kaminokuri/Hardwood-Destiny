@@ -157,11 +157,23 @@
   options:
     - id: a
       check: { attributes: { leadership: 1, composure: 1 }, difficulty: 64 }
-      onSuccess: [{ setFlag: leaders_cup }, { status: reputation, delta: 6 }, { gameResult: win }]
+      onSuccess:
+        [
+          { setFlag: leaders_cup },
+          { award: leaders_cup_champion },
+          { status: reputation, delta: 6 },
+          { gameResult: win },
+        ]
       onFailure: [{ gameResult: loss }, { status: morale, delta: -3 }]
     - id: b
       check: { attributes: { threePoint: 1, midRange: 1 }, difficulty: 65 }
-      onSuccess: [{ setFlag: leaders_cup }, { gameStat: pts, delta: 6 }, { gameResult: win }]
+      onSuccess:
+        [
+          { setFlag: leaders_cup },
+          { award: leaders_cup_champion },
+          { gameStat: pts, delta: 6 },
+          { gameResult: win },
+        ]
       onFailure: [{ gameResult: loss }]
     - id: c
       effects: [{ relation: teammates, delta: 5 }, { gameStat: ast, delta: 4 }]

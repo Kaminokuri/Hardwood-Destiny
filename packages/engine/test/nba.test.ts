@@ -126,6 +126,19 @@ describe('saison NBA', () => {
     expect(s.flags).toContain('traded');
   });
 
+  it('annonce le transfert : nouvelle équipe, raison, joueur échangé et rôle attendu', () => {
+    const outcome = choose(rookie(), content, 'b').lastOutcome!;
+    expect(outcome.teamChange).toMatchObject({ kind: 'trade', from: 'nba.bos' });
+    expect(outcome.teamChange!.to).toBe(outcome.trade);
+    expect(outcome.teamChange!.reason).toBeDefined();
+    expect(outcome.teamChange!.counterpart?.lastName).toBeTruthy();
+    expect(outcome.teamChange!.role).toBeDefined();
+  });
+
+  it('n’annonce rien quand le joueur reste dans son équipe', () => {
+    expect(choose(rookie(), content, 'a').lastOutcome!.teamChange).toBeUndefined();
+  });
+
   it('fait manquer des matchs à un joueur gravement blessé', () => {
     const s = play(rookie(), 'd');
     expect(s.lastOutcome).toBeUndefined();

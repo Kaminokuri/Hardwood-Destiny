@@ -199,7 +199,13 @@ export {
   type SponsorContract,
   type SponsorOffer,
 } from './career/sponsors';
-export { careerHonours, groupHonours, type Honour, type HonourCategory } from './legacy/honours';
+export {
+  careerHonours,
+  groupHonours,
+  type Honour,
+  type HonourCategory,
+  type HonourGroup,
+} from './legacy/honours';
 export { careerScore, type ScoreLine } from './legacy/score';
 export {
   BADGES,
@@ -236,6 +242,7 @@ export { CHALLENGE_KINDS, type Challenge, type ChallengeKind } from './modes/cha
 export { describeScene, type SceneActor, type SceneDescriptor } from './events/scene';
 export {
   TOURNAMENTS,
+  isYouthTournament,
   tournamentLine,
   type Medal,
   type TournamentId,
@@ -275,3 +282,10 @@ export {
   touchStreak,
   wearJersey,
 } from './legacy/profile';
+export {
+  TeamChangeSchema,
+  detectTeamChange,
+  expectedRole,
+  teamOf,
+  type TeamChange,
+} from './career/teamChange';

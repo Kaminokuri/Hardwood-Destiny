@@ -216,8 +216,9 @@ n:
         label: Te reposer et profiter de ta famille
         result: Un week-end de repos bien mérité.
       d:
-        label: 'Faire le show pendant le match'
-        result: Alley-oops et sourires. Le public adore.
+        label: Jouer le match à fond pour le titre de MVP
+        success: Tu domines le match des étoiles. Trophée de MVP du All-Star Game !
+        failure: Alley-oops et sourires, mais le trophée t'échappe. Le public a adoré.
 
   injury_return:
     title: Le retour de blessure

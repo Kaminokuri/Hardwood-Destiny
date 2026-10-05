@@ -2,6 +2,7 @@ import { currencyOf, type Change, type GameEvent, type GameState, type Outcome }
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '../components/Badge';
+import { TeamLogo } from '../components/TeamLogo';
 import { brandName, teamDisplayName } from '@hd/data';
 import { formatMoney, formatMoneyDelta } from '../money';
 import { describeScene } from '@hd/engine';
@@ -17,6 +18,7 @@ import { TournamentPanel } from './TournamentPanel';
 import { useEventText } from './useEventText';
 import { useClubName } from './useClubName';
 import { TitleCelebration, useCelebration } from './TitleCelebration';
+import { TeamChangeAnnouncement, useAnyTeamName } from './TeamChangeAnnouncement';
 
 interface OutcomeViewProps {
   state: GameState;
@@ -35,6 +37,9 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
   const text = useEventText(state);
   const celebration = useCelebration(outcome);
   const [celebrating, setCelebrating] = useState(celebration.titles.length > 0);
+  // Changement d'équipe : annoncé après l'éventuelle célébration d'un titre.
+  const [announcing, setAnnouncing] = useState(!!outcome.teamChange);
+  const teamName = useAnyTeamName(state);
   const schoolName = useSchoolName(state);
   const ledgerLabel = useLedgerLabel(state);
   const continueRef = useQuietFocus<HTMLButtonElement>();
@@ -107,11 +112,12 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
       if (e.key !== 'Enter' || e.repeat) return;
       // Entrée referme d'abord la célébration, puis passe au tour suivant.
       if (celebrating) setCelebrating(false);
+      else if (announcing) setAnnouncing(false);
       else onContinue();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onContinue, celebrating]);
+  }, [onContinue, celebrating, announcing]);
 
   const label = (c: Change) =>
     c.kind === 'attribute'
@@ -129,6 +135,13 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
           honours={celebration.honours}
           teamId={celebration.teamId}
           onClose={() => setCelebrating(false)}
+        />
+      )}
+      {!celebrating && announcing && outcome.teamChange && (
+        <TeamChangeAnnouncement
+          state={state}
+          change={outcome.teamChange}
+          onClose={() => setAnnouncing(false)}
         />
       )}
       <Badge
@@ -205,10 +218,18 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         </p>
       )}
       {outcome.tournament && <TournamentPanel state={state} record={outcome.tournament} />}
-      {outcome.trade && (
-        <p className="notice notice-highlight">
-          {t('pro.traded', { team: teamDisplayName(outcome.trade) })}
+      {outcome.teamChange ? (
+        <p className="notice notice-highlight logo-inline team-change-notice">
+          <TeamLogo id={outcome.teamChange.to} size="sm" />
+          {t(`teamChange.titles.${outcome.teamChange.kind}`)} ·{' '}
+          {teamName(outcome.teamChange, outcome.teamChange.to)}
         </p>
+      ) : (
+        outcome.trade && (
+          <p className="notice notice-highlight">
+            {t('pro.traded', { team: teamDisplayName(outcome.trade) })}
+          </p>
+        )
       )}
       {outcome.injury && (
         <p className="notice notice-error">

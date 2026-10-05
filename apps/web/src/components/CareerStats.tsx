@@ -3,6 +3,7 @@ import {
   EMPTY_LINE,
   addLines,
   sumLines,
+  tournamentLine,
   type GameState,
   type School,
   type SeasonRecord,
@@ -15,8 +16,10 @@ import { useCollegeName } from '../game/useCollegeName';
 import { useSchoolName } from '../game/useSchoolName';
 import { TeamLogo } from './TeamLogo';
 import { useClubName, useLeagueName } from '../game/useClubName';
+import { useNationalTeam } from '../game/national';
 
-type Phase = NonNullable<SeasonRecord['phase']>;
+/** Phase de la ligne : celle de la saison, ou les sélections nationales (en fin de tableau). */
+type Phase = NonNullable<SeasonRecord['phase']> | 'international';
 
 interface Row {
   key: string;
@@ -56,6 +59,7 @@ export function CareerStats({ state }: { state: GameState }) {
   const schoolName = useSchoolName(state);
   const clubName = useClubName();
   const leagueName = useLeagueName();
+  const nationalTeam = useNationalTeam(state);
   const teamOf = (
     phase: Phase,
     teamId: string | undefined,
@@ -117,6 +121,17 @@ export function CareerStats({ state }: { state: GameState }) {
         ? leagueName(state.season.league)
         : t(`careerTable.levels.${phase}`),
       line: sumLines(state.season.games),
+    });
+  }
+  // Sélections nationales : une ligne par compétition, regroupées en fin de tableau.
+  for (const r of state.international?.tournaments ?? []) {
+    rows.push({
+      key: `intl-${r.id}-${r.year}`,
+      season: String(r.year),
+      team: nationalTeam,
+      phase: 'international',
+      level: `${t(`international.tournaments.${r.id}`)}${r.medal ? ` · ${t(`international.medalShort.${r.medal}`)}` : ''}`,
+      line: tournamentLine(r),
     });
   }
   const phases = [...new Set(rows.map((r) => r.phase))];

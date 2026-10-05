@@ -15,6 +15,7 @@ import { ProPanel } from '../components/ProPanel';
 import { EuroPanel } from '../components/EuroPanel';
 import { NcaaPanel } from '../components/NcaaPanel';
 import { PalmaresPanel } from '../components/PalmaresPanel';
+import { InternationalPanel } from '../components/InternationalPanel';
 import { SponsorsPanel } from '../components/SponsorsPanel';
 import { FinancesPanel } from '../components/FinancesPanel';
 import { GrowthPreview } from '../components/GrowthPreview';
@@ -104,6 +105,7 @@ export function GameScreen({
           <NcaaPanel state={state} />
           <ProPanel state={state} />
           <PalmaresPanel state={state} />
+          <InternationalPanel state={state} />
           <SponsorsPanel state={state} />
           {state.college && <CollegePanel state={state} />}
           <AcademicsPanel state={state} />

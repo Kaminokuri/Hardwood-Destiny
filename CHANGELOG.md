@@ -5,6 +5,29 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [2.0.4] « Kaio » — 2026-10-05
+
+Les grands moments d'une carrière mieux mis en scène : changements d'équipe, distinctions de l'All-Star Weekend et parcours en sélection nationale.
+
+### Ajouté
+
+- Annonce des changements d'équipe : un écran dédié s'affiche à chaque changement d'équipe. Il montre le logo et le nom de la nouvelle équipe, l'équipe quittée et le rôle attendu.
+  - Situations couvertes : transfert, nouveau contrat NBA, arrivée en NBA (draft, appel, retour d'Europe), G League, départ pour l'Europe, nouveau club, université, nouveau lycée.
+  - Pour un transfert : la raison (manque de minutes, prétendant au titre, reconstruction, masse salariale) et le joueur envoyé dans l'autre sens.
+  - Pour une signature : le contrat (salaire annuel et durée).
+  - Le résultat du tour garde ensuite une ligne avec le logo de la nouvelle équipe.
+- Carrière internationale dans le profil : chaque compétition disputée avec la sélection, chez les jeunes puis en équipe A, avec la médaille, le rôle et les statistiques, et un bilan (compétitions, médailles).
+- Palmarès : nouvelle section « Équipe nationale » (médailles, sélections, première sélection en équipe A), séparée des titres de club.
+- Tableau de carrière : les compétitions internationales ont leurs lignes et leur total « Sélections ».
+- Grandes compétitions mises en scène : bandeau de convocation (« Convocation · 🇫🇷 Équipe de France · EuroBasket 2035 »), écran du tournoi avec la sélection, le rôle et le match décisif (finale ou match pour le bronze) mis en avant, puis la célébration de la médaille.
+- All-Star Weekend : nouvelle option « Jouer le match à fond pour le titre de MVP », qui peut rapporter le trophée de MVP du All-Star Game.
+
+### Corrigé
+
+- Concours de l'All-Star Weekend : une victoire au concours à 3 points ou au concours de dunks ne rapportait que de la réputation et une prime. Elle est maintenant inscrite comme distinction (bilan de saison, palmarès, points de carrière) et annoncée dans le résultat. Les victoires des parties en cours sont retrouvées dans l'historique et apparaissent elles aussi au palmarès.
+- Leaders Cup (Betclic ÉLITE) : le trophée gagné n'était noté nulle part ; il figure désormais dans les titres du palmarès.
+- Revue des autres distinctions : sélections All-Star, récompenses de fin de saison (NBA et Europe), titres, coupes d'Europe et médailles étaient bien enregistrés. Le jeu n'a pas de Skills Challenge : l'idée est notée dans la ROADMAP.
+
 ## [2.0.3] « Kaio » — 2026-10-05
 
 Le jeu devient vraiment confortable sur téléphone. Écrans testés : petit et grand smartphone (320 à 375 px de large), téléphone en paysage, tablette en portrait et en paysage.

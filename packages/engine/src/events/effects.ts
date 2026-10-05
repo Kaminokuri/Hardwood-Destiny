@@ -103,6 +103,13 @@ export function applyEffects(
       const before = state.sponsors.image;
       state.sponsors.image = clamp(before + effect.image, 0, 100);
       record('status', 'image', state.sponsors.image - before);
+    } else if ('award' in effect) {
+      // Inscrite au bilan de la saison en cours (ou de la dernière saison jouée) : palmarès.
+      const target = state.season ?? state.career.seasons.at(-1);
+      if (target && !(target.awards ?? []).includes(effect.award)) {
+        target.awards = [...(target.awards ?? []), effect.award];
+      }
+      if (!state.flags.includes(`award_${effect.award}`)) state.flags.push(`award_${effect.award}`);
     } else if ('draftStock' in effect) {
       state.pro.draftStock += effect.draftStock;
     } else if ('setFocus' in effect) {

@@ -12,7 +12,10 @@ const GROUP_TITLE = {
 export function PalmaresPanel({ state }: { state: GameState }) {
   const { t } = useTranslation();
   const honours = careerHonours(state);
-  const groups = groupHonours(honours);
+  const all = groupHonours(honours);
+  // Sélections nationales : une section à part (médailles, puis compétitions disputées).
+  const groups = all.filter((g) => !g.national);
+  const national = all.filter((g) => g.national);
   const milestones = honours.filter((h) => h.category === 'milestone');
   const leagueName = useLeagueName();
   const titleName = useTitleName();
@@ -36,7 +39,7 @@ export function PalmaresPanel({ state }: { state: GameState }) {
   return (
     <section className="panel palmares">
       <h3 className="panel-subtitle">{t('honours.title')}</h3>
-      {groups.length === 0 ? (
+      {all.length === 0 ? (
         <p className="notice">{t('honours.none')}</p>
       ) : (
         (['title', 'award', 'selection'] as const).map((category) => {
@@ -59,6 +62,22 @@ export function PalmaresPanel({ state }: { state: GameState }) {
             </div>
           );
         })
+      )}
+      {national.length > 0 && (
+        <div className="palmares-group palmares-national">
+          <h4>{t('honours.national')}</h4>
+          <ul>
+            {national.map((g) => (
+              <li key={g.id}>
+                {g.count > 1 && <strong>{t('honours.count', { count: g.count })} </strong>}
+                {label(g.id)}
+                {g.seasons.length > 0 && (
+                  <small className="palmares-years">({g.seasons.join(', ')})</small>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       {milestones.length > 0 && (
         <div className="palmares-group">

@@ -85,3 +85,29 @@
     animation: none;
   }
 }
+
+/* Changement d'équipe : même mise en scène, sans confettis */
+.team-change-card {
+  border-color: var(--color-info);
+  box-shadow: var(--shadow-card);
+}
+.team-change-icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+.team-change-card .celebration-title {
+  color: var(--ink);
+}
+.team-change-from,
+.team-change-line {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.team-change-role {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}

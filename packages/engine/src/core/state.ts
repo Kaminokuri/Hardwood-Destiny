@@ -16,6 +16,7 @@ import { EuropeStateSchema } from '../career/europe';
 import { WorldStateSchema } from '../career/leagues';
 import { AcademyOfferSchema, YouthClubChoiceSchema } from '../career/formation';
 import { EuroOfferSchema } from '../career/contracts';
+import { TeamChangeSchema } from '../career/teamChange';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
 export const SCHEMA_VERSION = 11;
@@ -77,6 +78,8 @@ export const OutcomeSchema = z.object({
   injury: z
     .object({ severity: z.enum(['minor', 'moderate', 'severe']), games: z.number().int() })
     .optional(),
+  /** Changement d'équipe à annoncer (transfert, signature, nouvelle saison ailleurs). */
+  teamChange: TeamChangeSchema.optional(),
   /** Transféré vers une autre équipe NBA pendant le tour. */
   trade: z.string().optional(),
   /** Tournoi international joué pendant le tour (Team USA). */
@@ -153,6 +156,8 @@ export const GameStateSchema = z.object({
   /** Saison en cours (créée au début de la saison régulière). */
   season: SeasonStateSchema.optional(),
   career: z.object({ seasons: z.array(SeasonRecordSchema) }),
+  /** Dernière équipe connue (pour annoncer le changement d'équipe après la draft, par exemple). */
+  lastTeamId: z.string().optional(),
   /** Lycée actuel (choisi au premier tour). */
   school: SchoolSchema.optional(),
   academics: AcademicsSchema,

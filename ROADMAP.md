@@ -9,8 +9,9 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 
 - ✅ **Terminé** : Version 1 « Carrière USA » (1.0 « Shenron »), Version 2 « International » avec la
   France jouable (2.0 « Kaio »), correctifs 2.0.1 (titres, logos, recrutement américain, choix selon
-  le contexte, G League), 2.0.2 (argent, effets, défilement, dossiers des logos) et 2.0.3
-  (confort sur téléphone et tablette).
+  le contexte, G League), 2.0.2 (argent, effets, défilement, dossiers des logos) , 2.0.3
+  (confort sur téléphone et tablette) et 2.0.4 (changements d'équipe, distinctions de l'All-Star
+  Weekend, carrière internationale).
 - 🚧 **En cours** : 2.1 « Ranfan », l'Europe vivante (All-Star Game, soirée des trophées, stats de
   coupe, sponsors, prêts, moyenne sur 20). Développée sur `develop` ; reste la validation de
   l'équilibre et les retours de test.
@@ -78,6 +79,7 @@ Idées notées (France et Europe) :
 | 💡     | Mode Flash           | Une carrière plus courte pour ceux qui trouvent le mode principal un peu long (le mode actuel reste la référence) : moins de tours par saison, saisons regroupées        |
 | 💡     | Dépenses en carrière | Plus de façons de dépenser son argent pour qu'il compte vraiment : achats, investissements, entourage (agent, préparateur, chef), préparation, maison, projets familiaux |
 | 💡     | Mode 3x3             | Un mode centré sur le basket 3x3, discipline olympique : circuit FIBA 3x3, équipes de quatre, sélection pour les Jeux                                                    |
+| 💡     | Skills Challenge     | Troisième concours de l'All-Star Weekend (dribble, passe, tir), à inscrire au palmarès comme les deux autres                                                             |
 
 ## Méta-jeu, modes et compétitions (idées du 2026-10-02)
 

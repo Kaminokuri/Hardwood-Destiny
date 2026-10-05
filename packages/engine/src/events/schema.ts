@@ -166,6 +166,17 @@ export const EffectSchema = z.union([
   z.object({ declineNationalTeam: z.literal(true) }).strict(),
   /** Image auprès des marques (0-100). */
   z.object({ image: z.number().int() }).strict(),
+  /** Distinction gagnée pendant un événement (concours de l'All-Star Weekend, Leaders Cup…). */
+  z
+    .object({
+      award: z.enum([
+        'dunk_contest',
+        'three_point_contest',
+        'all_star_mvp',
+        'leaders_cup_champion',
+      ]),
+    })
+    .strict(),
   /** Revalorisation du principal contrat de sponsoring (ex. 0.25 = +25 %). */
   z.object({ sponsorRaise: z.number().min(0).max(1) }).strict(),
   /** Changement d'équipementier : contrat repris par une marque rivale, indemnité de rupture. */
