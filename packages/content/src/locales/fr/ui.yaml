@@ -1007,9 +1007,8 @@ finances:
   noJob: Aucun
   tuition: Frais de scolarité
   scholarshipPaid: Pris en charge par une bourse
-  familyPaid: 'Payés par ta famille : {{amount}} $ par mois'
+  familyPaid: 'Payés par ta famille : {{amount}} par mois'
   ledger: Dernières opérations
-  cost: '{{amount}} $'
   cancelled: 'Service résilié faute d’argent : {{service}}'
   labels:
     allowance: Argent de poche
@@ -1026,6 +1025,18 @@ finances:
     revenue_share: Partage de revenus
     salary: Salaire
     ten_day: Contrat de 10 jours
+    sponsors: Sponsors
+    royalties: Royalties du modèle signature
+    lifestyle: Train de vie
+    sponsor_penalty: Indemnité de rupture (équipementier)
+    other: Autre mouvement
+  # Raison d'un mouvement lié à un événement : suivie du titre de l'événement.
+  reasons:
+    cost: Achat
+    gain: Gain
+    loss: Perte
+  turnBalance: 'Solde du tour :'
+  turnDetails: Argent ce tour-ci
 
 services:
   trainer: Préparateur physique

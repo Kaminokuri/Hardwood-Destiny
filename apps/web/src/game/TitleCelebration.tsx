@@ -2,6 +2,7 @@ import type { GameState, Outcome } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { TeamLogo } from '../components/TeamLogo';
 import { useTitleName } from './useClubName';
+import { useQuietFocus } from './useQuietFocus';
 
 /** Titres et distinctions gagnés pendant le tour, à célébrer. */
 export function useCelebration(outcome: Outcome) {
@@ -52,6 +53,7 @@ export function TitleCelebration({
   onClose: () => void;
 }) {
   const { t } = useTranslation();
+  const closeRef = useQuietFocus<HTMLButtonElement>();
   return (
     <div className="celebration" role="dialog" aria-modal="true" aria-label={titles[0]}>
       <div className="celebration-confetti" aria-hidden="true">
@@ -80,7 +82,7 @@ export function TitleCelebration({
             {t('celebration.honours')} {honours.join(' · ')}
           </p>
         )}
-        <button className="button" onClick={onClose} autoFocus>
+        <button className="button" onClick={onClose} ref={closeRef}>
           {t('celebration.continue')}
         </button>
       </div>

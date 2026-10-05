@@ -334,9 +334,9 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
           id: o.id,
           available:
             (!o.requires || matches(o.requires, state, step)) &&
-            (o.cost === undefined || state.finances.cash >= o.cost),
+            state.finances.cash >= optionCost(o),
           odds: o.check ? oddsOf(successChance(state, o.check, event.scene)) : undefined,
-          ...(o.cost ? { cost: o.cost } : {}),
+          ...(optionCost(o) > 0 ? { cost: optionCost(o) } : {}),
           ...(state.status.fatigue >= EXHAUSTION && addsFatigue(o.effects)
             ? { exhausted: true }
             : {}),
@@ -344,6 +344,15 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
       ];
     }),
   };
+}
+
+/**
+ * Prix d'une option : son coût, plus les dépenses certaines de ses effets (« Acheter une maison à
+ * tes parents »). Il est affiché, exigé pour choisir l'option, et débité une seule fois.
+ */
+export function optionCost(option: EventOption): number {
+  const spent = option.effects.reduce((sum, e) => sum + ('money' in e && e.money < 0 ? -e.money : 0), 0);
+  return (option.cost ?? 0) + spent;
 }
 
 /** Fatigue ajoutée par des effets (un entraînement intense, une nuit blanche…). */
@@ -622,16 +631,19 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   const rng = Rng.restore(next.rng.state);
   const overallBefore = playerOverall(next);
   const cashBefore = next.finances.cash;
-  if (option.cost) recordMoney(next.finances, next.clock.turnNumber + 1, 'cost', -option.cost);
+  // Prix de l'option : payé une fois, avec l'événement comme raison (« Acheter une maison… »).
+  const price = optionCost(option);
+  if (price > 0) recordMoney(next.finances, next.clock.turnNumber + 1, `cost:${view.event.id}`, -price);
 
   let success: boolean | null = null;
-  const effects = [...option.effects];
+  // Les dépenses certaines sont comprises dans le prix : elles ne sont pas débitées une seconde fois.
+  const effects = option.effects.filter((e) => !('money' in e && e.money < 0));
   if (option.check) {
     success = rng.float() < successChance(next, option.check, view.event.scene);
     effects.push(...(success ? option.onSuccess : option.onFailure));
   }
   const fatigueBefore = next.status.fatigue;
-  const changes = applyEffects(next, effects, rng);
+  const changes = applyEffects(next, effects, rng, view.event.id);
 
   // Options générées : lycée choisi, engagement universitaire.
   let school: School | undefined;
@@ -989,7 +1001,13 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     ...(stars ? { stars } : {}),
     ...(ineligible ? { ineligible } : {}),
     ...(next.finances.cash !== cashBefore || flow.cancelled.length > 0
-      ? { money: { delta: next.finances.cash - cashBefore, cancelled: flow.cancelled } }
+      ? {
+          money: {
+            delta: next.finances.cash - cashBefore,
+            cancelled: flow.cancelled,
+            entries: next.finances.ledger.filter((e) => e.turn === turn),
+          },
+        }
       : {}),
     ...(Math.abs(next.academics.gpa - gpaBefore) >= 0.01
       ? { gpa: { before: gpaBefore, after: next.academics.gpa } }

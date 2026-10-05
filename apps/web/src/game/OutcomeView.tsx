@@ -8,6 +8,8 @@ import { describeScene } from '@hd/engine';
 import { Scene } from './Scene';
 import { DraftResultLine } from './DraftResultLine';
 import { useGrade } from './grade';
+import { useLedgerLabel } from './ledger';
+import { useQuietFocus } from './useQuietFocus';
 import { useSchoolName } from './useSchoolName';
 import { useCollegeName } from './useCollegeName';
 import { SeasonSummary } from './SeasonSummary';
@@ -36,6 +38,8 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
   const [celebrating, setCelebrating] = useState(celebration.titles.length > 0);
   const schoolName = useSchoolName(state);
   const grade = useGrade(state);
+  const ledgerLabel = useLedgerLabel(state);
+  const continueRef = useQuietFocus<HTMLButtonElement>();
   const collegeName = useCollegeName();
   const clubName = useClubName();
   const base = `${event.id}.options.${outcome.optionId}`;
@@ -228,7 +232,8 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         <ul className="changes changes-secondary">
           {outcome.money && outcome.money.delta !== 0 && (
             <li className={outcome.money.delta > 0 ? 'change-good' : 'change-bad'}>
-              💰 {formatMoneyDelta(outcome.money.delta, currencyOf(state.finances))}
+              💰 {t('finances.turnBalance')}{' '}
+              {formatMoneyDelta(outcome.money.delta, currencyOf(state.finances))}
             </li>
           )}
           {outcome.stars && (
@@ -252,6 +257,21 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
             </li>
           )}
         </ul>
+      )}
+      {outcome.money?.entries && outcome.money.entries.length > 0 && (
+        <section className="money-details">
+          <h4 className="panel-subtitle">{t('finances.turnDetails')}</h4>
+          <ul className="ledger">
+            {outcome.money.entries.map((entry, i) => (
+              <li key={i}>
+                <span>{ledgerLabel(entry)}</span>
+                <span className={entry.amount >= 0 ? 'is-positive' : 'is-danger'}>
+                  {formatMoneyDelta(entry.amount, currencyOf(state.finances))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
       {outcome.changes.length > 0 && (
         <ul className="changes">
@@ -284,7 +304,7 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
       )}
       {outcome.seasonSummary && <SeasonSummary summary={outcome.seasonSummary} />}
       <div className="actions">
-        <button className="button" onClick={onContinue} autoFocus>
+        <button className="button" onClick={onContinue} ref={continueRef}>
           {t('game.continue')}
         </button>
       </div>

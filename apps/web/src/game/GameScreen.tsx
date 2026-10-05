@@ -6,7 +6,7 @@ import {
   type GameState,
   type Profile,
 } from '@hd/engine';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AcademicsPanel } from '../components/AcademicsPanel';
 import { CareerStats } from '../components/CareerStats';
@@ -58,13 +58,18 @@ export function GameScreen({
       busy.current = true;
       try {
         await commit(next());
-        window.scrollTo({ top: 0 });
       } finally {
         busy.current = false;
       }
     },
     [commit],
   );
+
+  // Nouvel événement ou nouveau résultat : la page revient en haut, une fois le nouvel écran affiché.
+  const screenKey = `${state.clock.turnNumber}-${state.lastOutcome ? 'outcome' : 'event'}`;
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [screenKey]);
 
   const view = getTurnView(state, content);
   const outcome = state.lastOutcome;

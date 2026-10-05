@@ -1,5 +1,6 @@
 import { JOB_INCOME, SERVICE_COST, currencyOf, tuitionShare, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
+import { useLedgerLabel } from '../game/ledger';
 import { formatMoney, formatMoneyDelta } from '../money';
 
 /** Argent, services, petit boulot, frais de scolarité et dernières opérations. */
@@ -9,7 +10,7 @@ export function FinancesPanel({ state }: { state: GameState }) {
   const share = tuitionShare(state);
   const currency = currencyOf(finances);
   const money = (amount: number) => formatMoney(amount, currency);
-  const label = (key: string) => t(`finances.labels.${key}`, { defaultValue: key });
+  const label = useLedgerLabel(state);
 
   return (
     <section className="panel finances">
@@ -46,11 +47,11 @@ export function FinancesPanel({ state }: { state: GameState }) {
           <h4 className="panel-subtitle">{t('finances.ledger')}</h4>
           <ul className="ledger">
             {finances.ledger
-              .slice(-8)
+              .slice(-12)
               .reverse()
               .map((entry, i) => (
                 <li key={i}>
-                  <span>{label(entry.label)}</span>
+                  <span>{label(entry)}</span>
                   <span className={entry.amount >= 0 ? 'is-positive' : 'is-danger'}>
                     {formatMoneyDelta(entry.amount, currency)}
                   </span>

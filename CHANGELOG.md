@@ -22,6 +22,29 @@ Développement de la 2.1 « l'Europe vivante ».
 - Équilibre : `france.allStarMargin`, `economy.euroSponsorAppeal`, `economy.euroSponsorFactor` ; marchés des marques (`markets`).
 - Simulation des nations : nouveaux jalons « All-Star du championnat », « Lauréat de la soirée des trophées », « Prêt proposé », « Prêté une saison » et « Contrat de sponsoring signé en Europe ».
 - Nouvel événement dynamique `loan_offers` ; nouvelle sorte de proposition `loan`.
+- Report des corrections de la 2.0.2 (argent détaillé, prix des dépenses, défilement, dossiers des logos).
+
+## [2.0.2] « Kaio » — 2026-10-05
+
+Corrections après les retours d'un testeur : argent lisible et cohérent, revue complète des effets, défilement de la page, et dossiers des logos.
+
+### Corrigé
+
+- Argent : après un choix, seul le solde net du tour était affiché. Un kiné payé le même tour que l'argent de poche ou le salaire donnait donc l'impression de faire gagner de l'argent. Chaque résultat détaille maintenant tous les mouvements du tour (argent de poche, salaire, sponsors, kiné, préparateur, achats, gains…) avec leur montant, puis le solde du tour.
+- Achats : une vingtaine de dépenses (« Acheter une maison à tes parents », « Partir au soleil », « Offrir un beau cadeau à ta mère »…) n'étaient ni affichées ni exigées. On pouvait les choisir sans avoir l'argent et finir avec un solde négatif. Leur prix est désormais affiché sur l'option, exigé pour la choisir et débité une seule fois.
+- Pertes : une perte aléatoire (investissement raté, amende) ne peut plus faire passer le solde sous zéro.
+- Historique des opérations : chaque ligne donne sa raison, avec le titre de l'événement pour un achat ou un gain (« Achat · Le train de vie »). Les sponsors, royalties, train de vie et indemnités de rupture ne s'affichent plus sous leur nom technique.
+- Frais de scolarité payés par la famille : le montant s'affichait avec un « $ » en double (et en dollars même en euros).
+- Défilement : après « Continuer » ou un choix, la page restait en bas. Le bouton « Continuer » prenait le focus automatiquement et le navigateur faisait défiler jusqu'à lui. La page revient maintenant en haut à chaque nouvel écran, et Entrée valide toujours.
+
+### Vérifié
+
+- Revue complète des effets du jeu (attributs, moral, fatigue, réputation, relations, argent, image, blessures, soins, transferts, prolongations, sélections, moments de match) : chacun s'applique, dans le bon sens et dans des phases où il peut agir. Aucun « +6 points » sur un tour sans match, aucun effet réservé à la NBA ailleurs. Un nouveau test vérifie tout le contenu à chaque modification.
+
+### Modifié
+
+- Logos : un dossier par équipe, classé par compétition (`europe/`, `nba/`, `g-league/`, `ncaa/`), au nom lisible (`nba/nba.bos (Boston Celtics)/`). Il suffit d'y déposer le logo, au nom de fichier libre. La liste des logos manquants est générée dans `MANQUANTS.md` par `pnpm logos`, à relancer après chaque dépôt. L'ancien format à plat reste accepté.
+- ROADMAP : état clair (terminé, en cours, à faire) et idées des testeurs (partage de carrière, mode Flash, dépenses en carrière, mode 3x3).
 
 ## [2.0.1] « Kaio » — 2026-10-05
 

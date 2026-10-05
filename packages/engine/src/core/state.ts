@@ -3,7 +3,7 @@ import { RelationIdSchema, StatusIdSchema } from '../events/schema';
 import { PlayerSchema } from '../player/player';
 import { GameRecordSchema, SeasonRecordSchema, SeasonStateSchema } from '../season/types';
 import { AcademicsSchema } from '../player/academics';
-import { FinancesSchema, ServiceIdSchema } from '../player/finances';
+import { FinancesSchema, LedgerEntrySchema, ServiceIdSchema } from '../player/finances';
 import { CommitChoiceSchema, RecruitingSchema, TierSchema } from '../player/recruiting';
 import { SchoolChoiceSchema, SchoolSchema } from '../player/school';
 import { CollegeStateSchema, NcaaStateSchema } from '../career/college';
@@ -101,8 +101,15 @@ export const OutcomeSchema = z.object({
   /** Le joueur n'a pas pu jouer (moyenne sous 2,0). */
   ineligible: z.boolean().optional(),
   gpa: z.object({ before: z.number(), after: z.number() }).optional(),
-  /** Variation d'argent du tour, et services résiliés faute de moyens. */
-  money: z.object({ delta: z.number().int(), cancelled: z.array(ServiceIdSchema) }).optional(),
+  /** Variation d'argent du tour, ses mouvements détaillés, et services résiliés faute de moyens. */
+  money: z
+    .object({
+      delta: z.number().int(),
+      cancelled: z.array(ServiceIdSchema),
+      /** Chaque gain et chaque dépense du tour, avec sa raison (absent avant la 2.0.2). */
+      entries: z.array(LedgerEntrySchema).optional(),
+    })
+    .optional(),
 });
 export type Outcome = z.infer<typeof OutcomeSchema>;
 
