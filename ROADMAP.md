@@ -9,7 +9,8 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 
 - ✅ **Terminé** : Version 1 « Carrière USA » (1.0 « Shenron »), Version 2 « International » avec la
   France jouable (2.0 « Kaio »), correctifs 2.0.1 (titres, logos, recrutement américain, choix selon
-  le contexte, G League) et 2.0.2 (argent, effets, défilement, dossiers des logos).
+  le contexte, G League), 2.0.2 (argent, effets, défilement, dossiers des logos) et 2.0.3
+  (confort sur téléphone et tablette).
 - 🚧 **En cours** : 2.1 « Ranfan », l'Europe vivante (All-Star Game, soirée des trophées, stats de
   coupe, sponsors, prêts, moyenne sur 20). Développée sur `develop` ; reste la validation de
   l'équilibre et les retours de test.

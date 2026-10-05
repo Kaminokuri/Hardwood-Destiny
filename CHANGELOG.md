@@ -22,7 +22,26 @@ Développement de la 2.1 « l'Europe vivante ».
 - Équilibre : `france.allStarMargin`, `economy.euroSponsorAppeal`, `economy.euroSponsorFactor` ; marchés des marques (`markets`).
 - Simulation des nations : nouveaux jalons « All-Star du championnat », « Lauréat de la soirée des trophées », « Prêt proposé », « Prêté une saison » et « Contrat de sponsoring signé en Europe ».
 - Nouvel événement dynamique `loan_offers` ; nouvelle sorte de proposition `loan`.
-- Report des corrections de la 2.0.2 (argent détaillé, prix des dépenses, défilement, dossiers des logos).
+- Report des corrections de la 2.0.2 (argent détaillé, prix des dépenses, défilement, dossiers des logos) et de la 2.0.3 (confort sur téléphone et tablette).
+
+## [2.0.3] « Kaio » — 2026-10-05
+
+Le jeu devient vraiment confortable sur téléphone. Écrans testés : petit et grand smartphone (320 à 375 px de large), téléphone en paysage, tablette en portrait et en paysage.
+
+### Corrigé
+
+- Lisibilité sur téléphone : le parquet décoratif reste fixé en bas de l'écran. Sur un téléphone, presque tout le contenu passait dessus en défilant, avec des pastilles dorées et des textes clairs sur du bois clair. Sur les écrans de moins de 760 px, la salle reste maintenant dans la nuit ; l'ordinateur garde le parquet.
+- Choix hors de l'écran : sur un petit téléphone, la barre d'état et la scène occupaient tout l'écran, et les options commençaient sous la ligne de flottaison (à 751 px pour un écran de 568). La scène suit désormais la hauteur de l'écran (130 px en paysage, jusqu'à 240 px sur ordinateur) et la barre d'état tient sur deux colonnes alignées.
+- « Valider ce choix » et « Continuer » restent collés en bas de l'écran sur téléphone, à portée de pouce : plus besoin de défiler jusqu'en bas après avoir choisi.
+- Zones tactiles d'au moins 44 px sur écran tactile : onglets Jouer / Profil, bouton Menu, « Nouvelle carrière », étapes et dés de la création, boutons de la boutique, « Re-tirer cette quête » (16 px de haut auparavant).
+- Tableau de carrière : sur téléphone, seules la saison et l'équipe étaient visibles, sans indice que les statistiques se trouvaient à droite. Une indication invite à faire glisser le tableau, et la colonne Saison reste en place pendant le glissement.
+- Fiches du profil : un libellé long (« Image auprès des marques ») réduisait la valeur à une colonne étroite, coupée sur plusieurs lignes. Les colonnes sont rééquilibrées et la silhouette de l'en-tête se fait plus étroite.
+- Bilan de saison : les huit statistiques tiennent sur deux lignes au lieu de quatre.
+- Écrans à encoche (iPhone récents) : le contenu et le bouton collant évitent l'encoche et la barre d'accueil.
+
+### Ajouté
+
+- `pnpm dev:mobile` : lance le jeu accessible depuis un téléphone ou une tablette du même réseau Wi-Fi ; la marche à suivre est dans le README.
 
 ## [2.0.2] « Kaio » — 2026-10-05
 

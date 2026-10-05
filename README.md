@@ -21,14 +21,27 @@ pnpm install
 pnpm dev        # lance le jeu sur http://localhost:5173
 ```
 
-| Commande       | Rôle                                                 |
-| -------------- | ---------------------------------------------------- |
-| `pnpm dev`     | Jeu en développement                                 |
-| `pnpm test`    | Tests automatiques                                   |
-| `pnpm check`   | Lint + types + tests (ce que vérifie GitHub)         |
-| `pnpm build`   | Version publiable dans `apps/web/dist`               |
-| `pnpm format`  | Mise en forme du code                                |
-| `pnpm balance` | Simulation d'équilibre ([réglages](docs/BALANCE.md)) |
+| Commande          | Rôle                                                 |
+| ----------------- | ---------------------------------------------------- |
+| `pnpm dev`        | Jeu en développement                                 |
+| `pnpm dev:mobile` | Idem, accessible depuis un téléphone du même réseau  |
+| `pnpm test`       | Tests automatiques                                   |
+| `pnpm check`      | Lint + types + tests (ce que vérifie GitHub)         |
+| `pnpm build`      | Version publiable dans `apps/web/dist`               |
+| `pnpm format`     | Mise en forme du code                                |
+| `pnpm balance`    | Simulation d'équilibre ([réglages](docs/BALANCE.md)) |
+
+### Tester sur un téléphone ou une tablette
+
+1. Connecte le téléphone au même réseau Wi-Fi que l'ordinateur.
+2. Lance `pnpm dev:mobile` : la console affiche une adresse « Network », par exemple
+   `http://192.168.1.80:5173/`.
+3. Ouvre cette adresse dans le navigateur du téléphone. Les modifications du code s'y affichent
+   en direct.
+
+Si la page ne s'ouvre pas, autorise Node.js dans le pare-feu de l'ordinateur (macOS : Réglages
+Système → Réseau → Coupe-feu). Pour tester la version publiable : `pnpm build`, puis
+`pnpm --filter @hd/web preview --host`.
 
 ## Organisation
 
