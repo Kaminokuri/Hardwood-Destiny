@@ -955,6 +955,10 @@ awards:
   eurocup_champion: Vainqueur de l'EuroCup
   bcl_champion: Vainqueur de la BCL
   fiba_europe_cup_champion: Vainqueur de la FIBA Europe Cup
+  euroleague_final_four_mvp: MVP du Final Four de l'EuroLeague
+  eurocup_finals_mvp: MVP des finales de l'EuroCup
+  bcl_final_four_mvp: MVP du Final Four de la BCL
+  fiba_europe_cup_finals_mvp: MVP des finales de la FIBA Europe Cup
   earned: 'Distinction : {{award}} !'
 
 nba:

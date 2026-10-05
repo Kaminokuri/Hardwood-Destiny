@@ -428,7 +428,7 @@ ep:
 
   loan:
     title: Un prêt pour jouer
-    text: "{{coach}} te reçoit dans son bureau. « Tu as du talent, mais cette saison tu n'as eu que des miettes de temps de jeu. Des clubs d'ÉLITE 2 et de NM1 te veulent comme titulaire. Un an de prêt pour jouer, puis tu reviens chez nous. »"
+    text: "{{coach}} te reçoit dans son bureau. « Tu as du talent, mais pour progresser il te faut des minutes, de vraies minutes chez les seniors. Des clubs d'ÉLITE 2 et de NM1 te veulent comme titulaire. Un an de prêt pour jouer, puis tu reviens chez nous. »"
     result: "C'est décidé : {{target}}."
     results:
       loan: 'Prêt signé : une saison à {{target}}, avec des minutes et des responsabilités.'

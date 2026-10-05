@@ -85,6 +85,12 @@ const MILESTONES: [string, string, (c: GameState) => boolean][] = [
   ['loan_offered', 'Prêt proposé (jeune peu utilisé en ÉLITE)', (c) => !!c.story.seen['ep.loan']],
   ['loan', 'Prêté une saison (ÉLITE 2 ou NM1)', (c) => c.flags.includes('was_loaned')],
   [
+    'final_four_mvp',
+    'MVP du Final Four (coupe d’Europe)',
+    (c) =>
+      c.career.seasons.some((s) => (s.awards ?? []).some((a) => /_final(_four|s)_mvp$/.test(a))),
+  ],
+  [
     'euro_sponsor',
     'Contrat de sponsoring signé en Europe',
     (c) => c.sponsors.contracts.some((s) => s.currency === 'EUR'),

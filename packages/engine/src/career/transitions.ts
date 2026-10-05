@@ -14,7 +14,13 @@ import { transferTarget } from '../player/school';
 import { INITIAL_NCAA, collegeFor, tierForStars } from './college';
 import { amateurClubId, ensureWorld, isAmateurClub } from './europe';
 import { playsEuroPro } from './europeSeason';
-import { euroSalary, euroYearsLeft, needsContractDecision, proRequirement } from './contracts';
+import {
+  euroSalary,
+  euroYearsLeft,
+  loanCandidate,
+  needsContractDecision,
+  proRequirement,
+} from './contracts';
 import { clubRating } from './leagues';
 import { advanceWorld, type ClubResult } from './leagues';
 import { currencyOf, switchCurrency } from '../player/finances';
@@ -163,6 +169,8 @@ export function afterStep(state: GameState, stage: string): void {
   }
   // Europe : une belle saison attire les marques pendant l'intersaison.
   if (stage === 'postseason' && playsEuroPro(state)) markSponsorInterest(state);
+  // Un jeune qui a peu joué (ou un stagiaire des Espoirs) peut être prêté pour la saison suivante.
+  if (stage === 'postseason' && loanCandidate(state)) addFlag(state, 'loan_candidate');
   if (stage !== 'offseason') return;
   if (state.phase === 'ncaa') {
     const playing = !state.flags.includes('redshirt_year');
@@ -486,7 +494,10 @@ function applyEuroMove(state: GameState, rng: Rng): boolean {
   const changedClub = move.clubId !== europe.clubId;
   // Prêt : le joueur rejoint son club d'accueil ; à la fin, il revient dans le club prêteur.
   if (move.loanFrom) {
-    europe.loan = { parentClubId: move.loanFrom };
+    europe.loan = {
+      parentClubId: move.loanFrom,
+      ...(move.loanLevel ? { parentLevel: move.loanLevel } : {}),
+    };
     addFlag(state, 'on_loan');
     addFlag(state, 'was_loaned');
   } else {
@@ -565,6 +576,7 @@ function endEuroYear(state: GameState, rng: Rng): void {
     'euro_all_star',
     'euro_trophies',
     'back_from_loan',
+    'loan_candidate',
   );
   syncSponsorFlags(state);
   // Fin de prêt sans autre décision : retour dans le club prêteur, toujours sous contrat.
@@ -577,7 +589,7 @@ function endEuroYear(state: GameState, rng: Rng): void {
   ) {
     europe.next = {
       clubId: loan.parentClubId,
-      level: 'pro',
+      level: loan.parentLevel ?? 'pro',
       contract: europe.contract,
       loanReturn: true,
     };

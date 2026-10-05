@@ -510,10 +510,7 @@
   when:
     {
       stage: [offseason],
-      euroLevel: [pro],
-      league: [fr.betclic],
-      role: [bench, rotation],
-      age: { max: 21 },
+      flags: [loan_candidate],
       notFlags: [contract_decision, on_loan, declared_draft],
     }
   weight: 5000

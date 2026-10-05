@@ -77,7 +77,9 @@ import {
 } from '../career/formation';
 import { acceptEuroOffer, euroOffers, loanOffers, type EuroOffer } from '../career/contracts';
 import {
+  FINAL_MVP,
   cupLine,
+  finalFourMvp,
   euroAllStarSelection,
   euroAwards,
   hasEuroAllStar,
@@ -507,8 +509,12 @@ function euroPostseason(
     const share = MINUTES_BY_ROLE[season.role] / 32;
     const strength = season.teamRating + (playerOverall(state) - season.rosterRating) * share * 0.5;
     const result = simulateCup(cup, strength, rng);
-    summary.cup = { ...result, line: cupLine(result, summary.totals, rng) };
-    if (result.round === 'champion') awards.push(`${cup}_champion`);
+    const line = cupLine(result, summary.totals, rng);
+    summary.cup = { ...result, line };
+    if (result.round === 'champion') {
+      awards.push(`${cup}_champion`);
+      if (finalFourMvp(season.role, line, rng)) awards.push(FINAL_MVP[cup]);
+    }
   }
   const league = season.league ?? '';
   const individual = euroAwards(state, summary, leagueRosterLevel(state, league), rng);

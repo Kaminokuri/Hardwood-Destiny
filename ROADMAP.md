@@ -59,15 +59,15 @@ Choisie le 2026-10-05 : rendre la carrière européenne aussi vivante que la NBA
 | ------ | ------------------------------------------------------------------------------------------------------------ | ------- |
 | ✅     | Temps forts : All-Star Game de Betclic ÉLITE, soirée des trophées, statistiques en coupe d'Europe ; sponsors | broly.1 |
 | ✅     | Prêts de jeunes en ÉLITE 2 ou NM1, moyenne scolaire sur 20 pour un joueur scolarisé en France                | broly.2 |
+| ✅     | Extras : prêts de stagiaires en NM1, MVP du Final Four en coupe d'Europe                                     | broly.6 |
 | 🚧     | Validation de l'équilibre (All-Star du championnat, prêts, sponsors) et retours de test                      | —       |
 
 Idées notées (France et Europe) :
 
 - 💡 Vrais clubs amateurs (en plus des noms générés) pour les plus grandes villes.
 - 📋 Compléter les vraies personnes (entraîneurs des 12 autres clubs de Betclic ÉLITE, agents, dirigeants, coéquipiers) dès que des sources fiables les confirment.
-- 💡 All-Star Game dans d'autres championnats européens qui en organisent un.
-- 💡 MVP du Final Four pour un joueur décisif en coupe d'Europe.
-- 💡 Prêts de stagiaires (Espoirs) en NM1, et prêts à l'étranger.
+- 💡 Prêts à l'étranger.
+- 💡 All-Star Game dans d'autres championnats européens, s'ils le relancent (aujourd'hui arrêté en Italie, en Allemagne, en Turquie, en Lituanie et en Grèce).
 - 💡 Vie de sponsor en Europe (tournages, posts, marques rivales) sans prendre la place des événements de progression.
 - 💡 Autres nations européennes (Espagne, Serbie, Allemagne…) sur le modèle de la France.
 

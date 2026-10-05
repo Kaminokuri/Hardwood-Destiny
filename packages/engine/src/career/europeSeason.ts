@@ -152,6 +152,24 @@ export function cupLine(cup: CupResult, season: StatLine, rng: Rng): StatLine {
   };
 }
 
+/** Trophée de MVP de la phase finale de chaque coupe d'Europe (Final Four ou finale). */
+export const FINAL_MVP: Record<Cup, string> = {
+  euroleague: 'euroleague_final_four_mvp',
+  eurocup: 'eurocup_finals_mvp',
+  bcl: 'bcl_final_four_mvp',
+  fiba_europe_cup: 'fiba_europe_cup_finals_mvp',
+};
+
+/**
+ * MVP de la phase finale d'une coupe gagnée : un leader productif a de vraies chances, un joueur
+ * de complément beaucoup moins.
+ */
+export function finalFourMvp(role: string, cup: StatLine, rng: Rng): boolean {
+  const ppg = per(cup, 'pts') + (per(cup, 'reb') + per(cup, 'ast')) * 0.3;
+  const weight = role === 'star' ? 1 : role === 'starter' ? 0.55 : role === 'rotation' ? 0.2 : 0.05;
+  return rng.chance(Math.min(0.75, Math.max(0, (ppg - 8) / 12)) * weight);
+}
+
 /** Ligues qui organisent un All-Star Game en cours de saison. */
 const ALL_STAR_LEAGUES = new Set(['fr.betclic']);
 

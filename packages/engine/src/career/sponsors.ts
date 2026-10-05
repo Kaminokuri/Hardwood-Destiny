@@ -238,7 +238,9 @@ export function sponsorOffers(state: GameState, rng: Rng, startSeason: string): 
         category: brand.category,
         startSeason,
         years: europe ? Math.max(1, years - 1) : years,
-        annual: europe ? Math.max(2_000, roundFor(annual, 'EUR')) : Math.max(10_000, round10k(annual)),
+        annual: europe
+          ? Math.max(2_000, roundFor(annual, 'EUR'))
+          : Math.max(10_000, round10k(annual)),
         ...(europe ? { currency: 'EUR' as const } : {}),
         obligations,
         signature,
