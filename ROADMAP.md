@@ -5,6 +5,17 @@ Suivi des idées et des évolutions prévues. Le détail des étapes jusqu'à la
 
 Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré
 
+## Où en est-on ? (mise à jour du 2026-10-05)
+
+- ✅ **Terminé** : Version 1 « Carrière USA » (1.0 « Shenron »), Version 2 « International » avec la
+  France jouable (2.0 « Kaio »), correctifs 2.0.1 (titres, logos, recrutement américain, choix selon
+  le contexte, G League) et 2.0.2 (argent, effets, défilement, dossiers des logos).
+- 🚧 **En cours** : 2.1 « Ranfan », l'Europe vivante (All-Star Game, soirée des trophées, stats de
+  coupe, sponsors, prêts, moyenne sur 20). Développée sur `develop` ; reste la validation de
+  l'équilibre et les retours de test.
+- 📋 **À faire ensuite** : à choisir parmi les idées des sections ci-dessous, notamment celles des
+  testeurs (partage de carrière, mode Flash, dépenses en carrière, mode 3x3).
+
 ## Version 1 — Carrière USA (0.x → 1.0 « Shenron », livrée)
 
 | Statut | Élément                                                                                                                                                                                   |
@@ -38,16 +49,34 @@ Plan validé le 2026-10-04 : la France, deuxième nation jouable, aussi riche qu
 | ✅     | Équipe de France : EuroBasket U16, U18, U20, Coupes du monde U17 et U19, fenêtres FIBA, Coupe du monde, JO, EuroBasket                   | broly.6 |
 | ✅     | Quêtes, badges et défi du jour valables pour les deux nations, équilibrage France, France jouable                                        | broly.7 |
 
-Idées notées pendant le développement de la France :
+## Version 2.1 — L'Europe vivante (2.1 « Ranfan », en cours)
 
-- Afficher la moyenne scolaire sur 20 pour un joueur français (le moteur garde l'échelle américaine).
-- Vrais clubs amateurs (en plus des noms générés) pour les plus grandes villes.
-- Prêts de jeunes joueurs en ÉLITE 2 ou NM1 (le club formateur garde la main).
-- Compléter les vraies personnes (entraîneurs des 12 autres clubs de Betclic ÉLITE, agents, dirigeants, coéquipiers) dès que des sources fiables les confirment.
-- Statistiques individuelles en coupe d'Europe (aujourd'hui, seul le parcours de l'équipe est simulé).
-- Temps forts européens en cours de saison : All-Star Game de Betclic ÉLITE, cérémonie des trophées (proposés le 2026-10-04).
-- Sponsors pour les joueurs évoluant en Europe (aujourd'hui réservés à la NBA).
-- Autres nations européennes (Espagne, Serbie, Allemagne…) sur le modèle de la France.
+Choisie le 2026-10-05 : rendre la carrière européenne aussi vivante que la NBA. Développée sur `develop`.
+
+| Statut | Étape                                                                                                        | Build   |
+| ------ | ------------------------------------------------------------------------------------------------------------ | ------- |
+| ✅     | Temps forts : All-Star Game de Betclic ÉLITE, soirée des trophées, statistiques en coupe d'Europe ; sponsors | broly.1 |
+| ✅     | Prêts de jeunes en ÉLITE 2 ou NM1, moyenne scolaire sur 20 pour un joueur scolarisé en France                | broly.2 |
+| 🚧     | Validation de l'équilibre (All-Star du championnat, prêts, sponsors) et retours de test                      | —       |
+
+Idées notées (France et Europe) :
+
+- 💡 Vrais clubs amateurs (en plus des noms générés) pour les plus grandes villes.
+- 📋 Compléter les vraies personnes (entraîneurs des 12 autres clubs de Betclic ÉLITE, agents, dirigeants, coéquipiers) dès que des sources fiables les confirment.
+- 💡 All-Star Game dans d'autres championnats européens qui en organisent un.
+- 💡 MVP du Final Four pour un joueur décisif en coupe d'Europe.
+- 💡 Prêts de stagiaires (Espoirs) en NM1, et prêts à l'étranger.
+- 💡 Vie de sponsor en Europe (tournages, posts, marques rivales) sans prendre la place des événements de progression.
+- 💡 Autres nations européennes (Espagne, Serbie, Allemagne…) sur le modèle de la France.
+
+## Idées des testeurs (2026-10-05)
+
+| Statut | Idée                 | Notes                                                                                                                                                                    |
+| ------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 💡     | Partage de carrière  | En fin de partie, partager facilement sa carrière : image récapitulative (palmarès, stats, moments forts), lien, texte prêt à coller                                     |
+| 💡     | Mode Flash           | Une carrière plus courte pour ceux qui trouvent le mode principal un peu long (le mode actuel reste la référence) : moins de tours par saison, saisons regroupées        |
+| 💡     | Dépenses en carrière | Plus de façons de dépenser son argent pour qu'il compte vraiment : achats, investissements, entourage (agent, préparateur, chef), préparation, maison, projets familiaux |
+| 💡     | Mode 3x3             | Un mode centré sur le basket 3x3, discipline olympique : circuit FIBA 3x3, équipes de quatre, sélection pour les Jeux                                                    |
 
 ## Méta-jeu, modes et compétitions (idées du 2026-10-02)
 
@@ -88,8 +117,8 @@ Ordre d'intégration proposé ; les dépendances sont indiquées entre parenthè
 | 💡     | Choix du mode de sauvegarde           | Ironman ou sauvegardes libres                                                                           |
 | 💡     | WNBA / joueuses                       | L'architecture prévoit déjà le champ `sex`, les courbes de croissance par sexe et les ligues en données |
 | 💡     | Retour après un arrêt de carrière     | Comeback après une blessure ou une pause                                                                |
-| 💡     | Championnats étrangers                | Europe (EuroLeague, ACB, LNB…), Australie (NBL), Chine…                                                 |
-| 💡     | Nationalités multiples                | Départ en Europe avant les USA                                                                          |
+| 🚧     | Championnats étrangers                | Europe livrée en 2.0 (Betclic ÉLITE, EuroLeague, ACB…) ; restent l'Australie (NBL), la Chine…           |
+| ✅     | Nationalités multiples                | Livré en 2.0 : un joueur français commence en Europe et peut partir aux États-Unis                      |
 | 💡     | Version anglaise                      | Textes déjà externalisés, il suffira d'ajouter `locales/en`                                             |
 | 💡     | Applications mobile et bureau         | Emballage de l'application web (Capacitor / Tauri)                                                      |
 | 💡     | Noms modifiés                         | Nouveau pack de noms (`packs/alt`) à la place de `packs/real`                                           |

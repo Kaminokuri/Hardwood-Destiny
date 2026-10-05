@@ -77,6 +77,44 @@ describe('contenu narratif', () => {
     }
   });
 
+  it('n’utilise que des effets qui peuvent agir là où l’événement apparaît', () => {
+    // Étapes avec des matchs, par phase : un « +6 points » sans match ne ferait rien.
+    const withGames = new Map(
+      content.calendar.map((c) => [
+        c.phase,
+        new Set(c.season.filter((s) => s.games || s.stage === 'postseason').map((s) => s.stage)),
+      ]),
+    );
+    const NBA_ONLY = ['trade', 'extension', 'sponsorRaise', 'sponsorSwitch'];
+    const problems: string[] = [];
+    for (const event of content.events) {
+      const phases = ([] as string[]).concat(event.phase);
+      for (const option of event.options) {
+        const all = [...option.effects, ...option.onSuccess, ...option.onFailure];
+        for (const effect of all) {
+          const kind = Object.keys(effect)[0]!;
+          if (kind === 'gameStat' || kind === 'gameResult') {
+            for (const phase of phases) {
+              const stages = event.when.stage ?? [];
+              const ok = withGames.get(phase as never) ?? new Set();
+              if (stages.length === 0 || stages.some((st) => !ok.has(st)))
+                problems.push(`${event.id}.${option.id} : ${kind} hors des matchs (${phase})`);
+            }
+          }
+          if (NBA_ONLY.includes(kind) && phases.some((p) => p !== 'nba'))
+            problems.push(`${event.id}.${option.id} : ${kind} hors de la NBA`);
+          if (kind === 'callUp' && phases.some((p) => p !== 'g_league' && p !== 'nba'))
+            problems.push(`${event.id}.${option.id} : appel en NBA hors de la G League`);
+          if (kind === 'euroExtension' && phases.some((p) => p !== 'euro_pro'))
+            problems.push(`${event.id}.${option.id} : prolongation européenne hors d’Europe`);
+          if (kind === 'transferSchool' && phases.some((p) => p !== 'high_school'))
+            problems.push(`${event.id}.${option.id} : transfert de lycée hors du lycée`);
+        }
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
   it('propose 4 options par événement, comme dans la vidéo de référence', () => {
     for (const event of content.events) expect(event.options, event.id).toHaveLength(4);
   });

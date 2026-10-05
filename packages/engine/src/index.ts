@@ -150,6 +150,7 @@ export {
   tuitionShare,
   currencyOf,
   type Finances,
+  type LedgerEntry,
   type ServiceId,
   type Job,
 } from './player/finances';

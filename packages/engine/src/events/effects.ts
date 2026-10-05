@@ -27,7 +27,13 @@ export const EXHAUSTION = 75;
  * Renvoie les variations réellement appliquées, après bornage. Pour un choix du joueur (`rng`
  * fourni), les progressions dépendent de sa forme du moment et varient un peu.
  */
-export function applyEffects(state: GameState, effects: readonly Effect[], rng?: Rng): Change[] {
+export function applyEffects(
+  state: GameState,
+  effects: readonly Effect[],
+  rng?: Rng,
+  /** Événement à l'origine des effets : raison des mouvements d'argent dans l'historique. */
+  source?: string,
+): Change[] {
   const condition = rng ? conditionFactor(state) : 1;
   const changes: Change[] = [];
   const record = (kind: Change['kind'], id: string, delta: number) => {
@@ -70,7 +76,14 @@ export function applyEffects(state: GameState, effects: readonly Effect[], rng?:
     } else if ('clearFlag' in effect) {
       state.flags = state.flags.filter((f) => f !== effect.clearFlag);
     } else if ('money' in effect) {
-      recordMoney(state.finances, state.clock.turnNumber + 1, 'event', effect.money);
+      // Une perte (pari raté, amende) ne peut pas prendre plus que ce que le joueur possède.
+      const amount = Math.max(effect.money, -Math.max(0, state.finances.cash));
+      recordMoney(
+        state.finances,
+        state.clock.turnNumber + 1,
+        source ? `${effect.money >= 0 ? 'gain' : 'loss'}:${source}` : 'event',
+        amount,
+      );
     } else if ('subscribe' in effect) {
       if (!state.finances.services.includes(effect.subscribe))
         state.finances.services.push(effect.subscribe);

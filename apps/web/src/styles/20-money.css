@@ -36,3 +36,12 @@
   font-size: 1.75rem;
   text-transform: uppercase;
 }
+
+/* Détail de l'argent d'un tour, sous le résultat d'un choix */
+.money-details {
+  margin: 12px 0;
+}
+
+.money-details .ledger li {
+  gap: 12px;
+}
