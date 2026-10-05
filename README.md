@@ -1,16 +1,45 @@
 # Hardwood Destiny
 
-Simulateur de carrière de basketteur par choix successifs : du lycée américain jusqu'à la légende NBA.
+Simulateur de carrière de basketteur par choix successifs : de 14 ans jusqu'à la retraite, du
+parquet de ton premier club jusqu'à la légende.
 
-À chaque tour, une situation et quatre choix. Lycée (4 saisons, recrutement, scolarité), université
-(NCAA, March Madness, transfer portal), draft et G League, puis carrière NBA (82 matchs, playoffs,
-récompenses, contrats, sponsors, blessures) jusqu'à la retraite, avec un épilogue et un plan B.
-Sauvegarde unique en mode Ironman : chaque choix est définitif.
+À chaque tour, une situation et quatre choix. Sauvegarde unique en mode Ironman : chaque choix est
+définitif. Version actuelle : **2.0.4 « Kaio »** ([nouveautés](CHANGELOG.md)).
 
-Modes : **Carrière** et **Défi du jour** (même joueur et même objectif pour tout le monde). Le profil
-conserve les carrières vécues, le record de points et 34 badges jusqu'au Platine.
+## Le jeu
 
-> Projet privé — tous droits réservés.
+**Deux nations jouables**
+
+- **États-Unis** : lycée (4 saisons, recrutement, scolarité), université (179 programmes NCAA,
+  March Madness, transfer portal), draft et G League, puis carrière NBA.
+- **France** : club amateur, Pôle Espoirs, carrefour des 15 ans (INSEP, centre de formation, prep
+  school américaine), Espoirs, premier contrat pro. Ensuite Betclic ÉLITE, ÉLITE 2, coupes d'Europe
+  et grands clubs étrangers, dans un monde des ligues qui évolue (montées, descentes, clubs qui se
+  renforcent). La NBA reste accessible : draft depuis l'Europe, université américaine ou agent libre.
+
+**Une carrière complète**
+
+- Matchs simulés avec statistiques et moments décisifs jouables, playoffs, titres, récompenses.
+- Contrats, transferts annoncés (nouvelle équipe, raison, rôle attendu), blessures, déclin, retraite,
+  épilogue et plan B.
+- Argent détaillé tour par tour (salaire, sponsors, kiné, préparateur, achats) ; sponsors avec
+  image, obligations et modèle signature ; salaires en euros en Europe, en dollars aux États-Unis.
+- Sélections nationales : Team USA ou équipe de France, chez les jeunes puis en équipe A (EuroBasket,
+  Coupe du monde, Jeux olympiques), avec convocation, tournoi et médaille.
+- Choix qui dépendent du contexte : forme du jour, fatigue, moral, relation avec le coach.
+- 339 événements narratifs, tous en français.
+
+**Suivi de carrière** : palmarès (titres, distinctions, équipe nationale, jalons), tableau saison par
+saison façon Wikipédia, carrière internationale, points de carrière.
+
+**Modes et méta-jeu** : Carrière, Défi du jour (même joueur et même objectif pour tout le monde),
+quêtes et séries de jours joués, boutique d'avantages, 44 badges jusqu'au Platine, galerie des
+carrières vécues.
+
+**Jouable sur ordinateur, tablette et téléphone**, en portrait comme en paysage.
+
+> Projet privé, tous droits réservés. Les logos des équipes sont des marques protégées : ils ne sont
+> pas fournis avec le jeu (voir [Logos](#logos)).
 
 ## Démarrer
 
@@ -30,6 +59,7 @@ pnpm dev        # lance le jeu sur http://localhost:5173
 | `pnpm build`      | Version publiable dans `apps/web/dist`               |
 | `pnpm format`     | Mise en forme du code                                |
 | `pnpm balance`    | Simulation d'équilibre ([réglages](docs/BALANCE.md)) |
+| `pnpm logos`      | Dossiers des logos et liste des logos manquants      |
 
 ### Tester sur un téléphone ou une tablette
 
@@ -43,14 +73,34 @@ Si la page ne s'ouvre pas, autorise Node.js dans le pare-feu de l'ordinateur (ma
 Système → Réseau → Coupe-feu). Pour tester la version publiable : `pnpm build`, puis
 `pnpm --filter @hd/web preview --host`.
 
+## Publier en ligne
+
+`pnpm build` produit un site statique dans `apps/web/dist` : il suffit d'en copier le contenu sur
+n'importe quel hébergement web (O2switch, Netlify…), à la racine d'un domaine ou dans un
+sous-dossier. Aucune base de données n'est nécessaire : les sauvegardes restent dans le navigateur
+de chaque joueur.
+
+## Logos
+
+Les vrais logos s'ajoutent dans `packages/data/packs/real/logos/`, un dossier par équipe classé par
+compétition (`nba/nba.bos (Boston Celtics)/`, `europe/eu.asvel (LDLC ASVEL)/`…). Sans logo, le jeu
+affiche un écusson généré aux couleurs de l'équipe. La liste des logos manquants est dans
+[MANQUANTS.md](packages/data/packs/real/logos/MANQUANTS.md) ; `pnpm logos` la met à jour.
+
 ## Organisation
 
-| Dossier            | Contenu                                                                                                                                                                                          |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `packages/engine`  | Moteur de simulation, sans aucune dépendance d'affichage                                                                                                                                         |
-| `packages/data`    | Équipes, lycées, universités, marques, lieux ; noms réels dans les packs de noms                                                                                                                 |
-| `packages/content` | Événements narratifs et textes (YAML), compilés en JSON ; tests de simulation de milliers de carrières                                                                                           |
-| `apps/web`         | Interface React                                                                                                                                                                                  |
-| `docs/`            | Conception : [architecture](docs/ARCHITECTURE.md), [modèle de données](docs/DATA_MODEL.md), [game design](docs/GAME_DESIGN.md), [versions](docs/VERSIONING.md), [plan](docs/DEVELOPMENT_PLAN.md) |
+| Dossier            | Contenu                                                                                                                                                                                                                                                            |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `packages/engine`  | Moteur de simulation, sans aucune dépendance d'affichage                                                                                                                                                                                                           |
+| `packages/data`    | Équipes, clubs européens, lycées, universités, marques, lieux, nations ; noms réels, personnes réelles et logos dans les packs (`packs/real`)                                                                                                                      |
+| `packages/content` | Événements narratifs et textes (YAML), compilés en JSON ; tests de simulation de milliers de carrières                                                                                                                                                             |
+| `apps/web`         | Interface React                                                                                                                                                                                                                                                    |
+| `docs/`            | Conception : [architecture](docs/ARCHITECTURE.md), [modèle de données](docs/DATA_MODEL.md), [game design](docs/GAME_DESIGN.md), [équilibrage](docs/BALANCE.md), [contenu](docs/CONTENT_GUIDE.md), [versions](docs/VERSIONING.md), [plan](docs/DEVELOPMENT_PLAN.md) |
 
-Évolutions : [CHANGELOG.md](CHANGELOG.md) · Idées : [ROADMAP.md](ROADMAP.md)
+## Versions
+
+Numérotation `MAJEUR.MINEUR.CORRECTIF` avec un nom de code Dragon Ball par version (règles :
+[docs/VERSIONING.md](docs/VERSIONING.md)). La branche `main` porte la dernière version publiée ;
+`develop` prépare la suivante (versions « Broly »), actuellement la 2.1 « Ranfan », l'Europe vivante.
+
+Évolutions : [CHANGELOG.md](CHANGELOG.md) · Feuille de route et idées : [ROADMAP.md](ROADMAP.md)
