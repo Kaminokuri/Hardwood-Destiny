@@ -94,7 +94,8 @@
       "style": "street",
       "minAppeal": 48,
       "payFactor": 0.35,
-      "signature": false
+      "signature": false,
+      "markets": ["US"]
     },
     {
       "id": "brand.beats",
@@ -112,7 +113,8 @@
       "style": "street",
       "minAppeal": 88,
       "payFactor": 0.5,
-      "signature": false
+      "signature": false,
+      "markets": ["US"]
     },
     {
       "id": "brand.kia",
@@ -130,7 +132,8 @@
       "style": "classic",
       "minAppeal": 68,
       "payFactor": 0.45,
-      "signature": false
+      "signature": false,
+      "markets": ["US"]
     },
     {
       "id": "brand.tag_heuer",

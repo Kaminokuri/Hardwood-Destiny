@@ -13,6 +13,7 @@ import { prospectScore, starsFor } from '../player/recruiting';
 import { transferTarget } from '../player/school';
 import { INITIAL_NCAA, collegeFor, tierForStars } from './college';
 import { amateurClubId, ensureWorld, isAmateurClub } from './europe';
+import { playsEuroPro } from './europeSeason';
 import { euroSalary, euroYearsLeft, needsContractDecision, proRequirement } from './contracts';
 import { clubRating } from './leagues';
 import { advanceWorld, type ClubResult } from './leagues';
@@ -160,6 +161,8 @@ export function afterStep(state: GameState, stage: string): void {
     markSponsorInterest(state);
     return;
   }
+  // Europe : une belle saison attire les marques pendant l'intersaison.
+  if (stage === 'postseason' && playsEuroPro(state)) markSponsorInterest(state);
   if (stage !== 'offseason') return;
   if (state.phase === 'ncaa') {
     const playing = !state.flags.includes('redshirt_year');
@@ -540,7 +543,8 @@ function endYouthYear(state: GameState, rng: Rng): void {
 function endEuroYear(state: GameState, rng: Rng): void {
   const europe = state.europe!;
   if (europe.level === 'pro') europe.proSeasons += 1;
-  removeFlags(state, 'new_club', 'euro_extended');
+  removeFlags(state, 'new_club', 'euro_extended', 'euro_all_star', 'euro_trophies');
+  syncSponsorFlags(state);
   if (ageAtSeasonStart(state) >= MAX_CAREER_AGE) exitCareer(state, 'retired', 'age');
   else if (state.flags.includes('retire')) exitCareer(state, 'retired', 'choice');
   else applyEuroMove(state, rng);

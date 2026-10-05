@@ -88,6 +88,17 @@ export function SeasonSummary({ summary }: { summary: SeasonRecord }) {
                 cup: names.leagues[summary.cup.id]?.name ?? summary.cup.id,
                 result: t(`euroSeason.cup.${summary.cup.round}`),
               })}
+              {summary.cup.line && summary.cup.line.games > 0 && (
+                <>
+                  <br />
+                  {t('euroSeason.cupStats', {
+                    pts: perGame(summary.cup.line, 'pts'),
+                    reb: perGame(summary.cup.line, 'reb'),
+                    ast: perGame(summary.cup.line, 'ast'),
+                    games: summary.cup.line.games,
+                  })}
+                </>
+              )}
             </p>
           )}
           {summary.playoffTotals && summary.playoffTotals.games > 0 && (

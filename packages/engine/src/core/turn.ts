@@ -70,11 +70,15 @@ import {
 } from '../career/formation';
 import { acceptEuroOffer, euroOffers, type EuroOffer } from '../career/contracts';
 import {
+  cupLine,
+  euroAllStarSelection,
   euroAwards,
+  hasEuroAllStar,
   leagueRosterLevel,
   playsEuroPro,
   regularSeasonRank,
   simulateCup,
+  TROPHY_NIGHT_AWARDS,
 } from '../career/europeSeason';
 import { worldOf } from '../career/europe';
 import { MINUTES_BY_ROLE } from '../season/role';
@@ -410,6 +414,19 @@ function nbaWeek(state: GameState, rng: Rng, turn: SeasonTurn): void {
   }
 }
 
+/** Semaine d'un club pro européen : sélection pour l'All-Star Game du championnat à mi-saison. */
+function euroWeek(state: GameState, rng: Rng, turn: SeasonTurn): void {
+  const season = state.season!;
+  if (state.clock.turnInStep !== 2 || !hasEuroAllStar(season.league)) return;
+  const line = sumLines(season.games.filter((g) => !g.playoffRound));
+  if (euroAllStarSelection(state, line, leagueRosterLevel(state, season.league ?? ''), rng)) {
+    season.awards = [...(season.awards ?? []), 'euro_all_star'];
+    state.flags.push('euro_all_star');
+    if (!state.flags.includes('award_euro_all_star')) state.flags.push('award_euro_all_star');
+    turn.awards = ['euro_all_star'];
+  }
+}
+
 /** Playoffs NBA : deux tours par semaine ; bilan et récompenses à la fin des Finales. */
 function nbaPostseason(
   state: GameState,
@@ -468,11 +485,15 @@ function euroPostseason(
   if (cup) {
     const share = MINUTES_BY_ROLE[season.role] / 32;
     const strength = season.teamRating + (playerOverall(state) - season.rosterRating) * share * 0.5;
-    summary.cup = simulateCup(cup, strength, rng);
-    if (summary.cup.round === 'champion') awards.push(`${cup}_champion`);
+    const result = simulateCup(cup, strength, rng);
+    summary.cup = { ...result, line: cupLine(result, summary.totals, rng) };
+    if (result.round === 'champion') awards.push(`${cup}_champion`);
   }
   const league = season.league ?? '';
-  awards.push(...euroAwards(state, summary, leagueRosterLevel(state, league), rng));
+  const individual = euroAwards(state, summary, leagueRosterLevel(state, league), rng);
+  awards.push(...individual);
+  // Les lauréats sont attendus à la soirée des trophées de la ligue.
+  if (individual.some((a) => TROPHY_NIGHT_AWARDS.includes(a))) state.flags.push('euro_trophies');
   if (awards.length > 0) summary.awards = [...(summary.awards ?? []), ...awards];
   for (const award of awards) {
     if (!state.flags.includes(`award_${award}`)) state.flags.push(`award_${award}`);
@@ -499,6 +520,7 @@ function playSeason(
     const games = playRegularGames(state, rng, gamesForTurn(step, state.clock.turnInStep), effects);
     const turn: SeasonTurn = { games };
     if (state.phase === 'nba') nbaWeek(state, rng, turn);
+    else if (playsEuroPro(state)) euroWeek(state, rng, turn);
     if (state.clock.turnInStep === step.turns - 1) {
       const end = ['playoffs_qualified', 'playoffs_missed', 'march_madness', 'no_tournament'];
       state.flags = state.flags.filter((f) => !end.includes(f));
@@ -864,7 +886,7 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   const flow = cashFlow(next, next.clock.turnNumber + 1, yearTurns);
   if (next.finances.job)
     next.status.fatigue = Math.min(100, next.status.fatigue + JOB_FATIGUE[next.finances.job]);
-  if (next.phase === 'nba') {
+  if (next.phase === 'nba' || playsEuroPro(next)) {
     // Obligations des sponsors, image qui revient à la normale, clause morale après un scandale.
     next.status.fatigue = Math.min(100, next.status.fatigue + obligationsFatigue(next));
     const dropped = scandalDrop(next, rng);

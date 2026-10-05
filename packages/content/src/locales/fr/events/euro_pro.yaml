@@ -387,3 +387,41 @@ ep:
       d:
         label: Ne penser qu'à repartir en NBA
         result: Tu gardes la NBA en tête. Ton agent le sait.
+
+  all_star_game:
+    title: L'All-Star Game
+    text: "Fin décembre, salle comble pour le match des étoiles du championnat. Les meilleurs joueurs de la saison sont réunis, et tu en fais partie : le public scande ton nom pendant la présentation."
+    options:
+      a:
+        label: Participer au concours de dunks
+        success: Un dunk par-dessus la mascotte. Note parfaite, le trophée est pour toi.
+        failure: Raté au dernier essai. La salle t'applaudit quand même.
+      b:
+        label: Participer au concours de tirs à 3 points
+        success: Dernier rack parfait. Tu remportes le concours.
+        failure: Éliminé au premier tour, les mains froides.
+      c:
+        label: Jouer le match à fond pour le titre de MVP
+        success: Tu fais le show des deux côtés du terrain. Trophée de MVP du match !
+        failure: Un autre joueur te vole la vedette. Tu as tout donné.
+      d:
+        label: Profiter de la fête avec les fans
+        result: Selfies, sourires et un week-end loin de la pression. Tu repars reposé.
+
+  trophy_night:
+    title: La soirée des trophées
+    text: "Smoking de rigueur : la ligue récompense les meilleurs joueurs de la saison lors d'une soirée de gala. Ton nom est appelé, tu montes sur scène sous les applaudissements."
+    options:
+      a:
+        label: Remercier tes coéquipiers et le staff
+        result: Un discours sincère. Tes coéquipiers t'acclament depuis leur table.
+      b:
+        label: Dédier ce trophée à ta famille
+        result: Ta famille, émue, filme chaque seconde. Un souvenir pour toujours.
+      c:
+        label: Annoncer que tu vises encore plus haut
+        success: Ton discours fait le tour des réseaux. Tout le monde attend la suite.
+        failure: Ta phrase est mal comprise. Certains te trouvent arrogant.
+      d:
+        label: Écourter la soirée pour reprendre l'entraînement
+        result: Le trophée sur l'étagère, et retour à la salle dès le lendemain matin.

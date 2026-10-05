@@ -1,9 +1,12 @@
-import { SponsorCategorySchema, brands, teams, type Brand } from '@hd/data';
+import { SponsorCategorySchema, balance, brands, teams, type Brand } from '@hd/data';
 import { z } from 'zod';
+import { convert, type Currency } from '../core/nation';
 import type { Rng } from '../core/rng';
 import { seasonStartYear } from '../core/season';
 import type { GameState } from '../core/state';
 import type { Check } from '../events/schema';
+import { worldOf } from './europe';
+import { playsEuroPro } from './europeSeason';
 
 /** Obligations d'un contrat : séances photo, tournages, apparitions. */
 export const ObligationsSchema = z.enum(['light', 'standard', 'heavy']);
@@ -14,8 +17,10 @@ export const SponsorContractSchema = z.object({
   category: SponsorCategorySchema,
   startSeason: z.string(),
   years: z.number().int().min(1),
-  /** Montant annuel brut (USD). */
+  /** Montant annuel brut, dans la monnaie du contrat. */
   annual: z.number().int().min(0),
+  /** Monnaie du contrat : euros pour un contrat signé en Europe (absent = dollars). */
+  currency: z.enum(['USD', 'EUR']).optional(),
   obligations: ObligationsSchema,
   /** Modèle signature (chaussures à son nom). */
   signature: z.boolean(),
@@ -69,12 +74,64 @@ const AWARD_APPEAL: Record<string, number> = {
   sixth_man: 3,
 };
 
+/** Distinctions européennes qui attirent les marques. */
+const EURO_AWARD_APPEAL: Record<string, number> = {
+  euro_mvp: 12,
+  euro_all_star: 6,
+  euro_all_league: 6,
+  euro_young: 4,
+  euro_dpoy: 3,
+  euroleague_champion: 10,
+  eurocup_champion: 4,
+  bcl_champion: 4,
+  fiba_europe_cup_champion: 3,
+};
+
+/** Exposition selon la ligue (et l'EuroLeague) : la Betclic ÉLITE sert de référence. */
+const EURO_LEAGUE_APPEAL: Record<string, number> = { 'fr.elite2': -12, 'fr.nm1': -25 };
+
+/** Plafond de popularité en Europe : les marques d'élite et les modèles signature restent américains. */
+const EURO_APPEAL_CAP = 80;
+
+/** Popularité d'un joueur de club pro européen : exposition plus modeste, marques plus accessibles. */
+function euroAppeal(state: GameState): number {
+  const last = state.career.seasons.filter((s) => s.phase === 'euro_pro').at(-1);
+  const role = state.season?.role ?? last?.role ?? 'bench';
+  const awards = Math.min(
+    20,
+    (last?.awards ?? []).reduce((sum, a) => sum + (EURO_AWARD_APPEAL[a] ?? 0), 0) +
+      (last?.playoffs.champion ? 6 : 0),
+  );
+  const league = state.season?.league ?? last?.league ?? '';
+  const euroleague = worldOf(state).cups[state.europe!.clubId] === 'euroleague' ? 6 : 0;
+  const market = (EURO_LEAGUE_APPEAL[league] ?? (league.startsWith('fr.') ? 0 : 2)) + euroleague;
+  const showman = state.player.identity.lifestyle === 'showman' ? 4 : 0;
+  const image = (state.sponsors.image - IMAGE_REST) / 4;
+  const value =
+    state.status.reputation * 0.4 +
+    (ROLE_APPEAL[role] ?? 0) +
+    awards +
+    market +
+    showman +
+    image +
+    balance.economy.euroSponsorAppeal;
+  return Math.round(Math.max(0, Math.min(EURO_APPEAL_CAP, value)));
+}
+
+/** Les marques suivent les joueurs de NBA et ceux des équipes premières des clubs pros européens. */
+function sponsorMarket(state: GameState): 'US' | 'EU' | undefined {
+  if (state.phase === 'nba') return 'US';
+  return playsEuroPro(state) ? 'EU' : undefined;
+}
+
 /**
  * Popularité auprès des marques (0-100) : réputation, rôle, distinctions de la dernière saison,
  * taille du marché de l'équipe et image. Un remplaçant inconnu n'intéresse personne.
  */
 export function appeal(state: GameState): number {
-  if (state.phase !== 'nba') return 0;
+  const where = sponsorMarket(state);
+  if (where === 'EU') return euroAppeal(state);
+  if (where !== 'US') return 0;
   const last = state.career.seasons.filter((s) => s.phase === 'nba').at(-1);
   const role = state.season?.role ?? last?.role ?? 'bench';
   const awards = Math.min(
@@ -107,9 +164,14 @@ function ongoingContracts(state: GameState): SponsorContract[] {
 
 /** Marques intéressées : catégorie libre et popularité suffisante. */
 export function interestedBrands(state: GameState): Brand[] {
+  const market = sponsorMarket(state);
+  if (!market) return [];
   const taken = new Set(ongoingContracts(state).map((c) => c.category));
   const value = appeal(state);
-  return brands.filter((b) => !taken.has(b.category) && value >= b.minAppeal);
+  return brands.filter(
+    (b) =>
+      !taken.has(b.category) && value >= b.minAppeal && (b.markets ?? [market]).includes(market),
+  );
 }
 
 export function hasSponsorInterest(state: GameState): boolean {
@@ -121,6 +183,9 @@ const OBLIGATION_PAY: Record<Obligations, number> = { light: 0.8, standard: 1, h
 export const OBLIGATION_FATIGUE: Record<Obligations, number> = { light: 0, standard: 1, heavy: 2 };
 
 const round10k = (n: number) => Math.round(n / 10_000) * 10_000;
+/** Arrondi d'un montant de contrat : 10 000 $ aux États-Unis, 1 000 € en Europe. */
+const roundFor = (n: number, currency: Currency | undefined) =>
+  currency === 'EUR' ? Math.round(n / 1_000) * 1_000 : round10k(n);
 
 /** Prix du marché d'un contrat (annuel) selon la popularité : ≈ 2 M$ à 80, ≈ 20 M$ à 100. */
 export function sponsorValue(appealValue: number, brand: Brand): number {
@@ -133,6 +198,7 @@ export function sponsorValue(appealValue: number, brand: Brand): number {
  */
 export function sponsorOffers(state: GameState, rng: Rng, startSeason: string): SponsorOffer[] {
   const value = appeal(state);
+  const europe = sponsorMarket(state) === 'EU';
   const pool = interestedBrands(state).map((brand) => ({
     value: brand,
     weight: (brand.category === 'shoes' ? 3 : 1) * (brand.tier === 'elite' ? 1.5 : 1),
@@ -154,19 +220,26 @@ export function sponsorOffers(state: GameState, rng: Rng, startSeason: string): 
       { value: 'heavy' as const, weight: 1 },
     ]);
     const signature =
+      !europe &&
       brand.signature &&
       brand.category === 'shoes' &&
       value >= 88 &&
       state.sponsors.signatureShoe === undefined;
-    const annual = sponsorValue(value, brand) * OBLIGATION_PAY[obligations] * (signature ? 1.6 : 1);
+    const annual =
+      sponsorValue(value, brand) *
+      OBLIGATION_PAY[obligations] *
+      (signature ? 1.6 : 1) *
+      (europe ? balance.economy.euroSponsorFactor : 1);
+    const years = brand.tier === 'elite' ? rng.int(3, 5) : rng.int(2, 4);
     return {
       id: ids[i]!,
       contract: {
         brandId: brand.id,
         category: brand.category,
         startSeason,
-        years: brand.tier === 'elite' ? rng.int(3, 5) : rng.int(2, 4),
-        annual: Math.max(10_000, round10k(annual)),
+        years: europe ? Math.max(1, years - 1) : years,
+        annual: europe ? Math.max(2_000, roundFor(annual, 'EUR')) : Math.max(10_000, round10k(annual)),
+        ...(europe ? { currency: 'EUR' as const } : {}),
         obligations,
         signature,
       },
@@ -176,12 +249,15 @@ export function sponsorOffers(state: GameState, rng: Rng, startSeason: string): 
   return offers;
 }
 
+/** Montant annuel d'un contrat en dollars (pour comparer des contrats de monnaies différentes). */
+const annualUsd = (c: SponsorContract) => convert(c.annual, c.currency ?? 'USD', 'USD');
+
 /** Meilleure offre (pour une négociation). */
 export function bestOffer(offers: readonly SponsorOffer[]): SponsorContract | undefined {
   return offers
     .map((o) => o.contract)
     .filter((c): c is SponsorContract => c !== undefined)
-    .sort((a, b) => b.annual - a.annual)[0];
+    .sort((a, b) => annualUsd(b) - annualUsd(a))[0];
 }
 
 /** Signe un contrat ; un modèle signature marque la carrière. */
@@ -194,13 +270,18 @@ export function signSponsor(state: GameState, contract: SponsorContract): void {
   syncSponsorFlags(state);
 }
 
-/** Revenus annuels bruts des contrats en cours, et royalties d'un modèle signature. */
+/**
+ * Revenus annuels bruts des contrats en cours, et royalties d'un modèle signature, dans la monnaie
+ * actuelle du joueur (un contrat signé en Europe continue d'être versé en NBA, converti).
+ */
 export function sponsorIncome(state: GameState): { contracts: number; royalties: number } {
   const active = activeContracts(state);
-  const contracts = active.reduce((sum, c) => sum + c.annual, 0);
+  const to = state.finances.currency ?? 'USD';
+  const inCurrency = (c: SponsorContract) => convert(c.annual, c.currency ?? 'USD', to);
+  const contracts = active.reduce((sum, c) => sum + inCurrency(c), 0);
   const signature = active.find((c) => c.signature);
   // Les ventes du modèle signature suivent la popularité du joueur.
-  const royalties = signature ? (signature.annual * Math.max(0, appeal(state) - 70)) / 30 : 0;
+  const royalties = signature ? (inCurrency(signature) * Math.max(0, appeal(state) - 70)) / 30 : 0;
   return { contracts, royalties };
 }
 
@@ -257,8 +338,8 @@ export function scandalDrop(state: GameState, rng: Rng): string | undefined {
 
 /** Revalorisation du principal contrat en cours (le plus gros). */
 export function raiseMainContract(state: GameState, share: number): SponsorContract | undefined {
-  const main = ongoingContracts(state).sort((a, b) => b.annual - a.annual)[0];
-  if (main) main.annual = round10k(main.annual * (1 + share));
+  const main = ongoingContracts(state).sort((a, b) => annualUsd(b) - annualUsd(a))[0];
+  if (main) main.annual = roundFor(main.annual * (1 + share), main.currency);
   return main;
 }
 
@@ -280,7 +361,7 @@ export function switchShoeBrand(
     brandId: brand.id,
     startSeason: state.clock.season,
     years: rng.int(3, 5),
-    annual: round10k(current.annual * 1.5),
+    annual: roundFor(current.annual * 1.5, current.currency),
     signature: current.signature && brand.signature,
   };
   state.sponsors.contracts = state.sponsors.contracts.filter((c) => c !== current);
@@ -288,7 +369,13 @@ export function switchShoeBrand(
   if (contract.signature) {
     state.sponsors.signatureShoe = { brandId: brand.id, season: state.clock.season };
   }
-  return { contract, penalty: round10k(current.annual * 0.5) };
+  // L'indemnité est payée dans la monnaie actuelle du joueur.
+  const penalty = convert(
+    roundFor(current.annual * 0.5, current.currency),
+    current.currency ?? 'USD',
+    state.finances.currency ?? 'USD',
+  );
+  return { contract, penalty };
 }
 
 /** Fin de carrière : les contrats s'arrêtent (ils restent dans l'historique de la carrière). */

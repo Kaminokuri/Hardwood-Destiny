@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { Rng, newGame, type GameState } from '../src';
+import { EMPTY_LINE, Rng, newGame, type GameState } from '../src';
 import { euroOffers, acceptEuroOffer, needsContractDecision } from '../src/career/contracts';
-import { euroAwards, simulateCup } from '../src/career/europeSeason';
+import {
+  cupLine,
+  euroAllStarSelection,
+  euroAwards,
+  hasEuroAllStar,
+  simulateCup,
+} from '../src/career/europeSeason';
+import { appeal, interestedBrands, sponsorIncome, sponsorOffers } from '../src/career/sponsors';
 import { clubCoach } from '../src/career/staff';
 import { endOfYear } from '../src/career/transitions';
 import { frGameOptions } from './fixtures';
@@ -38,6 +45,72 @@ describe('coupes d’Europe', () => {
       return total;
     };
     expect(rounds(76)).toBeGreaterThan(rounds(66));
+  });
+
+  it('donne une ligne de stats cohérente, plus longue quand on va loin', () => {
+    const season = {
+      games: 30,
+      min: 900,
+      pts: 450,
+      fgm: 170,
+      fga: 360,
+      tpm: 40,
+      tpa: 110,
+      ftm: 70,
+      fta: 90,
+      reb: 150,
+      ast: 90,
+      stl: 30,
+      blk: 15,
+      tov: 50,
+    };
+    const rng = Rng.fromSeed('cup-line');
+    const groups = cupLine({ id: 'euroleague', round: 'groups' }, season, rng);
+    const champion = cupLine({ id: 'euroleague', round: 'champion' }, season, rng);
+    expect(champion.games).toBeGreaterThan(groups.games);
+    for (const line of [groups, champion]) {
+      expect(line.pts).toBe(2 * line.fgm + line.tpm + line.ftm);
+      expect(line.fgm).toBeLessThanOrEqual(line.fga);
+      expect(line.tpm).toBeLessThanOrEqual(line.tpa);
+      // Opposition plus relevée qu'en championnat : moins de points par match.
+      expect(line.pts / line.games).toBeLessThan(15 * 1.2);
+    }
+  });
+});
+
+describe('All-Star Game européen', () => {
+  it('existe en Betclic ÉLITE seulement', () => {
+    expect(hasEuroAllStar('fr.betclic')).toBe(true);
+    expect(hasEuroAllStar('fr.elite2')).toBe(false);
+  });
+
+  it('sélectionne plus souvent un joueur meilleur et plus productif', () => {
+    const line = (pts: number) => ({
+      games: 18,
+      min: 540,
+      pts: pts * 18,
+      fgm: 0,
+      fga: 0,
+      tpm: 0,
+      tpa: 0,
+      ftm: 0,
+      fta: 0,
+      reb: 0,
+      ast: 0,
+      stl: 0,
+      blk: 0,
+      tov: 0,
+    });
+    const count = (overall: number, pts: number) => {
+      const s = pro(overall);
+      const rng = Rng.fromSeed(`asg-${overall}`);
+      let picks = 0;
+      for (let i = 0; i < 200; i++) if (euroAllStarSelection(s, line(pts), 66, rng)) picks++;
+      return picks;
+    };
+    expect(count(72, 16)).toBeGreaterThan(count(60, 6));
+    const s = pro(90);
+    expect(euroAllStarSelection(s, { ...line(20), games: 6 }, 66, Rng.fromSeed('x'))).toBe(false);
   });
 });
 
@@ -172,5 +245,70 @@ describe('entraîneurs', () => {
     const later = clubCoach('eu.asvel', '2035-36');
     expect(later && 'firstName' in later).toBe(true);
     expect(clubCoach('eu.real-madrid', '2026-27')).toBeUndefined();
+  });
+});
+
+describe('sponsors en Europe', () => {
+  /** Star de Betclic ÉLITE réputée, après une saison récompensée. */
+  function star(): GameState {
+    const s = pro(78, 'eu.asvel');
+    s.status.reputation = 70;
+    s.finances.currency = 'EUR';
+    s.career.seasons.push({
+      season: '2034-35',
+      schoolYear: 'pro',
+      phase: 'euro_pro',
+      teamId: 'eu.asvel',
+      league: 'fr.betclic',
+      rank: 1,
+      level: 'varsity',
+      role: 'star',
+      wins: 24,
+      losses: 6,
+      totals: { ...EMPTY_LINE, games: 30, pts: 540 },
+      playoffs: { qualified: true, roundReached: 3, champion: true },
+      awards: ['euro_mvp'],
+    });
+    return s;
+  }
+
+  it('attire des marques européennes, en euros et sans modèle signature', () => {
+    const s = star();
+    expect(appeal(s)).toBeGreaterThan(50);
+    const brands = interestedBrands(s).map((b) => b.id);
+    expect(brands.length).toBeGreaterThan(0);
+    expect(brands).not.toContain('brand.state_farm');
+    const offers = sponsorOffers(s, Rng.fromSeed('euro-sponsors'), s.clock.season);
+    const contracts = offers.flatMap((o) => (o.contract ? [o.contract] : []));
+    expect(contracts.length).toBeGreaterThan(0);
+    for (const c of contracts) {
+      expect(c.currency).toBe('EUR');
+      expect(c.signature).toBe(false);
+      // Bien loin des montants de la NBA.
+      expect(c.annual).toBeLessThan(400_000);
+    }
+  });
+
+  it('ne suit pas un joueur de NM1 inconnu', () => {
+    const s = pro(55, 'eu.nancy');
+    s.europe!.level = 'u18';
+    expect(appeal(s)).toBe(0);
+  });
+
+  it('continue de verser un contrat en euros une fois en NBA, converti en dollars', () => {
+    const s = star();
+    s.sponsors.contracts.push({
+      brandId: 'brand.puma',
+      category: 'shoes',
+      startSeason: s.clock.season,
+      years: 2,
+      annual: 100_000,
+      currency: 'EUR',
+      obligations: 'standard',
+      signature: false,
+    });
+    expect(sponsorIncome(s).contracts).toBe(100_000);
+    s.finances.currency = 'USD';
+    expect(sponsorIncome(s).contracts).toBe(115_000);
   });
 });

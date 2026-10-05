@@ -260,6 +260,7 @@ honours:
   euro_all_league: 'Cinq majeur · {{league}}'
   euro_young: 'Meilleur jeune · {{league}}'
   euro_dpoy: 'Meilleur défenseur · {{league}}'
+  euro_all_star: 'All-Star · {{league}}'
   euroleague_champion: Vainqueur de l'EuroLeague
   eurocup_champion: Vainqueur de l'EuroCup
   bcl_champion: Vainqueur de la Basketball Champions League
@@ -894,6 +895,7 @@ awards:
   euro_all_league: Cinq majeur du championnat
   euro_young: Meilleur jeune du championnat
   euro_dpoy: Meilleur défenseur du championnat
+  euro_all_star: All-Star du championnat
   euroleague_champion: Vainqueur de l'EuroLeague
   eurocup_champion: Vainqueur de l'EuroCup
   bcl_champion: Vainqueur de la BCL
@@ -1220,6 +1222,7 @@ euroSeason:
     final: 'Finaliste'
     champion: 'Vainqueur !'
   cupLine: '{{cup}} : {{result}}'
+  cupStats: '{{pts}} pts, {{reb}} reb, {{ast}} passes en {{games}} matchs'
 
 euroPanel:
   title: Carrière en Europe

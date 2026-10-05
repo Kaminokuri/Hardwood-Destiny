@@ -1,7 +1,8 @@
 # Sponsors : contrats de marques, obligations, image, modèle signature, ruptures.
+# Les offres, tournages, posts et marques rivales concernent aussi les joueurs pros en Europe.
 
 - id: sp.offers
-  phase: nba
+  phase: [nba, euro_pro]
   when: { stage: [preseason, offseason, summer], flags: [sponsor_interest] }
   weight: 3000
   cooldown: 3
@@ -14,7 +15,7 @@
     - { id: d, effects: [] }
 
 - id: sp.shoot
-  phase: nba
+  phase: [nba, euro_pro]
   when: { stage: [preseason, regular_season, summer], flags: [sponsored] }
   weight: 10
   cooldown: 6
@@ -46,7 +47,7 @@
       effects: [{ money: -200000 }, { image: 12 }]
 
 - id: sp.poach
-  phase: nba
+  phase: [nba, euro_pro]
   when: { stage: [regular_season, offseason, summer], flags: [shoe_deal] }
   rarity: uncommon
   weight: 6
@@ -65,7 +66,7 @@
       effects: [{ status: morale, delta: 1 }]
 
 - id: sp.social
-  phase: nba
+  phase: [nba, euro_pro]
   when: { stage: [regular_season], flags: [sponsored] }
   weight: 8
   cooldown: 6

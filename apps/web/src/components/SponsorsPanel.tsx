@@ -7,7 +7,10 @@ import { formatMoney } from '../money';
 /** Sponsors dans le profil : popularité, image, contrats en cours. */
 export function SponsorsPanel({ state }: { state: GameState }) {
   const { t } = useTranslation();
-  if (state.phase !== 'nba' && state.sponsors.contracts.length === 0) return null;
+  // Les marques suivent les joueurs de NBA et ceux des équipes premières européennes.
+  const followed =
+    state.phase === 'nba' || (state.phase === 'euro_pro' && state.europe?.level === 'pro');
+  if (!followed && state.sponsors.contracts.length === 0) return null;
   const year = seasonStartYear(state.clock.season);
   const ongoing = state.sponsors.contracts.filter(
     (c) => seasonStartYear(c.startSeason) + c.years > year,
@@ -16,7 +19,7 @@ export function SponsorsPanel({ state }: { state: GameState }) {
     <section className="panel academics">
       <h3 className="panel-subtitle">{t('sponsors.title')}</h3>
       <dl className="profile-facts">
-        {state.phase === 'nba' && (
+        {followed && (
           <>
             <dt>{t('sponsors.appeal')}</dt>
             <dd>{appeal(state)}/100</dd>
@@ -40,7 +43,7 @@ export function SponsorsPanel({ state }: { state: GameState }) {
                   {c.signature && ` · ⭐ ${t('sponsors.signature')}`}
                   <br />
                   <small>
-                    {t('sponsors.offerDetail', { amount: formatMoney(c.annual), count: c.years })} ·{' '}
+                    {t('sponsors.offerDetail', { amount: formatMoney(c.annual, c.currency), count: c.years })} ·{' '}
                     {start > year
                       ? t('sponsors.upcoming', { season: c.startSeason })
                       : t('sponsors.yearsLeft', { count: start + c.years - year })}{' '}

@@ -148,7 +148,7 @@ function sponsorOption(
     prefix: id.toUpperCase(),
     title: `${brandName(contract.brandId)} · ${t(`sponsors.categories.${contract.category}`)}`,
     description: `${t('sponsors.offerDetail', {
-      amount: formatMoney(contract.annual),
+      amount: formatMoney(contract.annual, contract.currency),
       count: contract.years,
     })} · ${t(`sponsors.obligations.${contract.obligations}`)}`,
     ...(contract.signature

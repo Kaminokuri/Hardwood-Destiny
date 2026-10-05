@@ -18,7 +18,9 @@ function isAvailable(
   ignoreCooldown = false,
 ): boolean {
   const step = currentStep(state, content);
-  if (!step || event.phase !== step.phase) return false;
+  if (!step) return false;
+  const phases = Array.isArray(event.phase) ? event.phase : [event.phase];
+  if (!phases.includes(step.phase)) return false;
   const seen = state.story.seen[event.id];
   if (event.once && seen) return false;
   if (!ignoreCooldown && seen && state.clock.turnNumber - seen.lastTurn < event.cooldown)

@@ -242,7 +242,8 @@ export type CastRole = z.infer<typeof CastRoleSchema>;
 export const EventSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9_.]+$/),
-    phase: ContentPhaseSchema,
+    /** Phase de l'événement, ou plusieurs phases (sponsors en NBA comme en Europe). */
+    phase: z.union([ContentPhaseSchema, z.array(ContentPhaseSchema).min(1)]),
     when: ConditionSchema.default({}),
     weight: z.number().positive().default(10),
     rarity: z.enum(['common', 'uncommon', 'rare', 'legendary']).default('common'),

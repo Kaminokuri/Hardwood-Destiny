@@ -87,6 +87,19 @@ const MILESTONES: [string, string, (c: GameState) => boolean][] = [
   ['nba_career', 'Vraie carrière NBA (5 saisons ou plus)', (c) => nba(c).length >= 5],
   ['all_star', 'All-Star NBA', (c) => nba(c).some((s) => s.awards?.includes('all_star'))],
   [
+    'euro_all_star',
+    'All-Star du championnat (Betclic ÉLITE)',
+    (c) => euroPro(c).some((s) => s.awards?.includes('euro_all_star')),
+  ],
+  [
+    'trophy_night',
+    'Lauréat de la soirée des trophées (MVP, cinq majeur, jeune, défenseur)',
+    (c) =>
+      euroPro(c).some((s) =>
+        (s.awards ?? []).some((a) => ['euro_mvp', 'euro_all_league', 'euro_young', 'euro_dpoy'].includes(a)),
+      ),
+  ],
+  [
     'individual_award',
     'Distinction individuelle (All-Star, MVP, cinq majeur…)',
     (c) =>

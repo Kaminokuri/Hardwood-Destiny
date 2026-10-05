@@ -81,6 +81,7 @@ export function careerScore(state: GameState): { total: number; lines: ScoreLine
     euro_all_league: 4,
     euro_young: 3,
     euro_dpoy: 4,
+    euro_all_star: 2,
     euroleague_champion: 15,
     eurocup_champion: 6,
     bcl_champion: 6,

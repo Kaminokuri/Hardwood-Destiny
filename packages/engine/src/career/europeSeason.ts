@@ -98,11 +98,97 @@ export function simulateCup(cup: Cup, teamRating: number, rng: Rng): CupResult {
   return { id: cup, round: CUP_ROUNDS[round]! };
 }
 
+const per = (line: StatLine, key: keyof StatLine) => (line.games > 0 ? line[key] / line.games : 0);
+
+/**
+ * Matchs joués en coupe selon le tour atteint : saison régulière de l'EuroLeague (34 matchs),
+ * phases de groupes plus courtes ailleurs, puis séries et Final Four.
+ */
+const CUP_GAMES: Record<Cup, Record<(typeof CUP_ROUNDS)[number], number>> = {
+  euroleague: { groups: 34, playoffs: 38, semi: 39, final: 40, champion: 40 },
+  eurocup: { groups: 18, playoffs: 20, semi: 22, final: 24, champion: 24 },
+  bcl: { groups: 12, playoffs: 15, semi: 16, final: 17, champion: 17 },
+  fiba_europe_cup: { groups: 12, playoffs: 14, semi: 16, final: 18, champion: 18 },
+};
+
+/** Production face à l'opposition de chaque coupe, comparée au championnat. */
+const CUP_OUTPUT: Record<Cup, number> = {
+  euroleague: 0.82,
+  eurocup: 0.9,
+  bcl: 0.92,
+  fiba_europe_cup: 0.97,
+};
+
+/**
+ * Ligne statistique du joueur en coupe d'Europe, tirée de ses moyennes en championnat : un peu
+ * moins de production face à une opposition plus relevée, et la forme du moment.
+ */
+export function cupLine(cup: CupResult, season: StatLine, rng: Rng): StatLine {
+  const games = CUP_GAMES[cup.id][cup.round];
+  const factor = CUP_OUTPUT[cup.id] * Math.min(1.2, Math.max(0.8, rng.normal(1, 0.08)));
+  const scale = (key: keyof StatLine, f = factor) =>
+    season.games > 0 ? Math.round((season[key] / season.games) * games * f) : 0;
+  const fga = scale('fga', 1);
+  const tpa = scale('tpa', 1);
+  const fta = scale('fta', 1);
+  const fgm = Math.min(fga, scale('fgm'));
+  const tpm = Math.min(tpa, fgm, scale('tpm'));
+  const ftm = Math.min(fta, scale('ftm'));
+  return {
+    games,
+    min: scale('min', 1),
+    pts: 2 * fgm + tpm + ftm,
+    fgm,
+    fga,
+    tpm,
+    tpa,
+    ftm,
+    fta,
+    reb: scale('reb'),
+    ast: scale('ast'),
+    stl: scale('stl'),
+    blk: scale('blk'),
+    tov: scale('tov', 1),
+  };
+}
+
+/** Ligues qui organisent un All-Star Game en cours de saison. */
+const ALL_STAR_LEAGUES = new Set(['fr.betclic']);
+
+/** Le championnat du joueur a-t-il un All-Star Game ? */
+export function hasEuroAllStar(league: string | undefined): boolean {
+  return ALL_STAR_LEAGUES.has(league ?? '');
+}
+
+/**
+ * Sélection pour l'All-Star Game du championnat, à mi-saison : seuil de la NBA décalé selon le
+ * niveau de la ligue, et plus accessible (24 sélectionnés sur environ 200 joueurs).
+ */
+export function euroAllStarSelection(
+  state: GameState,
+  line: StatLine,
+  leagueRoster: number,
+  rng: Rng,
+): boolean {
+  if (line.games < 12) return false;
+  const overall = overallRating(state.player.attributes, state.player.position.primary);
+  const { awardMargin, allStarMargin } = balance.france;
+  const shift = 72 + balance.nba.rosterOffset - leagueRoster - awardMargin + allStarMargin;
+  const score = overall + per(line, 'pts') * 0.6 + state.status.reputation / 12 + shift;
+  return rng.chance(Math.min(0.95, Math.max(0, (score - balance.awards.allStar) / 12)));
+}
+
+/** Distinctions individuelles célébrées lors de la soirée des trophées. */
+export const TROPHY_NIGHT_AWARDS: readonly string[] = [
+  'euro_mvp',
+  'euro_all_league',
+  'euro_young',
+  'euro_dpoy',
+];
+
 /** Distinctions d'une ligue européenne. */
 export const EURO_AWARDS = ['euro_mvp', 'euro_all_league', 'euro_young', 'euro_dpoy'] as const;
 export type EuroAward = (typeof EURO_AWARDS)[number];
-
-const per = (line: StatLine, key: keyof StatLine) => (line.games > 0 ? line[key] / line.games : 0);
 
 /**
  * Distinctions de fin de saison, aux seuils de la NBA décalés selon le niveau de la ligue : un MVP

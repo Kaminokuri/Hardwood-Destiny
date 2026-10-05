@@ -5,6 +5,21 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+Développement de la 2.1 « l'Europe vivante ».
+
+### Ajouté
+
+- All-Star Game de Betclic ÉLITE : à mi-saison, les meilleurs joueurs du championnat sont sélectionnés (environ 24 sur 200). Un joueur retenu vit son week-end des étoiles (concours de dunks, de tirs à 3 points, titre de MVP du match ou simple fête avec les fans). La sélection figure dans le bilan de saison, le palmarès et les points de carrière.
+- Soirée des trophées : un joueur récompensé en fin de saison européenne (MVP, cinq majeur, meilleur jeune, meilleur défenseur) est invité au gala de la ligue et choisit son discours.
+- Statistiques individuelles en coupe d'Europe : matchs joués selon le parcours (34 matchs de saison régulière en EuroLeague, phases plus courtes ailleurs, séries et Final Four), production un peu moindre face à une opposition plus relevée. Elles apparaissent dans le bilan de saison et dans le tableau de carrière.
+- Sponsors en Europe : un joueur d'équipe première d'un club pro européen attire désormais les marques (offres, tournages, posts sponsorisés, marques rivales). Popularité propre à l'Europe (rôle, distinctions, championnat, EuroLeague), contrats en euros plus modestes qu'en NBA, sans modèle signature ; certaines marques restent réservées au marché américain. Un contrat signé en Europe continue d'être versé, converti en dollars, après un départ en NBA.
+
+### Technique
+
+- Un événement peut appartenir à plusieurs phases (`phase: [nba, euro_pro]`).
+- Équilibre : `france.allStarMargin`, `economy.euroSponsorAppeal`, `economy.euroSponsorFactor` ; marchés des marques (`markets`).
+- Simulation des nations : nouveaux jalons « All-Star du championnat » et « Lauréat de la soirée des trophées ».
+
 ## [2.0.1] « Kaio » — 2026-10-05
 
 Corrections et améliorations après les premiers tests avec un joueur français : titres célébrés, logos, suivi du recrutement américain et choix qui s'adaptent à la situation.
