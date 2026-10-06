@@ -70,6 +70,7 @@ n'est qu'un épisode.)
 | 1.0     | Shenron      |
 | 2.0     | Kaio         |
 | 3.0     | Super Saiyan |
+| 4.0     | Genkidama    |
 
 ### Versions mineures (ordre d'apparition, à compléter au fil du projet)
 
