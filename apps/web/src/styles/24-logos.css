@@ -19,6 +19,9 @@ img.team-logo {
   border: 0;
   border-radius: 0;
   background: none;
+  /* Liseré clair : un logo sombre (texte noir, contour foncé) reste lisible sur le fond de nuit. */
+  filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.35));
 }
 .team-logo-sm {
   width: 1.4rem;
