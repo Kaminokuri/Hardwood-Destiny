@@ -1,7 +1,7 @@
 import { balance } from '@hd/data';
 import { ncaaEligible, ncaaInterest, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { useCollegeName } from '../game/useCollegeName';
+import { useCollegeName } from '../hooks/useCollegeName';
 import { TeamLogo } from './TeamLogo';
 
 /**

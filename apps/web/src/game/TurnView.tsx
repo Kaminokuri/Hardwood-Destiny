@@ -23,14 +23,14 @@ import { Badge } from '../components/Badge';
 import { TeamLogo } from '../components/TeamLogo';
 import { ChoiceList, type ChoiceOption } from '../components/ChoiceList';
 import { ProfileBars } from '../components/ProfileBars';
-import { formatMoney, formatNumber } from '../money';
-import { useSchoolName } from './useSchoolName';
+import { formatMoney, formatNumber } from '../lib/money';
+import { useSchoolName } from '../hooks/useSchoolName';
 import { brandName, names, teamDisplayName } from '@hd/data';
-import { useCollegeName } from './useCollegeName';
+import { useCollegeName } from '../hooks/useCollegeName';
 import { Scene } from './Scene';
-import { useEventText } from './useEventText';
-import { useNationalTeam } from './national';
-import { useClubName, useLeagueName } from './useClubName';
+import { useEventText } from '../hooks/useEventText';
+import { useNationalTeam } from '../hooks/national';
+import { useClubName, useLeagueName } from '../hooks/useClubName';
 
 interface TurnViewProps {
   state: GameState;

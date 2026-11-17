@@ -59,7 +59,7 @@ export {
   type EuroLevel,
   type EuroContract,
   type EuropeState,
-} from './career/europe';
+} from './career/europe/europe';
 export {
   CUPS,
   FRENCH_LEAGUES,
@@ -71,12 +71,12 @@ export {
   simulateStandings,
   type Cup,
   type WorldState,
-} from './career/leagues';
-export { academyRequirement, type AcademyOffer, type YouthClubChoice } from './career/formation';
-export { clubCoach, type Coach } from './career/staff';
-export { ncaaEligible, ncaaInterest, type CollegeInterest } from './career/ncaaInterest';
-export { EURO_AWARDS, CUP_ROUNDS, type CupResult, type EuroAward } from './career/europeSeason';
-export { euroOffers, euroYearsLeft, proRequirement, type EuroOffer } from './career/contracts';
+} from './career/europe/leagues';
+export { academyRequirement, type AcademyOffer, type YouthClubChoice } from './career/europe/formation';
+export { clubCoach, type Coach } from './career/europe/staff';
+export { ncaaEligible, ncaaInterest, type CollegeInterest } from './career/europe/ncaaInterest';
+export { EURO_AWARDS, CUP_ROUNDS, type CupResult, type EuroAward } from './career/europe/europeSeason';
+export { euroOffers, euroYearsLeft, proRequirement, type EuroOffer } from './career/europe/contracts';
 
 export {
   ATTRIBUTE_GROUPS,
@@ -163,8 +163,8 @@ export {
   type CollegeTier,
   type NcaaState,
   type TransferChoice,
-} from './career/college';
-export { draftScore, draftProjection, type DraftProjection } from './career/draft';
+} from './career/us/college';
+export { draftScore, draftProjection, type DraftProjection } from './career/pro/draft';
 export { nilIncome, revenueShare } from './player/finances';
 export { NCAA_ROUNDS } from './season/types';
 export {
@@ -175,8 +175,8 @@ export {
   type ContractKind,
   type DraftResult,
   type ProState,
-} from './career/pro';
-export { boardRank } from './career/draft';
+} from './career/pro/pro';
+export { boardRank } from './career/pro/draft';
 export { gameMinutes } from './season/season';
 export {
   AWARDS,
@@ -190,8 +190,8 @@ export {
   teamAmbition,
   type Award,
   type FreeAgencyOffer,
-} from './career/nba';
-export { careerEpilogue, type Epilogue } from './career/epilogue';
+} from './career/pro/nba';
+export { careerEpilogue, type Epilogue } from './legacy/epilogue';
 export {
   OBLIGATION_FATIGUE,
   activeContracts,
@@ -200,7 +200,7 @@ export {
   type Obligations,
   type SponsorContract,
   type SponsorOffer,
-} from './career/sponsors';
+} from './career/pro/sponsors';
 export {
   careerHonours,
   groupHonours,

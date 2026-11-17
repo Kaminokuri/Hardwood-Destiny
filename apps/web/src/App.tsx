@@ -22,15 +22,15 @@ import { QuestsScreen } from './screens/QuestsScreen';
 import { ShopScreen } from './screens/ShopScreen';
 import { JerseyContext } from './theme/JerseyContext';
 import { CAST_COLORS, JERSEY_COLORS } from './theme/cast';
-import { IndexedDbStorage } from './storage';
+import { IndexedDbStorage } from './save/storage';
 import {
   loadPendingDuel,
   readDuelFromLocation,
   savePendingDuel,
   type DuelInvite,
 } from './share/duelLink';
-import { useIronmanSave } from './useIronmanSave';
-import { useProfile } from './useProfile';
+import { useIronmanSave } from './save/useIronmanSave';
+import { useProfile } from './save/useProfile';
 import { APP_CODENAME, APP_VERSION } from './version';
 
 type Page =

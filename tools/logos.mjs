@@ -37,12 +37,66 @@ const listOf = (path) => {
   return Array.isArray(data) ? data : data.teams;
 };
 
+/** Dossier de chaque championnat, et son nom affiché dans la liste des manquants. */
+const LEAGUES = {
+  'fr.betclic': ['betclic-elite', 'Betclic ÉLITE'],
+  'fr.elite2': ['elite-2', 'ÉLITE 2'],
+  'fr.nm1': ['nm1', 'Nationale 1'],
+  'es.acb': ['liga-acb', 'Liga ACB'],
+  'gr.gbl': ['greek-basket-league', 'Greek Basket League'],
+  'tr.bsl': ['bsl', 'Basketbol Süper Ligi'],
+  'lt.lkl': ['lkl', 'LKL'],
+  aba: ['aba-league', 'Ligue adriatique (ABA)'],
+  'il.wnl': ['ligat-winner', 'Ligat Winner'],
+  'de.bbl': ['bbl', 'Basketball Bundesliga'],
+  'it.lba': ['lba', 'Lega Basket Serie A'],
+};
+const COUNTRIES = {
+  us: 'États-Unis',
+  fr: 'France',
+  es: 'Espagne',
+  gr: 'Grèce',
+  tr: 'Turquie',
+  lt: 'Lituanie',
+  rs: 'Serbie',
+  ae: 'Émirats arabes unis',
+  il: 'Israël',
+  de: 'Allemagne',
+  it: 'Italie',
+};
+
+/** Clubs européens, rangés par pays (dossier de la nation) puis par championnat de départ. */
+const nationsDir = new URL('nations/', root);
+const clubGroups = readdirSync(nationsDir)
+  .filter((code) => existsSync(new URL(`${code}/clubs.json`, nationsDir)))
+  .sort((a, b) => (a === 'fr' ? -1 : b === 'fr' ? 1 : a.localeCompare(b)))
+  .flatMap((code) => {
+    const clubs = listOf(`nations/${code}/clubs.json`);
+    const leagues = [...new Set(clubs.map((t) => t.leagueId))];
+    return leagues.map((league) => {
+      const [slug, title] = LEAGUES[league] ?? [league.replace(/^\w+\./, ''), league];
+      return {
+        dir: `${code}/${slug}`,
+        title: `${COUNTRIES[code] ?? code.toUpperCase()} · ${title}`,
+        teams: clubs.filter((t) => t.leagueId === league).map((t) => t.id),
+      };
+    });
+  });
+
 /** Compétitions et équipes concernées (les universités génériques n'ont pas de logo réel). */
 const groups = [
-  { dir: 'europe', title: 'Clubs européens', teams: listOf('teams/europe.json').map((t) => t.id) },
-  { dir: 'nba', title: 'NBA', teams: listOf('teams/nba.json').map((t) => t.id) },
-  { dir: 'g-league', title: 'G League', teams: listOf('teams/g_league.json').map((t) => t.id) },
-  { dir: 'ncaa', title: 'Universités (NCAA)', teams: Object.keys(names.colleges) },
+  {
+    dir: 'us/nba',
+    title: 'États-Unis · NBA',
+    teams: listOf('nations/us/nba.json').map((t) => t.id),
+  },
+  {
+    dir: 'us/g-league',
+    title: 'États-Unis · G League',
+    teams: listOf('nations/us/g_league.json').map((t) => t.id),
+  },
+  { dir: 'us/ncaa', title: 'États-Unis · Universités (NCAA)', teams: Object.keys(names.colleges) },
+  ...clubGroups,
 ].map((g) => ({
   ...g,
   teams: g.teams

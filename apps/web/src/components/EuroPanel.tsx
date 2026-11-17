@@ -1,8 +1,8 @@
 import { names } from '@hd/data';
 import { euroLeague, euroYearsLeft, worldOf, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { useClubName, useLeagueName } from '../game/useClubName';
-import { formatMoney } from '../money';
+import { useClubName, useLeagueName } from '../hooks/useClubName';
+import { formatMoney } from '../lib/money';
 import { TeamLogo } from './TeamLogo';
 
 /** Carrière européenne dans le profil : club, ligue, coupe d'Europe et contrat (en euros). */

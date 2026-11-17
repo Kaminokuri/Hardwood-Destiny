@@ -1,8 +1,8 @@
 import { tournamentLine, type GameState, type TournamentRecord } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { perGame } from './format';
-import { useTeamName } from './useTeamName';
-import { useNationalTeam } from './national';
+import { perGame } from '../lib/stats';
+import { useTeamName } from '../hooks/useTeamName';
+import { useNationalTeam } from '../hooks/national';
 
 const MEDAL_ICON = { gold: '🥇', silver: '🥈', bronze: '🥉' } as const;
 

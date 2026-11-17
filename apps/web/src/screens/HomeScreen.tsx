@@ -6,8 +6,8 @@ import {
   type Profile,
 } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { flagEmoji } from '../flags';
-import type { SaveStatus } from '../useIronmanSave';
+import { flagEmoji } from '../lib/flags';
+import type { SaveStatus } from '../save/useIronmanSave';
 import type { DuelInvite } from '../share/duelLink';
 
 interface HomeScreenProps {

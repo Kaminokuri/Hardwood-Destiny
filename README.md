@@ -87,19 +87,20 @@ de chaque joueur.
 ## Logos
 
 Les vrais logos s'ajoutent dans `packages/data/packs/real/logos/`, un dossier par équipe classé par
-compétition (`nba/nba.bos (Boston Celtics)/`, `europe/eu.asvel (LDLC ASVEL)/`…). Sans logo, le jeu
+compétition, par pays puis par championnat (`us/nba/nba.bos (Boston Celtics)/`,
+`fr/betclic-elite/eu.asvel (LDLC ASVEL)/`…). Sans logo, le jeu
 affiche un écusson généré aux couleurs de l'équipe. La liste des logos manquants est dans
 [MANQUANTS.md](packages/data/packs/real/logos/MANQUANTS.md) ; `pnpm logos` la met à jour.
 
 ## Organisation
 
-| Dossier            | Contenu                                                                                                                                                                                                                                                            |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `packages/engine`  | Moteur de simulation, sans aucune dépendance d'affichage                                                                                                                                                                                                           |
-| `packages/data`    | Équipes, clubs européens, lycées, universités, marques, lieux, nations ; noms réels, personnes réelles et logos dans les packs (`packs/real`)                                                                                                                      |
-| `packages/content` | Événements narratifs et textes (YAML), compilés en JSON ; tests de simulation de milliers de carrières                                                                                                                                                             |
-| `apps/web`         | Interface React                                                                                                                                                                                                                                                    |
-| `docs/`            | Conception : [architecture](docs/ARCHITECTURE.md), [modèle de données](docs/DATA_MODEL.md), [game design](docs/GAME_DESIGN.md), [équilibrage](docs/BALANCE.md), [contenu](docs/CONTENT_GUIDE.md), [versions](docs/VERSIONING.md), [plan](docs/DEVELOPMENT_PLAN.md) |
+| Dossier            | Contenu                                                                                                                                                                                                                                                                                                                             |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/engine`  | Moteur de simulation, sans aucune dépendance d'affichage ; carrière rangée par parcours (`us`, `europe`, `pro`)                                                                                                                                                                                                                     |
+| `packages/data`    | Données par pays (`nations/<pays>/` : lieux, noms, clubs, lycées, universités, personnes réelles), marques, équilibre ; noms réels et logos dans les packs (`packs/real`)                                                                                                                                                           |
+| `packages/content` | Événements et textes (YAML) rangés par pays (`us`, `fr`, `shared`), interface en fichiers par thème ; simulations d'équilibre                                                                                                                                                                                                       |
+| `apps/web`         | Interface React : écrans, composants, hooks, partage, sauvegarde, styles par zone                                                                                                                                                                                                                                                   |
+| `docs/`            | Structure détaillée dans [l'architecture](docs/ARCHITECTURE.md). Conception : [architecture](docs/ARCHITECTURE.md), [modèle de données](docs/DATA_MODEL.md), [game design](docs/GAME_DESIGN.md), [équilibrage](docs/BALANCE.md), [contenu](docs/CONTENT_GUIDE.md), [versions](docs/VERSIONING.md), [plan](docs/DEVELOPMENT_PLAN.md) |
 
 ## Versions
 

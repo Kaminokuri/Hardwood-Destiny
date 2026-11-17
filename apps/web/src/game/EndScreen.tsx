@@ -22,8 +22,8 @@ import { CareerStats } from '../components/CareerStats';
 import { CollegePanel } from '../components/CollegePanel';
 import { ProPanel } from '../components/ProPanel';
 import { brandName } from '@hd/data';
-import { formatMoney, formatNumber } from '../money';
-import { perGame } from './format';
+import { formatMoney, formatNumber } from '../lib/money';
+import { perGame } from '../lib/stats';
 import { SharePanel } from '../share/SharePanel';
 
 interface EndScreenProps {

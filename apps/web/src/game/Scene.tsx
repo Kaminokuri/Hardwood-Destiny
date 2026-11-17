@@ -1,7 +1,7 @@
 import type { SceneDescriptor } from '@hd/engine';
 import { PlayerFigure } from '../components/PlayerFigure';
 import { CAST_COLORS } from '../theme/cast';
-import { useNationText } from './nationText';
+import { useNationText } from '../hooks/nationText';
 
 /**
  * Contrat d'un rendu de scène : il reçoit un descripteur produit par le moteur. Le rendu 2D

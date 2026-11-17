@@ -1,9 +1,9 @@
 import { INITIAL_STATUS, initialRelations } from '../core/initial';
 import { nextSeason } from '../core/season';
 import { initialFinances } from '../player/finances';
-import { INITIAL_NCAA } from '../career/college';
-import { INITIAL_PRO } from '../career/pro';
-import { INITIAL_SPONSORS } from '../career/sponsors';
+import { INITIAL_NCAA } from '../career/us/college';
+import { INITIAL_PRO } from '../career/pro/pro';
+import { INITIAL_SPONSORS } from '../career/pro/sponsors';
 import type { FamilyBackground } from '../player/player';
 import { SCHEMA_VERSION } from '../core/state';
 import type { Entourage } from '../player/player';

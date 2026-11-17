@@ -5,6 +5,18 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+Développement de la 2.3 : des équipes toutes réelles.
+
+### Technique
+
+- Projet réorganisé, sans aucun changement de jeu (vérifié : 240 carrières simulées donnent des résultats identiques avant et après, à ordre de lecture des événements égal) :
+  - données et contenu rangés **par pays**, prêts pour le jeu mondial : `data/nations/<pays>/` (lieux, noms, clubs, lycées, universités, personnes réelles) ; les clubs européens sont répartis dans le dossier de leur nation ; événements et textes dans `us/`, `fr/` et `shared/` ;
+  - logos rangés par pays puis par championnat (`logos/us/nba/`, `logos/fr/betclic-elite/`…) ;
+  - textes de l'interface découpés en 9 fichiers par thème (`locales/fr/ui/`) au lieu d'un seul de 1 379 lignes ;
+  - moteur : la carrière est rangée par parcours (`career/us`, `career/europe`, `career/pro`), les tests comme le code ;
+  - interface : `hooks/`, `lib/` et `save/` séparés des écrans, feuilles de style rangées par zone.
+- Le nouvel ordre de lecture des événements modifie les tirages au sort d'une partie donnée, mais pas les règles ni l'équilibre.
+
 ## [2.2.4] « Giran » — 2026-11-17
 
 Plus aucun logo sur fond blanc.

@@ -10,8 +10,8 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useHonourLabel } from '../components/PalmaresPanel';
-import { perGame } from '../game/format';
-import { formatNumber } from '../money';
+import { perGame } from '../lib/stats';
+import { formatNumber } from '../lib/money';
 import { SITE_URL, duelUrl } from './duelLink';
 import { renderShareCard, type ShareCardData } from './shareCard';
 

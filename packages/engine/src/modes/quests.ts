@@ -1,6 +1,6 @@
 import { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
-import { careerEpilogue } from '../career/epilogue';
+import { careerEpilogue } from '../legacy/epilogue';
 import { careerScore } from '../legacy/score';
 import type { SeasonRecord } from '../season/types';
 import { isYouthTournament } from '../career/international';

@@ -1,6 +1,6 @@
 import { bodyAt, exactAgeOn, type Player } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { formatHeight } from '../format';
+import { formatHeight } from '../lib/format';
 
 const AGES = [14, 15, 16, 17, 18, 19, 20, 21, 25];
 

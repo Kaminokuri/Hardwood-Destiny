@@ -1,0 +1,81 @@
+# Argent : finances, services, petits boulots, sponsors.
+sponsors:
+  title: Sponsors
+  appeal: Popularité
+  image: Image auprès des marques
+  none: Aucun contrat de sponsoring.
+  categories:
+    shoes: Chaussures
+    drink: Boisson
+    tech: High-tech
+    gaming: Jeu vidéo
+    auto: Automobile
+    insurance: Assurance
+    luxury: Luxe
+  obligations:
+    light: Obligations légères
+    standard: Obligations normales
+    heavy: Obligations lourdes
+  offerDetail: '{{amount}} par an · {{count}} an(s)'
+  signature: Modèle signature
+  negotiate: Faire monter les enchères
+  negotiateDetail: Ton agent joue les marques les unes contre les autres. Ça passe ou ça casse.
+  noDeal: Aucun contrat
+  signed: 'Contrat signé : {{brand}} ({{category}})'
+  signedDetail: '{{amount}} par an · {{count}} an(s) à partir de {{season}}'
+  dropped: '{{brand}} rompt ton contrat : clause morale.'
+  penalty: 'Indemnité de rupture : {{amount}}'
+  yearsLeft: '{{count}} saison(s) restante(s)'
+  upcoming: 'à partir de {{season}}'
+  endSignature: 'Ta chaussure signature chez {{brand}}'
+  endBrands: 'Partenaires : {{brands}}'
+
+finances:
+  title: Finances
+  cash: Argent
+  perTurn: Par mois
+  services: Services
+  noService: Aucun service
+  job: Petit boulot
+  noJob: Aucun
+  tuition: Frais de scolarité
+  scholarshipPaid: Pris en charge par une bourse
+  familyPaid: 'Payés par ta famille : {{amount}} par mois'
+  ledger: Dernières opérations
+  cancelled: 'Service résilié faute d’argent : {{service}}'
+  labels:
+    allowance: Argent de poche
+    job:
+      fast_food: Fast-food
+      gym: Salle de sport
+    service:
+      trainer: Préparateur physique
+      tutor: Soutien scolaire
+      physio: Kiné
+    event: Choix
+    cost: Achat
+    nil: NIL
+    revenue_share: Partage de revenus
+    salary: Salaire
+    ten_day: Contrat de 10 jours
+    sponsors: Sponsors
+    royalties: Royalties du modèle signature
+    lifestyle: Train de vie
+    sponsor_penalty: Indemnité de rupture (équipementier)
+    other: Autre mouvement
+  # Raison d'un mouvement lié à un événement : suivie du titre de l'événement.
+  reasons:
+    cost: Achat
+    gain: Gain
+    loss: Perte
+  turnBalance: 'Solde du tour :'
+  turnDetails: Argent ce tour-ci
+
+services:
+  trainer: Préparateur physique
+  tutor: Soutien scolaire
+  physio: Kiné
+
+jobs:
+  fast_food: Fast-food
+  gym: Accueil de salle de sport

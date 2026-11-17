@@ -1,7 +1,7 @@
 import { STATUS_IDS, currencyOf, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { formatMoney } from '../money';
-import { useGrade } from './grade';
+import { formatMoney } from '../lib/money';
+import { useGrade } from '../hooks/grade';
 
 /** Jauges d'état toujours visibles pendant la partie. */
 export function StatusBar({ state }: { state: GameState }) {

@@ -1,8 +1,8 @@
 import type { GameState } from '../core/state';
-import { draftProjection, draftScore } from '../career/draft';
+import { draftProjection, draftScore } from '../career/pro/draft';
 import { exactAgeOn } from '../core/date';
 import { overallRating } from '../player/overall';
-import { euroLeague } from '../career/europe';
+import { euroLeague } from '../career/europe/europe';
 import type { CalendarStep, Condition } from './schema';
 
 const inRange = (value: number, range: { min?: number; max?: number }) =>

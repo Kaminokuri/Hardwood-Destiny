@@ -1,6 +1,6 @@
 import { careerHonours, groupHonours, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { useLeagueName, useTitleName } from '../game/useClubName';
+import { useLeagueName, useTitleName } from '../hooks/useClubName';
 
 const GROUP_TITLE = {
   title: 'honours.titles',

@@ -11,12 +11,12 @@ import {
 } from '@hd/engine';
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { pct, perGame } from '../game/format';
-import { useCollegeName } from '../game/useCollegeName';
-import { useSchoolName } from '../game/useSchoolName';
+import { pct, perGame } from '../lib/stats';
+import { useCollegeName } from '../hooks/useCollegeName';
+import { useSchoolName } from '../hooks/useSchoolName';
 import { TeamLogo } from './TeamLogo';
-import { useClubName, useLeagueName } from '../game/useClubName';
-import { useNationalTeam } from '../game/national';
+import { useClubName, useLeagueName } from '../hooks/useClubName';
+import { useNationalTeam } from '../hooks/national';
 
 /** Phase de la ligne : celle de la saison, ou les sélections nationales (en fin de tableau). */
 type Phase = NonNullable<SeasonRecord['phase']> | 'international';

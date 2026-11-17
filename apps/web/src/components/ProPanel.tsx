@@ -1,7 +1,7 @@
 import { teamDisplayName } from '@hd/data';
 import { AWARDS, careerAwards, contractYearsLeft, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { formatMoney } from '../money';
+import { formatMoney } from '../lib/money';
 import { TeamLogo } from './TeamLogo';
 import { DraftResultLine } from '../game/DraftResultLine';
 

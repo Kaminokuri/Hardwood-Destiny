@@ -1,7 +1,17 @@
 import type { z } from 'zod';
-import nbaFile from '../teams/nba.json';
-import gLeagueFile from '../teams/g_league.json';
-import europeFile from '../teams/europe.json';
+import nbaFile from '../nations/us/nba.json';
+import gLeagueFile from '../nations/us/g_league.json';
+/** Clubs européens, rangés par nation (même ordre que la base réelle d'origine). */
+import frClubsFile from '../nations/fr/clubs.json';
+import esClubsFile from '../nations/es/clubs.json';
+import grClubsFile from '../nations/gr/clubs.json';
+import trClubsFile from '../nations/tr/clubs.json';
+import ltClubsFile from '../nations/lt/clubs.json';
+import rsClubsFile from '../nations/rs/clubs.json';
+import aeClubsFile from '../nations/ae/clubs.json';
+import ilClubsFile from '../nations/il/clubs.json';
+import deClubsFile from '../nations/de/clubs.json';
+import itClubsFile from '../nations/it/clubs.json';
 import realNames from '../packs/real/names.json';
 import nationsFile from '../nations/nations.json';
 import usNamesFile from '../nations/us/names.json';
@@ -11,7 +21,7 @@ import usCollegesFile from '../nations/us/colleges.json';
 import frNamesFile from '../nations/fr/names.json';
 import frPlacesFile from '../nations/fr/places.json';
 import brandsFile from '../brands/brands.json';
-import frPeopleFile from '../people/fr.json';
+import frPeopleFile from '../nations/fr/people.json';
 import balanceFile from '../balance/balance.json';
 import {
   BalanceSchema,
@@ -50,11 +60,27 @@ function load<S extends z.ZodType>(schema: S, data: unknown, file: string): z.in
   return result.data;
 }
 
-const nba = load(TeamsFileSchema, nbaFile, 'teams/nba.json');
+const nba = load(TeamsFileSchema, nbaFile, 'nations/us/nba.json');
 
-const gLeague = load(TeamsFileSchema, gLeagueFile, 'teams/g_league.json');
+const gLeague = load(TeamsFileSchema, gLeagueFile, 'nations/us/g_league.json');
 
-const europe = load(TeamsFileSchema, europeFile, 'teams/europe.json');
+const clubFiles: [string, unknown][] = [
+  ['fr', frClubsFile],
+  ['es', esClubsFile],
+  ['gr', grClubsFile],
+  ['tr', trClubsFile],
+  ['lt', ltClubsFile],
+  ['rs', rsClubsFile],
+  ['ae', aeClubsFile],
+  ['il', ilClubsFile],
+  ['de', deClubsFile],
+  ['it', itClubsFile],
+];
+const europe = {
+  teams: clubFiles.flatMap(
+    ([code, file]) => load(TeamsFileSchema, file, `nations/${code}/clubs.json`).teams,
+  ),
+};
 
 /** Équipes professionnelles : NBA (30), G League (31) et clubs européens. */
 export const teams: readonly Team[] = [...nba.teams, ...gLeague.teams, ...europe.teams];
@@ -138,7 +164,7 @@ export function getNationData(code: string): NationData {
 export const people: readonly Person[] = load(
   PeopleFileSchema,
   frPeopleFile,
-  'people/fr.json',
+  'nations/fr/people.json',
 ).people;
 
 /** Nom complet d'une personne réelle : « Tony Parker ». */

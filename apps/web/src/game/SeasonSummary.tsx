@@ -1,10 +1,10 @@
 import type { SeasonRecord } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { names, teamDisplayName } from '@hd/data';
-import { useClubName, useLeagueName, useTitleName } from './useClubName';
+import { useClubName, useLeagueName, useTitleName } from '../hooks/useClubName';
 import { TeamLogo } from '../components/TeamLogo';
-import { pct, perGame } from './format';
-import { useCollegeName } from './useCollegeName';
+import { pct, perGame } from '../lib/stats';
+import { useCollegeName } from '../hooks/useCollegeName';
 
 /** Bilan de fin de saison, façon « FIN DE SAISON FRESHMAN » de la vidéo de référence. */
 export function SeasonSummary({ summary }: { summary: SeasonRecord }) {

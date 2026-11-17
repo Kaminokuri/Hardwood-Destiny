@@ -2,7 +2,7 @@ import { isPlayableNation } from '@hd/data';
 import { ageOn } from '../core/date';
 import { isYouthTournament } from '../career/international';
 import type { GameState } from '../core/state';
-import { careerEpilogue, type Epilogue } from '../career/epilogue';
+import { careerEpilogue, type Epilogue } from './epilogue';
 import type { SeasonRecord } from '../season/types';
 
 export const BADGE_CATEGORIES = [

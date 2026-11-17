@@ -1,9 +1,9 @@
 import { names } from '@hd/data';
 import { nilIncome, revenueShare, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { useCollegeName } from '../game/useCollegeName';
-import { useDraftProjection } from '../game/useDraft';
-import { formatMoney } from '../money';
+import { useCollegeName } from '../hooks/useCollegeName';
+import { useDraftProjection } from '../hooks/useDraft';
+import { formatMoney } from '../lib/money';
 import { ProfileBars } from './ProfileBars';
 
 const MAX_SEASONS = 4;

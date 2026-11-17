@@ -1,0 +1,417 @@
+# Méta-jeu : quêtes, boutique, badges, galerie, points de carrière, palmarès, célébrations.
+quests:
+  title: Quêtes
+  daily: Quêtes du jour
+  weekly: Défi de la semaine
+  legendary: Défi légendaire
+  streakDays: jour(s) de série
+  best: record
+  tokens: jetons
+  jokers: '🧊 Jokers en réserve : {{count}} (un joker pardonne un jour manqué ; +1 tous les 7 jours)'
+  nextStep: 'prochain palier : {{days}} jours → +{{tokens}} jetons'
+  reroll: 'Re-tirer cette quête ({{cost}} jetons)'
+  hint: "Termine une carrière pour valider tes quêtes. Les quêtes changent chaque jour, les défis chaque lundi. Rien n'est perdu si tu ne joues pas : seule la série repart à zéro."
+  completedTitle: Quêtes validées
+  tiers:
+    easy: Facile
+    medium: Moyen
+    hard: Difficile
+    legendary: Légendaire
+  list:
+    three_stars: Être repéré parmi les meilleurs jeunes (3 étoiles ou plus, centre de formation, INSEP)
+    winning_hs_season: Gagner au moins deux tiers de tes matchs dans une saison chez les jeunes
+    coach_objectives: Atteindre 4 objectifs du coach dans une carrière
+    career_points_30: Terminer une carrière avec au moins 30 points
+    go_pro: Passer professionnel (NBA, G League ou équipe première d'un club européen)
+    varsity_star: Être la star de ton équipe chez les jeunes
+    march_madness: Jouer le tournoi NCAA (March Madness) ou les playoffs Espoirs
+    drafted: Être drafté
+    state_title: Remporter un titre chez les jeunes
+    nba_starter: Devenir titulaire en NBA
+    youth_team_usa: Être sélectionné en équipe nationale chez les jeunes
+    sponsor_deal: Signer un contrat de sponsoring
+    ten_million: Gagner 10 M$ au cours d'une carrière
+    five_stars: Devenir une recrue 5 étoiles ou intégrer l'INSEP
+    all_star: Être sélectionné au All-Star Game
+    nba_title: Remporter un titre NBA
+    lottery_pick: Être choisi dans le top 14 de la draft
+    senior_medal: Décrocher une médaille avec ta sélection chez les seniors
+    rookie_of_year: Être élu Rookie de l'année
+    signature_shoe: Obtenir ta chaussure signature
+    ncaa_title: Remporter le titre NCAA ou le championnat Espoirs
+    career_points_120: Terminer une carrière avec au moins 120 points
+    olympic_gold: Remporter l'or olympique
+    mvp: Être élu MVP
+    hall_of_fame: Entrer au Hall of Fame
+    first_pick: Être le premier choix de la draft
+    dynasty: Remporter trois titres NBA dans une carrière
+    all_star_five: Être All-Star cinq fois dans une carrière
+    weekly_drafted: 'Être drafté dans {{goal}} carrières cette semaine'
+    weekly_nba: 'Atteindre la NBA dans {{goal}} carrières cette semaine'
+    weekly_titles: 'Remporter un titre (toutes divisions) dans {{goal}} carrières cette semaine'
+    weekly_careers: 'Terminer {{goal}} carrières cette semaine'
+    weekly_team_usa: 'Jouer en sélection nationale dans {{goal}} carrières cette semaine'
+
+shop:
+  title: Boutique
+  tokens: '{{count}} jeton(s)'
+  intro: 'Gagne des jetons avec les quêtes et ta série de jours joués, puis débloque des avantages et des maillots. Le Défi du jour ignore les avantages : il reste identique pour tous.'
+  perksTitle: Avantages de carrière
+  perksNote: 'Un coup de pouce au départ de tes prochaines carrières libres. Équipés : {{count}}/{{max}}.'
+  jerseysTitle: Maillots
+  jerseysNote: Pure personnalisation, sans effet sur le jeu.
+  upgradesTitle: Améliorations
+  unlock: Débloquer
+  buy: Acheter
+  equip: Équiper
+  unequip: Retirer
+  wear: Porter
+  worn: Porté
+  jokerStock: 'en réserve : {{count}}/{{max}}'
+  items:
+    scouted:
+      name: Déjà repéré
+      description: Les recruteurs te connaissent déjà (réputation de départ +15).
+    silver_spoon:
+      name: Cuillère d'argent
+      description: Tu commences avec 5 000 $ de plus.
+    early_talent:
+      name: Talent précoce
+      description: +2 à tous tes attributs au départ.
+    hidden_gem:
+      name: Pépite
+      description: Un potentiel caché plus élevé (+4).
+    iron_body:
+      name: Corps d'acier
+      description: Tu te blesses moins souvent.
+    born_leader:
+      name: Leader né
+      description: +8 en leadership au départ.
+    workhorse:
+      name: Bourreau de travail
+      description: +8 en éthique de travail au départ.
+    jersey_default:
+      name: Maillot violet (d'origine)
+    jersey_red:
+      name: Maillot rouge
+    jersey_green:
+      name: Maillot vert
+    jersey_black:
+      name: Maillot noir
+    jersey_white:
+      name: Maillot blanc
+    jersey_gold:
+      name: Maillot doré
+    streak_joker:
+      name: Joker de série
+      description: Pardonne un jour manqué sans perdre ta série.
+
+honours:
+  title: Palmarès
+  titles: Titres
+  awards: Distinctions
+  selections: Sélections
+  national: Équipe nationale
+  milestones: Jalons
+  none: Aucun titre pour l'instant.
+  count: '{{count}} ×'
+  state_champion: Champion d'État (lycée)
+  conference_champion: Champion de conférence (NCAA)
+  ncaa_champion: Champion NCAA
+  g_league_champion: Champion de G League
+  nba_champion: Champion NBA
+  mcdonalds: McDonald's All-American
+  olympic_gold: Médaille d'or avec Team USA
+  team_usa: Sélection Team USA
+  varsity_freshman: En varsity dès le freshman
+  stars: 'Recrue {{stars}} étoiles'
+  drafted: 'Drafté : {{round}} tour, {{pick}} choix'
+  nba_debut: Débuts en NBA
+  signature_shoe: Chaussure signature
+  u17_world_cup_gold: "Médaille d'or · Coupe du monde U17"
+  u17_world_cup_silver: "Médaille d'argent · Coupe du monde U17"
+  u17_world_cup_bronze: 'Médaille de bronze · Coupe du monde U17'
+  u17_world_cup_selection: 'Sélection nationale · Coupe du monde U17'
+  u19_world_cup_gold: "Médaille d'or · Coupe du monde U19"
+  u19_world_cup_silver: "Médaille d'argent · Coupe du monde U19"
+  u19_world_cup_bronze: 'Médaille de bronze · Coupe du monde U19'
+  u19_world_cup_selection: 'Sélection nationale · Coupe du monde U19'
+  world_cup_gold: "Médaille d'or · Coupe du monde FIBA"
+  world_cup_silver: "Médaille d'argent · Coupe du monde FIBA"
+  world_cup_bronze: 'Médaille de bronze · Coupe du monde FIBA'
+  world_cup_selection: 'Sélection nationale · Coupe du monde FIBA'
+  olympics_gold: "Médaille d'or · Jeux olympiques"
+  olympics_silver: "Médaille d'argent · Jeux olympiques"
+  olympics_bronze: 'Médaille de bronze · Jeux olympiques'
+  olympics_selection: 'Sélection nationale · Jeux olympiques'
+  u16_eurobasket_gold: "Médaille d'or · EuroBasket U16"
+  u16_eurobasket_silver: "Médaille d'argent · EuroBasket U16"
+  u16_eurobasket_bronze: 'Médaille de bronze · EuroBasket U16'
+  u16_eurobasket_selection: 'Sélection nationale · EuroBasket U16'
+  u18_eurobasket_gold: "Médaille d'or · EuroBasket U18"
+  u18_eurobasket_silver: "Médaille d'argent · EuroBasket U18"
+  u18_eurobasket_bronze: 'Médaille de bronze · EuroBasket U18'
+  u18_eurobasket_selection: 'Sélection nationale · EuroBasket U18'
+  u20_eurobasket_gold: "Médaille d'or · EuroBasket U20"
+  u20_eurobasket_silver: "Médaille d'argent · EuroBasket U20"
+  u20_eurobasket_bronze: 'Médaille de bronze · EuroBasket U20'
+  u20_eurobasket_selection: 'Sélection nationale · EuroBasket U20'
+  eurobasket_gold: "Médaille d'or · EuroBasket"
+  eurobasket_silver: "Médaille d'argent · EuroBasket"
+  eurobasket_bronze: 'Médaille de bronze · EuroBasket'
+  eurobasket_selection: 'Sélection nationale · EuroBasket'
+  fr_capped: Première sélection en équipe de France A
+  league_title: 'Champion · {{league}}'
+  euro_mvp: 'MVP · {{league}}'
+  euro_all_league: 'Cinq majeur · {{league}}'
+  euro_young: 'Meilleur jeune · {{league}}'
+  euro_dpoy: 'Meilleur défenseur · {{league}}'
+  euro_all_star: 'All-Star · {{league}}'
+  euroleague_champion: Vainqueur de l'EuroLeague
+  eurocup_champion: Vainqueur de l'EuroCup
+  bcl_champion: Vainqueur de la Basketball Champions League
+  leaders_cup_champion: Vainqueur de la Leaders Cup
+  fiba_europe_cup_champion: Vainqueur de la FIBA Europe Cup
+
+score:
+  title: Points de carrière
+  total: '{{points}} pts'
+  record: Nouveau record !
+  stars: Étoiles du recrutement
+  state_titles: Titres d'État
+  ncaa_seasons: Saisons universitaires
+  conference_titles: Titres de conférence
+  ncaa_titles: Titres NCAA
+  draft: Draft
+  g_league: Saisons de G League
+  g_league_titles: Titres de G League
+  nba_seasons: Saisons NBA
+  nba_points: Points marqués en NBA
+  award_mvp: MVP
+  award_finals_mvp: MVP des Finales
+  award_champion: Titres NBA
+  award_dpoy: Défenseur de l'année
+  award_all_nba: All-NBA
+  award_roy: Rookie de l'année
+  award_all_star: All-Star
+  all_star_events: Concours et MVP du All-Star Weekend
+  award_sixth_man: Meilleur 6e homme
+  hall_of_fame: Hall of Fame
+  signature_shoe: Chaussure signature
+  overseas: Carrière à l'étranger
+  degree: Diplôme
+  team_usa: Team USA
+  national_team: Sélection nationale
+  formation: Formation (centre, INSEP)
+  euro_seasons: Saisons pros en Europe
+  euro_titles: Titres en Europe
+  euro_awards: Distinctions et coupes d'Europe
+
+badges:
+  title: Badges
+  progress: '{{count}}/{{total}} badges'
+  unlockedWith: 'Débloqué avec {{name}} ({{position}}, carrière {{years}})'
+  secret: Badge secret
+  secretHint: Son existence même est un indice…
+  newBadges: Nouveaux badges
+  categories:
+    precocity: Précocité
+    awards: Distinctions
+    titles: Titres
+    performance: Performances
+    journey: Parcours
+    business: Argent et image
+    national: Sélection nationale
+  list:
+    platinum:
+      name: Platine
+      description: Obtenir tous les badges.
+      hint: Tout, absolument tout…
+    prodigy:
+      name: Prodige
+      description: Jouer en varsity dès le freshman.
+      hint: Les grands avant l'heure…
+    five_star:
+      name: Cinq étoiles
+      description: Devenir une recrue 5 étoiles ou intégrer l'INSEP.
+      hint: Le pays entier te regarde…
+    one_and_done:
+      name: One and done
+      description: Être drafté après une seule saison universitaire.
+      hint: Une saison, et puis s'en va…
+    teen_lottery:
+      name: Loterie à 19 ans
+      description: Être choisi dans le top 14 de la draft à 19 ans ou moins.
+      hint: Si jeune, déjà si haut…
+    rookie_of_year:
+      name: Rookie de l'année
+      description: Être élu meilleur rookie de la saison NBA.
+      hint: Une entrée fracassante…
+    all_star:
+      name: Étoile
+      description: Être sélectionné au All-Star Game.
+      hint: Parmi les meilleurs du monde…
+    all_star_10:
+      name: Habitué des étoiles
+      description: Être sélectionné 10 fois au All-Star Game.
+      hint: Février n'a plus de secret pour toi…
+    mvp:
+      name: MVP
+      description: Être élu MVP de la saison NBA.
+      hint: La plus haute distinction individuelle…
+    mvp_3:
+      name: Trois fois le meilleur
+      description: Être élu MVP trois fois.
+      hint: Régner, encore et encore…
+    dpoy:
+      name: Mur infranchissable
+      description: Être élu Défenseur de l'année.
+      hint: Rien ne passe…
+    finals_mvp:
+      name: Homme des Finales
+      description: Être élu MVP des Finales NBA.
+      hint: Quand tout se joue, c'est toi…
+    state_champion:
+      name: Roi de l'État
+      description: Remporter un titre chez les jeunes (champion d'État, championnat de France).
+      hint: Le gymnase entier chante ton nom…
+    ncaa_champion:
+      name: One Shining Moment
+      description: Remporter le titre NCAA.
+      hint: Couper le filet en avril…
+    nba_champion:
+      name: Bague au doigt
+      description: Remporter le titre NBA.
+      hint: Le trophée Larry O'Brien…
+    dynasty:
+      name: Dynastie
+      description: Remporter trois titres NBA.
+      hint: Une bague ne suffit pas…
+    triple_crown:
+      name: Triple couronne
+      description: Être champion d'État, champion NCAA et champion NBA.
+      hint: Partout où tu passes…
+    g_league_champion:
+      name: Champion de l'ombre
+      description: Remporter le titre de G League.
+      hint: Loin des projecteurs…
+    points_10k:
+      name: 10 000 points
+      description: Marquer 10 000 points en NBA.
+      hint: Un cap symbolique…
+    points_25k:
+      name: Machine à scorer
+      description: Marquer 25 000 points en NBA.
+      hint: Parmi les plus grands scoreurs…
+    scoring_30:
+      name: Trente de moyenne
+      description: Tourner à 30 points par match sur une saison NBA.
+      hint: Chaque soir, la même pluie de points…
+    triple_double:
+      name: Triple-double de moyenne
+      description: Tourner à 10 points, 10 rebonds et 10 passes par match sur une saison NBA.
+      hint: Partout sur la feuille de match…
+    iron_man:
+      name: Inusable
+      description: Jouer 1 000 matchs en NBA.
+      hint: Toujours là, soir après soir…
+    undrafted_to_nba:
+      name: Personne n'y croyait
+      description: Atteindre la NBA sans avoir été drafté.
+      hint: Le soir de la draft, ton nom n'a pas sonné…
+    juco_to_nba:
+      name: Par la petite porte
+      description: Atteindre la NBA en passant par une fac communautaire.
+      hint: Le chemin le plus long…
+    one_team:
+      name: Une vie, un maillot
+      description: Jouer au moins 10 saisons NBA, toutes dans la même équipe.
+      hint: Fidèle, coûte que coûte…
+    globetrotter:
+      name: Globe-trotter
+      description: Jouer pour au moins 5 équipes NBA.
+      hint: Des valises toujours prêtes…
+    longevity:
+      name: Vieux lion
+      description: Finir sa carrière à 40 ans ou plus après avoir joué en NBA.
+      hint: La classe ne prend pas sa retraite…
+    scholar:
+      name: Tête bien faite
+      description: Obtenir son diplôme universitaire et jouer en NBA.
+      hint: Le parquet et les amphis…
+    hall_of_fame:
+      name: Immortel
+      description: Entrer au Hall of Fame.
+      hint: Springfield t'attend…
+    hundred_million:
+      name: Nabab
+      description: Gagner 100 M$ au cours de sa carrière.
+      hint: Les zéros s'accumulent…
+    signature_shoe:
+      name: À ton nom
+      description: Obtenir sa chaussure signature.
+      hint: Tout le monde porte tes pas…
+    philanthropist:
+      name: Cœur sur la main
+      description: Créer une grande fondation.
+      hint: Rendre ce qu'on a reçu…
+    insep:
+      name: Pôle France
+      description: Être formé à l'INSEP.
+      hint: Le bois de Vincennes, l'élite du pays…
+    french_champion:
+      name: Champion de France
+      description: Remporter la Betclic ÉLITE.
+      hint: Le bouclier au bout des playoffs…
+    euroleague_winner:
+      name: Roi d'Europe
+      description: Remporter l'EuroLeague.
+      hint: Le Final Four, tout en haut du continent…
+    euro_mvp:
+      name: MVP européen
+      description: Être élu MVP d'un championnat européen.
+      hint: Le meilleur joueur de sa ligue…
+    eurobasket_gold:
+      name: Champion d'Europe
+      description: Remporter l'EuroBasket avec sa sélection.
+      hint: Tout un continent battu…
+    europe_to_nba:
+      name: Le grand saut
+      description: Rejoindre la NBA depuis un club européen.
+      hint: Traverser l'Atlantique par la grande porte…
+    youth_team_usa:
+      name: Le maillot du pays
+      description: Être sélectionné en équipe nationale chez les jeunes.
+      hint: Trois lettres sur la poitrine, si jeune…
+    youth_gold:
+      name: Or junior
+      description: Remporter un tournoi international de jeunes avec sa sélection.
+      hint: Champion du monde avant même d'être pro…
+    world_champion:
+      name: Champion du monde
+      description: Remporter la Coupe du monde FIBA avec sa sélection.
+      hint: Le monde entier à tes pieds…
+    olympic_gold:
+      name: Or olympique
+      description: Remporter les Jeux olympiques avec sa sélection.
+      hint: L'hymne, le podium, la médaille…
+    golden_triple:
+      name: Triplé doré
+      description: Gagner l'or chez les jeunes, à la Coupe du monde et aux Jeux olympiques.
+      hint: L'or, toujours l'or…
+    broke:
+      name: Tout claqué
+      description: Finir sa carrière ruiné malgré des millions gagnés.
+      hint: L'argent file entre les doigts…
+
+gallery:
+  title: Galerie des carrières
+  empty: Aucune carrière terminée.
+  points: '{{points}} pts'
+  nbaSeasons: '{{count}} saison(s) NBA'
+
+# Célébration d'un titre.
+celebration:
+  kicker: '{{name}} soulève le trophée'
+  honours: 'Et en prime :'
+  continue: Savourer et continuer

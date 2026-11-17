@@ -3,9 +3,9 @@ import { initialAcademics } from '../player/academics';
 import { createPlayer } from '../player/create';
 import { initialFinances } from '../player/finances';
 import { INITIAL_RECRUITING } from '../player/recruiting';
-import { INITIAL_NCAA } from '../career/college';
-import { INITIAL_PRO } from '../career/pro';
-import { INITIAL_SPONSORS } from '../career/sponsors';
+import { INITIAL_NCAA } from '../career/us/college';
+import { INITIAL_PRO } from '../career/pro/pro';
+import { INITIAL_SPONSORS } from '../career/pro/sponsors';
 import { isValidBirthPlace } from '../player/identity';
 import { PlayerSetupSchema, type PlayerSetup } from '../player/player';
 import type { Duel } from '../modes/duel';
@@ -16,8 +16,8 @@ import { SCHEMA_VERSION, type GameState } from './state';
 import type { Challenge } from '../modes/challenge';
 import { applyPerks, type PerkId } from '../modes/shop';
 import { firstPhase, homeCurrency } from './nation';
-import { initialEurope } from '../career/europe';
-import { initWorld } from '../career/leagues';
+import { initialEurope } from '../career/europe/europe';
+import { initWorld } from '../career/europe/leagues';
 
 export interface NewGameOptions {
   /** Choix du joueur à la création. */

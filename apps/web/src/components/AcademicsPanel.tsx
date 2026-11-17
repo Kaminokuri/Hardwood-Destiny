@@ -1,7 +1,7 @@
 import { TIERS, coreGpa, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { useGrade } from '../game/grade';
-import { useSchoolName } from '../game/useSchoolName';
+import { useGrade } from '../hooks/grade';
+import { useSchoolName } from '../hooks/useSchoolName';
 import { ProfileBars } from './ProfileBars';
 import { Stars } from './Stars';
 
