@@ -6,6 +6,7 @@
 // Les originaux ne sont jamais modifiés. Les images (PNG, WebP, JPEG, GIF, AVIF…) sont réduites à
 // 128 px en PNG avec l'outil d'images de macOS (`sips`) ; les SVG sont copiés tels quels.
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import {
   copyFileSync,
   existsSync,
@@ -13,7 +14,6 @@ import {
   readFileSync,
   readdirSync,
   rmSync,
-  statSync,
   writeFileSync,
 } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -72,7 +72,10 @@ function optimize(source, teamId) {
   const target = fileURLToPath(new URL(`${teamId}.${svg ? 'svg' : 'png'}`, webDir));
   const other = fileURLToPath(new URL(`${teamId}.${svg ? 'png' : 'svg'}`, webDir));
   if (existsSync(other)) rmSync(other);
-  if (existsSync(target) && statSync(target).mtimeMs >= statSync(source).mtimeMs) return target;
+  // Empreinte de l'original (contenu) : tout logo remplacé est refait, quelle que soit sa date.
+  const fingerprint = createHash('sha1').update(readFileSync(source)).digest('hex');
+  nextSources[teamId] = fingerprint;
+  if (existsSync(target) && sources[teamId] === fingerprint) return target;
   if (svg) copyFileSync(source, target);
   else
     execFileSync('sips', ['-Z', String(SIZE), '-s', 'format', 'png', source, '--out', target], {
@@ -82,6 +85,10 @@ function optimize(source, teamId) {
 }
 
 mkdirSync(webDir, { recursive: true });
+/** Empreintes des originaux déjà traités (fichier caché, ignoré par le jeu). */
+const sourcesFile = new URL('.sources.json', webDir);
+const sources = existsSync(sourcesFile) ? JSON.parse(readFileSync(sourcesFile, 'utf8')) : {};
+const nextSources = {};
 const canOptimize = process.platform === 'darwin';
 const lines = [
   '# Logos manquants',
@@ -128,8 +135,9 @@ writeFileSync(new URL('MANQUANTS.md', logosDir), lines.join('\n'));
 if (canOptimize) {
   for (const file of readdirSync(webDir)) {
     const path = fileURLToPath(new URL(encodeURIComponent(file), webDir));
-    if (!kept.has(path)) rmSync(path);
+    if (!file.startsWith('.') && !kept.has(path)) rmSync(path);
   }
+  writeFileSync(sourcesFile, `${JSON.stringify(nextSources, null, 2)}\n`);
 }
 console.log(`Logos : ${total - missingTotal}/${total} fournis, ${missingTotal} manquants.`);
 if (!canOptimize) console.log('Versions allégées non refaites : `sips` n’existe que sur macOS.');
