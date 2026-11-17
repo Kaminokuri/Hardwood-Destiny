@@ -1,27 +1,25 @@
 import { names, teams } from '@hd/data';
 
 /**
- * Logos fournis dans le pack réel (packages/data/packs/real/logos), indexés par identifiant
- * d'équipe : un fichier dans le dossier de l'équipe (« nba/nba.bos (Boston Celtics)/logo.svg »),
- * ou à plat, nommé d'après l'identifiant (« nba.bos.svg »).
+ * Logos du pack réel, en version allégée (packages/data/packs/real/logos-web, produite par
+ * `pnpm logos` à partir des originaux déposés dans logos/), indexés par identifiant d'équipe.
  */
-const FILES = import.meta.glob('../../../../packages/data/packs/real/logos/**/*.{svg,png,webp}', {
+const FILES = import.meta.glob('../../../../packages/data/packs/real/logos-web/*.{svg,png}', {
   eager: true,
   query: '?url',
   import: 'default',
 }) as Record<string, string>;
 
-/** Identifiant d'équipe d'un fichier de logo, d'après son dossier ou son nom. */
+/** Identifiant d'équipe d'un logo allégé : « logos-web/nba.bos.svg » → « nba.bos ». */
 export function logoTeamId(path: string): string {
-  const parts = path.split('/');
-  const file = parts.at(-1)!.replace(/\.(svg|png|webp)$/, '');
-  const folder = parts.at(-2) ?? '';
-  // Dossier d'équipe : « nba.bos (Boston Celtics) » ; sinon fichier à plat « nba.bos.svg ».
-  return /^[a-z]+\.[a-z0-9-]+( |$)/.test(folder) ? folder.split(' ')[0]! : file;
+  return path
+    .split('/')
+    .at(-1)!
+    .replace(/\.(svg|png)$/, '');
 }
 
 const LOGOS: Record<string, string> = Object.fromEntries(
-  Object.entries(FILES).map(([path, url]) => [logoTeamId(decodeURIComponent(path)), url]),
+  Object.entries(FILES).map(([path, url]) => [logoTeamId(path), url]),
 );
 
 /** Couleurs d'écusson pour les équipes sans couleurs connues (universités, clubs amateurs). */

@@ -5,6 +5,19 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [2.2.3] « Giran » — 2026-11-17
+
+Les vrais logos des 80 clubs européens, et des logos beaucoup plus légers.
+
+### Ajouté
+
+- Logos des 80 clubs européens (Betclic ÉLITE, ÉLITE 2, NM1, Pôle France, grands clubs étrangers), affichés partout où un club apparaît.
+
+### Modifié
+
+- Logos allégés : `pnpm logos` produit désormais une version de 128 px de chaque logo (dossier `logos-web/`), seule embarquée dans le jeu. Les 110 logos passent de 11,4 Mo à moins de 2 Mo, ce qui garde un premier chargement rapide sur téléphone. Les originaux déposés ne sont jamais modifiés.
+- Tous les formats d'image sont acceptés dans les dossiers d'équipe (SVG, PNG, WebP, JPEG, GIF, AVIF), y compris avec une extension en majuscules. Auparavant, un logo en JPEG ou en GIF n'apparaissait pas dans le jeu.
+
 ## [2.2.2] « Giran » — 2026-11-17
 
 Logos NBA plus lisibles sur le fond sombre du jeu.
