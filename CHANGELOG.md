@@ -5,6 +5,16 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [2.2.2] « Giran » — 2026-11-17
+
+Logos NBA plus lisibles sur le fond sombre du jeu.
+
+### Corrigé
+
+- Logos des Chicago Bulls, Dallas Mavericks, Detroit Pistons et Miami Heat : affichés dans un carré blanc, ils ont désormais un fond transparent.
+- Logo des Houston Rockets : presque invisible tant il était petit, il occupe maintenant toute sa place.
+- Logos à texte sombre (Portland Trail Blazers, San Antonio Spurs, Utah Jazz) : peu lisibles sur le fond de nuit. Un fin liseré clair entoure désormais chaque vrai logo, ce qui garde aussi lisibles les logos à venir.
+
 ## [2.2.1] « Giran » — 2026-11-17
 
 Les vrais logos des 30 équipes NBA.
