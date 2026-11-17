@@ -5,6 +5,14 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [2.2.1] « Giran » — 2026-11-17
+
+Les vrais logos des 30 équipes NBA.
+
+### Ajouté
+
+- Logos officiels des 30 équipes NBA (pack réel), affichés partout où une équipe apparaît : choix, annonces de transfert, matchs, bilans, tableau de carrière, palmarès. Les autres équipes gardent leur écusson généré en attendant leur logo.
+
 ## [2.2.0] « Giran » — 2026-10-06
 
 Le partage de carrière : une carte à envoyer à ses amis, et un lien pour qu'ils tentent de faire mieux avec le même joueur.
