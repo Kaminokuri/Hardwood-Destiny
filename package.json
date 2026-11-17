@@ -1,6 +1,6 @@
 {
   "name": "hardwood-destiny",
-  "version": "2.2.3",
+  "version": "2.2.4",
   "private": true,
   "type": "module",
   "description": "Simulateur de carrière de basketteur par choix successifs.",

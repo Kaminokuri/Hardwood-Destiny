@@ -5,6 +5,15 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
+## [2.2.4] « Giran » — 2026-11-17
+
+Plus aucun logo sur fond blanc.
+
+### Corrigé
+
+- Logos à fond transparent pour Saint-Étienne, Loon-Plage, Charleville-Mézières, Lyon SO, Besançon, SCAB, Les Sables Vendée, Beşiktaş, Hapoel Tel Aviv et Metropolitans 92 : ils s'affichaient dans un carré blanc ou sombre. Les 110 logos ont été contrôlés un par un (coins transparents).
+- `pnpm logos` refait désormais la version allégée de tout logo remplacé, quelle que soit la date du nouveau fichier (empreinte du contenu, dans `logos-web/.sources.json`). Auparavant, un fichier remplacé par un autre plus ancien était ignoré.
+
 ## [2.2.3] « Giran » — 2026-11-17
 
 Les vrais logos des 80 clubs européens, et des logos beaucoup plus légers.
