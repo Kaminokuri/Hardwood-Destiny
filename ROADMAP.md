@@ -12,7 +12,7 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré · ❌ aba
   (All-Star Game, soirée des trophées, stats et MVP en coupe d'Europe, sponsors, prêts, moyenne
   sur 20), 2.2 « Giran », le partage de carrière (carte image et défi entre amis).
 - 🚧 **En cours** : 2.3 « Bacterian », des équipes toutes réelles (projet réorganisé ; vrais clubs
-  amateurs français à suivre).
+  amateurs français faits, logos à fournir ; universités et lycées américains à suivre).
 - 🧭 **Cap** : un jeu mondial. Toute l'Europe jouable en 3.0, puis tous les continents en 4.0.
 
 ## Plan vers un jeu mondial (validé le 2026-10-06, 2.3 insérée le 2026-11-17)

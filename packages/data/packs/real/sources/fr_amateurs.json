@@ -1,0 +1,705 @@
+{
+  "meta": {
+    "description": "Clubs amateurs réels des villes françaises (identifiant am.<ville>) : source consultée et remarque éventuelle.",
+    "checkedAt": "2026-11-18"
+  },
+  "clubs": [
+    {
+      "id": "am.idf.paris",
+      "name": "Paris Basket Avenir",
+      "source": "https://www.basketidf.com/wp-content/uploads/2025/06/2025-06-28-idf-pa-rapport-moral-et-dactivites-ag-28-06-25-vfin.pdf"
+    },
+    {
+      "id": "am.idf.boulogne-billancourt",
+      "name": "ACBB Basket",
+      "source": "https://scorenco.com/basket/clubs/athletic-club-boulogne-billancourt-basket-2iot"
+    },
+    {
+      "id": "am.idf.saint-denis",
+      "name": "Saint-Denis Union Sports Basket",
+      "source": "https://scorenco.com/basket/clubs/saint-denis-union-sport-basket-ball-2kir"
+    },
+    {
+      "id": "am.idf.argenteuil",
+      "name": "Argenteuil Basket-Ball",
+      "source": "https://www.pass-education.fr/mon-projet-de-classe/basketball-val-d-oise/"
+    },
+    {
+      "id": "am.idf.montreuil",
+      "name": "Montreuil Basket 93",
+      "source": "https://www.pass-education.fr/mon-projet-de-classe/club/fontenay-basket-94-137170/"
+    },
+    {
+      "id": "am.idf.nanterre",
+      "name": "JSF Nanterre",
+      "source": "https://scorenco.com/basket/clubs/jsf-nanterre-2ioo"
+    },
+    {
+      "id": "am.idf.vitry-sur-seine",
+      "name": "ES Vitry Basket",
+      "source": "https://scorenco.com/basket/clubs/entente-sportive-de-vitry-basket-2kki"
+    },
+    {
+      "id": "am.idf.creteil",
+      "name": "US Créteil Basket",
+      "source": "https://scorenco.com/basket/clubs/us-creteil-basket-2kr9"
+    },
+    {
+      "id": "am.idf.aubervilliers",
+      "name": "Aubervilliers Avenir Basket-Ball",
+      "source": "https://scorenco.com/basket/clubs/aubervilliers-avenir-basket-ball-2kqd"
+    },
+    {
+      "id": "am.idf.aulnay-sous-bois",
+      "name": "Aulnay Fusion Basket",
+      "source": "https://info.fr/aulnay-fusion-basket-tournoi-regional-2026/"
+    },
+    {
+      "id": "am.idf.colombes",
+      "name": "LSO Colombes Basket",
+      "source": "https://scorenco.com/basket/clubs/lso-colombes-2ioz"
+    },
+    {
+      "id": "am.idf.versailles",
+      "name": "Le Chesnay Versailles 78 Basket",
+      "source": "https://scorenco.com/basket/clubs/le-chesnay-versailles-78-2kkl"
+    },
+    {
+      "id": "am.idf.champigny-sur-marne",
+      "name": "Red Star Club de Champigny",
+      "source": "https://scorenco.com/basket/clubs/red-star-club-de-champigny-2uwo"
+    },
+    {
+      "id": "am.idf.levallois-perret",
+      "name": "Levallois Sporting Club Basket",
+      "source": "https://scorenco.com/basket/clubs/levallois-sporting-club-basket-2ipb"
+    },
+    {
+      "id": "am.idf.cergy",
+      "name": "Cergy-Pontoise Basket-Ball",
+      "source": "https://scorenco.com/basket/clubs/cergy-pontoise-bb-2kjc"
+    },
+    {
+      "id": "am.idf.evry-courcouronnes",
+      "name": "CO Courcouronnes Basket",
+      "source": "https://scorenco.com/basket/clubs/co-courcouronnes-2kjn"
+    },
+    {
+      "id": "am.idf.sarcelles",
+      "name": "AAS Sarcelles Basket-Ball",
+      "source": "https://scorenco.com/basket/clubs/aas-sarcelles-bb-2kld"
+    },
+    {
+      "id": "am.idf.meaux",
+      "name": "CS Meaux Basket",
+      "source": "https://scorenco.com/basket/clubs/cs-meaux-basket-2kj9"
+    },
+    {
+      "id": "am.idf.bobigny",
+      "name": "AC Bobigny Basket",
+      "source": "https://scorenco.com/basket/clubs/ac-bobigny-basket-2x3h"
+    },
+    {
+      "id": "am.idf.massy",
+      "name": "ES Massy Basket",
+      "source": "https://scorenco.com/basket/clubs/es-massy-2kig"
+    },
+    {
+      "id": "am.ara.lyon",
+      "name": "ASUL Lyon Basket",
+      "source": "https://scorenco.com/basket/clubs/asul-lyon-basket-2t4d"
+    },
+    {
+      "id": "am.ara.saint-etienne",
+      "name": "Association Saint-Étienne Basket",
+      "source": "https://scorenco.com/basket/clubs/association-st-etienne-basket-2pma"
+    },
+    {
+      "id": "am.ara.grenoble",
+      "name": "Grenoble Basket 38",
+      "source": "https://scorenco.com/basket/clubs/grenoble-basket-38-2sla"
+    },
+    {
+      "id": "am.ara.villeurbanne",
+      "name": "Basket Charpennes Croix-Luizet",
+      "source": "https://scorenco.com/basket/clubs/b-charpennes-croix-luizet-2sl4"
+    },
+    {
+      "id": "am.ara.clermont-ferrand",
+      "name": "Stade Clermontois Basket Auvergne",
+      "source": "https://scorenco.com/basket/clubs/stade-clermontois-basket-auvergne-2phb"
+    },
+    {
+      "id": "am.ara.annecy",
+      "name": "Élan Sportif Annecy Seynod",
+      "source": "https://scorenco.com/basket/clubs/elan-sportif-annecy-seynod-2t0z"
+    },
+    {
+      "id": "am.ara.venissieux",
+      "name": "AL Vénissieux Parilly",
+      "source": "https://scorenco.com/basket/clubs/al-venissieux-parilly-2snr"
+    },
+    {
+      "id": "am.ara.valence",
+      "name": "Valence Bourg Basket",
+      "source": "https://scorenco.com/basket/clubs/valence-bourg-basket-2syv"
+    },
+    {
+      "id": "am.ara.chambery",
+      "name": "JS Chambéry Basket",
+      "source": "https://scorenco.com/basket/clubs/js-chambery-basket-2t42"
+    },
+    {
+      "id": "am.ara.bourg-en-bresse",
+      "name": "JL Bourg Basket Amateur",
+      "source": "https://www.cylex-locale.fr/entreprises/jl-bourg-basket-amateur-34283738.html"
+    },
+    {
+      "id": "am.ara.roanne",
+      "name": "Roanne Basket Centre-Ville",
+      "source": "https://scorenco.com/basket/clubs/roanne-bcv-2unx"
+    },
+    {
+      "id": "am.ara.vichy",
+      "name": "SCA Cusset Basket",
+      "source": "https://scorenco.com/basket/clubs/sca-cusset-2t00",
+      "note": "agglomération (aucun club amateur distinct de la JA Vichy trouvé)"
+    },
+    {
+      "id": "am.naq.bordeaux",
+      "name": "Union Saint-Bruno Bordeaux",
+      "source": "https://scorenco.com/basket/clubs/union-saint-bruno-bordeaux-2gk9"
+    },
+    {
+      "id": "am.naq.limoges",
+      "name": "Limoges Landouge Loisirs Basket",
+      "source": "https://scorenco.com/basket/clubs/limoges-landouge-loisirs-basket-2gj2"
+    },
+    {
+      "id": "am.naq.poitiers",
+      "name": "Stade Poitevin Basketball",
+      "source": "https://scorenco.com/basket/clubs/stade-poitevin-basketball-2gir"
+    },
+    {
+      "id": "am.naq.la-rochelle",
+      "name": "La Rochelle Tasdon Basket",
+      "source": "https://scorenco.com/basket/clubs/la-rochelle-tasdon-basket-2t8c"
+    },
+    {
+      "id": "am.naq.pau",
+      "name": "ASC Pau Basket Club",
+      "source": "https://scorenco.com/basket/match-al-billere-asc-pau-bc-2-1nqrs"
+    },
+    {
+      "id": "am.naq.merignac",
+      "name": "SAM Mérignac Basket",
+      "source": "https://scorenco.com/basket/clubs/sam-merignac-basket-2gk6"
+    },
+    {
+      "id": "am.naq.pessac",
+      "name": "Entente Pessac Basket Club",
+      "source": "https://scorenco.com/basket/clubs/entente-pessac-basket-club-2gjf"
+    },
+    {
+      "id": "am.naq.niort",
+      "name": "AS Niort Basket",
+      "source": "https://scorenco.com/basket/clubs/as-niort-basket-2gj6"
+    },
+    {
+      "id": "am.naq.bayonne",
+      "name": "Aviron Bayonnais Basket",
+      "source": "https://scorenco.com/basket/clubs/aviron-bayonnais-2gbp"
+    },
+    {
+      "id": "am.naq.angouleme",
+      "name": "Angoulême Basket Club",
+      "source": "https://scorenco.com/basket/clubs/angouleme-basket-club-2gm6"
+    },
+    {
+      "id": "am.naq.perigueux",
+      "name": "Périgueux Basket Club",
+      "source": "https://www.pass-education.fr/mon-projet-de-classe/basketball-dordogne/"
+    },
+    {
+      "id": "am.occ.toulouse",
+      "name": "Astro Basket Club Toulouse",
+      "source": "https://www.helloasso.com/associations/astro-basket-club-toulouse"
+    },
+    {
+      "id": "am.occ.montpellier",
+      "name": "Croix d'Argent Basket Montpellier",
+      "source": "https://scorenco.com/basket/clubs/croix-d-argent-basket-montpellier-2sm8"
+    },
+    {
+      "id": "am.occ.nimes",
+      "name": "Nîmes Basket",
+      "source": "https://scorenco.com/basket/clubs/nimes-basket-2jt5"
+    },
+    {
+      "id": "am.occ.perpignan",
+      "name": "Perpignan Basket Catalan",
+      "source": "https://scorenco.com/basket/clubs/perpignan-basket-catalan-2x48"
+    },
+    {
+      "id": "am.occ.beziers",
+      "name": "AS Cheminots Béziers Basket",
+      "source": "https://scorenco.com/basket/clubs/as-cheminots-beziers-basket-2srr"
+    },
+    {
+      "id": "am.occ.narbonne",
+      "name": "Basket Club Narbonne Méditerranée",
+      "source": "https://scorenco.com/basket/clubs/basket-club-narbonne-mediterranee-2ssr"
+    },
+    {
+      "id": "am.occ.albi",
+      "name": "Albi Basket 81",
+      "source": "https://scorenco.com/basket/clubs/albi-basket-81-2squ"
+    },
+    {
+      "id": "am.occ.carcassonne",
+      "name": "SO Carcassonne Basket",
+      "source": "https://scorenco.com/basket/clubs/so-carcassonne-2srp"
+    },
+    {
+      "id": "am.occ.tarbes",
+      "name": "Tarbes Union Basket 65",
+      "source": "https://scorenco.com/basket/clubs/tarbes-union-basket-65-2sqt"
+    },
+    {
+      "id": "am.hdf.lille",
+      "name": "Lille Métropole Basket Club",
+      "source": "https://scorenco.com/basket/clubs?department=59"
+    },
+    {
+      "id": "am.hdf.amiens",
+      "name": "Amiens Sporting Club Basket-Ball",
+      "source": "https://scorenco.com/basket/clubs/amiens-sporting-club-basket-ball-2p3k"
+    },
+    {
+      "id": "am.hdf.tourcoing",
+      "name": "Saint-Michel Tourcoing",
+      "source": "https://scorenco.com/basket/clubs/saint-michel-tourcoing-2skl"
+    },
+    {
+      "id": "am.hdf.roubaix",
+      "name": "Stade Roubaisien Basket",
+      "source": "https://scorenco.com/basket/clubs/stade-roubaisien-basket-2sv9"
+    },
+    {
+      "id": "am.hdf.dunkerque",
+      "name": "Dunkerque Malo Basket Club",
+      "source": "https://scorenco.com/basket/clubs/dunkerque-malo-basket-club-2soh"
+    },
+    {
+      "id": "am.hdf.calais",
+      "name": "Calais Basket",
+      "source": "https://scorenco.com/basket/clubs/calais-basket/"
+    },
+    {
+      "id": "am.hdf.villeneuve-d-ascq",
+      "name": "ES Basket Villeneuve-d'Ascq",
+      "source": "https://scorenco.com/basket/clubs/es-basket-villeneuve-dascq-lille-metropole-2p9y"
+    },
+    {
+      "id": "am.hdf.beauvais",
+      "name": "Beauvais Basket Club Oise",
+      "source": "https://scorenco.com/basket/clubs/beauvais-bco-2p5a"
+    },
+    {
+      "id": "am.hdf.saint-quentin",
+      "name": "Saint-Quentin Basketball JSC",
+      "source": "https://scorenco.com/basket/clubs/saint-quentin-basketball-jsc-2p9x",
+      "note": "section amateur du club pro (aucun autre club dans la ville)"
+    },
+    {
+      "id": "am.hdf.valenciennes",
+      "name": "Valenciennes RSC Basket",
+      "source": "https://scorenco.com/basket/clubs/valenciennes-rsc-2swc"
+    },
+    {
+      "id": "am.hdf.denain",
+      "name": "ASC Denain Voltaire",
+      "source": "https://scorenco.com/basket/clubs/asc-denain-voltaire-2smj",
+      "note": "section amateur du club pro"
+    },
+    {
+      "id": "am.hdf.gravelines",
+      "name": "Gravelines Grand-Fort BCM",
+      "source": "https://scorenco.com/basket/match-basket-club-bray-dunes-u11-1-bcm-gravelines-dunkerque-u11-1-12668?e=14299793",
+      "note": "équipes de jeunes du BCM"
+    },
+    {
+      "id": "am.ges.strasbourg",
+      "name": "Strasbourg Saint-Joseph Basket",
+      "source": "https://scorenco.com/basket/clubs/strasbourg-saint-joseph-2std"
+    },
+    {
+      "id": "am.ges.reims",
+      "name": "Reims Champagne Basket",
+      "source": "https://scorenco.com/basket/clubs/reims-champagne-basket-2slp"
+    },
+    {
+      "id": "am.ges.metz",
+      "name": "Metz Basket Club",
+      "source": "https://scorenco.com/basket/clubs/metz-basket-club-2q1f"
+    },
+    {
+      "id": "am.ges.mulhouse",
+      "name": "Mulhouse Basket Agglomération",
+      "source": "https://www.pass-education.fr/mon-projet-de-classe/basketball-haut-rhin/"
+    },
+    {
+      "id": "am.ges.nancy",
+      "name": "AS Haut-du-Lièvre Nancy",
+      "source": "https://scorenco.com/basket/clubs/as-haut-du-lievre-nancy-2stq"
+    },
+    {
+      "id": "am.ges.colmar",
+      "name": "Colmar Basket",
+      "source": "https://scorenco.com/basket/clubs/colmar-basket-2su4"
+    },
+    {
+      "id": "am.ges.troyes",
+      "name": "Basket Sancéo Troyen",
+      "source": "https://scorenco.com/basket/clubs/basket-sanceo-troyen-2svg"
+    },
+    {
+      "id": "am.ges.charleville-mezieres",
+      "name": "Étoile de Charleville-Mézières Ardennes",
+      "source": "https://scorenco.com/basket/clubs/etoile-de-charleville-mezieres-2sks",
+      "note": "section amateur du club pro (aucun autre club masculin dans la ville)"
+    },
+    {
+      "id": "am.ges.chalons-en-champagne",
+      "name": "ESPE Basket Châlons-en-Champagne",
+      "source": "https://scorenco.com/basket/clubs/espe-basket-chalons-en-champagne-2sv8"
+    },
+    {
+      "id": "am.pac.marseille",
+      "name": "SMUC Marseille Basket",
+      "source": "https://scorenco.com/basket/clubs/smuc-marseille-basket-2jp3"
+    },
+    {
+      "id": "am.pac.nice",
+      "name": "Cavigal Nice Basket 06",
+      "source": "https://scorenco.com/basket/clubs/cavigal-nice-basket-06-2jp8"
+    },
+    {
+      "id": "am.pac.toulon",
+      "name": "ASPTT Toulon Basket",
+      "source": "https://scorenco.com/basket/clubs/asptt-toulon-2jkf"
+    },
+    {
+      "id": "am.pac.aix-en-provence",
+      "name": "Golgoths 13 Aix-en-Provence Basketball",
+      "source": "https://scorenco.com/basket/clubs/golgoths-13-aix-en-provence-basketball-2jrf"
+    },
+    {
+      "id": "am.pac.avignon",
+      "name": "US Avignon-Le Pontet Basket",
+      "source": "https://scorenco.com/basket/clubs/us-avignon-le-pontet-basket-2jpm"
+    },
+    {
+      "id": "am.pac.antibes",
+      "name": "Olympique Antibes Basket",
+      "source": "https://scorenco.com/basket/clubs/olympique-antibes-basket-2jkg",
+      "note": "équipes amateurs et jeunes du club des Sharks"
+    },
+    {
+      "id": "am.pac.cannes",
+      "name": "Cannes Basket Olympique",
+      "source": "https://leguide.ancv.com/ptl/loisirs_sportifs/sports_collectifs/cannes_basket_olympique/320473001001"
+    },
+    {
+      "id": "am.pac.frejus",
+      "name": "Fréjus Var Basket AMSL",
+      "source": "https://scorenco.com/basket/clubs/frejus-var-basket-amsl-2jp6"
+    },
+    {
+      "id": "am.pac.hyeres",
+      "name": "Hyères Toulon Var Basket",
+      "source": "https://htv-basket.fr/en/club/equipes-amateurs",
+      "note": "section amateur du club pro (section d'Hyères)"
+    },
+    {
+      "id": "am.pac.fos-sur-mer",
+      "name": "Fos Provence Basket",
+      "source": "https://scorenco.com/basket/clubs/fos-provence-basket-2jp5",
+      "note": "équipes de jeunes du club pro"
+    },
+    {
+      "id": "am.pdl.nantes",
+      "name": "ASPTT Nantes Basket",
+      "source": "https://scorenco.com/basket/match-asptt-nantes-basket-u11-1-vaillante-immaculee-st-nazaire-1-u11-1jyt6"
+    },
+    {
+      "id": "am.pdl.angers",
+      "name": "Angers ACBB Basket",
+      "source": "https://scorenco.com/basket/clubs/angers-acbb-basket-2en1"
+    },
+    {
+      "id": "am.pdl.le-mans",
+      "name": "JALT Le Mans Basket",
+      "source": "https://scorenco.com/basket/clubs/jalt-le-mans-basket-2dv2"
+    },
+    {
+      "id": "am.pdl.saint-nazaire",
+      "name": "Atlantique Basket Club Nazairien",
+      "source": "https://scorenco.com/basket/clubs/atlantique-bc-nazairien-2du4"
+    },
+    {
+      "id": "am.pdl.la-roche-sur-yon",
+      "name": "Basket Club Yonnais",
+      "source": "https://scorenco.com/basket/clubs/basket-club-yonnais-2ena"
+    },
+    {
+      "id": "am.pdl.cholet",
+      "name": "Cholet Jeanne-d'Arc Foot-Basket",
+      "source": "https://scorenco.com/basket/clubs/cholet-jf-2dux"
+    },
+    {
+      "id": "am.pdl.laval",
+      "name": "US Laval Basket",
+      "source": "https://scorenco.com/basket/clubs/us-laval-2du5"
+    },
+    {
+      "id": "am.bre.rennes",
+      "name": "Avenir de Rennes Basket",
+      "source": "https://scorenco.com/basket/clubs/avenir-de-rennes-basket-2snj"
+    },
+    {
+      "id": "am.bre.brest",
+      "name": "Étoile Saint-Laurent Brest Basket",
+      "source": "https://scorenco.com/basket/clubs/etoile-st-laurent-brest-basket-2va3"
+    },
+    {
+      "id": "am.bre.quimper",
+      "name": "Amicale Sportive Ergué-Armel",
+      "source": "https://scorenco.com/basket/clubs/amicale-sportive-ergue-armel-2snz"
+    },
+    {
+      "id": "am.bre.lorient",
+      "name": "CEP Lorient Basket-Ball",
+      "source": "https://scorenco.com/basket/clubs/cep-lorient-basket-ball-2sm0"
+    },
+    {
+      "id": "am.bre.vannes",
+      "name": "UCK-NEF Vannes Basket",
+      "source": "https://scorenco.com/basket/clubs/ucknef-vannes-basket-2sxs"
+    },
+    {
+      "id": "am.bre.saint-malo",
+      "name": "CJF Saint-Malo Basket",
+      "source": "https://scorenco.com/basket/clubs/cjf-saint-malo-basket-2sxo"
+    },
+    {
+      "id": "am.bre.saint-brieuc",
+      "name": "Élan Basket Saint-Brieuc",
+      "source": "https://scorenco.com/basket/clubs/elan-basket-st-brieuc-2sxq"
+    },
+    {
+      "id": "am.nor.le-havre",
+      "name": "US Sainte-Marie Le Havre",
+      "source": "https://scorenco.com/basket/clubs/us-sainte-marie-le-havre-2t3k"
+    },
+    {
+      "id": "am.nor.rouen",
+      "name": "ASPTT Rouen Basket",
+      "source": "https://scorenco.com/basket/clubs/asptt-rouen-basket-2sqa"
+    },
+    {
+      "id": "am.nor.caen",
+      "name": "ASPTT Caen Basket",
+      "source": "https://scorenco.com/basket/clubs/asptt-caen-basket-2sli"
+    },
+    {
+      "id": "am.nor.cherbourg-en-cotentin",
+      "name": "Cherbourg Basket-Ball",
+      "source": "https://scorenco.com/basket/clubs/cherbourg-basket-ball-2sr3"
+    },
+    {
+      "id": "am.nor.evreux",
+      "name": "Évreux Nétreville Basket-Ball",
+      "source": "https://scorenco.com/basket/clubs/evreux-netreville-bb-2sqj"
+    },
+    {
+      "id": "am.nor.dieppe",
+      "name": "Dieppe Basket",
+      "source": "https://scorenco.com/basket/clubs/dieppe-basket-2so9"
+    },
+    {
+      "id": "am.bfc.dijon",
+      "name": "Dijon Athlétic 21",
+      "source": "https://scorenco.com/basket/clubs/da-dijon-21-2m4x"
+    },
+    {
+      "id": "am.bfc.besancon",
+      "name": "Besançon Avenir Comtois",
+      "source": "https://scorenco.com/basket/clubs/besancon-avenir-comtois-2m54"
+    },
+    {
+      "id": "am.bfc.belfort",
+      "name": "ASM Belfort Basket",
+      "source": "https://www.asm-omnisports.com/basket/wp-content/uploads/sites/6/2026/07/CHARTE-DADHESION-ASM-BASKET-26-27.pdf"
+    },
+    {
+      "id": "am.bfc.chalon-sur-saone",
+      "name": "Chalon Basket Club",
+      "source": "https://scorenco.com/basket/clubs/chalon-basket-club-2m59"
+    },
+    {
+      "id": "am.bfc.auxerre",
+      "name": "Stade Auxerrois Basket",
+      "source": "https://www.sportcorico.com/clubs/stade-auxerrois-1"
+    },
+    {
+      "id": "am.bfc.macon",
+      "name": "Étoile Sportive Prissé-Mâcon",
+      "source": "https://scorenco.com/basket/clubs/es-prisse-macon-2m42"
+    },
+    {
+      "id": "am.cvl.tours",
+      "name": "ASC Tours Basket",
+      "source": "https://scorenco.com/basket/clubs/asc-tours-2pp4"
+    },
+    {
+      "id": "am.cvl.orleans",
+      "name": "ASPTT Orléans Basket",
+      "source": "https://scorenco.com/basket/clubs/asptt-orleans-2y7g"
+    },
+    {
+      "id": "am.cvl.bourges",
+      "name": "Club Sportif de Bourges",
+      "source": "https://scorenco.com/basket/clubs/club-sportif-de-bourges-2k45"
+    },
+    {
+      "id": "am.cvl.blois",
+      "name": "ADA Blois Basket 41",
+      "source": "https://scorenco.com/basket/clubs/ada-blois-basket-41-2k4y",
+      "note": "équipes de jeunes et de loisir du club pro (aucun autre club dans la ville)"
+    },
+    {
+      "id": "am.cvl.chateauroux",
+      "name": "ASPTT Châteauroux Basket",
+      "source": "https://scorenco.com/basket/clubs/asptt-chateauroux-basket-2k2x"
+    },
+    {
+      "id": "am.cvl.chartres",
+      "name": "Espérance Chartres Basket",
+      "source": "https://scorenco.com/basket/clubs/esperance-chartres-basket-2wwh"
+    },
+    {
+      "id": "am.cor.ajaccio",
+      "name": "Athletic Club Ajaccien Basket-Ball",
+      "source": "https://scorenco.com/basket/clubs/athletic-club-ajaccien-basket-ball-2y16"
+    },
+    {
+      "id": "am.cor.bastia",
+      "name": "Étoile Filante Olympique Bastiaise",
+      "source": "https://scorenco.com/basket/clubs/etoile-filante-o-bastia-bb-2y10/1-u15-4fz6"
+    },
+    {
+      "id": "am.gua.les-abymes",
+      "name": "MJC Abymes Basket Club",
+      "source": "https://scorenco.com/basket/clubs/mjc-abymes-basket-club-2ycb"
+    },
+    {
+      "id": "am.gua.baie-mahault",
+      "name": "Baie-Mahault Basket Club",
+      "source": "https://scorenco.com/basket/clubs/baie-mahault-basket-club-2yc8"
+    },
+    {
+      "id": "am.gua.le-gosier",
+      "name": "Grand Gousier Basket",
+      "source": "https://scorenco.com/basket/clubs/grand-gousier-basket-2yc6"
+    },
+    {
+      "id": "am.gua.sainte-anne",
+      "name": "Juventus de Sainte-Anne",
+      "source": "https://www.pass-education.fr/mon-projet-de-classe/club/association-juventus-840793/",
+      "note": "club omnisports (section basket recensée par Pass'Sport)"
+    },
+    {
+      "id": "am.gua.pointe-a-pitre",
+      "name": "Ban-E-Lot",
+      "source": "https://www.pass-education.fr/mon-projet-de-classe/club/ban-e-lot-561619/"
+    },
+    {
+      "id": "am.mtq.fort-de-france",
+      "name": "Golden Star Basketball",
+      "source": "https://scorenco.com/basket/clubs/golden-star-basketball-2uyz"
+    },
+    {
+      "id": "am.mtq.le-lamentin",
+      "name": "Sporting Club Lamentinois",
+      "source": "https://scorenco.com/basket/clubs/sporting-club-lamentinois-2uz3"
+    },
+    {
+      "id": "am.mtq.le-robert",
+      "name": "Madin Grey Basket Club",
+      "source": "https://scorenco.com/basket/clubs/madin-grey-basket-club-2y9p",
+      "note": "club voisin (Le Lamentin, 7 km) : aucun club de basket au Robert"
+    },
+    {
+      "id": "am.mtq.schlcher",
+      "name": "Martinique Université Club Basket",
+      "source": "https://scorenco.com/basket/clubs/martinique-universite-club-basket-2uz4"
+    },
+    {
+      "id": "am.guy.cayenne",
+      "name": "ASL Sport Guyanais Basket-Ball",
+      "source": "https://scorenco.com/basket/clubs/asl-sport-guyanais-basket-ball-2pp9"
+    },
+    {
+      "id": "am.guy.saint-laurent-du-maroni",
+      "name": "COS Maroni Basket-Ball",
+      "source": "https://scorenco.com/basket/clubs/cos-maroni-basket-ball-2y7p"
+    },
+    {
+      "id": "am.guy.matoury",
+      "name": "ASC Matoury 88",
+      "source": "https://scorenco.com/basket/clubs/asc-matoury-88-2pp5"
+    },
+    {
+      "id": "am.guy.kourou",
+      "name": "ASC Rou-Kou",
+      "source": "https://scorenco.com/basket/clubs/asc-rou-kou-2y9w"
+    },
+    {
+      "id": "am.reu.saint-denis",
+      "name": "Basket Club Dionysien",
+      "source": "https://scorenco.com/basket/clubs/basket-club-dionysien-2pq8"
+    },
+    {
+      "id": "am.reu.saint-paul",
+      "name": "Basket Club Saint-Paulois",
+      "source": "https://www.pass-education.fr/mon-projet-de-classe/basketball-la-reunion/"
+    },
+    {
+      "id": "am.reu.saint-pierre",
+      "name": "Saint-Pierre Basket-Ball",
+      "source": "https://scorenco.com/basket/clubs/saint-pierre-basket-ball-2pq4"
+    },
+    {
+      "id": "am.reu.le-tampon",
+      "name": "Tamponnaise Basket-Ball",
+      "source": "https://scorenco.com/basket/clubs/la-tamponnaise-basket-ball-2pq6"
+    },
+    {
+      "id": "am.reu.saint-andre",
+      "name": "Union Saint-André Basket Club",
+      "source": "https://scorenco.com/basket/clubs/union-saint-andre-basket-club-usa-basket-club-2y44"
+    },
+    {
+      "id": "am.may.mamoudzou",
+      "name": "Basket Club de M'Tsapéré",
+      "source": "https://www.pass-education.fr/mon-projet-de-classe/club/basket-club-de-mtsapere-922229/"
+    },
+    {
+      "id": "am.may.koungou",
+      "name": "Basket Club d'Acoua",
+      "source": "https://www.pass-education.fr/mon-projet-de-classe/club/basket-club-d-acoua-625816/",
+      "note": "recensé à Koungou par Pass'Sport"
+    }
+  ]
+}

@@ -97,6 +97,11 @@ const groups = [
   },
   { dir: 'us/ncaa', title: 'États-Unis · Universités (NCAA)', teams: Object.keys(names.colleges) },
   ...clubGroups,
+  {
+    dir: 'fr/amateurs',
+    title: 'France · Clubs amateurs',
+    teams: Object.keys(names.teams).filter((id) => id.startsWith('am.')),
+  },
 ].map((g) => ({
   ...g,
   teams: g.teams

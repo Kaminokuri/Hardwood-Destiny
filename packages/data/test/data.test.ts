@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { brands, getTeam, names, teamDisplayName, teams } from '../src';
+import { brands, getNationData, getTeam, names, teamDisplayName, teams } from '../src';
 
 const nba = teams.filter((t) => t.level === 'nba');
 
@@ -26,7 +26,9 @@ describe('équipes NBA', () => {
   });
 
   it('n’a pas de nom orphelin dans le pack', () => {
-    for (const id of Object.keys(names.teams)) expect(() => getTeam(id)).not.toThrow();
+    // Clubs amateurs (« am.<ville> ») : rattachés à une ville, pas à la liste des équipes.
+    for (const id of Object.keys(names.teams).filter((id) => !id.startsWith('am.')))
+      expect(() => getTeam(id)).not.toThrow();
   });
 
   it('affiche le nom complet', () => {
@@ -44,6 +46,21 @@ describe('équipes G League', () => {
     expect(new Set(affiliates).size).toBe(affiliates.length);
     expect(affiliates).toHaveLength(30);
     for (const id of affiliates) expect(getTeam(id).level).toBe('nba');
+  });
+});
+
+describe('clubs amateurs français', () => {
+  const cities = getNationData('FR').places.regions.flatMap((r) => r.cities.map((c) => c.id));
+  const amateurs = Object.keys(names.teams).filter((id) => id.startsWith('am.'));
+
+  it('donnent un vrai club à chaque ville française, et à aucune autre', () => {
+    for (const city of cities) expect(names.teams[`am.${city}`], city).toBeDefined();
+    expect(amateurs.sort()).toEqual(cities.map((c) => `am.${c}`).sort());
+  });
+
+  it('ont des noms distincts', () => {
+    const list = amateurs.map((id) => names.teams[id]!.name);
+    expect(new Set(list).size).toBe(list.length);
   });
 });
 

@@ -7,6 +7,13 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 Développement de la 2.3 : des équipes toutes réelles.
 
+### Ajouté
+
+- Les 137 villes françaises ont désormais leur **vrai club amateur** (2.3.0-broly.2) : « ASPTT Nantes Basket », « Avenir de Rennes Basket », « SMUC Marseille Basket », « Basket Club Dionysien »… au lieu d'un nom inventé (« Basket Club Nantes »). Ils apparaissent partout : choix du club, saisons, adversaires, palmarès, annonces de changement d'équipe.
+  - Un club distinct du club professionnel de la ville a été choisi chaque fois qu'il existe. Sinon, c'est la section amateur ou les équipes de jeunes du club pro (Saint-Quentin, Denain, Gravelines, Charleville-Mézières, Hyères, Fos-sur-Mer, Blois), ou le club voisin (Vichy → Cusset, Le Robert → Le Lamentin).
+  - La source consultée pour chaque club est conservée dans `packs/real/sources/fr_amateurs.json`.
+  - Les écussons en attendant les logos affichent les initiales du club (« PBA », « SMUC »…). Les dossiers des logos sont prêts : `logos/fr/amateurs/` (137 manquants dans `MANQUANTS.md`).
+
 ### Technique
 
 - Projet réorganisé, sans aucun changement de jeu (vérifié : 240 carrières simulées donnent des résultats identiques avant et après, à ordre de lecture des événements égal) :

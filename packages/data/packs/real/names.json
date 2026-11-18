@@ -809,6 +809,691 @@
       "city": "",
       "name": "Virtus Bologna",
       "short": "VIR"
+    },
+    "am.idf.paris": {
+      "city": "",
+      "name": "Paris Basket Avenir",
+      "short": "PBA"
+    },
+    "am.idf.boulogne-billancourt": {
+      "city": "",
+      "name": "ACBB Basket",
+      "short": "ACBB"
+    },
+    "am.idf.saint-denis": {
+      "city": "",
+      "name": "Saint-Denis Union Sports Basket",
+      "short": "SDUS"
+    },
+    "am.idf.argenteuil": {
+      "city": "",
+      "name": "Argenteuil Basket-Ball",
+      "short": "ABB"
+    },
+    "am.idf.montreuil": {
+      "city": "",
+      "name": "Montreuil Basket 93",
+      "short": "MB93"
+    },
+    "am.idf.nanterre": {
+      "city": "",
+      "name": "JSF Nanterre",
+      "short": "JSF"
+    },
+    "am.idf.vitry-sur-seine": {
+      "city": "",
+      "name": "ES Vitry Basket",
+      "short": "ESV"
+    },
+    "am.idf.creteil": {
+      "city": "",
+      "name": "US Créteil Basket",
+      "short": "USC"
+    },
+    "am.idf.aubervilliers": {
+      "city": "",
+      "name": "Aubervilliers Avenir Basket-Ball",
+      "short": "AABB"
+    },
+    "am.idf.aulnay-sous-bois": {
+      "city": "",
+      "name": "Aulnay Fusion Basket",
+      "short": "AFB"
+    },
+    "am.idf.colombes": {
+      "city": "",
+      "name": "LSO Colombes Basket",
+      "short": "LSO"
+    },
+    "am.idf.versailles": {
+      "city": "",
+      "name": "Le Chesnay Versailles 78 Basket",
+      "short": "ELCV"
+    },
+    "am.idf.champigny-sur-marne": {
+      "city": "",
+      "name": "Red Star Club de Champigny",
+      "short": "RSCC"
+    },
+    "am.idf.levallois-perret": {
+      "city": "",
+      "name": "Levallois Sporting Club Basket",
+      "short": "LSCB"
+    },
+    "am.idf.cergy": {
+      "city": "",
+      "name": "Cergy-Pontoise Basket-Ball",
+      "short": "CPBB"
+    },
+    "am.idf.evry-courcouronnes": {
+      "city": "",
+      "name": "CO Courcouronnes Basket",
+      "short": "COC"
+    },
+    "am.idf.sarcelles": {
+      "city": "",
+      "name": "AAS Sarcelles Basket-Ball",
+      "short": "AAS"
+    },
+    "am.idf.meaux": {
+      "city": "",
+      "name": "CS Meaux Basket",
+      "short": "CSM"
+    },
+    "am.idf.bobigny": {
+      "city": "",
+      "name": "AC Bobigny Basket",
+      "short": "ACB"
+    },
+    "am.idf.massy": {
+      "city": "",
+      "name": "ES Massy Basket",
+      "short": "ESM"
+    },
+    "am.ara.lyon": {
+      "city": "",
+      "name": "ASUL Lyon Basket",
+      "short": "ASUL"
+    },
+    "am.ara.saint-etienne": {
+      "city": "",
+      "name": "Association Saint-Étienne Basket",
+      "short": "ASEB"
+    },
+    "am.ara.grenoble": {
+      "city": "",
+      "name": "Grenoble Basket 38",
+      "short": "GB38"
+    },
+    "am.ara.villeurbanne": {
+      "city": "",
+      "name": "Basket Charpennes Croix-Luizet",
+      "short": "BCCL"
+    },
+    "am.ara.clermont-ferrand": {
+      "city": "",
+      "name": "Stade Clermontois Basket Auvergne",
+      "short": "SCBA"
+    },
+    "am.ara.annecy": {
+      "city": "",
+      "name": "Élan Sportif Annecy Seynod",
+      "short": "ESAS"
+    },
+    "am.ara.venissieux": {
+      "city": "",
+      "name": "AL Vénissieux Parilly",
+      "short": "ALVP"
+    },
+    "am.ara.valence": {
+      "city": "",
+      "name": "Valence Bourg Basket",
+      "short": "VBB"
+    },
+    "am.ara.chambery": {
+      "city": "",
+      "name": "JS Chambéry Basket",
+      "short": "JSCB"
+    },
+    "am.ara.bourg-en-bresse": {
+      "city": "",
+      "name": "JL Bourg Basket Amateur",
+      "short": "JLBA"
+    },
+    "am.ara.roanne": {
+      "city": "",
+      "name": "Roanne Basket Centre-Ville",
+      "short": "RBCV"
+    },
+    "am.ara.vichy": {
+      "city": "",
+      "name": "SCA Cusset Basket",
+      "short": "SCAC"
+    },
+    "am.naq.bordeaux": {
+      "city": "",
+      "name": "Union Saint-Bruno Bordeaux",
+      "short": "USB"
+    },
+    "am.naq.limoges": {
+      "city": "",
+      "name": "Limoges Landouge Loisirs Basket",
+      "short": "LLLB"
+    },
+    "am.naq.poitiers": {
+      "city": "",
+      "name": "Stade Poitevin Basketball",
+      "short": "SPB"
+    },
+    "am.naq.la-rochelle": {
+      "city": "",
+      "name": "La Rochelle Tasdon Basket",
+      "short": "LRTB"
+    },
+    "am.naq.pau": {
+      "city": "",
+      "name": "ASC Pau Basket Club",
+      "short": "ASCP"
+    },
+    "am.naq.merignac": {
+      "city": "",
+      "name": "SAM Mérignac Basket",
+      "short": "SAM"
+    },
+    "am.naq.pessac": {
+      "city": "",
+      "name": "Entente Pessac Basket Club",
+      "short": "EPBC"
+    },
+    "am.naq.niort": {
+      "city": "",
+      "name": "AS Niort Basket",
+      "short": "ASNB"
+    },
+    "am.naq.bayonne": {
+      "city": "",
+      "name": "Aviron Bayonnais Basket",
+      "short": "AB"
+    },
+    "am.naq.angouleme": {
+      "city": "",
+      "name": "Angoulême Basket Club",
+      "short": "ABC"
+    },
+    "am.naq.perigueux": {
+      "city": "",
+      "name": "Périgueux Basket Club",
+      "short": "PBC"
+    },
+    "am.occ.toulouse": {
+      "city": "",
+      "name": "Astro Basket Club Toulouse",
+      "short": "ABCT"
+    },
+    "am.occ.montpellier": {
+      "city": "",
+      "name": "Croix d'Argent Basket Montpellier",
+      "short": "CABM"
+    },
+    "am.occ.nimes": {
+      "city": "",
+      "name": "Nîmes Basket",
+      "short": "NB"
+    },
+    "am.occ.perpignan": {
+      "city": "",
+      "name": "Perpignan Basket Catalan",
+      "short": "PBC"
+    },
+    "am.occ.beziers": {
+      "city": "",
+      "name": "AS Cheminots Béziers Basket",
+      "short": "ASCB"
+    },
+    "am.occ.narbonne": {
+      "city": "",
+      "name": "Basket Club Narbonne Méditerranée",
+      "short": "BCNM"
+    },
+    "am.occ.albi": {
+      "city": "",
+      "name": "Albi Basket 81",
+      "short": "AB81"
+    },
+    "am.occ.carcassonne": {
+      "city": "",
+      "name": "SO Carcassonne Basket",
+      "short": "SOC"
+    },
+    "am.occ.tarbes": {
+      "city": "",
+      "name": "Tarbes Union Basket 65",
+      "short": "TUB"
+    },
+    "am.hdf.lille": {
+      "city": "",
+      "name": "Lille Métropole Basket Club",
+      "short": "LMBC"
+    },
+    "am.hdf.amiens": {
+      "city": "",
+      "name": "Amiens Sporting Club Basket-Ball",
+      "short": "ASC"
+    },
+    "am.hdf.tourcoing": {
+      "city": "",
+      "name": "Saint-Michel Tourcoing",
+      "short": "SMT"
+    },
+    "am.hdf.roubaix": {
+      "city": "",
+      "name": "Stade Roubaisien Basket",
+      "short": "SRBX"
+    },
+    "am.hdf.dunkerque": {
+      "city": "",
+      "name": "Dunkerque Malo Basket Club",
+      "short": "DMBC"
+    },
+    "am.hdf.calais": {
+      "city": "",
+      "name": "Calais Basket",
+      "short": "CB"
+    },
+    "am.hdf.villeneuve-d-ascq": {
+      "city": "",
+      "name": "ES Basket Villeneuve-d'Ascq",
+      "short": "ESVA"
+    },
+    "am.hdf.beauvais": {
+      "city": "",
+      "name": "Beauvais Basket Club Oise",
+      "short": "BCO"
+    },
+    "am.hdf.saint-quentin": {
+      "city": "",
+      "name": "Saint-Quentin Basketball JSC",
+      "short": "JSC"
+    },
+    "am.hdf.valenciennes": {
+      "city": "",
+      "name": "Valenciennes RSC Basket",
+      "short": "VRSC"
+    },
+    "am.hdf.denain": {
+      "city": "",
+      "name": "ASC Denain Voltaire",
+      "short": "ASCD"
+    },
+    "am.hdf.gravelines": {
+      "city": "",
+      "name": "Gravelines Grand-Fort BCM",
+      "short": "GGF"
+    },
+    "am.ges.strasbourg": {
+      "city": "",
+      "name": "Strasbourg Saint-Joseph Basket",
+      "short": "SSJ"
+    },
+    "am.ges.reims": {
+      "city": "",
+      "name": "Reims Champagne Basket",
+      "short": "RCB"
+    },
+    "am.ges.metz": {
+      "city": "",
+      "name": "Metz Basket Club",
+      "short": "MBC"
+    },
+    "am.ges.mulhouse": {
+      "city": "",
+      "name": "Mulhouse Basket Agglomération",
+      "short": "MBA"
+    },
+    "am.ges.nancy": {
+      "city": "",
+      "name": "AS Haut-du-Lièvre Nancy",
+      "short": "HDL"
+    },
+    "am.ges.colmar": {
+      "city": "",
+      "name": "Colmar Basket",
+      "short": "CB68"
+    },
+    "am.ges.troyes": {
+      "city": "",
+      "name": "Basket Sancéo Troyen",
+      "short": "BST"
+    },
+    "am.ges.charleville-mezieres": {
+      "city": "",
+      "name": "Étoile de Charleville-Mézières Ardennes",
+      "short": "ECMA"
+    },
+    "am.ges.chalons-en-champagne": {
+      "city": "",
+      "name": "ESPE Basket Châlons-en-Champagne",
+      "short": "ESPE"
+    },
+    "am.pac.marseille": {
+      "city": "",
+      "name": "SMUC Marseille Basket",
+      "short": "SMUC"
+    },
+    "am.pac.nice": {
+      "city": "",
+      "name": "Cavigal Nice Basket 06",
+      "short": "CNB"
+    },
+    "am.pac.toulon": {
+      "city": "",
+      "name": "ASPTT Toulon Basket",
+      "short": "PTT"
+    },
+    "am.pac.aix-en-provence": {
+      "city": "",
+      "name": "Golgoths 13 Aix-en-Provence Basketball",
+      "short": "G13"
+    },
+    "am.pac.avignon": {
+      "city": "",
+      "name": "US Avignon-Le Pontet Basket",
+      "short": "USAP"
+    },
+    "am.pac.antibes": {
+      "city": "",
+      "name": "Olympique Antibes Basket",
+      "short": "OAB"
+    },
+    "am.pac.cannes": {
+      "city": "",
+      "name": "Cannes Basket Olympique",
+      "short": "CBO"
+    },
+    "am.pac.frejus": {
+      "city": "",
+      "name": "Fréjus Var Basket AMSL",
+      "short": "FVB"
+    },
+    "am.pac.hyeres": {
+      "city": "",
+      "name": "Hyères Toulon Var Basket",
+      "short": "HTV"
+    },
+    "am.pac.fos-sur-mer": {
+      "city": "",
+      "name": "Fos Provence Basket",
+      "short": "FPB"
+    },
+    "am.pdl.nantes": {
+      "city": "",
+      "name": "ASPTT Nantes Basket",
+      "short": "PTT"
+    },
+    "am.pdl.angers": {
+      "city": "",
+      "name": "Angers ACBB Basket",
+      "short": "ACBB"
+    },
+    "am.pdl.le-mans": {
+      "city": "",
+      "name": "JALT Le Mans Basket",
+      "short": "JALT"
+    },
+    "am.pdl.saint-nazaire": {
+      "city": "",
+      "name": "Atlantique Basket Club Nazairien",
+      "short": "ABCN"
+    },
+    "am.pdl.la-roche-sur-yon": {
+      "city": "",
+      "name": "Basket Club Yonnais",
+      "short": "BCY"
+    },
+    "am.pdl.cholet": {
+      "city": "",
+      "name": "Cholet Jeanne-d'Arc Foot-Basket",
+      "short": "CJF"
+    },
+    "am.pdl.laval": {
+      "city": "",
+      "name": "US Laval Basket",
+      "short": "USL"
+    },
+    "am.bre.rennes": {
+      "city": "",
+      "name": "Avenir de Rennes Basket",
+      "short": "ADR"
+    },
+    "am.bre.brest": {
+      "city": "",
+      "name": "Étoile Saint-Laurent Brest Basket",
+      "short": "ESL"
+    },
+    "am.bre.quimper": {
+      "city": "",
+      "name": "Amicale Sportive Ergué-Armel",
+      "short": "ASEA"
+    },
+    "am.bre.lorient": {
+      "city": "",
+      "name": "CEP Lorient Basket-Ball",
+      "short": "CEP"
+    },
+    "am.bre.vannes": {
+      "city": "",
+      "name": "UCK-NEF Vannes Basket",
+      "short": "UCK"
+    },
+    "am.bre.saint-malo": {
+      "city": "",
+      "name": "CJF Saint-Malo Basket",
+      "short": "CJF"
+    },
+    "am.bre.saint-brieuc": {
+      "city": "",
+      "name": "Élan Basket Saint-Brieuc",
+      "short": "EBSB"
+    },
+    "am.nor.le-havre": {
+      "city": "",
+      "name": "US Sainte-Marie Le Havre",
+      "short": "USSM"
+    },
+    "am.nor.rouen": {
+      "city": "",
+      "name": "ASPTT Rouen Basket",
+      "short": "PTT"
+    },
+    "am.nor.caen": {
+      "city": "",
+      "name": "ASPTT Caen Basket",
+      "short": "PTT"
+    },
+    "am.nor.cherbourg-en-cotentin": {
+      "city": "",
+      "name": "Cherbourg Basket-Ball",
+      "short": "CBB"
+    },
+    "am.nor.evreux": {
+      "city": "",
+      "name": "Évreux Nétreville Basket-Ball",
+      "short": "ENBB"
+    },
+    "am.nor.dieppe": {
+      "city": "",
+      "name": "Dieppe Basket",
+      "short": "DBB"
+    },
+    "am.bfc.dijon": {
+      "city": "",
+      "name": "Dijon Athlétic 21",
+      "short": "DA21"
+    },
+    "am.bfc.besancon": {
+      "city": "",
+      "name": "Besançon Avenir Comtois",
+      "short": "BAC"
+    },
+    "am.bfc.belfort": {
+      "city": "",
+      "name": "ASM Belfort Basket",
+      "short": "ASMB"
+    },
+    "am.bfc.chalon-sur-saone": {
+      "city": "",
+      "name": "Chalon Basket Club",
+      "short": "CBC"
+    },
+    "am.bfc.auxerre": {
+      "city": "",
+      "name": "Stade Auxerrois Basket",
+      "short": "SAB"
+    },
+    "am.bfc.macon": {
+      "city": "",
+      "name": "Étoile Sportive Prissé-Mâcon",
+      "short": "ESPM"
+    },
+    "am.cvl.tours": {
+      "city": "",
+      "name": "ASC Tours Basket",
+      "short": "ASCT"
+    },
+    "am.cvl.orleans": {
+      "city": "",
+      "name": "ASPTT Orléans Basket",
+      "short": "PTT"
+    },
+    "am.cvl.bourges": {
+      "city": "",
+      "name": "Club Sportif de Bourges",
+      "short": "CSB"
+    },
+    "am.cvl.blois": {
+      "city": "",
+      "name": "ADA Blois Basket 41",
+      "short": "ADA"
+    },
+    "am.cvl.chateauroux": {
+      "city": "",
+      "name": "ASPTT Châteauroux Basket",
+      "short": "PTT"
+    },
+    "am.cvl.chartres": {
+      "city": "",
+      "name": "Espérance Chartres Basket",
+      "short": "ECB"
+    },
+    "am.cor.ajaccio": {
+      "city": "",
+      "name": "Athletic Club Ajaccien Basket-Ball",
+      "short": "ACA"
+    },
+    "am.cor.bastia": {
+      "city": "",
+      "name": "Étoile Filante Olympique Bastiaise",
+      "short": "EFOB"
+    },
+    "am.gua.les-abymes": {
+      "city": "",
+      "name": "MJC Abymes Basket Club",
+      "short": "MJCA"
+    },
+    "am.gua.baie-mahault": {
+      "city": "",
+      "name": "Baie-Mahault Basket Club",
+      "short": "BMBC"
+    },
+    "am.gua.le-gosier": {
+      "city": "",
+      "name": "Grand Gousier Basket",
+      "short": "GGB"
+    },
+    "am.gua.sainte-anne": {
+      "city": "",
+      "name": "Juventus de Sainte-Anne",
+      "short": "JSA"
+    },
+    "am.gua.pointe-a-pitre": {
+      "city": "",
+      "name": "Ban-E-Lot",
+      "short": "BEL"
+    },
+    "am.mtq.fort-de-france": {
+      "city": "",
+      "name": "Golden Star Basketball",
+      "short": "GSBB"
+    },
+    "am.mtq.le-lamentin": {
+      "city": "",
+      "name": "Sporting Club Lamentinois",
+      "short": "SCL"
+    },
+    "am.mtq.le-robert": {
+      "city": "",
+      "name": "Madin Grey Basket Club",
+      "short": "MGBC"
+    },
+    "am.mtq.schlcher": {
+      "city": "",
+      "name": "Martinique Université Club Basket",
+      "short": "MUC"
+    },
+    "am.guy.cayenne": {
+      "city": "",
+      "name": "ASL Sport Guyanais Basket-Ball",
+      "short": "ASL"
+    },
+    "am.guy.saint-laurent-du-maroni": {
+      "city": "",
+      "name": "COS Maroni Basket-Ball",
+      "short": "COSM"
+    },
+    "am.guy.matoury": {
+      "city": "",
+      "name": "ASC Matoury 88",
+      "short": "ASCM"
+    },
+    "am.guy.kourou": {
+      "city": "",
+      "name": "ASC Rou-Kou",
+      "short": "ROU"
+    },
+    "am.reu.saint-denis": {
+      "city": "",
+      "name": "Basket Club Dionysien",
+      "short": "BCD"
+    },
+    "am.reu.saint-paul": {
+      "city": "",
+      "name": "Basket Club Saint-Paulois",
+      "short": "BCSP"
+    },
+    "am.reu.saint-pierre": {
+      "city": "",
+      "name": "Saint-Pierre Basket-Ball",
+      "short": "SPBB"
+    },
+    "am.reu.le-tampon": {
+      "city": "",
+      "name": "Tamponnaise Basket-Ball",
+      "short": "TBB"
+    },
+    "am.reu.saint-andre": {
+      "city": "",
+      "name": "Union Saint-André Basket Club",
+      "short": "USA"
+    },
+    "am.may.mamoudzou": {
+      "city": "",
+      "name": "Basket Club de M'Tsapéré",
+      "short": "BCM"
+    },
+    "am.may.koungou": {
+      "city": "",
+      "name": "Basket Club d'Acoua",
+      "short": "BCA"
     }
   },
   "people": {

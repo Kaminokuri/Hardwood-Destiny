@@ -4,14 +4,14 @@ import { useTranslation } from 'react-i18next';
 
 /**
  * Nom d'un club européen : club professionnel (« eu.… », pack de noms) ou club amateur d'une ville
- * française (« am.<ville> », nom généré).
+ * française (« am.<ville> » : vrai club du pack de noms, sinon nom généré).
  */
 export function useClubName() {
   const { t } = useTranslation();
   return (clubId: string | undefined): string => {
     if (!clubId) return '';
     if (clubId.startsWith('ncaa.')) return names.colleges[clubId]?.name ?? clubId;
-    if (clubId.startsWith('am.')) {
+    if (clubId.startsWith('am.') && !names.teams[clubId]) {
       const city = cityName('FR', clubId.slice(3));
       return t(`teams.amateur.${amateurClubVariant(clubId)}`, { city });
     }
