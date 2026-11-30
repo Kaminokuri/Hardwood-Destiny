@@ -8,6 +8,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import type { SaveStatus } from '../save/useIronmanSave';
 import type { DuelInvite } from '../share/duelLink';
+import { flagEmoji } from '../lib/flags';
 
 interface HomeScreenProps {
   careerStatus: SaveStatus;
@@ -60,7 +61,9 @@ function DuelCard({
       <span className="mode-label">{t('duel.cardLabel')}</span>
       {setup && (
         <div className="mode-chips">
-          <span>{t(`geo:countries.${setup.nationality}`)}</span>
+          <span>
+            {flagEmoji(setup.nationality)} {t(`geo:countries.${setup.nationality}`)}
+          </span>
           <span>{t(`positions.${setup.position}.short`)}</span>
           <span>{t(`backgrounds.${setup.background}.label`)}</span>
           <span>{t(`lifestyles.${setup.lifestyle}.label`)}</span>
@@ -174,7 +177,9 @@ export function HomeScreen({
         <article className="mode-card mode-daily">
           <span className="mode-label">{t('modes.daily.label')}</span>
           <div className="mode-chips">
-            <span>{t(`geo:countries.${setup.nationality}`)}</span>
+            <span>
+              {flagEmoji(setup.nationality)} {t(`geo:countries.${setup.nationality}`)}
+            </span>
             <span>{t(`positions.${setup.position}.short`)}</span>
             <span>{t(`backgrounds.${setup.background}.label`)}</span>
             <span>{t(`lifestyles.${setup.lifestyle}.label`)}</span>

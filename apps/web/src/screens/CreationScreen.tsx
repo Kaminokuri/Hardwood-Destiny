@@ -19,6 +19,7 @@ import { ChoiceList } from '../components/ChoiceList';
 import { DiceButton } from '../components/DiceButton';
 import { Stepper } from '../components/Stepper';
 import { useNationText, useRegionName } from '../hooks/nationText';
+import { flagEmoji } from '../lib/flags';
 
 interface CreationScreenProps {
   onCancel: () => void;
@@ -159,7 +160,7 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
               onChange={(code) => set('nationality', code)}
               options={PLAYABLE.map((code) => ({
                 id: code,
-                prefix: code,
+                prefix: flagEmoji(code),
                 title: t(`geo:countries.${code}`),
               }))}
             />
@@ -241,6 +242,7 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
               <DiceButton label={t('creation.recap.rerollName')} onClick={randomize.recap} />
             </div>
             <p className="notice">
+              {flagEmoji(choices.nationality)}{' '}
               {t('creation.recap.born', { city: birthCity, region: birthRegion })} ·{' '}
               {t(`hand.${identity.hand}`)}
             </p>
