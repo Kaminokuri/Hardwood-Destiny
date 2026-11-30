@@ -53,14 +53,55 @@ body {
     var(--parquet);
 }
 
-/* Surfaces blanches : l'encre redevient sombre à l'intérieur */
+/* Surfaces blanches : à l'intérieur, l'encre redevient sombre et les teintes « de nuit » des
+   éléments imbriqués (cases, lignes, pistes de jauge) deviennent des beiges clairs. */
 .panel,
-.choice {
+.choice,
+.game-nav,
+.caption,
+.profile-hero,
+.attr-group,
+.celebration-card,
+.badge-card,
+.gallery-card,
+.shop-item,
+.progression {
   --ink: var(--card-ink);
   --ink-soft: var(--card-ink-soft);
   --ink-muted: var(--card-ink-soft);
   --gold: var(--card-accent);
+  --accent-2: var(--card-accent);
+  --night-500: #efe3d8;
+  --night-600: #f6ede6;
+  --night-700: #f6ede6;
+  --night-800: #fbf6f2;
+  --night-900: #f0e6de;
+  --night-line: #eadfd5;
+  --bg-raised: #f6ede6;
+  --surface-card: var(--card);
+  --surface-panel: var(--card);
+  --overlay: #f6ede6;
+  --line-soft: rgba(46, 34, 25, 0.08);
+  --line: rgba(46, 34, 25, 0.12);
+  --line-strong: rgba(46, 34, 25, 0.18);
+  --line-bold: rgba(46, 34, 25, 0.28);
+  --c-attr-low-1: #d9c9bc;
+  --c-attr-average-1: #b89a82;
   color: var(--card-ink);
+}
+.profile-hero,
+.attr-group,
+.celebration-card,
+.badge-card,
+.gallery-card,
+.shop-item {
+  background: var(--card);
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+.attr-track {
+  background: #f0e6de;
 }
 
 /* Titres : ronds, épais, sans majuscules forcées */
@@ -256,12 +297,10 @@ body {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 .mode-art {
-  font-size: 5rem;
-}
-.mode-art .player-figure {
-  height: 190px;
-  width: auto;
-  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.35));
+  font-size: 6.5rem;
+  line-height: 1;
+  margin: auto 0;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.3));
 }
 .mode-career {
   background: linear-gradient(180deg, #2f5a96, var(--mode-career));
@@ -304,9 +343,6 @@ body {
   background: rgba(255, 255, 255, 0.18);
 }
 
-.mode-daily .mode-art {
-  margin: auto 0 -6px;
-}
 .mode-daily .mode-chips {
   margin-top: 0;
 }
@@ -343,7 +379,105 @@ body {
   .mode-card {
     min-height: 0;
   }
-  .mode-art .player-figure {
-    height: 130px;
+  .mode-art {
+    font-size: 4.5rem;
   }
+}
+
+/* Partie : la barre du haut devient une carte blanche */
+.game-nav,
+.caption {
+  --ink: var(--card-ink);
+  --ink-soft: var(--card-ink-soft);
+  --ink-muted: var(--card-ink-soft);
+  --gold: var(--card-accent);
+  color: var(--card-ink);
+  background: var(--card);
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: none;
+}
+.game-nav .button-ghost {
+  color: var(--card-ink);
+  box-shadow: inset 0 0 0 2px #e3d8cf;
+}
+.tabs {
+  background: #f6ede6;
+}
+.tabs button {
+  color: var(--card-ink-soft);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.tabs button.is-selected {
+  color: #fff;
+  background: var(--parquet);
+}
+.gauge-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+.gauge-track {
+  background: #f0e6de;
+  box-shadow: none;
+}
+.gauge-fill {
+  box-shadow: none;
+}
+.gauge-reputation .gauge-fill {
+  background: #f0b429;
+}
+
+/* Le récit : une carte blanche toute simple */
+.caption {
+  font-size: 1rem;
+  padding: 16px 20px;
+}
+.context-line {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+/* Notes des programmes : une colonne d'étiquettes assez large pour la police ronde */
+.program-bar {
+  grid-template-columns: 96px 1fr 22px;
+}
+.program-bar-track {
+  border-radius: 999px;
+  background: #f0e6de;
+}
+.program-bar-fill {
+  border-radius: 999px;
+  background: var(--parquet);
+}
+
+/* Scènes : coins arrondis comme les cartes */
+.scene {
+  border: none;
+  border-radius: var(--radius-xl);
+}
+
+@media (max-width: 760px) {
+  .app::before {
+    background:
+      linear-gradient(162deg, transparent 0 58%, rgba(120, 45, 0, 0.16) 58.1% 100%), var(--parquet);
+  }
+  .turn .actions {
+    background: linear-gradient(to bottom, transparent, var(--parquet-deep) 35%);
+  }
+}
+
+/* Bouton secondaire d'une carte de mode : blanc, contour seul */
+.mode-card .button-ghost {
+  color: #fff;
+}
+
+/* La note garde l'or des trophées */
+.profile-overall {
+  --gold: #f5b82e;
+  --gold-light: #ffd97a;
+  border-radius: 14px;
 }

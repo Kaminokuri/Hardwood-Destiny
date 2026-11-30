@@ -6,7 +6,6 @@ import {
   type Profile,
 } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { PlayerFigure } from '../components/PlayerFigure';
 import { flagEmoji } from '../lib/flags';
 import type { SaveStatus } from '../save/useIronmanSave';
 import type { DuelInvite } from '../share/duelLink';
@@ -140,7 +139,7 @@ export function HomeScreen({
         <article className="mode-card mode-career">
           <span className="mode-label">{t('modes.career.label')}</span>
           <span className="mode-art" aria-hidden>
-            <PlayerFigure heightCm={198} weightKg={92} number="23" />
+            🏀
           </span>
           <p>{t('modes.career.pitch')}</p>
           {careerStatus.kind === 'broken' ? (
@@ -179,13 +178,7 @@ export function HomeScreen({
         <article className="mode-card mode-daily">
           <span className="mode-label">{t('modes.daily.label')}</span>
           <span className="mode-art" aria-hidden>
-            <PlayerFigure
-              heightCm={203}
-              weightKg={100}
-              jerseyColor="#ffffff"
-              trimColor="#d64545"
-              number="1"
-            />
+            🎯
           </span>
           <div className="mode-chips">
             <span title={t(`geo:countries.${setup.nationality}`)}>
