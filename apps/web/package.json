@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource/barlow": "^5.3.0",
     "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/poppins": "^5.2.7",
     "@hd/content": "workspace:*",
     "@hd/data": "workspace:*",
     "@hd/engine": "workspace:*",
