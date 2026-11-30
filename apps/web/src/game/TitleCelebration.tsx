@@ -65,9 +65,6 @@ export function TitleCelebration({
         ))}
       </div>
       <div className="celebration-card">
-        <div className="celebration-trophy" aria-hidden="true">
-          🏆
-        </div>
         {teamId && <TeamLogo id={teamId} size="lg" />}
         <p className="celebration-kicker">
           {t('celebration.kicker', { name: state.player.identity.lastName })}

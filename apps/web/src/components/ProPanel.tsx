@@ -47,7 +47,7 @@ export function ProPanel({ state }: { state: GameState }) {
         )}
         {pro.injury && pro.injury.gamesLeft > 0 && active && (
           <>
-            <dt>🩹</dt>
+            <dt>{t('pro.injuryLabel')}</dt>
             <dd>{t('pro.injured', { count: pro.injury.gamesLeft })}</dd>
           </>
         )}

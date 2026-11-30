@@ -33,7 +33,7 @@ export function GalleryScreen({ profile, onBack }: { profile: Profile; onBack: (
                 {t(`end.legacy.${c.legacy}`)} · {t('gallery.nbaSeasons', { count: c.nbaSeasons })}
               </div>
               <div className="gallery-points">
-                {c.points === record && '👑 '}
+                {c.points === record && `${t('gallery.record')} · `}
                 {t('gallery.points', { points: c.points })}
               </div>
             </li>

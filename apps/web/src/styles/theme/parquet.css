@@ -23,10 +23,16 @@
   --card-accent: #a85a12;
 
   /* Couleurs des modes */
-  --mode-career: #1f3d6b;
-  --mode-daily: #d64545;
-  --mode-duel: #13a3a3;
-  --mode-quests: #7a4fd1;
+  /* Couleurs des menus : accordées à l'orange (brun espresso, sarcelle complémentaire,
+     bordeaux, ocre), toutes assez sombres pour porter du texte blanc. */
+  --mode-career: #3d2416;
+  --mode-career-light: #6a4029;
+  --mode-daily: #11504c;
+  --mode-daily-light: #1d7a72;
+  --mode-duel: #6e1f2b;
+  --mode-duel-light: #9a3544;
+  --mode-quests: #6e4f0f;
+  --mode-quests-light: #a0761a;
 
   --font-display: 'Poppins', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Poppins', 'Segoe UI', system-ui, sans-serif;
@@ -275,8 +281,8 @@ body {
 .mode-card {
   border: none;
   border-radius: var(--radius-xl);
-  min-height: 360px;
-  padding: 18px;
+  min-height: 280px;
+  padding: 44px 18px 18px;
   box-shadow: var(--shadow-card);
 }
 .mode-card::before {
@@ -296,24 +302,18 @@ body {
   font-style: italic;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
-.mode-art {
-  font-size: 6.5rem;
-  line-height: 1;
-  margin: auto 0;
-  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.3));
-}
 .mode-career {
-  background: linear-gradient(180deg, #2f5a96, var(--mode-career));
+  background: linear-gradient(160deg, var(--mode-career-light), var(--mode-career));
 }
 .mode-daily {
-  background: linear-gradient(180deg, #ec6a5c, var(--mode-daily));
+  background: linear-gradient(160deg, var(--mode-daily-light), var(--mode-daily));
 }
 .mode-soon {
-  background: linear-gradient(180deg, #8f6ae0, var(--mode-quests));
+  background: linear-gradient(160deg, var(--mode-quests-light), var(--mode-quests));
   color: rgba(255, 255, 255, 0.85);
 }
 .mode-duel {
-  background: linear-gradient(180deg, #2cc2bd, var(--mode-duel));
+  background: linear-gradient(160deg, var(--mode-duel-light), var(--mode-duel));
 }
 .mode-card .button {
   color: var(--card-ink);
@@ -324,13 +324,19 @@ body {
 .mode-career .button {
   color: var(--mode-career);
 }
+.mode-duel .button {
+  color: var(--mode-duel);
+}
+.mode-soon .button {
+  color: var(--mode-quests);
+}
 .mode-chips span {
   background: #fff;
   color: var(--card-ink);
   font-weight: 600;
 }
 .mode-objective {
-  background: rgba(40, 10, 10, 0.32);
+  background: rgba(0, 0, 0, 0.22);
   border: none;
   border-radius: 16px;
 }
@@ -378,9 +384,6 @@ body {
 @media (max-width: 600px) {
   .mode-card {
     min-height: 0;
-  }
-  .mode-art {
-    font-size: 4.5rem;
   }
 }
 
@@ -443,7 +446,7 @@ body {
 
 /* Notes des programmes : une colonne d'étiquettes assez large pour la police ronde */
 .program-bar {
-  grid-template-columns: 96px 1fr 22px;
+  grid-template-columns: 108px 1fr 22px;
 }
 .program-bar-track {
   border-radius: 999px;
@@ -480,4 +483,15 @@ body {
   --gold: #f5b82e;
   --gold-light: #ffd97a;
   border-radius: 14px;
+}
+
+/* Maillots de la boutique : un échantillon de couleur, liseré compris */
+.shop-jersey-swatch {
+  display: block;
+  width: 72px;
+  height: 84px;
+  margin: 4px auto 8px;
+  border: 6px solid;
+  border-radius: 22px 22px 14px 14px;
+  box-shadow: 0 4px 10px rgba(90, 40, 5, 0.18);
 }
