@@ -22,7 +22,8 @@ export function matches(condition: Condition, state: GameState, step: CalendarSt
   if (condition.notFlags?.some((f) => state.flags.includes(f))) return false;
   if (!oneOf(condition.position, position.primary)) return false;
   if (!oneOf(condition.background, identity.background)) return false;
-  if (!oneOf(condition.lifestyle, identity.lifestyle)) return false;
+  if (!oneOf(condition.origin, identity.origin)) return false;
+  if (!oneOf(condition.adolescence, identity.adolescence)) return false;
   if (!oneOf(condition.entourage, identity.entourage)) return false;
   for (const [id, range] of Object.entries(condition.attributes ?? {})) {
     if (range && !inRange(attributes[id as keyof typeof attributes], range)) return false;

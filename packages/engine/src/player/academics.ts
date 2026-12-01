@@ -37,9 +37,10 @@ const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(mi
 const round2 = (v: number) => Math.round(v * 100) / 100;
 
 export function initialAcademics(player: Player, rng: Rng): Academics {
-  const { lifestyle, background } = player.identity;
+  const { adolescence, background, origin } = player.identity;
   const bias =
-    (lifestyle === 'student' ? 0.4 : lifestyle === 'carefree' ? -0.3 : 0) +
+    (adolescence === 'pro_hygiene' ? 0.25 : adolescence === 'good_life' ? -0.3 : 0.1) +
+    (origin === 'academy' ? 0.15 : 0) +
     (background === 'wealthy' ? 0.15 : background === 'modest' ? -0.05 : 0);
   return {
     gpa: round2(clamp(rng.normal(2.9, 0.35) + bias, 1.6, 4)),
@@ -50,16 +51,10 @@ export function initialAcademics(player: Player, rng: Rng): Academics {
 
 /** Évolution de la moyenne pendant un tour, selon la priorité, le caractère et les profs. */
 export function gpaDrift(state: GameState, rng: Rng): number {
-  const { lifestyle, entourage } = state.player.identity;
+  const { adolescence, entourage } = state.player.identity;
   const personality =
-    (lifestyle === 'student'
-      ? 0.02
-      : lifestyle === 'carefree'
-        ? -0.02
-        : lifestyle === 'showman'
-          ? -0.01
-          : 0) +
-    (entourage === 'involved_parents' ? 0.01 : entourage === 'distant_family' ? -0.01 : 0);
+    (adolescence === 'pro_hygiene' ? 0.015 : adolescence === 'good_life' ? -0.02 : 0.005) +
+    (entourage === 'family' ? 0.01 : entourage === 'crew' ? -0.01 : 0);
   const teachers = state.relations.teachers * 0.0005;
   return FOCUS_DRIFT[state.academics.focus] + personality + teachers + rng.normal(0, 0.03);
 }

@@ -14,7 +14,7 @@ home:
   gallery: Galerie des carrières
   back: Retour
   quests: 'Quêtes · série {{streak}}'
-  shop: 'Boutique · {{tokens}}'
+  shop: 'Boutique · {{tokens}} jetons'
 
 dialogs:
   overwriteDuel:
@@ -78,8 +78,8 @@ share:
   copySite: Copier le lien du jeu
   copyText: Copier le texte
   copied: Copié !
-  text: '🏀 Fin de carrière pour {{name}} dans Hardwood Destiny : {{legacy}}, {{score}} points. Tu fais mieux avec le même joueur ? {{url}}'
-  textDaily: '🏀 Mon Défi du jour dans Hardwood Destiny : {{name}}, {{legacy}}, {{score}} points. À toi de jouer : {{url}}'
+  text: 'Fin de carrière pour {{name}} dans Hardwood Destiny : {{legacy}}, {{score}} points. Tu fais mieux avec le même joueur ? {{url}}'
+  textDaily: 'Mon Défi du jour dans Hardwood Destiny : {{name}}, {{legacy}}, {{score}} points. À toi de jouer : {{url}}'
   stats:
     nbaSeasons: Saisons NBA
     nbaPoints: Points en NBA

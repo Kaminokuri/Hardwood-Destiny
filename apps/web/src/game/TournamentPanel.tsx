@@ -4,8 +4,6 @@ import { perGame } from '../lib/stats';
 import { useTeamName } from '../hooks/useTeamName';
 import { useNationalTeam } from '../hooks/national';
 
-const MEDAL_ICON = { gold: '🥇', silver: '🥈', bronze: '🥉' } as const;
-
 /** Tournoi de la sélection : rôle, médaille, match décisif mis en avant, puis chaque match. */
 export function TournamentPanel({ state, record }: { state: GameState; record: TournamentRecord }) {
   const { t } = useTranslation();
@@ -31,9 +29,7 @@ export function TournamentPanel({ state, record }: { state: GameState; record: T
       </h3>
       {record.role && <p className="notice">{t(`roles.${record.role}`)}</p>}
       <p className={`playoffs ${record.medal === 'gold' ? 'is-champion' : ''}`}>
-        {record.medal
-          ? `${MEDAL_ICON[record.medal]} ${t(`international.medals.${record.medal}`)}`
-          : t('international.noMedal')}
+        {record.medal ? t(`international.medals.${record.medal}`) : t('international.noMedal')}
       </p>
       {decisive && decisive.playoffRound !== undefined && (
         <div className={`tournament-decisive ${decisive.win ? 'is-win' : 'is-loss'}`}>

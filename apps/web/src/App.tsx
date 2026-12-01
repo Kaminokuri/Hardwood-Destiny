@@ -20,8 +20,6 @@ import { GalleryScreen } from './screens/GalleryScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { QuestsScreen } from './screens/QuestsScreen';
 import { ShopScreen } from './screens/ShopScreen';
-import { JerseyContext } from './theme/JerseyContext';
-import { CAST_COLORS, JERSEY_COLORS } from './theme/cast';
 import { IndexedDbStorage } from './save/storage';
 import {
   loadPendingDuel,
@@ -248,37 +246,33 @@ export function App() {
     : '';
 
   return (
-    <JerseyContext.Provider
-      value={(profile.jersey && JERSEY_COLORS[profile.jersey]) || CAST_COLORS.player}
-    >
-      <div className="app">
-        <div className="stage">{screen}</div>
-        {dialog && (
-          <ConfirmDialog
-            title={t(`dialogs.${dialog}.title`)}
-            message={t(`dialogs.${dialog}.message`, { name: dialogName })}
-            confirmLabel={t(`dialogs.${dialog}.confirm`)}
-            cancelLabel={t('dialogs.cancel')}
-            onCancel={() => setDialog(null)}
-            onConfirm={() => {
-              const action = dialog;
-              setDialog(null);
-              if (action === 'overwrite') setPage('create');
-              else if (action === 'overwriteDuel' && invite) void startDuel(invite);
-              else if (action === 'abandonDuel') void duel.abandonCareer().then(home);
-              else if (action === 'abandonCareer') {
-                const state = career.status.kind === 'ready' ? career.status.state : undefined;
-                void (state ? remember(state) : Promise.resolve())
-                  .then(() => career.abandonCareer())
-                  .then(home);
-              } else void daily.abandonCareer().then(home);
-            }}
-          />
-        )}
-        <footer className="version">
-          {t('app.version', { version: APP_VERSION, codename: APP_CODENAME })}
-        </footer>
-      </div>
-    </JerseyContext.Provider>
+    <div className="app">
+      <div className="stage">{screen}</div>
+      {dialog && (
+        <ConfirmDialog
+          title={t(`dialogs.${dialog}.title`)}
+          message={t(`dialogs.${dialog}.message`, { name: dialogName })}
+          confirmLabel={t(`dialogs.${dialog}.confirm`)}
+          cancelLabel={t('dialogs.cancel')}
+          onCancel={() => setDialog(null)}
+          onConfirm={() => {
+            const action = dialog;
+            setDialog(null);
+            if (action === 'overwrite') setPage('create');
+            else if (action === 'overwriteDuel' && invite) void startDuel(invite);
+            else if (action === 'abandonDuel') void duel.abandonCareer().then(home);
+            else if (action === 'abandonCareer') {
+              const state = career.status.kind === 'ready' ? career.status.state : undefined;
+              void (state ? remember(state) : Promise.resolve())
+                .then(() => career.abandonCareer())
+                .then(home);
+            } else void daily.abandonCareer().then(home);
+          }}
+        />
+      )}
+      <footer className="version">
+        {t('app.version', { version: APP_VERSION, codename: APP_CODENAME })}
+      </footer>
+    </div>
   );
 }

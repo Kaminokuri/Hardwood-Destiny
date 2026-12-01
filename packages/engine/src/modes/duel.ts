@@ -23,9 +23,11 @@ export function duelSetup(state: GameState): PlayerSetup {
   return {
     nationality: identity.nationality,
     position: position.primary,
-    background: identity.background,
-    lifestyle: identity.lifestyle,
+    origin: identity.origin,
+    adolescence: identity.adolescence,
     entourage: identity.entourage,
+    // Une carrière d'avant la 2.4 n'a pas de rêve : l'ami n'en a pas non plus (même règle de score).
+    ...(identity.dream ? { dream: identity.dream } : {}),
     identity: {
       firstName: identity.firstName,
       lastName: identity.lastName,

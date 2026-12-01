@@ -214,8 +214,8 @@ s:
         label: Te reposer
         result: Tu recharges les batteries.
       d:
-        label: Jouer dans l'équipe de ton coach AAU
-        result: Ton mentor te donne un rôle majeur. Les recruteurs le remarquent.
+        label: Jouer dans l'équipe que ton agent t'a trouvée
+        result: Ton agent t'a obtenu un rôle majeur. Les recruteurs le remarquent.
 
   neighborhood_pro:
     title: Les matchs du quartier

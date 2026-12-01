@@ -1,7 +1,8 @@
 import {
   ContentPackSchema,
   EntourageSchema,
-  LifestyleSchema,
+  AdolescenceSchema,
+  OriginSchema,
   POSITIONS,
   Rng,
   MAX_CAREER_AGE,
@@ -39,8 +40,8 @@ function simulate(seed: string): GameState {
       setup: {
         nationality: 'US',
         position: rng.pick(POSITIONS),
-        background: rng.pick(['modest', 'middle', 'wealthy'] as const),
-        lifestyle: rng.pick(LifestyleSchema.options),
+        origin: rng.pick(OriginSchema.options),
+        adolescence: rng.pick(AdolescenceSchema.options),
         entourage: rng.pick(EntourageSchema.options),
         identity: rollIdentity('US', seed),
       },

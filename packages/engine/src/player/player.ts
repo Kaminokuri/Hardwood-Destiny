@@ -3,29 +3,41 @@ import { AttributesSchema } from './attributes';
 import { BodySchema, GeneticsSchema } from './growth';
 import { PositionSchema } from './positions';
 
-/** Milieu social (étape « Origine »). */
+/** Milieu social de la famille : tiré selon le parcours d'origine (argent de départ, frais de scolarité). */
 export const FamilyBackgroundSchema = z.enum(['modest', 'middle', 'wealthy']);
 export type FamilyBackground = z.infer<typeof FamilyBackgroundSchema>;
 
-/** Personnalité du jeune joueur (étape « Style de vie »). */
-export const LifestyleSchema = z.enum([
-  'gym_rat',
-  'streetballer',
-  'student',
-  'showman',
-  'carefree',
+/** Parcours d'origine (étape « Origine ») : ce qui a forgé le joueur avant ses 14 ans. */
+export const OriginSchema = z.enum([
+  'academy',
+  'pro_parent',
+  'playground',
+  'other_sport',
+  'late_bloomer',
 ]);
-export type Lifestyle = z.infer<typeof LifestyleSchema>;
+export type Origin = z.infer<typeof OriginSchema>;
 
-/** Cercle proche (étape « Entourage »). */
-export const EntourageSchema = z.enum([
-  'involved_parents',
-  'single_mother',
-  'former_player_brother',
-  'aau_mentor',
-  'distant_family',
-]);
+/** Mode de vie de l'adolescent (étape « Adolescence ») : discipline contre plaisir. */
+export const AdolescenceSchema = z.enum(['pro_hygiene', 'balanced', 'good_life']);
+export type Adolescence = z.infer<typeof AdolescenceSchema>;
+
+/** Qui gère les intérêts du joueur (étape « Entourage »), avec des suites toute la carrière. */
+export const EntourageSchema = z.enum(['family', 'agent', 'crew']);
 export type Entourage = z.infer<typeof EntourageSchema>;
+
+/** Rêve de gosse (étape « Rêve ») : accompli, il rapporte sa mise ; inachevé, il la coûte. */
+export const DreamSchema = z.enum([
+  'nba',
+  'family',
+  'national_team',
+  'national_medal',
+  'all_star',
+  'nba_ring',
+  'euroleague',
+  'fr_champion',
+  'mvp',
+]);
+export type Dream = z.infer<typeof DreamSchema>;
 
 export const HandSchema = z.enum(['right', 'left']);
 
@@ -42,9 +54,11 @@ const BirthPlaceSchema = z.object({ region: z.string().min(1), cityId: z.string(
 export const PlayerSetupSchema = z.object({
   nationality: z.string().length(2),
   position: PositionSchema,
-  background: FamilyBackgroundSchema,
-  lifestyle: LifestyleSchema,
+  origin: OriginSchema,
+  adolescence: AdolescenceSchema,
   entourage: EntourageSchema,
+  /** Toujours choisi à la création ; absent pour rejouer le défi d'une carrière d'avant la 2.4. */
+  dream: DreamSchema.optional(),
   /** Identité générée (voir `rollIdentity`). */
   identity: z.object({
     firstName: NameSchema,
@@ -67,8 +81,11 @@ export const PlayerSchema = z.object({
     homeRegion: z.string(),
     hand: HandSchema,
     background: FamilyBackgroundSchema,
-    lifestyle: LifestyleSchema,
+    origin: OriginSchema,
+    adolescence: AdolescenceSchema,
     entourage: EntourageSchema,
+    /** Absent pour une carrière commencée avant la 2.4. */
+    dream: DreamSchema.optional(),
   }),
   position: z.object({ primary: PositionSchema, secondary: PositionSchema.optional() }),
   body: BodySchema,

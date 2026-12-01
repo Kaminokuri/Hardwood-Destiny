@@ -9,7 +9,7 @@ import { INITIAL_SPONSORS } from '../career/pro/sponsors';
 import { isValidBirthPlace } from '../player/identity';
 import { PlayerSetupSchema, type PlayerSetup } from '../player/player';
 import type { Duel } from '../modes/duel';
-import { INITIAL_STATUS, initialRelations } from './initial';
+import { INITIAL_STATUS, initialRelations, initialStatus } from './initial';
 import { Rng } from './rng';
 import { FIRST_SEASON } from './season';
 import { SCHEMA_VERSION, type GameState } from './state';
@@ -73,7 +73,7 @@ export function newGame({
     clock: { season: FIRST_SEASON, turnNumber: 0, yearIndex: 0, stepIndex: 0, turnInStep: 0 },
     phase: firstPhase(validSetup.nationality),
     player,
-    status: { ...INITIAL_STATUS },
+    status: { ...INITIAL_STATUS, ...initialStatus(validSetup) },
     relations: initialRelations(validSetup.entourage),
     flags: [],
     story: {
@@ -83,7 +83,7 @@ export function newGame({
     },
     career: { seasons: [] },
     academics,
-    finances: initialFinances(validSetup.background, homeCurrency(validSetup.nationality)),
+    finances: initialFinances(player.identity.background, homeCurrency(validSetup.nationality)),
     ncaa: { ...INITIAL_NCAA },
     pro: { ...INITIAL_PRO },
     sponsors: { ...INITIAL_SPONSORS, contracts: [] },

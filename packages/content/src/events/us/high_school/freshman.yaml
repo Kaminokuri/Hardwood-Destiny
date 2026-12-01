@@ -273,7 +273,7 @@
 
 - id: hs.janitor_keys
   phase: high_school
-  when: { flags: [hs_started], lifestyle: [gym_rat], stage: [preseason, regular_season] }
+  when: { flags: [hs_started], adolescence: [pro_hygiene], stage: [preseason, regular_season] }
   once: true
   weight: 25
   scene: { location: hs_gym, mood: calm }
@@ -299,7 +299,7 @@
 
 - id: hs.street_tournament
   phase: high_school
-  when: { flags: [hs_started], lifestyle: [streetballer], stage: [preseason, regular_season] }
+  when: { flags: [hs_started], origin: [playground], stage: [preseason, regular_season] }
   once: true
   weight: 25
   scene: { location: street_court, with: friend, mood: fun }
@@ -332,7 +332,7 @@
 
 - id: hs.honors_class
   phase: high_school
-  when: { flags: [hs_started], lifestyle: [student], stage: [preseason, regular_season] }
+  when: { flags: [hs_started], adolescence: [balanced], stage: [preseason, regular_season] }
   once: true
   weight: 25
   scene: { location: school, with: teacher, mood: calm }
@@ -356,7 +356,7 @@
 
 - id: hs.viral_dunk
   phase: high_school
-  when: { flags: [hs_started], lifestyle: [showman], stage: [preseason, regular_season] }
+  when: { flags: [hs_started], adolescence: [good_life], stage: [preseason, regular_season] }
   once: true
   weight: 25
   scene: { location: school, with: friend, mood: celebration }
@@ -382,7 +382,7 @@
 
 - id: hs.skip_practice
   phase: high_school
-  when: { flags: [hs_started], lifestyle: [carefree], stage: [preseason, regular_season] }
+  when: { flags: [hs_started], adolescence: [good_life], stage: [preseason, regular_season] }
   once: true
   weight: 25
   scene: { location: street_court, with: friend, mood: fun }
@@ -412,7 +412,7 @@
 
 - id: hs.parent_camera
   phase: high_school
-  when: { flags: [hs_started], entourage: [involved_parents], stage: [preseason, regular_season] }
+  when: { flags: [hs_started], entourage: [family], stage: [preseason, regular_season] }
   once: true
   weight: 25
   scene: { location: home, with: parent, mood: tense }
@@ -438,7 +438,13 @@
 
 - id: hs.double_shift
   phase: high_school
-  when: { flags: [hs_started], entourage: [single_mother], stage: [preseason, regular_season] }
+  when:
+    {
+      flags: [hs_started],
+      entourage: [family],
+      background: [modest],
+      stage: [preseason, regular_season],
+    }
   once: true
   weight: 25
   scene: { location: home, with: mother, mood: sad }
@@ -465,8 +471,7 @@
 
 - id: hs.brother_playground
   phase: high_school
-  when:
-    { flags: [hs_started], entourage: [former_player_brother], stage: [preseason, regular_season] }
+  when: { flags: [hs_started], origin: [playground], stage: [preseason, regular_season] }
   once: true
   weight: 25
   scene: { location: street_court, with: brother, mood: fun }
@@ -484,7 +489,7 @@
 
 - id: hs.aau_invite
   phase: high_school
-  when: { flags: [hs_started], entourage: [aau_mentor], stage: [preseason, regular_season] }
+  when: { flags: [hs_started], entourage: [agent], stage: [preseason, regular_season] }
   once: true
   weight: 25
   scene: { location: hs_gym, with: mentor, mood: tense }
@@ -508,7 +513,7 @@
 
 - id: hs.ride_home
   phase: high_school
-  when: { flags: [hs_started], entourage: [distant_family], stage: [preseason, regular_season] }
+  when: { flags: [hs_started], entourage: [crew], stage: [preseason, regular_season] }
   once: true
   weight: 25
   scene: { location: hs_gym, mood: sad }

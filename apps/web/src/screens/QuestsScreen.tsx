@@ -34,9 +34,6 @@ export function QuestsScreen({ profile, today, onReroll, onBack }: QuestsScreenP
       <h2 className="screen-title">{t('quests.title')}</h2>
 
       <section className="panel streak-card">
-        <span className="streak-flame" aria-hidden>
-          🔥
-        </span>
         <strong className="streak-count">{streak.current}</strong>
         <span>{t('quests.streakDays', { count: streak.current })}</span>
         <p className="notice">
@@ -49,7 +46,7 @@ export function QuestsScreen({ profile, today, onReroll, onBack }: QuestsScreenP
             <strong>{streak.best}</strong> {t('quests.best')}
           </span>
           <span>
-            <strong>🪙 {profile.tokens}</strong> {t('quests.tokens')}
+            <strong>{profile.tokens}</strong> {t('quests.tokens')}
           </span>
         </div>
       </section>
@@ -73,7 +70,7 @@ export function QuestsScreen({ profile, today, onReroll, onBack }: QuestsScreenP
               )}
             </div>
             <span className="quest-reward">
-              {done ? '✅' : '○'} +{QUEST_REWARDS[quest.tier]}
+              {done ? '✓' : '○'} +{QUEST_REWARDS[quest.tier]}
             </span>
           </article>
         );
@@ -93,7 +90,7 @@ export function QuestsScreen({ profile, today, onReroll, onBack }: QuestsScreenP
           </small>
         </div>
         <span className="quest-reward">
-          {progress.done ? '✅' : '○'} +{WEEKLY_REWARD}
+          {progress.done ? '✓' : '○'} +{WEEKLY_REWARD}
         </span>
       </article>
 
@@ -103,7 +100,7 @@ export function QuestsScreen({ profile, today, onReroll, onBack }: QuestsScreenP
           <strong>{t(`quests.list.${legendary.id}`)}</strong>
         </div>
         <span className="quest-reward">
-          {progress.legendaryDone ? '✅' : '○'} +{QUEST_REWARDS.legendary}
+          {progress.legendaryDone ? '✓' : '○'} +{QUEST_REWARDS.legendary}
         </span>
       </article>
 

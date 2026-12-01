@@ -160,20 +160,20 @@ export function SharePanel({ state }: { state: GameState }) {
       <div className="share-actions">
         {'share' in navigator && (
           <button className="button" onClick={() => void share()}>
-            📤 {t('share.share')}
+            {t('share.share')}
           </button>
         )}
         {image && (
           <a className="button button-ghost" href={image.url} download={fileName}>
-            🖼️ {t('share.download')}
+            {t('share.download')}
           </a>
         )}
         <button className="button button-ghost" onClick={() => void copy('link')}>
-          🔗{' '}
+          {' '}
           {copied === 'link' ? t('share.copied') : t(daily ? 'share.copySite' : 'share.copyLink')}
         </button>
         <button className="button button-ghost" onClick={() => void copy('text')}>
-          📝 {copied === 'text' ? t('share.copied') : t('share.copyText')}
+          {copied === 'text' ? t('share.copied') : t('share.copyText')}
         </button>
       </div>
     </section>

@@ -72,11 +72,25 @@ export {
   type Cup,
   type WorldState,
 } from './career/europe/leagues';
-export { academyRequirement, type AcademyOffer, type YouthClubChoice } from './career/europe/formation';
+export {
+  academyRequirement,
+  type AcademyOffer,
+  type YouthClubChoice,
+} from './career/europe/formation';
 export { clubCoach, type Coach } from './career/europe/staff';
 export { ncaaEligible, ncaaInterest, type CollegeInterest } from './career/europe/ncaaInterest';
-export { EURO_AWARDS, CUP_ROUNDS, type CupResult, type EuroAward } from './career/europe/europeSeason';
-export { euroOffers, euroYearsLeft, proRequirement, type EuroOffer } from './career/europe/contracts';
+export {
+  EURO_AWARDS,
+  CUP_ROUNDS,
+  type CupResult,
+  type EuroAward,
+} from './career/europe/europeSeason';
+export {
+  euroOffers,
+  euroYearsLeft,
+  proRequirement,
+  type EuroOffer,
+} from './career/europe/contracts';
 
 export {
   ATTRIBUTE_GROUPS,
@@ -88,18 +102,30 @@ export {
 export { POSITIONS, type Position } from './player/positions';
 export { bodyAt, type Body, type Genetics } from './player/growth';
 export { overallRating } from './player/overall';
-export { createPlayer, STARTING_AGE } from './player/create';
+export {
+  createPlayer,
+  originPreview,
+  summaryValues,
+  ORIGINS,
+  SUMMARY_IDS,
+  STARTING_AGE,
+  type SummaryId,
+} from './player/create';
 export {
   PlayerSetupSchema,
   PlayerSchema,
   FamilyBackgroundSchema,
-  LifestyleSchema,
+  OriginSchema,
+  AdolescenceSchema,
   EntourageSchema,
+  DreamSchema,
   type PlayerSetup,
   type Player,
   type FamilyBackground,
-  type Lifestyle,
+  type Origin,
+  type Adolescence,
   type Entourage,
+  type Dream,
 } from './player/player';
 export {
   rollIdentity,
@@ -151,6 +177,7 @@ export {
   TUITION_CAPACITY,
   tuitionShare,
   currencyOf,
+  initialFinances,
   type Finances,
   type LedgerEntry,
   type ServiceId,
@@ -209,6 +236,8 @@ export {
   type HonourGroup,
 } from './legacy/honours';
 export { careerScore, type ScoreLine } from './legacy/score';
+export { DREAMS, FAMILY_TARGET, dreamChoices, dreamOutcome } from './legacy/dream';
+export { legacyCreation, legacyEntourage, type LegacyIdentity } from './save/migrations';
 export {
   BADGES,
   BADGE_CATEGORIES,

@@ -5,9 +5,10 @@ const invite: DuelInvite = {
   setup: {
     nationality: 'FR',
     position: 'PG',
-    background: 'modest',
-    lifestyle: 'gym_rat',
-    entourage: 'involved_parents',
+    origin: 'playground',
+    adolescence: 'pro_hygiene',
+    entourage: 'family',
+    dream: 'euroleague',
     identity: {
       firstName: 'Élie',
       lastName: 'Okobo-Mbappé',
@@ -28,6 +29,36 @@ describe('lien de défi', () => {
     const url = duelUrl(invite);
     expect(url.startsWith(`${SITE_URL}/?defi=`)).toBe(true);
     expect(url.split('defi=')[1]).toMatch(/^[A-Za-z0-9_-]+$/);
+  });
+
+  it('lit encore un lien d’avant la 2.4, sans rêve de gosse', () => {
+    const v1 = btoa(
+      JSON.stringify({
+        v: 1,
+        s: 'OLDSEED',
+        n: 'US',
+        p: 'SG',
+        b: 'wealthy',
+        l: 'gym_rat',
+        e: 'aau_mentor',
+        f: 'Marcus',
+        ln: 'Hill',
+        r: 'IN',
+        c: 'in.gary',
+        h: 'right',
+        from: 'Marcus Hill',
+        pts: 90,
+      }),
+    )
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=+$/, '');
+    expect(decodeDuel(v1)?.setup).toMatchObject({
+      origin: 'academy',
+      adolescence: 'pro_hygiene',
+      entourage: 'agent',
+    });
+    expect(decodeDuel(v1)?.setup.dream).toBeUndefined();
   });
 
   it('refuse un lien abîmé ou trafiqué', () => {

@@ -7,20 +7,6 @@ import { useQuietFocus } from '../hooks/useQuietFocus';
 import { useSchoolName } from '../hooks/useSchoolName';
 import { useTeamName } from '../hooks/useTeamName';
 
-const ICON: Record<TeamChange['kind'], string> = {
-  trade: '🔁',
-  signed: '✍️',
-  nba: '🏀',
-  g_league: '🏀',
-  europe: '✈️',
-  club: '🧳',
-  loan: '⏱️',
-  loan_return: '🏠',
-  college: '🎓',
-  college_transfer: '🎓',
-  school: '🏫',
-};
-
 /** Nom d'une équipe, quel que soit son type (NBA, club européen, université, lycée). */
 export function useAnyTeamName(state: GameState) {
   const teamName = useTeamName(state);
@@ -58,9 +44,6 @@ export function TeamChangeAnnouncement({
   return (
     <div className="celebration team-change" role="dialog" aria-modal="true" aria-label={to}>
       <div className="celebration-card team-change-card">
-        <div className="team-change-icon" aria-hidden="true">
-          {ICON[change.kind]}
-        </div>
         <p className="celebration-kicker">{t(`teamChange.titles.${change.kind}`)}</p>
         <TeamLogo id={change.to} label={to} size="lg" />
         <h2 className="celebration-title">{to}</h2>

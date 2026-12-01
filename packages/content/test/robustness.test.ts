@@ -1,9 +1,9 @@
 import {
   ContentPackSchema,
   EntourageSchema,
-  FamilyBackgroundSchema,
   GameStateSchema,
-  LifestyleSchema,
+  AdolescenceSchema,
+  OriginSchema,
   POSITIONS,
   Rng,
   acknowledgeOutcome,
@@ -55,8 +55,8 @@ describe('robustesse : carrières complètes', () => {
           setup: {
             nationality: 'US',
             position: rng.pick(POSITIONS),
-            background: rng.pick(FamilyBackgroundSchema.options),
-            lifestyle: rng.pick(LifestyleSchema.options),
+            origin: rng.pick(OriginSchema.options),
+            adolescence: rng.pick(AdolescenceSchema.options),
             entourage: rng.pick(EntourageSchema.options),
             identity: rollIdentity('US', seed),
           },

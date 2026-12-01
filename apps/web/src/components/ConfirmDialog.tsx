@@ -40,7 +40,7 @@ export function ConfirmDialog({
         onClick={(e) => e.stopPropagation()}
       >
         <h2 id="dialog-title" className="dialog-title">
-          ⚠️ {title}
+          {title}
         </h2>
         <p id="dialog-message">{message}</p>
         <div className="actions actions-row">

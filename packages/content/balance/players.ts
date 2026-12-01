@@ -5,8 +5,8 @@ import { rawContent } from '../src';
 import {
   ContentPackSchema,
   EntourageSchema,
-  FamilyBackgroundSchema,
-  LifestyleSchema,
+  AdolescenceSchema,
+  OriginSchema,
   POSITIONS,
   Rng,
   acknowledgeOutcome,
@@ -104,8 +104,8 @@ export function play(seed: string, smart: boolean, nation = 'US'): GameState {
       setup: {
         nationality: nation,
         position: rng.pick(POSITIONS),
-        background: rng.pick(FamilyBackgroundSchema.options),
-        lifestyle: rng.pick(LifestyleSchema.options),
+        origin: rng.pick(OriginSchema.options),
+        adolescence: rng.pick(AdolescenceSchema.options),
         entourage: rng.pick(EntourageSchema.options),
         identity: rollIdentity(nation, seed),
       },

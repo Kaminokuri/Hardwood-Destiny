@@ -4,6 +4,7 @@ import type { Rng } from '../../core/rng';
 import type { GameState } from '../../core/state';
 import { overallRating } from '../../player/overall';
 import { SchoolSchema, transferTarget } from '../../player/school';
+import { luckySurprise } from '../surprise';
 import { amateurClubId, ensureWorld, EuroContractSchema, type EuroContract } from './europe';
 
 /**
@@ -21,6 +22,8 @@ export const YouthClubChoiceSchema = z.object({
   clubId: z.string(),
   /** Niveau insuffisant : l'option est affichée mais verrouillée. */
   locked: z.boolean().optional(),
+  /** Offre surprise : le centre de formation veut le joueur malgré son niveau. */
+  surprise: z.boolean().optional(),
 });
 export type YouthClubChoice = z.infer<typeof YouthClubChoiceSchema>;
 
@@ -92,7 +95,11 @@ export function youthClubChoices(state: GameState): YouthClubChoice[] {
       id: 'd',
       kind: 'u15_elite',
       clubId: elite.id,
-      ...(overall < u15EliteOverall ? { locked: true } : {}),
+      ...(overall < u15EliteOverall
+        ? luckySurprise(state)
+          ? { surprise: true }
+          : { locked: true }
+        : {}),
     });
   }
   return choices;

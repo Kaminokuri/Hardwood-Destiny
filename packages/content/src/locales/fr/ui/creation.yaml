@@ -11,29 +11,64 @@ creation:
     nationality: Nationalité
     position: Poste
     origin: Origine
-    lifestyle: Style de vie
+    adolescence: Adolescence
     entourage: Entourage
+    dream: Rêve
     recap: Récapitulatif
   nationality:
     title: Ta nationalité
+    subtitle: Le pays qui t'a vu tomber amoureux du basket.
   position:
     title: Ton poste
-    intro: Tu choisis ton poste, mais ta croissance décidera si tu pourras le garder.
+    subtitle: Ta croissance décidera si tu pourras le garder.
   origin:
     title: Ton origine
+    subtitle: Ce qui t'a forgé avant tes 14 ans.
     birthPlace: 'Tu es né à {{city}}, {{region}}.'
-    birthPlaceHint: Ton lycée sera choisi dans ta région, au début de ta carrière.
-    background: Milieu social
-  lifestyle:
-    title: Ton style de vie
-    intro: Qui es-tu, en dehors des entraînements ?
+  adolescence:
+    title: Ton adolescence
+    subtitle: 'Tes soirées, tes nuits, ton assiette : tout finit par se voir sur le terrain.'
   entourage:
     title: Ton entourage
-    intro: Ceux qui t'accompagnent depuis le début.
+    subtitle: Ceux qui parlent pour toi, avant même que tu signes quoi que ce soit.
+  dream:
+    title: Ton rêve de gosse
+    subtitle: "Ce que tu imaginais à huit ans, au fond de ton lit. S'il se réalise, tu gagnes sa mise en points ; sinon, tu la perds."
+    stake: 'Mise : ±{{points}} pts'
+    target: 'Fortune visée : {{amount}} gagnés en carrière'
   recap:
     title: Ton destin commence
+    subtitle: Dernière vérification avant le premier entraînement.
     rerollName: Changer de nom
     born: 'Né à {{city}}, {{region}}'
+  summary:
+    shooting: Tir
+    game: Jeu
+    defense: Déf
+    physical: Phy
+    mental: Men
+    reputation: Rép
+
+scouting:
+  title: Les recruteurs t'ont repéré
+  subtitle: Ils sont venus te voir jouer. Choisis où tu passeras ta première saison.
+  surprise: "Personne ne s'y attendait : ils ont fait le déplacement rien que pour toi."
+  tags:
+    public: Public
+    private: Privé
+    national_prep: Prep nationale
+    home_club: Ta ville
+    top_club: Régional
+    pole: Pôle Espoirs
+    u15_elite: Centre de formation
+  pitch:
+    public: 'Le lycée du quartier : du temps de jeu tout de suite, et tes amis dans les tribunes.'
+    private: 'Un vrai programme, un coach exigeant et des recruteurs qui passent plus souvent.'
+    national_prep: "L'élite du pays, des matchs télévisés : chaque soir, tu joues contre de futurs pros."
+    home_club: 'Le club où tu as appris à dribbler : tes potes, et la balle dans tes mains.'
+    top_club: 'Plus de niveau, plus de concurrence : il faudra gagner ta place.'
+    pole: 'Internat, entraînement tous les jours : le premier pas vers le haut niveau.'
+    u15_elite: 'Un club professionnel te prend sous son aile dès 14 ans.'
 
 hand:
   right: Droitier
@@ -42,71 +77,94 @@ hand:
 positions:
   PG:
     short: Meneur
-    description: Le cerveau de l'équipe. Dribble, passe, vitesse. Souvent le plus petit sur le terrain.
+    description: "Le cerveau de l'équipe. Tu touches tous les ballons : quand on gagne, on parle de ta vision ; quand on perd, de tes balles perdues."
   SG:
     short: Arrière
-    description: Le shooteur. Adresse à trois points, création de tir, défense sur l'extérieur.
+    description: "Le shooteur. Les soirs d'adresse, tu fais lever la salle ; les soirs sans, tout le monde compte tes briques."
   SF:
     short: Ailier
-    description: Le couteau suisse. Attaque, défense, athlétisme. Polyvalent par nature.
+    description: "Le couteau suisse. Tu attaques, tu défends, tu cours : moins de gloire dans les statistiques, mais les coachs t'adorent."
   PF:
     short: Ailier fort
-    description: Le travailleur de l'ombre. Rebond, jeu au poste, puissance près du cercle.
+    description: "Le travailleur de l'ombre. Rebonds, écrans, coups d'épaule : tu fais briller les autres, et ça se voit moins."
   C:
     short: Pivot
-    description: Le gardien de la raquette. Contres, rebonds, domination intérieure. Le plus grand.
+    description: "Le gardien de la raquette. Tu règnes sur les rebonds et les contres… même si le jeu moderne se demande s'il a encore besoin de toi."
 
-lifestyles:
-  gym_rat:
-    label: Rat de salle
-    description: 'Toujours le premier arrivé, le dernier parti. Bonus : éthique de travail, endurance, force. Malus : leadership.'
-  streetballer:
-    label: Streetballer
-    description: 'Formé sur les playgrounds. Bonus : dribble, finition, sang-froid. Malus : QI basket, défense.'
-  student:
-    label: Studieux
-    description: 'Le basket et les cours avec le même sérieux. Bonus : QI basket, sang-froid, lancers francs.'
-  showman:
-    label: Showman
-    description: 'Le spectacle avant tout. Bonus : dunk, dribble, passe, leadership. Malus : éthique de travail.'
-  carefree:
-    label: Insouciant
-    description: 'Du talent, peu de pression. Bonus : sang-froid, vitesse, détente. Malus : éthique de travail.'
+origins:
+  academy:
+    label: Académie de formation
+    description: Des coachs, de la vidéo et des fondamentaux répétés depuis tes 10 ans.
+  pro_parent:
+    label: Fils d'ancien pro
+    description: Un nom que les recruteurs connaissent déjà… et une ombre dont il faut sortir.
+  playground:
+    label: Enfant des playgrounds
+    description: Tout appris dehors, à cinq contre cinq jusqu'à la nuit, sur un panier sans filet.
+  other_sport:
+    label: Venu d'un autre sport
+    description: Champion de saut en hauteur à 12 ans. Le ballon, tu l'apprivoises encore.
+  late_bloomer:
+    label: Poussée de croissance tardive
+    description: Le plus petit de l'équipe jusqu'à 13 ans, alors tu as appris à faire jouer les autres.
+
+adolescences:
+  pro_hygiene:
+    label: Discipline de fer
+    description: Réveil à 6 h, shooting avant les cours, régime sans sucre. Tu rates les soirées, jamais les entraînements.
+  balanced:
+    label: Équilibré
+    description: Sérieux sur le parquet, un peu de vie en dehors. Un match en ville le samedi, des jeux vidéo le dimanche.
+  good_life:
+    label: Le roi des soirées
+    description: Les sorties, les stories, les playgrounds jusqu'à minuit. Tu es partout… sauf dans ton lit.
 
 entourages:
-  involved_parents:
-    label: Parents très présents
-    description: 'Une famille derrière toi à chaque match. Bonus : éthique de travail, sang-froid.'
-  single_mother:
-    label: Mère seule
-    description: 'Elle se sacrifie pour ton rêve. Bonus : éthique de travail, leadership, sang-froid.'
-  former_player_brother:
-    label: Grand frère ancien joueur
-    description: 'Il a joué en fac et te transmet tout. Bonus : QI basket, tir, défense.'
-  aau_mentor:
-    label: Coach AAU mentor
-    description: 'Un coach de circuit qui croit en toi. Bonus : QI basket, dribble, tir à 3 points.'
-  distant_family:
-    label: Famille distante
-    description: 'Le basket, tu t’y es mis seul. Bonus : leadership. Malus : sang-froid.'
+  family:
+    label: Tes parents aux commandes
+    description: "Ils gèrent l'école, l'argent et les coups de fil des recruteurs. Rien ne se signe sans eux."
+  agent:
+    label: Un agent qui voit grand
+    description: Il t'a repéré sur un tournoi à 13 ans. Il te promet le sommet, et il prendra sa part.
+  crew:
+    label: Les potes du quartier
+    description: Tes amis d'enfance te suivent partout. Fidèles, bruyants, parfois dangereux pour ta réputation.
 
-backgrounds:
-  modest:
-    label: Modeste
-    description: 'Peu de moyens, beaucoup de caractère. Bonus : éthique de travail, sang-froid, leadership.'
-  middle:
-    label: Classe moyenne
-    description: 'Une famille qui soutient sans excès. Bonus : QI basket, éthique de travail.'
-  wealthy:
-    label: Aisé
-    description: "Coachs privés depuis l'enfance. Bonus : technique et adresse. Malus : éthique de travail."
+dreams:
+  nba:
+    label: Jouer en NBA
+    description: Tu connaissais tous les joueurs de la ligue avant tes tables de multiplication.
+  family:
+    label: Mettre les miens à l'abri
+    description: Tu as grandi dans un appartement trop petit. Un jour, tu offriras une maison à ta mère.
+  national_team:
+    label: Porter le maillot de mon pays
+    description: Tu chantais l'hymne devant la télé, la main sur le cœur.
+  national_medal:
+    label: Une médaille avec mon pays
+    description: "Une médaille autour du cou, et l'hymne qui résonne rien que pour toi."
+  all_star:
+    label: Être All-Star
+    description: Le week-end des étoiles, tu le regardais en entier, même le concours de dunks à 3 h du matin.
+  nba_ring:
+    label: Une bague de champion NBA
+    description: "Tu t'entraînais au dernier tir des Finales dans l'allée, en comptant à rebours."
+  euroleague:
+    label: Gagner l'EuroLeague
+    description: Le Final Four, tu le suivais chaque printemps sur le téléphone de ton père.
+  fr_champion:
+    label: Champion de France
+    description: 'Chaque juin, la finale du championnat à la télé : un jour, ce sera toi qui soulèveras le trophée.'
+  mvp:
+    label: Devenir MVP
+    description: Élu meilleur joueur de la ligue, ne serait-ce qu'une saison. Ton nom à côté des plus grands.
 
 cast:
   coach: Ton coach
   parent: Ta famille
   mother: Ta mère
   brother: Ton grand frère
-  mentor: Ton coach AAU
+  mentor: Ton agent
   teammate: Un coéquipier
   rival: Tyrell Banks
   teacher: Ta professeure
@@ -122,16 +180,6 @@ byNation:
       team: Équipe de France
     cast:
       mentor: Ton éducateur
-    creation:
-      origin:
-        birthPlaceHint: Tu commenceras au club de basket de ta ville.
-    entourages:
-      aau_mentor:
-        label: Éducateur de quartier
-        description: "L'éducateur du city stade, qui croit en toi plus que personne. Bonus : QI basket, dribble, tir à 3 points."
-      former_player_brother:
-        label: Grand frère ancien joueur
-        description: 'Il a joué en Nationale et te transmet tout. Bonus : QI basket, tir, défense.'
 
 # Personnages des textes quand aucun nom n'est connu.
 people:

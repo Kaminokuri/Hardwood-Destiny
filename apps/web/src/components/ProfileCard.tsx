@@ -1,6 +1,7 @@
 import { cityName } from '@hd/data';
 import {
   ATTRIBUTE_GROUPS,
+  DREAMS,
   ageOn,
   overallRating,
   seasonStartDate,
@@ -17,7 +18,6 @@ import {
 } from '../lib/format';
 import { AttributeBar } from './AttributeBar';
 import { Badge } from './Badge';
-import { PlayerFigure } from './PlayerFigure';
 
 interface ProfileCardProps {
   state: GameState;
@@ -39,7 +39,6 @@ export function ProfileCard({ state }: ProfileCardProps) {
       <Badge label={badge} title={clock.season} />
 
       <div className="profile-hero">
-        <PlayerFigure heightCm={body.heightCm} weightKg={body.weightKg} />
         <div className="profile-id">
           <p className="profile-headline">
             <span>{t('profile.age', { age })}</span>
@@ -72,12 +71,21 @@ export function ProfileCard({ state }: ProfileCardProps) {
               {cityName(identity.nationality, identity.birthPlace.cityId)},{' '}
               {regionName(identity.nationality, identity.birthPlace.region)}
             </dd>
-            <dt>{t('profile.background')}</dt>
-            <dd>{t(`backgrounds.${identity.background}.label`)}</dd>
-            <dt>{t('profile.lifestyle')}</dt>
-            <dd>{t(`lifestyles.${identity.lifestyle}.label`)}</dd>
+            <dt>{t('profile.origin')}</dt>
+            <dd>{t(`origins.${identity.origin}.label`)}</dd>
+            <dt>{t('profile.adolescence')}</dt>
+            <dd>{t(`adolescences.${identity.adolescence}.label`)}</dd>
             <dt>{t('profile.entourage')}</dt>
             <dd>{nt(`entourages.${identity.entourage}.label`)}</dd>
+            {identity.dream && (
+              <>
+                <dt>{t('profile.dream')}</dt>
+                <dd>
+                  {t(`dreams.${identity.dream}.label`)} ·{' '}
+                  {t('creation.dream.stake', { points: DREAMS[identity.dream].stake })}
+                </dd>
+              </>
+            )}
             <dt>{t('profile.hand')}</dt>
             <dd>{t(`hand.${identity.hand}`)}</dd>
           </dl>

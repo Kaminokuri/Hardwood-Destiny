@@ -43,9 +43,7 @@ export function describeScene(state: GameState, scene: GameEvent['scene']): Scen
   const actors: SceneActor[] = [
     { role: 'player', heightCm: body.heightCm, weightKg: body.weightKg, name: identity.firstName },
   ];
-  // La « famille » d'un joueur élevé par sa mère seule, c'est sa mère.
-  const role =
-    scene.with === 'parent' && identity.entourage === 'single_mother' ? 'mother' : scene.with;
+  const role = scene.with;
   if (role) actors.push({ role, ...CAST_BODY[role] });
   return {
     location: scene.location,

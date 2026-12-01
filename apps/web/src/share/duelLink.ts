@@ -1,4 +1,12 @@
-import { DuelSchema, PlayerSetupSchema, type Duel, type PlayerSetup } from '@hd/engine';
+import {
+  DuelSchema,
+  PlayerSetupSchema,
+  legacyCreation,
+  legacyEntourage,
+  type Duel,
+  type LegacyIdentity,
+  type PlayerSetup,
+} from '@hd/engine';
 
 /** Adresse publique du jeu, utilisée sur la carte de partage et dans les liens de défi. */
 export const SITE_URL = 'https://hardwood-destiny.matheo-fauvel.fr';
@@ -25,18 +33,19 @@ const fromBase64Url = (code: string) => {
   return new TextDecoder().decode(bytes);
 };
 
-/** Code compact d'un défi (version 1). */
+/** Code compact d'un défi (version 2, depuis la 2.4 : parcours, adolescence, entourage, rêve). */
 export function encodeDuel({ setup, seed, duel }: DuelInvite): string {
   const { identity } = setup;
   return toBase64Url(
     JSON.stringify({
-      v: 1,
+      v: 2,
       s: seed,
       n: setup.nationality,
       p: setup.position,
-      b: setup.background,
-      l: setup.lifestyle,
+      o: setup.origin,
+      a: setup.adolescence,
       e: setup.entourage,
+      ...(setup.dream ? { d: setup.dream } : {}),
       f: identity.firstName,
       ln: identity.lastName,
       r: identity.birthPlace.region,
@@ -53,13 +62,29 @@ export function encodeDuel({ setup, seed, duel }: DuelInvite): string {
 export function decodeDuel(code: string): DuelInvite | undefined {
   try {
     const raw = JSON.parse(fromBase64Url(code)) as Record<string, unknown>;
-    if (raw.v !== 1 || typeof raw.s !== 'string' || raw.s.length > 40) return undefined;
+    if ((raw.v !== 1 && raw.v !== 2) || typeof raw.s !== 'string' || raw.s.length > 40)
+      return undefined;
+    // Lien d'avant la 2.4 (version 1) : les anciens choix sont traduits, sans rêve de gosse.
+    const creation =
+      raw.v === 1
+        ? {
+            ...legacyCreation({
+              background: raw.b as LegacyIdentity['background'],
+              lifestyle: String(raw.l),
+              entourage: String(raw.e),
+            }),
+            entourage: legacyEntourage(String(raw.e)),
+          }
+        : {
+            origin: raw.o,
+            adolescence: raw.a,
+            entourage: raw.e,
+            ...(raw.d ? { dream: raw.d } : {}),
+          };
     const setup = PlayerSetupSchema.safeParse({
       nationality: raw.n,
       position: raw.p,
-      background: raw.b,
-      lifestyle: raw.l,
-      entourage: raw.e,
+      ...creation,
       identity: {
         firstName: raw.f,
         lastName: raw.ln,

@@ -5,8 +5,7 @@ export function DiceButton({ onClick, label }: { onClick: () => void; label?: st
   const text = label ?? t('creation.dice');
   return (
     <button type="button" className="dice" onClick={onClick} title={text} aria-label={text}>
-      <span aria-hidden="true">🎲</span>
-      {label && <span>{label}</span>}
+      <span>{text}</span>
     </button>
   );
 }

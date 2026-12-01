@@ -71,6 +71,7 @@ pro:
   nbaContext: 'NBA · {{team}} · {{role}} · {{age}} ans'
   nbaContextPreseason: 'NBA · {{team}} · {{season}} · {{age}} ans'
   injured: "Blessé : encore {{count}} match(s) d'absence"
+  injuryLabel: Blessure
   injury:
     minor: "Blessure légère : {{count}} match(s) d'absence"
     moderate: "Blessure sérieuse : {{count}} matchs d'absence"

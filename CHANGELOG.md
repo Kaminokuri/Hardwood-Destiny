@@ -3,6 +3,31 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
+## [2.4.0] « Colonel Silver » — 2026-12-01
+
+La nouvelle création, premier pas de la refonte de la carrière : une étape par écran, des parcours de vie, un rêve de gosse à miser et les recruteurs qui viennent te voir jouer.
+
+### Ajouté
+
+- Nouvelle création du joueur (2.4.0-broly.2), une étape par écran avec de grandes cartes à choisir : nationalité, poste, origine, adolescence, entourage, rêve de gosse, puis le récapitulatif. Chaque étape a sa phrase d'ambiance ; choisir une carte fait passer à la suivante.
+  - **Origine** : cinq parcours de vie (académie de formation, fils d'ancien pro, enfant des playgrounds, venu d'un autre sport, poussée de croissance tardive), chacun avec ses 5 valeurs de départ affichées pour le poste choisi (Tir, Jeu, Déf, Phy, Men) et sa réputation. Le milieu familial (argent de départ) est tiré selon le parcours. Le joueur tardif grandit plus longtemps ; l'ancien athlète a plus de marge de progression.
+  - **Adolescence** : discipline de fer, équilibré ou roi des soirées (travail, fatigue, moral, train de vie, études).
+  - **Entourage** : tes parents aux commandes, un agent qui voit grand ou les potes du quartier.
+  - **Rêve de gosse** : six rêves proposés selon la nation, de « Jouer en NBA » (±10 points) à « Devenir MVP » (±26). Accompli en fin de carrière, il rapporte sa mise ; manqué, il la coûte. Mises fixées d'après 4 000 carrières simulées (`packages/content/balance/dreams.sim.ts`).
+- « Les recruteurs t'ont repéré » (2.4.0-broly.3) : le premier choix de la carrière (lycée aux États-Unis, club des 14 ans en France) devient la dernière étape de la création, en grandes cartes : niveau (Public, Privé, Prep nationale ; Ta ville, Régional, Pôle Espoirs, Centre de formation), nom, ce que le choix représente, frais et notes du programme. Une fois sur dix, une **offre surprise** : la prep school nationale (bourse comprise) ou le centre de formation d'un club pro veut le joueur malgré son niveau.
+- Le rêve de gosse apparaît dans le profil (avec sa mise) et dans le décompte des points en fin de carrière, accompli ou manqué.
+
+### Modifié
+
+- Une carrière commencée avant la 2.4 continue : ses anciens choix (milieu, style de vie, entourage à cinq choix) sont traduits dans le nouveau modèle, sans rêve de gosse. Les anciens liens de défi restent valables.
+- Nouveau thème « Parquet » (2.4.0-broly.1) : fond orange parquet coupé d'une grande diagonale, police ronde et épaisse (Poppins), cartes blanches très arrondies, boutons en pilule, progression de la création en points. Les cartes de mode prennent des couleurs accordées à l'orange (brun espresso, sarcelle, bordeaux, ocre).
+- Plus aucun personnage ni emoji dans le jeu, sauf les drapeaux : les silhouettes des scènes, du profil et de la boutique disparaissent (les maillots sont présentés en échantillons de couleur) ; médailles, jetons et blessures sont écrits en toutes lettres ; le bouton du dé affiche « Tirer au hasard ».
+
+### Technique
+
+- Équilibre mesuré sur 1 500 carrières par profil et par nation, comparé à la 2.3 : même niveau en début de carrière (base des attributs ramenée de 36 à 34,8 pour compenser les parcours d'origine). Seules hausses : les offres surprises (centres de formation en France, grandes universités aux États-Unis).
+- Sauvegardes au format 12 ; liens de défi en version 2 (les liens de la version 1 restent lisibles).
+
 ## [2.3.0] « Bacterian » — 2026-12-01
 
 Les vrais clubs amateurs français, et un projet rangé par pays pour préparer la refonte de la carrière et le jeu mondial.

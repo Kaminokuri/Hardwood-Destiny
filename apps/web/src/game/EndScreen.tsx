@@ -14,7 +14,6 @@ import {
   type Profile,
 } from '@hd/engine';
 import { PalmaresPanel } from '../components/PalmaresPanel';
-import { BADGE_ICONS } from '../screens/BadgesScreen';
 import { useTranslation } from 'react-i18next';
 import { AcademicsPanel } from '../components/AcademicsPanel';
 import { Badge } from '../components/Badge';
@@ -91,7 +90,7 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
           <ul className="awards">
             {palmares.map((a) => (
               <li key={a}>
-                🏆 {epilogue.awards[a] > 1 ? `${epilogue.awards[a]}× ` : ''}
+                {epilogue.awards[a] > 1 ? `${epilogue.awards[a]}× ` : ''}
                 {t(`awards.${a}`)}
               </li>
             ))}
@@ -104,7 +103,7 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
         <p className="caption">{t(`end.reconversion.${epilogue.reconversion}`)}</p>
         <ul className="changes changes-secondary">
           <li>
-            💰{' '}
+            {' '}
             {t('end.earned', {
               amount: formatMoney(
                 convert(epilogue.earned, 'USD', homeCurrency(state.player.identity.nationality)),
@@ -113,15 +112,15 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
             })}
           </li>
           <li>
-            🏦 {t('end.cash', { amount: formatMoney(epilogue.cash, currencyOf(state.finances)) })}
+            {t('end.cash', { amount: formatMoney(epilogue.cash, currencyOf(state.finances)) })}
           </li>
-          {epilogue.degree && <li>🎓 {t('end.degree')}</li>}
+          {epilogue.degree && <li>{t('end.degree')}</li>}
           {epilogue.signatureShoe && (
-            <li>👟 {t('sponsors.endSignature', { brand: brandName(epilogue.signatureShoe) })}</li>
+            <li>{t('sponsors.endSignature', { brand: brandName(epilogue.signatureShoe) })}</li>
           )}
           {epilogue.sponsors.length > 0 && (
             <li>
-              🤝 {t('sponsors.endBrands', { brands: epilogue.sponsors.map(brandName).join(', ') })}
+              {t('sponsors.endBrands', { brands: epilogue.sponsors.map(brandName).join(', ') })}
             </li>
           )}
         </ul>
@@ -162,13 +161,21 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
         <h3 className="season-summary-title">{t('score.title')}</h3>
         <p className="legacy-name">
           {t('score.total', { points: score.total })}
-          {isRecord && <span className="score-record"> 👑 {t('score.record')}</span>}
+          {isRecord && <span className="score-record"> {t('score.record')}</span>}
         </p>
         <ul className="score-lines">
           {score.lines.map((l) => (
             <li key={l.id}>
-              <span>{t(`score.${l.id}`)}</span>
-              <strong>+{l.points}</strong>
+              <span>
+                {l.id.startsWith('dream_')
+                  ? t(`score.${l.id}`, {
+                      dream: t(`dreams.${state.player.identity.dream}.label`),
+                    })
+                  : t(`score.${l.id}`)}
+              </span>
+              <strong className={l.points < 0 ? 'is-danger' : undefined}>
+                {l.points < 0 ? `−${-l.points}` : `+${l.points}`}
+              </strong>
             </li>
           ))}
         </ul>
@@ -177,9 +184,7 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
             <h4>{t('badges.newBadges')}</h4>
             <ul className="awards">
               {entry.newBadges.map((b) => (
-                <li key={b}>
-                  {BADGE_ICONS[b]} {t(`badges.list.${b}.name`)}
-                </li>
+                <li key={b}>{t(`badges.list.${b}.name`)}</li>
               ))}
             </ul>
           </>
@@ -193,7 +198,7 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
             <ul className="awards">
               {profile.lastQuests.completed.map((q) => (
                 <li key={q.id}>
-                  ✅ {t(`quests.list.${q.id}`, { goal: '' })} · 🪙 +{q.tokens}
+                  {t(`quests.list.${q.id}`, { goal: '' })} · +{q.tokens} {t('quests.tokens')}
                 </li>
               ))}
             </ul>
@@ -207,7 +212,7 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
       <CareerStats state={state} />
       <div className="actions actions-row">
         <button className="button button-ghost" onClick={onBadges}>
-          🏅 {t('home.badges')}
+          {t('home.badges')}
         </button>
         <button className="button" onClick={onNewCareer}>
           {state.meta.challenge || state.meta.duel ? t('modes.menu') : t('end.newCareer')}

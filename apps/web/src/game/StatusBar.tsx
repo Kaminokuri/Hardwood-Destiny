@@ -20,7 +20,7 @@ export function StatusBar({ state }: { state: GameState }) {
       ))}
       <div className="gauge gauge-cash">
         <span className="gauge-value">
-          💰 {formatMoney(state.finances.cash, currencyOf(state.finances))}
+          {formatMoney(state.finances.cash, currencyOf(state.finances))}
         </span>
       </div>
       <div className="gauge gauge-gpa">

@@ -2,6 +2,7 @@ import { getNationData, type HighSchool } from '@hd/data';
 import { z } from 'zod';
 import type { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
+import { luckySurprise } from '../career/surprise';
 import { TUITION_CAPACITY } from './finances';
 
 /** Lycées et universités : ceux des États-Unis, quelle que soit la nationalité du joueur. */
@@ -34,6 +35,8 @@ export const SchoolChoiceSchema = z.object({
   locked: z.enum(['level', 'tuition']).optional(),
   /** Le programme offre une bourse (frais pris en charge). */
   scholarship: z.boolean().optional(),
+  /** Offre surprise : un grand programme qui veut le joueur malgré son niveau. */
+  surprise: z.boolean().optional(),
 });
 export type SchoolChoice = z.infer<typeof SchoolChoiceSchema>;
 
@@ -129,7 +132,12 @@ export function schoolChoices(state: GameState, rng: Rng, overall: number): Scho
     school.tuition > 0 &&
     (school.kind === 'real' ? overall >= requiredOverall(school) + 3 : overall >= 44);
   const capacity = TUITION_CAPACITY[identity.background];
+  const surprise = luckySurprise(state);
   return choices.map((c) => {
+    // Offre surprise : la prep school nationale veut le joueur, bourse comprise.
+    if (surprise && c.id === 'd' && lock(c.school) === 'level') {
+      return { ...c, scholarship: true, surprise: true };
+    }
     const granted = scholarship(c.school);
     const locked =
       lock(c.school) ?? (!granted && c.school.tuition > capacity ? 'tuition' : undefined);

@@ -304,26 +304,26 @@ hs:
         result: Il te raconte tout, le bon comme le moins bon. Vous êtes plus proches que jamais.
 
   aau_invite:
-    title: L'invitation du coach AAU
-    text: 'Ton coach AAU veut te voir jouer ce week-end avec les 15U, contre une équipe du circuit Nike.'
+    title: L'invitation de ton agent
+    text: "L'agent qui te suit t'a trouvé une place ce week-end avec une équipe 15U du circuit AAU, contre une équipe du circuit Nike."
     options:
       a:
         label: Y aller et jouer ton jeu
-        success: Tu tiens ton rang face à des joueurs plus âgés. Ton coach AAU est aux anges.
-        failure: Le niveau est trop haut pour l'instant. Ton coach reste confiant.
+        success: Tu tiens ton rang face à des joueurs plus âgés. Ton agent est aux anges.
+        failure: Le niveau est trop haut pour l'instant. Ton agent reste confiant.
       b:
         label: Refuser, tu es fatigué
-        result: Tu te reposes. Ton coach AAU est déçu.
+        result: Tu te reposes. Ton agent est déçu.
       c:
         label: Y aller et réclamer du temps de jeu
-        result: Il te fait confiance et te donne des minutes importantes.
+        result: Le coach de l'équipe te fait confiance et te donne des minutes importantes.
       d:
         label: Proposer d'amener un coéquipier
-        result: Ton coéquipier est ravi. Le coach AAU aussi.
+        result: 'Ton coéquipier est ravi. Ton agent un peu moins : il ne travaille pas pour lui.'
 
   ride_home:
     title: Personne pour te ramener
-    text: "Fin de l'entraînement. Tous les autres repartent avec leurs parents. Personne ne viendra te chercher, et il fait déjà nuit."
+    text: "Fin de l'entraînement. Tous les autres repartent avec leurs parents. Tes potes du quartier sont déjà loin, personne ne viendra te chercher, et il fait déjà nuit."
     options:
       a:
         label: Rentrer en courant

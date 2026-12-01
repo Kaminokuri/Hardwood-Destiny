@@ -105,7 +105,7 @@ function euroAppeal(state: GameState): number {
   const league = state.season?.league ?? last?.league ?? '';
   const euroleague = worldOf(state).cups[state.europe!.clubId] === 'euroleague' ? 6 : 0;
   const market = (EURO_LEAGUE_APPEAL[league] ?? (league.startsWith('fr.') ? 0 : 2)) + euroleague;
-  const showman = state.player.identity.lifestyle === 'showman' ? 4 : 0;
+  const showman = state.player.identity.adolescence === 'good_life' ? 4 : 0;
   const image = (state.sponsors.image - IMAGE_REST) / 4;
   const value =
     state.status.reputation * 0.4 +
@@ -140,7 +140,7 @@ export function appeal(state: GameState): number {
   );
   const team = teams.find((t) => t.id === state.pro.contract?.teamId);
   const market = ((team?.market ?? 1) - 1) * 3;
-  const showman = state.player.identity.lifestyle === 'showman' ? 4 : 0;
+  const showman = state.player.identity.adolescence === 'good_life' ? 4 : 0;
   const image = (state.sponsors.image - IMAGE_REST) / 4;
   const value =
     state.status.reputation * 0.4 + (ROLE_APPEAL[role] ?? 0) + awards + market + showman + image;

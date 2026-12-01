@@ -18,9 +18,10 @@ const content = ContentPackSchema.parse(rawContent);
 const setup: PlayerSetup = {
   nationality: 'FR',
   position: 'PG',
-  background: 'modest',
-  lifestyle: 'gym_rat',
-  entourage: 'single_mother',
+  origin: 'playground',
+  adolescence: 'pro_hygiene',
+  entourage: 'family',
+  dream: 'fr_champion',
   identity: {
     firstName: 'Yanis',
     lastName: 'Traoré',
@@ -94,7 +95,9 @@ describe('France : saison des 14 ans', () => {
     const view = getTurnView(s, content);
     if (view.kind !== 'event') throw new Error();
     expect(view.options.find((o) => o.id === 'c')!.available).toBe(false);
-    expect(view.options.find((o) => o.id === 'd')!.available).toBe(false);
+    // Le centre de formation reste fermé… sauf offre surprise des recruteurs.
+    const elite = view.options.find((o) => o.id === 'd')!;
+    expect(elite.available).toBe(!!elite.youthClub?.surprise);
   });
 
   it('va jusqu’au carrefour des 15 ans sans jamais manquer d’événement', () => {
