@@ -190,7 +190,8 @@
 
 - id: hc.senior_night
   phase: high_school
-  when: { stage: [regular_season], schoolYear: [senior] }
+  # Aussi en fin de saison depuis la 2.6 : la saison régulière senior est celle de l'engagement.
+  when: { stage: [regular_season, postseason], schoolYear: [senior] }
   once: true
   weight: 20
   scene: { location: hs_gym, with: parent, mood: celebration }

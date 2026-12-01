@@ -6,7 +6,7 @@
     "potentialMean": 64,
     "potentialSpread": 10,
     "potentialMax": 99,
-    "choiceImpact": 2.15,
+    "choiceImpact": 5.2,
     "coachingWeight": 2,
     "ageCurve": [
       {

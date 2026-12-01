@@ -75,7 +75,8 @@
       notFlags: [redshirt_used, redshirt_year],
     }
   once: true
-  weight: 40
+  # Vraie décision (2.6) : avec un seul choix en saison régulière, elle passe avant le reste.
+  weight: 3000
   scene: { location: coach_office, with: coach, mood: calm }
   options:
     - id: a

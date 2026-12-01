@@ -395,8 +395,9 @@
       notFlags: [declared_draft, went_through_draft, nba_rights],
       draft: [lottery, first_round, second_round],
     }
-  weight: 40
-  cooldown: 9
+  # Décision majeure (2.6) : un seul choix par saison régulière, elle ne doit pas se perdre.
+  weight: 5000
+  cooldown: 4
   scene: { location: home, with: agent, mood: tense }
   options:
     - id: a

@@ -235,7 +235,7 @@ export const BalanceSchema = z.object({
     potentialMean: z.number().min(40).max(95),
     potentialSpread: z.number().min(1).max(25),
     potentialMax: z.number().min(60).max(99),
-    choiceImpact: z.number().min(0.5).max(4),
+    choiceImpact: z.number().min(0.5).max(8),
     potentialFromChoices: z.number().min(0).max(2),
     ageCurve: z.array(z.object({ maxAge: z.number(), factor: z.number().min(0).max(2) })).min(1),
     coachingWeight: z.number().min(0).max(5),

@@ -74,6 +74,12 @@ const nbaSeasons = (c: GameState) => c.career.seasons.filter((s) => s.phase === 
 const nbaCareers = careers.filter((c) => nbaSeasons(c).length > 0);
 
 describe('simulation de carrières, du lycée à la retraite', () => {
+  it('joue deux à quatre choix par saison en moyenne', () => {
+    const perSeason = mean(careers.map((c) => c.log.length / Math.max(1, c.career.seasons.length)));
+    expect(perSeason).toBeGreaterThanOrEqual(3);
+    expect(perSeason).toBeLessThanOrEqual(4.5);
+  });
+
   it('va jusqu’au bout de la carrière sans blocage (étranger ou retraite)', () => {
     for (const c of careers) {
       expect(c.pending).toBeNull();
@@ -214,6 +220,21 @@ describe('simulation de carrières, du lycée à la retraite', () => {
       'sp.poach',
       'sp.tabloid',
       'sp.gala',
+      // Depuis la 2.6 (deux à quatre choix par saison) : un été ou une intersaison sans vraie
+      // décision est sauté, et le choix des playoffs NBA tombe après le premier tour. Ces
+      // événements sont gardés pour les prochaines versions (moments décisifs en 2.8).
+      'l.rest_day',
+      'c.nba_feedback',
+      'c.pro_am',
+      'c.summer_job',
+      'c.summer',
+      'c.pro_workouts',
+      'p.euro_r2',
+      'p.euro_undrafted',
+      'g.summer',
+      'g.pro_am',
+      'n.playoffs',
+      'n.game_seven',
     ]);
     // Carrières américaines : les événements de la filière européenne ont leurs propres tests.
     const american = content.events.filter(
@@ -270,7 +291,9 @@ describe('simulation de carrières, du lycée à la retraite', () => {
     expect(ppg(3)).toBeGreaterThan(ppg(0));
   });
 
-  it('propose 1 à 3 moments décisifs par saison en moyenne', () => {
+  // Depuis la 2.6, une saison n'a que deux à quatre choix : un moment décisif une saison sur deux
+  // environ (la 2.8 en fera un temps fort à part entière).
+  it('propose des moments décisifs régulièrement', () => {
     const perSeason = mean(
       careers.map(
         (c) =>
@@ -281,7 +304,7 @@ describe('simulation de carrières, du lycée à la retraite', () => {
           ).length / Math.max(1, c.career.seasons.filter((s) => s.phase !== 'euro_pro').length),
       ),
     );
-    expect(perSeason).toBeGreaterThanOrEqual(1);
+    expect(perSeason).toBeGreaterThanOrEqual(0.5);
     expect(perSeason).toBeLessThanOrEqual(3.5);
   });
 

@@ -316,6 +316,18 @@ export const SeasonStepSchema = z
     to: MonthDay,
     /** Matchs de saison régulière joués pendant la phase (répartis sur ses tours). */
     games: z.number().int().min(0).optional(),
+    /**
+     * Choix proposés pendant la phase (depuis la 2.6) : chacun fait jouer plusieurs semaines
+     * (`turns` reste le nombre de semaines de la phase). Absent : un choix par semaine.
+     */
+    choices: z.number().int().min(1).optional(),
+    /** Phase sautée s'il n'y a aucune vraie décision à prendre (intersaison, été). */
+    optional: z.boolean().optional(),
+    /**
+     * Semaines jouées d'office en entrant dans la phase, avec le choix précédent : le choix de la
+     * saison régulière tombe ainsi en pleine saison, avec un vrai contexte (bilan, forme…).
+     */
+    lead: z.number().int().min(1).optional(),
   })
   .strict();
 export type SeasonStep = z.infer<typeof SeasonStepSchema>;

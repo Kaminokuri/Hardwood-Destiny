@@ -44,7 +44,8 @@
 - id: hs.tryouts
   phase: high_school
   when: { flags: [hs_started], stage: [preseason], schoolYear: [freshman] }
-  weight: 1000
+  # Incontournable depuis la 2.6 (la saison n'a qu'un choix d'avant-saison).
+  weight: 100000
   once: true
   scene: { location: hs_gym, with: coach, mood: tense }
   options:

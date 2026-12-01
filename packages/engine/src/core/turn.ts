@@ -51,7 +51,7 @@ import { nextSeason } from './season';
 import { record as recordLedger } from '../player/finances';
 import { EXHAUSTION, applyEffects } from '../events/effects';
 import type { CalendarStep, ContentPack, Effect, EventOption, GameEvent } from '../events/schema';
-import { selectEvent } from '../events/select';
+import { hasCriticalEvent, hasDecision, selectEvent } from '../events/select';
 import { bodyAt } from '../player/growth';
 import { FOCUS_PROGRESS, applyGpa, coreGpa, eligibilityOf, gpaDrift } from '../player/academics';
 import {
@@ -113,11 +113,12 @@ import {
 } from '../season/season';
 import { totals as sumLines, record as seasonRecordOf } from '../season/season';
 import type { GameRecord, SeasonRecord } from '../season/types';
-import { gamesForTurn, turnDate } from './calendar';
+import { gamesForTurn, turnDate, weeksForChoice } from './calendar';
 import { clone } from './clone';
 import { exactAgeOn } from './date';
 import { Rng } from './rng';
-import type { GameState, Outcome } from './state';
+import type { Change, GameState, Outcome } from './state';
+import type { ServiceId } from '../player/finances';
 
 export interface OptionView {
   id: EventOption['id'];
@@ -197,10 +198,23 @@ function syncDate(state: GameState, content: ContentPack): void {
 /** Tire le prochain événement et l'enregistre dans l'état (modifié en place). */
 function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
   refreshSponsorInterest(state);
-  // L'été : les sélections nationales convoquent les meilleurs joueurs de l'année.
-  const now = currentStep(state, content);
-  if (now?.stage === 'summer' && state.clock.date) {
-    openNationalTeamInvite(state, Number(state.clock.date.slice(0, 4)));
+  for (let guard = 0; guard < 6; guard++) {
+    // L'été : les sélections nationales convoquent les meilleurs joueurs de l'année.
+    const now = currentStep(state, content);
+    if (now?.stage === 'summer' && state.clock.date) {
+      openNationalTeamInvite(state, Number(state.clock.date.slice(0, 4)));
+    }
+    // Intersaison ou été sans vraie décision : la phase est sautée (comme le mercato, elle ne
+    // s'ouvre que lorsqu'il y a quelque chose à décider).
+    if (!now?.optional || state.clock.turnInStep > 0 || hasDecision(state, content)) break;
+    // Les semaines de la phase sautée se vivent quand même : argent, repos, progression.
+    for (let w = 0; w < now.turns; w++) {
+      state.clock.turnInStep = w;
+      syncDate(state, content);
+      liveWeek(state, content, rng, now);
+    }
+    nextStep(state, content, rng, now.stage);
+    syncDate(state, content);
   }
   const event = currentStep(state, content) ? selectEvent(state, content, rng) : undefined;
   if (!event) {
@@ -430,15 +444,6 @@ interface SeasonTurn {
 
 /** NBA : All-Star à mi-saison, blessures pendant la saison régulière. */
 function nbaWeek(state: GameState, rng: Rng, turn: SeasonTurn): void {
-  const season = state.season!;
-  if (state.clock.turnInStep === 2) {
-    const line = sumLines(season.games.filter((g) => !g.playoffRound));
-    if (allStarSelection(state, line, rng)) {
-      season.awards = [...(season.awards ?? []), 'all_star'];
-      state.flags.push('all_star');
-      turn.awards = ['all_star'];
-    }
-  }
   const injury = rollInjury(state, rng, ageNow(state));
   if (injury) {
     turn.injury = { severity: injury.severity, games: injury.games };
@@ -446,17 +451,34 @@ function nbaWeek(state: GameState, rng: Rng, turn: SeasonTurn): void {
   }
 }
 
-/** Semaine d'un club pro européen : sélection pour l'All-Star Game du championnat à mi-saison. */
-function euroWeek(state: GameState, rng: Rng, turn: SeasonTurn): void {
-  const season = state.season!;
-  if (state.clock.turnInStep !== 2 || !hasEuroAllStar(season.league)) return;
-  const line = sumLines(season.games.filter((g) => !g.playoffRound));
-  if (euroAllStarSelection(state, line, leagueRosterLevel(state, season.league ?? ''), rng)) {
+/**
+ * Début de saison régulière (depuis la 2.6, un seul choix couvre toute la saison) : la sélection
+ * pour le match des étoiles se décide d'après la saison précédente, pour que l'événement du
+ * week-end All-Star puisse se présenter pendant la saison.
+ */
+function preselectAllStar(state: GameState, rng: Rng): void {
+  const season = state.season;
+  if (!season) return;
+  const previous = [...state.career.seasons].reverse().find((s) => s.phase === state.phase);
+  if (!previous) return;
+  if (state.phase === 'nba' && allStarSelection(state, previous.totals, rng)) {
+    season.awards = [...(season.awards ?? []), 'all_star'];
+    state.flags.push('all_star');
+  } else if (
+    playsEuroPro(state) &&
+    hasEuroAllStar(season.league) &&
+    euroAllStarSelection(state, previous.totals, leagueRosterLevel(state, season.league ?? ''), rng)
+  ) {
     season.awards = [...(season.awards ?? []), 'euro_all_star'];
     state.flags.push('euro_all_star');
     if (!state.flags.includes('award_euro_all_star')) state.flags.push('award_euro_all_star');
-    turn.awards = ['euro_all_star'];
   }
+}
+
+/** Entre en saison régulière : effectif, rôle, objectif, puis présélection All-Star. */
+function beginRegularSeason(state: GameState, rng: Rng, games: number, yearIndex: number): void {
+  state.season = startSeason(state, rng, games, yearIndex);
+  preselectAllStar(state, rng);
 }
 
 /** Playoffs NBA : deux tours par semaine ; bilan et récompenses à la fin des Finales. */
@@ -552,11 +574,11 @@ function playSeason(
     return euroPostseason(state, step, rng, effects);
   }
   if (step.stage === 'regular_season') {
-    state.season ??= startSeason(state, rng, step.games ?? 0, step.yearIndex);
+    if (!state.season) beginRegularSeason(state, rng, step.games ?? 0, step.yearIndex);
+    const season = state.season!;
     const games = playRegularGames(state, rng, gamesForTurn(step, state.clock.turnInStep), effects);
     const turn: SeasonTurn = { games };
     if (state.phase === 'nba') nbaWeek(state, rng, turn);
-    else if (playsEuroPro(state)) euroWeek(state, rng, turn);
     if (state.clock.turnInStep === step.turns - 1) {
       const end = ['playoffs_qualified', 'playoffs_missed', 'march_madness', 'no_tournament'];
       state.flags = state.flags.filter((f) => !end.includes(f));
@@ -564,16 +586,16 @@ function playSeason(
         state.flags.push(atLargeBid(state) ? 'march_madness' : 'no_tournament');
       else if (playsEuroPro(state)) {
         // Europe : les huit premiers du classement disputent les playoffs.
-        const { wins, losses } = seasonRecordOf(state.season);
+        const { wins, losses } = seasonRecordOf(season);
         const rank = regularSeasonRank(
           state,
-          state.season.league ?? '',
+          season.league ?? '',
           wins / Math.max(1, wins + losses),
           rng,
         );
-        state.season.rank = rank;
+        season.rank = rank;
         state.flags.push(rank <= 8 ? 'playoffs_qualified' : 'playoffs_missed');
-      } else state.flags.push(qualifies(state.season) ? 'playoffs_qualified' : 'playoffs_missed');
+      } else state.flags.push(qualifies(season) ? 'playoffs_qualified' : 'playoffs_missed');
     }
     return turn;
   }
@@ -626,16 +648,120 @@ function markProInterest(state: GameState, summary: SeasonRecord): void {
   if (!state.pro.draft && !state.pro.undrafted && age >= 19) state.flags.push('draft_eligible_gl');
 }
 
-/** Avance le calendrier d'un tour ; change de saison si besoin. */
-function advanceClock(state: GameState, content: ContentPack, rng: Rng): void {
+/** Ce qu'une semaine change en dehors des matchs. */
+interface WeekLife {
+  flow: { delta: number; cancelled: ServiceId[] };
+  dropped?: string;
+  gpaBefore: number;
+  progression: Change[];
+  newOffers: Tier[];
+  starsBefore: number;
+}
+
+/**
+ * Une semaine de vie en dehors des matchs : argent (poche, petit boulot, salaire, sponsors),
+ * fatigue et récupération, moyenne scolaire, progression, recrutement. Jouée pour chaque semaine
+ * d'un choix, et pour les semaines d'une intersaison sautée.
+ */
+function liveWeek(state: GameState, content: ContentPack, rng: Rng, step: CalendarStep): WeekLife {
+  const yearTurns =
+    phaseCalendar(state, content)?.season.reduce((sum, s) => sum + s.turns, 0) ?? undefined;
+  const flow = cashFlow(state, state.clock.turnNumber + 1, yearTurns);
+  let dropped: string | undefined;
+  if (state.finances.job)
+    state.status.fatigue = Math.min(100, state.status.fatigue + JOB_FATIGUE[state.finances.job]);
+  if (state.phase === 'nba' || playsEuroPro(state)) {
+    // Obligations des sponsors, image qui revient à la normale, clause morale après un scandale.
+    state.status.fatigue = Math.min(100, state.status.fatigue + obligationsFatigue(state));
+    dropped = scandalDrop(state, rng);
+    driftImage(state);
+  }
+  const recovery =
+    FATIGUE_RECOVERY + (state.finances.services.includes('physio') ? PHYSIO_RECOVERY : 0);
+  state.status.fatigue = Math.max(0, state.status.fatigue - recovery);
+
+  // Scolarité : la moyenne évolue pendant l'année scolaire (pas l'été).
+  const gpaBefore = state.academics.gpa;
+  const studying =
+    state.phase === 'high_school' || state.phase === 'ncaa' || state.phase === 'fr_youth';
+  if (step.stage !== 'summer' && studying) {
+    const tutor = state.finances.services.includes('tutor') ? TUTOR_GPA : 0;
+    applyGpa(state.academics, gpaDrift(state, rng) + tutor);
+  }
+
+  const age = Math.floor(
+    exactAgeOn(state.player.identity.birthDate, state.clock.date ?? '2026-09-01'),
+  );
+  const minutesShare = state.season ? MINUTES_BY_ROLE[state.season.role] / 32 : 0.3; // part du temps de jeu
+  const program = state.phase === 'ncaa' ? state.college : state.school;
+  // Chez les pros, l'encadrement est celui d'une équipe professionnelle.
+  const coachingLevel =
+    state.phase === 'nba'
+      ? 75
+      : state.phase === 'g_league'
+        ? 62
+        : state.phase === 'fr_youth' || state.phase === 'euro_pro'
+          ? euroCoaching(state)
+          : (program?.profile.coaching ?? 46);
+  // Encadrement : un grand programme fait progresser plus vite (poids réglable).
+  const coaching = 1 + ((coachingLevel - 50) / 250) * balance.progression.coachingWeight;
+  const progression = develop(state.player, rng, {
+    age,
+    minutesShare,
+    fatigue: state.status.fatigue,
+    multiplier:
+      coaching * FOCUS_PROGRESS[state.academics.focus] * moneyProgressMultiplier(state.finances),
+  });
+
+  // Recrutement : à partir de l'été qui suit la saison freshman.
+  const starsBefore = state.recruiting.stars;
+  let newOffers: Tier[] = [];
+  if (state.phase === 'high_school' && (step.yearIndex >= 1 || step.stage === 'summer')) {
+    const current =
+      state.season && !state.season.playoffs ? sumLines(state.season.games) : undefined;
+    const last = state.career.seasons[state.career.seasons.length - 1]?.totals;
+    const line = current && current.games > 0 ? current : last;
+    const ppg = line && line.games > 0 ? line.pts / line.games : 0;
+    const result = updateRecruiting(state, rng, prospectScore(state, playerOverall(state), age, ppg));
+    newOffers = result.newOffers;
+  }
+  return {
+    flow,
+    ...(dropped ? { dropped } : {}),
+    gpaBefore,
+    progression,
+    newOffers,
+    starsBefore,
+  };
+}
+
+/** Passe à la phase suivante de la saison (et à l'année suivante si besoin). */
+function nextStep(state: GameState, content: ContentPack, rng: Rng, stage: string): void {
+  state.clock.stepIndex += 1;
+  state.clock.turnInStep = 0;
+  delete state.clock.extra;
+  afterStep(state, stage);
+  settleClock(state, content, rng);
+}
+
+/**
+ * Avance le calendrier après un choix qui a joué `weeks` semaines. Une phase terminée laisse
+ * encore la place à un événement incontournable qui l'attend (deux choix de plus au plus).
+ */
+function advanceClock(state: GameState, content: ContentPack, rng: Rng, weeks: number): void {
   const calendar = phaseCalendar(state, content);
   const step = calendar?.season[state.clock.stepIndex];
   state.clock.turnNumber += 1;
-  state.clock.turnInStep += 1;
+  state.clock.turnInStep += weeks;
   if (step && state.clock.turnInStep >= step.turns) {
-    state.clock.stepIndex += 1;
-    state.clock.turnInStep = 0;
-    afterStep(state, step.stage);
+    const extra = state.clock.extra ?? 0;
+    if (extra < 2 && hasCriticalEvent(state, content, extra + 1)) {
+      state.clock.turnInStep = step.turns;
+      state.clock.extra = extra + 1;
+      return;
+    }
+    nextStep(state, content, rng, step.stage);
+    return;
   }
   settleClock(state, content, rng);
 }
@@ -886,21 +1012,64 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     }
   }
 
-  const seasonTurn = playSeason(next, view.step, rng, matchEffectsOf(effects));
-  const { games, summary } = seasonTurn;
-  // Objectif du coach : récompense ou sanction à la fin de la saison.
-  if (summary?.objective) {
-    for (const change of applyEffects(next, objectiveEffects(next, summary.objective.met))) {
-      const existing = changes.find((c) => c.kind === change.kind && c.id === change.id);
+  // Les semaines du choix (depuis la 2.6, un choix en fait jouer plusieurs) : matchs, argent,
+  // fatigue, études, progression et recrutement, semaine après semaine, comme avant.
+  const weeks = weeksForChoice(view.step, next.clock.turnInStep);
+  const firstWeek = next.clock.turnInStep;
+  const gpaBefore = next.academics.gpa;
+  const games: GameRecord[] = [];
+  let summary: SeasonRecord | undefined;
+  const seasonAwardsWon: string[] = [];
+  const progression: Change[] = [];
+  let newOffers: Tier[] = [];
+  let stars: { before: number; after: number } | undefined;
+  let flow: { delta: number; cancelled: ServiceId[] } = { delta: 0, cancelled: [] };
+  let ineligible = false;
+  const merge = (list: Change[], added: readonly Change[]) => {
+    for (const change of added) {
+      const existing = list.find((c) => c.kind === change.kind && c.id === change.id);
       if (existing) existing.delta += change.delta;
-      else changes.push(change);
+      else list.push({ ...change });
+    }
+  };
+  for (let w = 0; w < weeks; w++) {
+    next.clock.turnInStep = firstWeek + w;
+    if (w > 0) syncDate(next, content);
+    // Les effets de match d'un choix (« jouer blessé »…) ne valent que pour sa première semaine.
+    const seasonTurn = playSeason(next, view.step, rng, matchEffectsOf(w === 0 ? effects : []));
+    games.push(...seasonTurn.games);
+    if (seasonTurn.summary) summary = seasonTurn.summary;
+    if (seasonTurn.awards) seasonAwardsWon.push(...seasonTurn.awards);
+    // Objectif du coach : récompense ou sanction à la fin de la saison.
+    if (seasonTurn.summary?.objective) {
+      merge(changes, applyEffects(next, objectiveEffects(next, seasonTurn.summary.objective.met)));
+    }
+    if (seasonTurn.injury) {
+      injury = seasonTurn.injury;
+      changes.push(...(seasonTurn.injuryChanges ?? []));
+    }
+    merge(changes, applyEffects(next, weekAftermath(next, seasonTurn.games)));
+    const week = liveWeek(next, content, rng, view.step);
+    flow = {
+      delta: flow.delta + week.flow.delta,
+      cancelled: [...flow.cancelled, ...week.flow.cancelled],
+    };
+    if (week.dropped) sponsor = { ...sponsor, dropped: week.dropped };
+    ineligible ||=
+      (next.phase === 'high_school' || next.phase === 'ncaa') &&
+      seasonTurn.games.length > 0 &&
+      week.gpaBefore < 2 &&
+      seasonTurn.games.every((g) => g.line.min === 0);
+    merge(progression, week.progression);
+    newOffers = [...newOffers, ...week.newOffers];
+    if (week.starsBefore !== next.recruiting.stars) {
+      stars = { before: stars?.before ?? week.starsBefore, after: next.recruiting.stars };
     }
   }
-  if (seasonTurn.injury) {
-    injury = seasonTurn.injury;
-    changes.push(...(seasonTurn.injuryChanges ?? []));
-  }
-
+  next.clock.turnInStep = firstWeek;
+  // Les étoiles revenues à leur niveau de départ ne sont pas annoncées.
+  if (stars && stars.before === stars.after) stars = undefined;
+  const seasonTurn = { awards: seasonAwardsWon.length > 0 ? seasonAwardsWon : undefined };
   // Soirée de draft : la cote du joueur (après ce choix) décide de son rang et de son équipe.
   let draft: Outcome['draft'];
   if (
@@ -920,80 +1089,6 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
       next.pro.undrafted = true;
       next.flags.push('undrafted');
       draft = { undrafted: true };
-    }
-  }
-  for (const change of applyEffects(next, weekAftermath(next, games))) {
-    const existing = changes.find((c) => c.kind === change.kind && c.id === change.id);
-    if (existing) existing.delta += change.delta;
-    else changes.push(change);
-  }
-  // Argent du tour : argent de poche, petit boulot, services ; effets du job et du kiné.
-  const yearTurns =
-    phaseCalendar(next, content)?.season.reduce((sum, step) => sum + step.turns, 0) ?? undefined;
-  const flow = cashFlow(next, next.clock.turnNumber + 1, yearTurns);
-  if (next.finances.job)
-    next.status.fatigue = Math.min(100, next.status.fatigue + JOB_FATIGUE[next.finances.job]);
-  if (next.phase === 'nba' || playsEuroPro(next)) {
-    // Obligations des sponsors, image qui revient à la normale, clause morale après un scandale.
-    next.status.fatigue = Math.min(100, next.status.fatigue + obligationsFatigue(next));
-    const dropped = scandalDrop(next, rng);
-    if (dropped) sponsor = { ...sponsor, dropped };
-    driftImage(next);
-  }
-  const recovery =
-    FATIGUE_RECOVERY + (next.finances.services.includes('physio') ? PHYSIO_RECOVERY : 0);
-  next.status.fatigue = Math.max(0, next.status.fatigue - recovery);
-
-  // Scolarité : la moyenne évolue pendant l'année scolaire (pas l'été).
-  const gpaBefore = next.academics.gpa;
-  const studying =
-    next.phase === 'high_school' || next.phase === 'ncaa' || next.phase === 'fr_youth';
-  if (view.step.stage !== 'summer' && studying) {
-    const tutor = next.finances.services.includes('tutor') ? TUTOR_GPA : 0;
-    applyGpa(next.academics, gpaDrift(next, rng) + tutor);
-  }
-  const ineligible =
-    (next.phase === 'high_school' || next.phase === 'ncaa') &&
-    games.length > 0 &&
-    gpaBefore < 2 &&
-    games.every((g) => g.line.min === 0);
-
-  const age = Math.floor(
-    exactAgeOn(next.player.identity.birthDate, next.clock.date ?? '2026-09-01'),
-  );
-  const minutesShare = next.season ? MINUTES_BY_ROLE[next.season.role] / 32 : 0.3; // part du temps de jeu
-  const program = next.phase === 'ncaa' ? next.college : next.school;
-  // Chez les pros, l'encadrement est celui d'une équipe professionnelle.
-  const coachingLevel =
-    next.phase === 'nba'
-      ? 75
-      : next.phase === 'g_league'
-        ? 62
-        : next.phase === 'fr_youth' || next.phase === 'euro_pro'
-          ? euroCoaching(next)
-          : (program?.profile.coaching ?? 46);
-  // Encadrement : un grand programme fait progresser plus vite (poids réglable).
-  const coaching = 1 + ((coachingLevel - 50) / 250) * balance.progression.coachingWeight;
-  const progression = develop(next.player, rng, {
-    age,
-    minutesShare,
-    fatigue: next.status.fatigue,
-    multiplier:
-      coaching * FOCUS_PROGRESS[next.academics.focus] * moneyProgressMultiplier(next.finances),
-  });
-
-  // Recrutement : à partir de l'été qui suit la saison freshman.
-  let newOffers: Tier[] = [];
-  let stars: { before: number; after: number } | undefined;
-  if (next.phase === 'high_school' && (view.step.yearIndex >= 1 || view.step.stage === 'summer')) {
-    const current = next.season && !next.season.playoffs ? sumLines(next.season.games) : undefined;
-    const last = next.career.seasons[next.career.seasons.length - 1]?.totals;
-    const line = current && current.games > 0 ? current : last;
-    const ppg = line && line.games > 0 ? line.pts / line.games : 0;
-    const result = updateRecruiting(next, rng, prospectScore(next, playerOverall(next), age, ppg));
-    newOffers = result.newOffers;
-    if (result.starsBefore !== next.recruiting.stars) {
-      stars = { before: result.starsBefore, after: next.recruiting.stars };
     }
   }
 
@@ -1051,12 +1146,48 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   };
   next.lastOutcome = outcome;
 
-  advanceClock(next, content, rng);
+  advanceClock(next, content, rng, weeks);
   syncDate(next, content);
   // L'équipe est constituée dès l'entrée en saison régulière (affichée dans la ligne de contexte).
   const upcoming = currentStep(next, content);
   if (upcoming?.stage === 'regular_season' && !next.season) {
-    next.season = startSeason(next, rng, upcoming.games ?? 0, upcoming.yearIndex);
+    beginRegularSeason(next, rng, upcoming.games ?? 0, upcoming.yearIndex);
+  }
+  // Premières semaines de la phase suivante, jouées avec ce choix : le prochain choix tombe en
+  // pleine saison (série en cours, statistiques, rôle).
+  if (upcoming?.lead && next.clock.turnInStep === 0 && !next.clock.extra) {
+    const lead = Math.min(upcoming.lead, upcoming.turns - 1);
+    const leadGames: GameRecord[] = [];
+    const leadProgression: Change[] = [...(outcome.progression ?? [])];
+    for (let w = 0; w < lead; w++) {
+      next.clock.turnInStep = w;
+      syncDate(next, content);
+      const week = playSeason(next, upcoming, rng, matchEffectsOf([]));
+      leadGames.push(...week.games);
+      if (week.injury) {
+        outcome.injury = week.injury;
+        merge(outcome.changes, week.injuryChanges ?? []);
+      }
+      merge(outcome.changes, applyEffects(next, weekAftermath(next, week.games)));
+      const life = liveWeek(next, content, rng, upcoming);
+      if (life.dropped) outcome.sponsor = { ...outcome.sponsor, dropped: life.dropped };
+      merge(leadProgression, life.progression);
+      if (life.newOffers.length > 0)
+        outcome.newOffers = [...(outcome.newOffers ?? []), ...life.newOffers];
+    }
+    next.clock.turnInStep = lead;
+    syncDate(next, content);
+    if (leadGames.length > 0) outcome.games = [...(outcome.games ?? []), ...leadGames];
+    if (leadProgression.length > 0) outcome.progression = leadProgression;
+    outcome.changes = outcome.changes.filter((c) => c.delta !== 0);
+    outcome.overall = { before: overallBefore, after: playerOverall(next) };
+    if (next.finances.cash !== cashBefore) {
+      outcome.money = {
+        delta: next.finances.cash - cashBefore,
+        cancelled: outcome.money?.cancelled ?? [],
+        entries: next.finances.ledger.filter((e) => e.turn === turn),
+      };
+    }
   }
   // Changement d'équipe pendant le tour (transfert, signature, nouvelle saison ailleurs) : annoncé.
   const teamChange = detectTeamChange(teamBefore, next, tradeInfo);
