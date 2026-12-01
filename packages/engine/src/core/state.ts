@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { CharacterTagSchema, PersonalitySchema } from '../player/personality';
+import { TraitIdSchema } from '../player/traits';
 import { RelationIdSchema, StatusIdSchema } from '../events/schema';
 import { PlayerSchema } from '../player/player';
 import { GameRecordSchema, SeasonRecordSchema, SeasonStateSchema } from '../season/types';
@@ -57,6 +58,8 @@ export const ChangeSchema = z.object({
 export type Change = z.infer<typeof ChangeSchema>;
 
 export const OutcomeSchema = z.object({
+  /** Traits gagnés pendant le tour (2.7). */
+  traits: z.array(TraitIdSchema).optional(),
   /** Caractère du choix fait (2.7). */
   character: CharacterTagSchema.optional(),
   /** Discipline avant et après le choix (2.7). */

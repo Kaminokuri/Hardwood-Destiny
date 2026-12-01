@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { EarnedTraitSchema } from './traits';
 import type { Effect, EventOption, GameEvent } from '../events/schema';
 
 /**
@@ -14,6 +15,14 @@ export const PersonalitySchema = z.object({
   tags: z.partialRecord(CharacterTagSchema, z.number().int().min(0)),
   /** Discipline (0-100) : monte avec le travail, baisse avec les écarts ; joue sur la progression. */
   discipline: z.number().min(0).max(100),
+  /** Traits gagnés (2.7.0-broly.2), dans l'ordre. */
+  traits: z.array(EarnedTraitSchema).optional(),
+  /** Tests réussis en playoffs (vers le trait Clutch). */
+  clutch: z.number().int().min(0).optional(),
+  /** Écarts publics (image abîmée, clash avec le coach ou le vestiaire, scandale) : vers Bad boy. */
+  scandals: z.number().int().min(0).optional(),
+  /** Blessures longues : nombre de saisons terminées au moment de chacune. */
+  injuries: z.array(z.number().int().min(0)).optional(),
 });
 export type Personality = z.infer<typeof PersonalitySchema>;
 
@@ -22,9 +31,9 @@ export const TEMPERAMENT_MIN_CHOICES = 5;
 
 /** Variation de la discipline à chaque choix, selon son caractère. */
 const DISCIPLINE_STEP: Record<CharacterTag, number> = {
-  worker: 5,
-  loyal: 1,
-  leader: 1,
+  worker: 4,
+  loyal: 0,
+  leader: 0,
   bold: -1,
   star: -4,
 };
@@ -98,7 +107,7 @@ export function characterOf(option: EventOption): CharacterTag | undefined {
 
 /** Enregistre le caractère d'un choix : compteur et discipline (qui revient doucement vers 50). */
 export function recordCharacter(personality: Personality, tag: CharacterTag | undefined): void {
-  personality.discipline += (50 - personality.discipline) * 0.03;
+  personality.discipline += (50 - personality.discipline) * 0.04;
   if (tag) {
     personality.tags[tag] = (personality.tags[tag] ?? 0) + 1;
     personality.discipline += DISCIPLINE_STEP[tag];

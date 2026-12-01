@@ -334,3 +334,12 @@ export {
   type CharacterTag,
   type Personality,
 } from './player/personality';
+export {
+  NEGATIVE_TRAITS,
+  TRAIT_IDS,
+  TRAIT_SCORE,
+  TraitIdSchema,
+  hasTrait,
+  type EarnedTrait,
+  type TraitId,
+} from './player/traits';

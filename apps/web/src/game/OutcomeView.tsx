@@ -1,4 +1,11 @@
-import { currencyOf, type Change, type GameEvent, type GameState, type Outcome } from '@hd/engine';
+import {
+  NEGATIVE_TRAITS,
+  currencyOf,
+  type Change,
+  type GameEvent,
+  type GameState,
+  type Outcome,
+} from '@hd/engine';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TeamLogo } from '../components/TeamLogo';
@@ -207,6 +214,17 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
           </p>
         </section>
       )}
+      {outcome.traits?.map((trait) => (
+        <p
+          key={trait}
+          className={`trait-earned ${NEGATIVE_TRAITS.includes(trait) ? 'is-negative' : ''}`}
+        >
+          <strong>
+            {t('personality.earned', { trait: t(`personality.traits.${trait}.name`) })}
+          </strong>
+          <span>{t(`personality.traits.${trait}.effect`)}</span>
+        </p>
+      ))}
       {outcome.awards?.map((award) => (
         <p key={award} className="notice notice-highlight">
           {t('awards.earned', { award: t(`awards.${award}`) })}

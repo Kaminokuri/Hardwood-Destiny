@@ -1,4 +1,10 @@
 import { balance } from '@hd/data';
+import {
+  earnTraits,
+  traitProgressFactor,
+  traitRecoveryFactor,
+  type TraitId,
+} from '../player/traits';
 import { successChance } from '../events/check';
 import { matches } from '../events/conditions';
 import { currentStep, phaseCalendar } from '../events/context';
@@ -685,8 +691,10 @@ function liveWeek(state: GameState, content: ContentPack, rng: Rng, step: Calend
     dropped = scandalDrop(state, rng);
     driftImage(state);
   }
-  const recovery =
-    FATIGUE_RECOVERY + (state.finances.services.includes('physio') ? PHYSIO_RECOVERY : 0);
+  const recovery = Math.round(
+    (FATIGUE_RECOVERY + (state.finances.services.includes('physio') ? PHYSIO_RECOVERY : 0)) *
+      traitRecoveryFactor(state),
+  );
   state.status.fatigue = Math.max(0, state.status.fatigue - recovery);
 
   // Scolarité : la moyenne évolue pendant l'année scolaire (pas l'été).
@@ -722,7 +730,8 @@ function liveWeek(state: GameState, content: ContentPack, rng: Rng, step: Calend
       coaching *
       FOCUS_PROGRESS[state.academics.focus] *
       moneyProgressMultiplier(state.finances) *
-      disciplineMultiplier(state.personality.discipline),
+      disciplineMultiplier(state.personality.discipline) *
+      traitProgressFactor(state),
   });
 
   // Recrutement : à partir de l'été qui suit la saison freshman.
@@ -818,6 +827,23 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   const character = characterOf(option);
   const disciplineBefore = next.personality.discipline;
   recordCharacter(next.personality, character);
+  // Écart public : image abîmée, clash avec le coach ou le vestiaire, scandale (vers Bad boy).
+  if (
+    effects.some(
+      (e) =>
+        ('image' in e && e.image <= -4) ||
+        ('setFlag' in e && e.setFlag.includes('scandal')) ||
+        ('relation' in e &&
+          (e.relation === 'coach' || e.relation === 'teammates') &&
+          e.delta <= -8),
+    )
+  ) {
+    next.personality.scandals = (next.personality.scandals ?? 0) + 1;
+  }
+  // Un test réussi en playoffs : le chemin du Clutch.
+  if (success && view.step.stage === 'postseason') {
+    next.personality.clutch = (next.personality.clutch ?? 0) + 1;
+  }
 
   // Options générées : lycée choisi, engagement universitaire.
   let school: School | undefined;
@@ -1219,6 +1245,12 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     }
   }
   // Changement d'équipe pendant le tour (transfert, signature, nouvelle saison ailleurs) : annoncé.
+  // Traits gagnés pendant le tour : annoncés dans le résultat.
+  const traits: TraitId[] = earnTraits(next);
+  if (traits.includes('bad_boy')) {
+    next.status.reputation = Math.min(100, next.status.reputation + 10);
+  }
+  if (traits.length > 0) outcome.traits = traits;
   const teamChange = detectTeamChange(teamBefore, next, tradeInfo);
   if (teamChange) outcome.teamChange = teamChange;
   const teamNow = teamOf(next);

@@ -449,3 +449,50 @@
 .card-gauge.is-life.is-low > span {
   background: #d9534f;
 }
+
+/* Traits (2.7) : un par ligne, le nom puis l'effet ; les traits négatifs en rouge. */
+.card-subtitle {
+  margin: 16px 0 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--card-ink-soft);
+}
+
+.card-traits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-traits li,
+.trait-earned {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #e3c15a;
+  background: #fdf3d6;
+  font-size: 0.85rem;
+}
+
+.card-traits li span,
+.trait-earned span {
+  color: var(--card-ink-soft);
+}
+
+.card-traits li.is-negative,
+.trait-earned.is-negative {
+  border-color: #e7a3a3;
+  background: #fcefef;
+}
+
+.trait-earned {
+  margin: 0;
+  font-size: 0.95rem;
+}

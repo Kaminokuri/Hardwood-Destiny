@@ -13,6 +13,8 @@ La personnalité : chaque choix a un caractère, et le joueur se forge un tempé
 - **Tempérament** : le caractère que le joueur choisit le plus souvent (Bosseur, Tête brûlée, Meneur d'hommes, Fidèle, Star), affiché sur la carte joueur après quelques choix ; il peut changer en cours de carrière. Les situations qui lui ressemblent reviennent plus souvent.
 - **Valeurs de vie** dans une nouvelle section « Personnalité » de la carte joueur : discipline, relation avec le coach et vestiaire, en jauges. La discipline part de l'adolescence choisie, monte avec les choix de Bosseur, baisse avec ceux de Star, et accélère ou freine la progression (de −15 % à +15 %).
 
+- **Traits** (2.7.0-broly.2) : gagnés par ce que le joueur fait, jamais au hasard, et définitifs ; annoncés dans le résultat du tour et rassemblés dans la carte joueur avec leur effet. Clutch (+12 aux tests sous pression), Rat de salle (progression +20 %), Leader de vestiaire (+8 aux tests avec les coéquipiers, objectifs plus souples), Chouchou du coach (un rang de plus dans la hiérarchie, +10 face au coach), Tireur d'élite (+10 aux tests de tir, contrats +15 %), Mur défensif (+10 aux tests défensifs), Showman (marques +40 %), Bad boy (réputation +10, marques −30 %), Fidèle (prolongations +15 %), Globe-trotter (contrats en Europe +10 %), Increvable (récupération +30 %) ; deux traits négatifs, Fragile (risque de blessure +25 %) et Ingérable (un rang de moins, contrats −15 %). Clutch, Fidèle et Globe-trotter rapportent des points au score final. Seuils calés sur 1 200 carrières simulées (`packages/content/balance/traits.sim.ts`) : 1 à 3 traits par carrière.
+
 ### Corrigé
 
 - Une offre de marque pouvait se présenter sans aucune proposition quand l'intérêt des marques était retombé entre-temps.

@@ -1,5 +1,6 @@
 import {
   DREAMS,
+  NEGATIVE_TRAITS,
   SUMMARY_IDS,
   ageOn,
   careerEpilogue,
@@ -317,6 +318,22 @@ export function PlayerCard({ state }: { state: GameState }) {
             <LifeGauge key={id} id={id} value={value} label={label} />
           ))}
         </div>
+        <h4 className="card-subtitle">{t('personality.traitsTitle')}</h4>
+        {(state.personality.traits ?? []).length === 0 ? (
+          <p className="card-empty">{t('personality.noTrait')}</p>
+        ) : (
+          <ul className="card-traits">
+            {state.personality.traits!.map((trait) => (
+              <li
+                key={trait.id}
+                className={NEGATIVE_TRAITS.includes(trait.id) ? 'is-negative' : ''}
+              >
+                <strong>{t(`personality.traits.${trait.id}.name`)}</strong>
+                <span>{t(`personality.traits.${trait.id}.effect`)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </Section>
 
       <Section
