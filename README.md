@@ -4,7 +4,7 @@ Simulateur de carrière de basketteur par choix successifs : de 14 ans jusqu'à 
 parquet de ton premier club jusqu'à la légende.
 
 À chaque tour, une situation et quatre choix. Sauvegarde unique en mode Ironman : chaque choix est
-définitif. Version actuelle : **2.7.0 « Hatchan »** ([nouveautés](CHANGELOG.md)).
+définitif. Version actuelle : **2.8.0 « Général Blue »** ([nouveautés](CHANGELOG.md)).
 
 ## Le jeu
 

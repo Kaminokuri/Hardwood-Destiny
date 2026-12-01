@@ -3,7 +3,7 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
-## [Non publié] « Broly »
+## [2.8.0] « Général Blue » — 2026-12-02
 
 Les grands moments : des fins de match qui décident d'une saison, un mercato en cartes, un bilan de saison ouvert sur le reste du monde.
 
