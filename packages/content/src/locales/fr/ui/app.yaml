@@ -1,4 +1,4 @@
-# Application : accueil, modes, dialogues, erreurs, partage et défis.
+# Application : accueil, carrière, dialogues, erreurs et partage.
 app:
   title: Hardwood Destiny
   tagline: De la cour du lycée au Hall of Fame.
@@ -17,10 +17,6 @@ home:
   shop: 'Boutique · {{tokens}} jetons'
 
 dialogs:
-  overwriteDuel:
-    title: Remplacer le défi en cours ?
-    message: 'Tu as déjà un défi en cours avec {{name}}. Relever le nouveau défi effacera celui-ci.'
-    confirm: Relever le nouveau défi
   cancel: Annuler
   overwrite:
     title: Écraser ta carrière en cours ?
@@ -30,14 +26,6 @@ dialogs:
     title: Abandonner ta carrière ?
     message: 'Mode Ironman : ta carrière sera définitivement perdue. Cette action est irréversible.'
     confirm: Oui, abandonner
-  abandonDuel:
-    title: Abandonner le défi de ton ami ?
-    message: Le défi en cours sera perdu. Tu pourras le relever à nouveau avec le même lien.
-    confirm: Oui, abandonner
-  abandonDaily:
-    title: Abandonner le défi du jour ?
-    message: Le défi en cours sera perdu, sans résultat pour aujourd'hui. Cette action est irréversible.
-    confirm: Oui, abandonner
 
 modes:
   menu: Menu
@@ -46,40 +34,21 @@ modes:
     pitch: 'De 14 ans à la retraite, écris ta carrière de basketteur, saison après saison. Chaque choix compte.'
     start: Commencer ma carrière
     continue: 'Reprendre : {{name}}'
-  daily:
-    label: Défi du jour
-    objective: Objectif du jour
-    notTried: Pas encore tenté aujourd'hui.
-    ongoing: Défi en cours.
-    done: 'Résultat du jour : {{stars}} ({{value}})'
-    play: Jouer maintenant
-    continue: Reprendre le défi
-    tomorrow: Nouveau défi demain
-    result: 'Défi du jour : {{value}} · {{stars}}'
-    kinds:
-      career_points: Points de carrière
-      honours: Lignes au palmarès
-      badges: Badges obtenus
-      nba_seasons: Saisons en NBA
 
 share:
   title: Partage ta carrière
-  intro: Envoie ta carte à tes amis. Avec le lien, ils repartent du même joueur et tentent de battre ton score.
-  introDaily: Envoie ta carte à tes amis pour comparer vos résultats du Défi du jour.
+  intro: Envoie ta carte à tes amis et fais-leur découvrir le jeu.
   kicker: Fin de carrière
   points: pts de carrière
-  footerDuel: Relève mon défi sur
-  footerDaily: Joue au Défi du jour sur
+  footer: Écris ta carrière sur
   previewAlt: 'Carte de fin de carrière de {{name}}'
   rendering: Préparation de la carte…
   share: Partager
   download: Enregistrer l'image
-  copyLink: Copier le lien du défi
   copySite: Copier le lien du jeu
   copyText: Copier le texte
   copied: Copié !
-  text: 'Fin de carrière pour {{name}} dans Hardwood Destiny : {{legacy}}, {{score}} points. Tu fais mieux avec le même joueur ? {{url}}'
-  textDaily: 'Mon Défi du jour dans Hardwood Destiny : {{name}}, {{legacy}}, {{score}} points. À toi de jouer : {{url}}'
+  text: 'Fin de carrière pour {{name}} dans Hardwood Destiny : {{legacy}}, {{score}} points. Et toi, quelle carrière écriras-tu ? {{url}}'
   stats:
     nbaSeasons: Saisons NBA
     nbaPoints: Points en NBA
@@ -88,21 +57,6 @@ share:
     titles: Titres
     awards: Distinctions
     medals: Médailles A
-
-duel:
-  cardLabel: Défi d'un ami
-  invite: 'Un ami a fini sa carrière avec {{name}} : {{score}} points. Fais mieux avec le même joueur !'
-  legacy: 'Son héritage : {{legacy}}'
-  accept: Relever le défi
-  resume: Reprendre le défi
-  dismiss: Ignorer
-  rules: Même joueur, même départ, sans avantage de boutique. À toi de faire de meilleurs choix.
-  resultTitle: Défi d'un ami
-  target: 'Score à battre : {{score}} points'
-  won: Défi relevé ! Tu fais mieux que ton ami.
-  tied: 'Égalité parfaite avec ton ami !'
-  lost: "Raté : ton ami garde l'avantage. Retente ta chance !"
-  invalid: Ce lien de défi est incomplet ou abîmé.
 
 dev:
   growthTitle: 'Aperçu développeur : croissance projetée'

@@ -6,8 +6,6 @@ import {
   prepareTurn,
   serialize,
   type GameState,
-  type Challenge,
-  type Duel,
   type PerkId,
   type PlayerSetup,
   type SaveStorage,
@@ -68,8 +66,6 @@ export function useIronmanSave(storage: SaveStorage, slot: string = IRONMAN_SLOT
       setup: PlayerSetup,
       seed: string,
       options: {
-        challenge?: Challenge;
-        duel?: Duel;
         familiarity?: Record<string, number>;
         perks?: PerkId[];
       } = {},
@@ -79,8 +75,6 @@ export function useIronmanSave(storage: SaveStorage, slot: string = IRONMAN_SLOT
         seed,
         gameVersion: APP_VERSION,
         now: new Date().toISOString(),
-        ...(options.challenge ? { challenge: options.challenge } : {}),
-        ...(options.duel ? { duel: options.duel } : {}),
         ...(options.familiarity ? { familiarity: options.familiarity } : {}),
         ...(options.perks?.length ? { perks: options.perks } : {}),
       });

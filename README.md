@@ -33,12 +33,13 @@ définitif. Version actuelle : **2.9.0 « Arale »** ([nouveautés](CHANGELOG.md
 **Suivi de carrière** : palmarès (titres, distinctions, équipe nationale, jalons), tableau saison par
 saison façon Wikipédia, carrière internationale, points de carrière.
 
-**Partage** : en fin de carrière, une carte image à envoyer à ses amis et un lien de défi pour qu'ils
-tentent de battre ton score avec le même joueur.
+**Partage** : en fin de carrière, une carte image à envoyer à ses amis, et le résumé de chaque
+carrière à copier depuis le vestiaire des légendes.
 
-**Modes et méta-jeu** : Carrière, Défi du jour (même joueur et même objectif pour tout le monde),
-quêtes et séries de jours joués, boutique d'avantages, 44 badges jusqu'au Platine, galerie des
-carrières vécues.
+**Méta-jeu** : quêtes et séries de jours joués, boutique d'avantages, 44 badges jusqu'au Platine,
+vestiaire des légendes (toutes les carrières vécues, avec leur fiche détaillée). Depuis la 2.10, le
+jeu se concentre sur la carrière joueur ; d'autres modes reviendront un par un (voir la
+[roadmap](ROADMAP.md)).
 
 **Jouable sur ordinateur, tablette et téléphone**, en portrait comme en paysage.
 

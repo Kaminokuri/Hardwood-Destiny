@@ -6,9 +6,6 @@ import {
   convert,
   currencyOf,
   homeCurrency,
-  challengeStars,
-  challengeValue,
-  duelOutcome,
   profileStats,
   type GameState,
   type Profile,
@@ -126,37 +123,6 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
         </ul>
       </section>
 
-      {state.meta.challenge && (
-        <section className="panel score-panel">
-          <h3 className="season-summary-title">{t('modes.daily.label')}</h3>
-          <p className="legacy-name">
-            {t('modes.daily.result', {
-              value: challengeValue(state, state.meta.challenge.objective),
-              stars: '★'.repeat(
-                challengeStars(
-                  state.meta.challenge.objective,
-                  challengeValue(state, state.meta.challenge.objective),
-                ),
-              ),
-            })}
-          </p>
-          <p className="notice">{t(`modes.daily.kinds.${state.meta.challenge.objective}`)}</p>
-        </section>
-      )}
-      {state.meta.duel && (
-        <section
-          className={`panel score-panel duel-result duel-${duelOutcome(score.total, state.meta.duel)}`}
-        >
-          <h3 className="season-summary-title">{t('duel.resultTitle')}</h3>
-          <p className="legacy-name">
-            {t(`duel.${duelOutcome(score.total, state.meta.duel)}`, { from: state.meta.duel.from })}
-          </p>
-          <p className="notice">
-            {t('duel.target', { from: state.meta.duel.from, score: state.meta.duel.score })} ·{' '}
-            {t('score.total', { points: score.total })}
-          </p>
-        </section>
-      )}
       <section className="panel score-panel">
         <h3 className="season-summary-title">{t('score.title')}</h3>
         <p className="legacy-name">
@@ -179,7 +145,7 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
             </li>
           ))}
         </ul>
-        {!state.meta.challenge && entry && entry.newBadges.length > 0 && (
+        {entry && entry.newBadges.length > 0 && (
           <>
             <h4>{t('badges.newBadges')}</h4>
             <ul className="awards">
@@ -215,7 +181,7 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
           {t('home.badges')}
         </button>
         <button className="button" onClick={onNewCareer}>
-          {state.meta.challenge || state.meta.duel ? t('modes.menu') : t('end.newCareer')}
+          {t('end.newCareer')}
         </button>
       </div>
     </section>

@@ -27,10 +27,6 @@
      bordeaux, ocre), toutes assez sombres pour porter du texte blanc. */
   --mode-career: #3d2416;
   --mode-career-light: #6a4029;
-  --mode-daily: #11504c;
-  --mode-daily-light: #1d7a72;
-  --mode-duel: #6e1f2b;
-  --mode-duel-light: #9a3544;
   --mode-quests: #6e4f0f;
   --mode-quests-light: #a0761a;
 
@@ -120,7 +116,6 @@ body {
 .reveal-main,
 .choice-body strong,
 .panel-subtitle,
-.mode-objective strong,
 .stepper-label {
   text-transform: none;
   letter-spacing: 0;
@@ -279,7 +274,9 @@ body {
   max-width: 1120px;
 }
 .mode-grid {
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  /* Depuis la 2.10, une seule carte : la carrière joueur, au centre. */
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
   gap: 18px;
 }
 .mode-card {
@@ -309,52 +306,22 @@ body {
 .mode-career {
   background: linear-gradient(160deg, var(--mode-career-light), var(--mode-career));
 }
-.mode-daily {
-  background: linear-gradient(160deg, var(--mode-daily-light), var(--mode-daily));
-}
+
 .mode-soon {
   background: linear-gradient(160deg, var(--mode-quests-light), var(--mode-quests));
   color: rgba(255, 255, 255, 0.85);
 }
-.mode-duel {
-  background: linear-gradient(160deg, var(--mode-duel-light), var(--mode-duel));
-}
+
 .mode-card .button {
   color: var(--card-ink);
 }
-.mode-daily .button {
-  color: var(--mode-daily);
-}
+
 .mode-career .button {
   color: var(--mode-career);
 }
-.mode-duel .button {
-  color: var(--mode-duel);
-}
+
 .mode-soon .button {
   color: var(--mode-quests);
-}
-.mode-chips span {
-  background: #fff;
-  color: var(--card-ink);
-  font-weight: 600;
-}
-.mode-objective {
-  background: rgba(0, 0, 0, 0.22);
-  border: none;
-  border-radius: 16px;
-}
-.mode-objective small {
-  font-weight: 700;
-  font-size: 0.7rem;
-}
-.mode-tiers span {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.18);
-}
-
-.mode-daily .mode-chips {
-  margin-top: 0;
 }
 
 /* Bandeau « Création · Étape » et « Choix 07 · Titre » : une pilule blanche */

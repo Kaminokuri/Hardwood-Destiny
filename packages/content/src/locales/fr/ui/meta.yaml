@@ -55,7 +55,7 @@ quests:
 shop:
   title: Boutique
   tokens: '{{count}} jeton(s)'
-  intro: 'Gagne des jetons avec les quêtes et ta série de jours joués, puis débloque des avantages et des maillots. Le Défi du jour ignore les avantages : il reste identique pour tous.'
+  intro: 'Gagne des jetons avec les quêtes et ta série de jours joués, puis débloque des avantages et des maillots.'
   perksTitle: Avantages de carrière
   perksNote: 'Un coup de pouce au départ de tes prochaines carrières libres. Équipés : {{count}}/{{max}}.'
   jerseysTitle: Maillots

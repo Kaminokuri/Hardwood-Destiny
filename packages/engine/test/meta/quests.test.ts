@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
   QUEST_REWARDS,
   buyItem,
-  dailyChallenge,
   dailyQuests,
   emptyProfile,
   evaluateQuests,
@@ -87,27 +86,10 @@ describe('boutique', () => {
     expect(buyItem(emptyProfile(), 'scouted').owned).toEqual([]);
   });
 
-  it('applique les avantages à une carrière libre, jamais au Défi du jour', () => {
+  it('applique les avantages équipés à la carrière', () => {
     const base = newGame(gameOptions);
     const boosted = newGame({ ...gameOptions, perks: ['workhorse', 'scouted'] });
     expect(boosted.player.attributes.workEthic).toBeGreaterThan(base.player.attributes.workEthic);
     expect(boosted.status.reputation).toBeGreaterThan(base.status.reputation);
-    const daily = dailyChallenge('2026-10-03');
-    const challenge = newGame({
-      setup: daily.setup,
-      seed: daily.seed,
-      gameVersion: 'test',
-      now: '2026-10-03T00:00:00.000Z',
-      challenge: daily.challenge,
-      perks: ['workhorse'],
-    });
-    const fair = newGame({
-      setup: daily.setup,
-      seed: daily.seed,
-      gameVersion: 'test',
-      now: '2026-10-03T00:00:00.000Z',
-      challenge: daily.challenge,
-    });
-    expect(challenge.player.attributes).toEqual(fair.player.attributes);
   });
 });

@@ -8,13 +8,11 @@ import { INITIAL_PRO } from '../career/pro/pro';
 import { INITIAL_SPONSORS } from '../career/pro/sponsors';
 import { isValidBirthPlace } from '../player/identity';
 import { PlayerSetupSchema, type PlayerSetup } from '../player/player';
-import type { Duel } from '../modes/duel';
 import { INITIAL_STATUS, initialRelations, initialStatus } from './initial';
 import { initialPersonality } from '../player/personality';
 import { Rng } from './rng';
 import { FIRST_SEASON } from './season';
 import { SCHEMA_VERSION, type GameState } from './state';
-import type { Challenge } from '../modes/challenge';
 import { applyPerks, type PerkId } from '../modes/shop';
 import { firstPhase, homeCurrency } from './nation';
 import { initialEurope } from '../career/europe/europe';
@@ -29,13 +27,9 @@ export interface NewGameOptions {
   gameVersion: string;
   /** Date de création (ISO). Injectée pour que le moteur reste déterministe. */
   now: string;
-  /** Défi associé à la partie (Défi du jour). */
-  challenge?: Challenge;
-  /** Défi lancé par un ami (score à battre). */
-  duel?: Duel;
   /** Événements déjà vécus dans les carrières précédentes (mémoire du profil). */
   familiarity?: Record<string, number>;
-  /** Avantages de carrière équipés (boutique) : jamais pour un défi. */
+  /** Avantages de carrière équipés (boutique). */
   perks?: readonly PerkId[];
 }
 
@@ -44,8 +38,6 @@ export function newGame({
   seed,
   gameVersion,
   now,
-  challenge,
-  duel,
   familiarity,
   perks,
 }: NewGameOptions): GameState {
@@ -67,8 +59,6 @@ export function newGame({
       schemaVersion: SCHEMA_VERSION,
       createdAt: now,
       mode: 'ironman',
-      ...(challenge ? { challenge } : {}),
-      ...(duel ? { duel } : {}),
     },
     rng: { seed, state: rng.snapshot() },
     clock: { season: FIRST_SEASON, turnNumber: 0, yearIndex: 0, stepIndex: 0, turnInStep: 0 },
@@ -97,8 +87,8 @@ export function newGame({
     state.europe = initialEurope(state);
     state.world = initWorld(FIRST_SEASON);
   }
-  // Les avantages de la boutique ne s'appliquent qu'aux carrières libres (le défi reste équitable).
-  if (perks && !challenge) applyPerks(state, perks);
+  // Avantages de la boutique équipés.
+  if (perks) applyPerks(state, perks);
   return state;
 }
 

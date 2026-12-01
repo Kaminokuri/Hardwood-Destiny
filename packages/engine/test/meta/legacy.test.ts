@@ -194,6 +194,8 @@ describe('vestiaire des légendes (2.9)', () => {
 
     const left = deleteCareer(pinned, a!.id);
     expect(left.careers.map((c) => c.id)).toEqual([b!.id]);
+    // Une carrière effacée n'est pas réenregistrée, même si sa sauvegarde est rechargée.
+    expect(recordCareer(left, legend('LEG1'), '2026-10-05').careers).toHaveLength(1);
     // Les badges débloqués restent acquis.
     expect(Object.keys(left.badges)).toEqual(Object.keys(pinned.badges));
   });
