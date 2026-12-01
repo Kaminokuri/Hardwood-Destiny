@@ -7,7 +7,7 @@ quests:
   streakDays: jour(s) de série
   best: record
   tokens: jetons
-  jokers: '🧊 Jokers en réserve : {{count}} (un joker pardonne un jour manqué ; +1 tous les 7 jours)'
+  jokers: 'Jokers en réserve : {{count}} (un joker pardonne un jour manqué ; +1 tous les 7 jours)'
   nextStep: 'prochain palier : {{days}} jours → +{{tokens}} jetons'
   reroll: 'Re-tirer cette quête ({{cost}} jetons)'
   hint: "Termine une carrière pour valider tes quêtes. Les quêtes changent chaque jour, les défis chaque lundi. Rien n'est perdu si tu ne joues pas : seule la série repart à zéro."
@@ -405,6 +405,7 @@ badges:
       hint: L'argent file entre les doigts…
 
 gallery:
+  record: Record
   title: Galerie des carrières
   empty: Aucune carrière terminée.
   points: '{{points}} pts'

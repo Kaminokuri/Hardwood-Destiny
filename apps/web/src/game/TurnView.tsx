@@ -1,5 +1,4 @@
 import {
-  describeScene,
   teamAmbition,
   ageOn,
   seasonStartDate,
@@ -27,7 +26,6 @@ import { formatMoney, formatNumber } from '../lib/money';
 import { useSchoolName } from '../hooks/useSchoolName';
 import { brandName, names, teamDisplayName } from '@hd/data';
 import { useCollegeName } from '../hooks/useCollegeName';
-import { Scene } from './Scene';
 import { useEventText } from '../hooks/useEventText';
 import { useNationalTeam } from '../hooks/national';
 import { useClubName, useLeagueName } from '../hooks/useClubName';
@@ -140,7 +138,7 @@ function sponsorOption(
       prefix: id.toUpperCase(),
       title: t('sponsors.negotiate'),
       description: t('sponsors.negotiateDetail'),
-      ...(odds ? { badge: `🎲 ${t(`game.odds.${odds}`)}`, badgeTone: odds } : {}),
+      ...(odds ? { badge: `${t(`game.odds.${odds}`)}`, badgeTone: odds } : {}),
     };
   }
   const { contract } = offer;
@@ -153,7 +151,7 @@ function sponsorOption(
       count: contract.years,
     })} · ${t(`sponsors.obligations.${contract.obligations}`)}`,
     ...(contract.signature
-      ? { badge: `⭐ ${t('sponsors.signature')}`, badgeTone: 'favorable' as const }
+      ? { badge: `${t('sponsors.signature')}`, badgeTone: 'favorable' as const }
       : contract.obligations === 'heavy'
         ? { badge: t('sponsors.obligations.heavy'), badgeTone: 'risky' as const }
         : {}),
@@ -204,8 +202,6 @@ function academyOption(
         title: t('formation.offers.insep'),
         icon: <TeamLogo id="eu.cfbb" label={t('formation.offers.insep')} size="sm" />,
         description: t('formation.offers.insepDetail'),
-        badge: '⭐',
-        badgeTone: 'favorable',
       };
     case 'academy':
       return {
@@ -227,7 +223,7 @@ function academyOption(
         ...base,
         title: t('formation.offers.trials'),
         description: t('formation.offers.trialsDetail'),
-        ...(odds ? { badge: `🎲 ${t(`game.odds.${odds}`)}`, badgeTone: odds } : {}),
+        ...(odds ? { badge: `${t(`game.odds.${odds}`)}`, badgeTone: odds } : {}),
       };
     case 'stay':
       return {
@@ -308,7 +304,7 @@ function euroOption(
         ...base,
         title: labels.clubName(offer.teamId),
         description: t('formation.euro.nbaDetail'),
-        badge: '⭐ NBA',
+        badge: 'NBA',
         badgeTone: 'favorable',
       };
     case 'loan':
@@ -396,7 +392,7 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
       </p>
       {state.season?.objective && !state.season.playoffs && (
         <p className="objective-line">
-          🎯 {t('objectives.title')} :{' '}
+          {t('objectives.title')} :{' '}
           {t(`objectives.${state.season.objective.kind}`, {
             target: String(state.season.objective.target).replace('.', ','),
           })}
@@ -404,12 +400,11 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
       )}
       {convocation && state.international?.invite && (
         <p className="convocation-banner">
-          📣 {t('international.convocation', { team: nationalTeam })} ·{' '}
+          {t('international.convocation', { team: nationalTeam })} ·{' '}
           {t(`international.tournaments.${state.international.invite.id}`)}{' '}
           {state.international.invite.year}
         </p>
       )}
-      <Scene scene={describeScene(state, event.scene)} />
       <p className="caption">
         {quiet
           ? text(`${event.id}.textQuiet`)
@@ -515,17 +510,17 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
             badge: !o.available
               ? t('game.unavailable')
               : o.odds
-                ? `🎲 ${t(`game.odds.${o.odds}`)}`
+                ? `${t(`game.odds.${o.odds}`)}`
                 : undefined,
             badgeTone: o.available ? o.odds : undefined,
             ...(o.cost
               ? {
-                  badge: `💰 ${formatMoney(o.cost, currencyOf(state.finances))}${o.odds ? ` · 🎲 ${t(`game.odds.${o.odds}`)}` : ''}`,
+                  badge: `${formatMoney(o.cost, currencyOf(state.finances))}${o.odds ? ` · ${t(`game.odds.${o.odds}`)}` : ''}`,
                   badgeTone: state.finances.cash >= o.cost ? undefined : ('risky' as const),
                 }
               : {}),
             ...(o.exhausted && o.available
-              ? { badge: `⚠️ ${t('game.exhausted')}`, badgeTone: 'risky' as const }
+              ? { badge: `${t('game.exhausted')}`, badgeTone: 'risky' as const }
               : {}),
           };
         })}

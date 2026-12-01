@@ -40,7 +40,7 @@ export function SponsorsPanel({ state }: { state: GameState }) {
                 <dt>{t(`sponsors.categories.${c.category}`)}</dt>
                 <dd>
                   {brandName(c.brandId)}
-                  {c.signature && ` · ⭐ ${t('sponsors.signature')}`}
+                  {c.signature && ` · ${t('sponsors.signature')}`}
                   <br />
                   <small>
                     {t('sponsors.offerDetail', {

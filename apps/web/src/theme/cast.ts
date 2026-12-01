@@ -20,9 +20,6 @@ export const CAST_COLORS: Record<SceneActor['role'], { jersey: string; trim: str
   reporter: { jersey: '#b23a48', trim: '#fde2e4' },
 };
 
-/** Teinte de peau des silhouettes (avant la personnalisation de l'apparence). */
-export const SKIN_TONE = '#b9794f';
-
 /** Maillots de la boutique (couleur du maillot, liseré). */
 export const JERSEY_COLORS: Record<string, { jersey: string; trim: string }> = {
   jersey_red: { jersey: '#c8102e', trim: '#ffffff' },

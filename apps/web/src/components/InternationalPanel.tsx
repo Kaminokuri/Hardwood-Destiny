@@ -3,8 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { perGame } from '../lib/stats';
 import { useNationalTeam } from '../hooks/national';
 
-const MEDAL_ICON = { gold: '🥇', silver: '🥈', bronze: '🥉' } as const;
-
 /**
  * Carrière internationale dans le profil : chaque compétition disputée avec la sélection, chez
  * les jeunes puis en équipe A, avec le rôle, la médaille et les statistiques.
@@ -44,7 +42,6 @@ export function InternationalPanel({ state }: { state: GameState }) {
                 return (
                   <li key={`${r.id}-${r.year}`} className={r.medal ? `medal-${r.medal}` : ''}>
                     <strong>
-                      {r.medal ? `${MEDAL_ICON[r.medal]} ` : ''}
                       {t(`international.tournaments.${r.id}`)} {r.year}
                     </strong>
                     <span>

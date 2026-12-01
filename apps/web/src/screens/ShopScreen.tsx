@@ -10,7 +10,6 @@ import {
   type ShopItemId,
 } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { PlayerFigure } from '../components/PlayerFigure';
 import { CAST_COLORS, JERSEY_COLORS } from '../theme/cast';
 
 interface ShopScreenProps {
@@ -20,16 +19,6 @@ interface ShopScreenProps {
   onWear: (jersey: JerseyId | undefined) => void;
   onBack: () => void;
 }
-
-const PERK_ICONS: Record<PerkId, string> = {
-  scouted: '📣',
-  silver_spoon: '💰',
-  early_talent: '🎓',
-  hidden_gem: '💎',
-  iron_body: '🦾',
-  born_leader: '🗣️',
-  workhorse: '🏋️',
-};
 
 /** Boutique : avantages de carrière, maillots, jokers de série. */
 export function ShopScreen({ profile, onBuy, onTogglePerk, onWear, onBack }: ShopScreenProps) {
@@ -51,7 +40,7 @@ export function ShopScreen({ profile, onBuy, onTogglePerk, onWear, onBack }: Sho
         ← {t('home.back')}
       </button>
       <h2 className="screen-title">{t('shop.title')}</h2>
-      <p className="shop-tokens">🪙 {t('shop.tokens', { count: profile.tokens })}</p>
+      <p className="shop-tokens">{t('shop.tokens', { count: profile.tokens })}</p>
       <p className="notice">{t('shop.intro')}</p>
 
       <section className="panel">
@@ -64,14 +53,11 @@ export function ShopScreen({ profile, onBuy, onTogglePerk, onWear, onBack }: Sho
             const equipped = profile.equippedPerks.includes(perk);
             return (
               <article key={perk} className={`shop-item ${equipped ? 'is-equipped' : ''}`}>
-                <span className="shop-icon" aria-hidden>
-                  {PERK_ICONS[perk]}
-                </span>
                 <div>
                   <strong>{t(`shop.items.${perk}.name`)}</strong>
                   <small>{t(`shop.items.${perk}.description`)}</small>
                 </div>
-                <span className="shop-price">🪙 {priceOf(perk)}</span>
+                <span className="shop-price">{t('shop.tokens', { count: priceOf(perk) })}</span>
                 {owns(perk) ? (
                   <button
                     className={`button ${equipped ? '' : 'button-ghost'} shop-buy`}
@@ -101,18 +87,17 @@ export function ShopScreen({ profile, onBuy, onTogglePerk, onWear, onBack }: Sho
                 key={jersey ?? 'default'}
                 className={`shop-item ${worn ? 'is-equipped' : ''}`}
               >
-                <div className="shop-jersey-figure">
-                  <PlayerFigure
-                    heightCm={198}
-                    weightKg={95}
-                    jerseyColor={colors.jersey}
-                    trimColor={colors.trim}
-                  />
-                </div>
+                <span
+                  className="shop-jersey-swatch"
+                  style={{ background: colors.jersey, borderColor: colors.trim }}
+                  aria-hidden
+                />
                 <strong>{t(`shop.items.${jersey ?? 'jersey_default'}.name`)}</strong>
                 {jersey && !owns(jersey) ? (
                   <>
-                    <span className="shop-price">🪙 {priceOf(jersey)}</span>
+                    <span className="shop-price">
+                      {t('shop.tokens', { count: priceOf(jersey) })}
+                    </span>
                     {buyButton(jersey)}
                   </>
                 ) : (
@@ -133,9 +118,6 @@ export function ShopScreen({ profile, onBuy, onTogglePerk, onWear, onBack }: Sho
       <section className="panel">
         <h3 className="panel-subtitle">{t('shop.upgradesTitle')}</h3>
         <article className="shop-item">
-          <span className="shop-icon" aria-hidden>
-            🧊
-          </span>
           <div>
             <strong>{t('shop.items.streak_joker.name')}</strong>
             <small>
@@ -143,7 +125,7 @@ export function ShopScreen({ profile, onBuy, onTogglePerk, onWear, onBack }: Sho
               {t('shop.jokerStock', { count: profile.streak.jokers, max: MAX_STREAK_JOKERS })}
             </small>
           </div>
-          <span className="shop-price">🪙 {priceOf('streak_joker')}</span>
+          <span className="shop-price">{t('shop.tokens', { count: priceOf('streak_joker') })}</span>
           <button
             className="button shop-buy"
             disabled={

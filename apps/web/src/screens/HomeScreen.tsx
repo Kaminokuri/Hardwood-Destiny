@@ -6,9 +6,9 @@ import {
   type Profile,
 } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { flagEmoji } from '../lib/flags';
 import type { SaveStatus } from '../save/useIronmanSave';
 import type { DuelInvite } from '../share/duelLink';
+import { flagEmoji } from '../lib/flags';
 
 interface HomeScreenProps {
   careerStatus: SaveStatus;
@@ -61,7 +61,9 @@ function DuelCard({
       <span className="mode-label">{t('duel.cardLabel')}</span>
       {setup && (
         <div className="mode-chips">
-          <span>{flagEmoji(setup.nationality)}</span>
+          <span>
+            {flagEmoji(setup.nationality)} {t(`geo:countries.${setup.nationality}`)}
+          </span>
           <span>{t(`positions.${setup.position}.short`)}</span>
           <span>{t(`backgrounds.${setup.background}.label`)}</span>
           <span>{t(`lifestyles.${setup.lifestyle}.label`)}</span>
@@ -138,9 +140,6 @@ export function HomeScreen({
       <div className="mode-grid">
         <article className="mode-card mode-career">
           <span className="mode-label">{t('modes.career.label')}</span>
-          <span className="mode-art" aria-hidden>
-            🏀
-          </span>
           <p>{t('modes.career.pitch')}</p>
           {careerStatus.kind === 'broken' ? (
             <>
@@ -178,8 +177,8 @@ export function HomeScreen({
         <article className="mode-card mode-daily">
           <span className="mode-label">{t('modes.daily.label')}</span>
           <div className="mode-chips">
-            <span title={t(`geo:countries.${setup.nationality}`)}>
-              {flagEmoji(setup.nationality)}
+            <span>
+              {flagEmoji(setup.nationality)} {t(`geo:countries.${setup.nationality}`)}
             </span>
             <span>{t(`positions.${setup.position}.short`)}</span>
             <span>{t(`backgrounds.${setup.background}.label`)}</span>
@@ -215,16 +214,16 @@ export function HomeScreen({
 
       <div className="actions actions-row">
         <button className="button button-ghost" onClick={onQuests}>
-          🔥 {t('home.quests', { streak: profile.streak.current })}
+          {t('home.quests', { streak: profile.streak.current })}
         </button>
         <button className="button button-ghost" onClick={onShop}>
-          🪙 {t('home.shop', { tokens: profile.tokens })}
+          {t('home.shop', { tokens: profile.tokens })}
         </button>
         <button className="button button-ghost" onClick={onBadges}>
-          🏅 {t('home.badges')}
+          {t('home.badges')}
         </button>
         <button className="button button-ghost" onClick={onGallery}>
-          🖼️ {t('home.gallery')}
+          {t('home.gallery')}
         </button>
       </div>
       <p className="notice">{t('home.ironmanNotice')}</p>

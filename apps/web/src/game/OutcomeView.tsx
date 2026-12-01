@@ -5,8 +5,6 @@ import { Badge } from '../components/Badge';
 import { TeamLogo } from '../components/TeamLogo';
 import { brandName, teamDisplayName } from '@hd/data';
 import { formatMoney, formatMoneyDelta } from '../lib/money';
-import { describeScene } from '@hd/engine';
-import { Scene } from './Scene';
 import { DraftResultLine } from './DraftResultLine';
 import { useGrade } from '../hooks/grade';
 import { useLedgerLabel } from '../hooks/ledger';
@@ -150,7 +148,6 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         label={t('game.choice', { number: String(outcome.turn).padStart(2, '0') })}
         title={text(`${event.id}.title`)}
       />
-      <Scene scene={describeScene(state, event.scene)} />
       <p className="choice-recall">
         <span className="choice-key-inline">{outcome.optionId.toUpperCase()}</span>
         {chosenLabel}
@@ -171,7 +168,7 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
       )}
       {outcome.awards?.map((award) => (
         <p key={award} className="notice notice-highlight">
-          🏆 {t('awards.earned', { award: t(`awards.${award}`) })}
+          {t('awards.earned', { award: t(`awards.${award}`) })}
         </p>
       ))}
       {outcome.contract && (
@@ -198,7 +195,7 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
               brand: brandName(outcome.sponsor.signed.brandId),
               category: t(`sponsors.categories.${outcome.sponsor.signed.category}`),
             })}
-            {outcome.sponsor.signed.signature && ` · ⭐ ${t('sponsors.signature')}`}
+            {outcome.sponsor.signed.signature && ` · ${t('sponsors.signature')}`}
           </h3>
           <p className="draft-result-line">
             {t('sponsors.signedDetail', {
@@ -235,7 +232,7 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
       )}
       {outcome.injury && (
         <p className="notice notice-error">
-          🩹 {t(`pro.injury.${outcome.injury.severity}`, { count: outcome.injury.games })}
+          {t(`pro.injury.${outcome.injury.severity}`, { count: outcome.injury.games })}
         </p>
       )}
       {outcome.school && !event.dynamic && (
@@ -253,7 +250,7 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         <ul className="changes changes-secondary">
           {outcome.money && outcome.money.delta !== 0 && (
             <li className={outcome.money.delta > 0 ? 'change-good' : 'change-bad'}>
-              💰 {t('finances.turnBalance')}{' '}
+              {t('finances.turnBalance')}{' '}
               {formatMoneyDelta(outcome.money.delta, currencyOf(state.finances))}
             </li>
           )}

@@ -1,0 +1,497 @@
+/* Direction « Parquet » (maquette 2.x) : un terrain en érable verni, orange chaud, coupé d'une
+   grande diagonale plus sombre ; des cartes blanches très arrondies ; une police ronde et épaisse.
+   Chargée après toutes les autres feuilles : elle ne fait que redéfinir jetons et surfaces, et se
+   retire en supprimant son import. */
+:root {
+  color-scheme: light;
+
+  /* Parquet */
+  --parquet: #e27a2c;
+  --parquet-deep: #c9631b;
+  --parquet-line: rgba(255, 240, 220, 0.12);
+
+  /* Encre sur fond orange */
+  --ink: #ffffff;
+  --ink-soft: rgba(255, 255, 255, 0.82);
+  --ink-muted: rgba(255, 255, 255, 0.62);
+  --ink-dark: #2e2219;
+
+  /* Encre sur carte blanche */
+  --card: #ffffff;
+  --card-ink: #2e2219;
+  --card-ink-soft: #6e6259;
+  --card-accent: #a85a12;
+
+  /* Couleurs des modes */
+  /* Couleurs des menus : accordées à l'orange (brun espresso, sarcelle complémentaire,
+     bordeaux, ocre), toutes assez sombres pour porter du texte blanc. */
+  --mode-career: #3d2416;
+  --mode-career-light: #6a4029;
+  --mode-daily: #11504c;
+  --mode-daily-light: #1d7a72;
+  --mode-duel: #6e1f2b;
+  --mode-duel-light: #9a3544;
+  --mode-quests: #6e4f0f;
+  --mode-quests-light: #a0761a;
+
+  --font-display: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+
+  --radius: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --shadow-card: 0 8px 22px rgba(90, 40, 5, 0.22);
+  --surface-panel: var(--card);
+  --bg-deep: var(--parquet);
+}
+
+body {
+  background: var(--parquet);
+  font-weight: 400;
+}
+
+/* Le terrain : orange plein, une grande diagonale plus sombre et les lames du parquet à peine
+   visibles. Remplace l'arène de nuit. */
+.app::before {
+  background:
+    linear-gradient(162deg, transparent 0 58%, rgba(120, 45, 0, 0.16) 58.1% 100%),
+    repeating-linear-gradient(90deg, transparent 0 120px, var(--parquet-line) 120px 121px),
+    var(--parquet);
+}
+
+/* Surfaces blanches : à l'intérieur, l'encre redevient sombre et les teintes « de nuit » des
+   éléments imbriqués (cases, lignes, pistes de jauge) deviennent des beiges clairs. */
+.panel,
+.choice,
+.game-nav,
+.caption,
+.profile-hero,
+.attr-group,
+.celebration-card,
+.badge-card,
+.gallery-card,
+.shop-item,
+.progression {
+  --ink: var(--card-ink);
+  --ink-soft: var(--card-ink-soft);
+  --ink-muted: var(--card-ink-soft);
+  --gold: var(--card-accent);
+  --accent-2: var(--card-accent);
+  --night-500: #efe3d8;
+  --night-600: #f6ede6;
+  --night-700: #f6ede6;
+  --night-800: #fbf6f2;
+  --night-900: #f0e6de;
+  --night-line: #eadfd5;
+  --bg-raised: #f6ede6;
+  --surface-card: var(--card);
+  --surface-panel: var(--card);
+  --overlay: #f6ede6;
+  --line-soft: rgba(46, 34, 25, 0.08);
+  --line: rgba(46, 34, 25, 0.12);
+  --line-strong: rgba(46, 34, 25, 0.18);
+  --line-bold: rgba(46, 34, 25, 0.28);
+  --c-attr-low-1: #d9c9bc;
+  --c-attr-average-1: #b89a82;
+  color: var(--card-ink);
+}
+.profile-hero,
+.attr-group,
+.celebration-card,
+.badge-card,
+.gallery-card,
+.shop-item {
+  background: var(--card);
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+.attr-track {
+  background: #f0e6de;
+}
+
+/* Titres : ronds, épais, sans majuscules forcées */
+.logo,
+.screen-title,
+.reveal-main,
+.choice-body strong,
+.panel-subtitle,
+.mode-objective strong,
+.stepper-label {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.logo {
+  flex-direction: row;
+  justify-content: center;
+  gap: 0.25em;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 8vw, 3.4rem);
+  line-height: 1.1;
+  text-shadow: 0 3px 0 rgba(120, 45, 0, 0.35);
+}
+.logo-accent {
+  color: var(--ink-dark);
+}
+.screen-title {
+  font-weight: 800;
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+  text-shadow: none;
+}
+.home-stats {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+/* Boutons en pilule */
+.button {
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  padding: 13px 28px;
+  color: var(--card-ink);
+  background: var(--card);
+  box-shadow: 0 4px 0 rgba(90, 40, 5, 0.25);
+}
+.button:hover:not(:disabled) {
+  box-shadow: 0 6px 0 rgba(90, 40, 5, 0.25);
+}
+.button:active:not(:disabled) {
+  box-shadow: 0 1px 0 rgba(90, 40, 5, 0.25);
+}
+.button-ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.75);
+}
+.panel .button {
+  background: var(--parquet);
+  color: #fff;
+}
+.panel .button-ghost {
+  background: transparent;
+  color: var(--card-ink);
+  box-shadow: inset 0 0 0 2px #e3d8cf;
+}
+.dice {
+  border-radius: 999px;
+  border: none;
+  background: var(--card);
+  color: var(--card-ink);
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 10px 18px;
+  box-shadow: 0 4px 0 rgba(90, 40, 5, 0.25);
+}
+
+/* Cartes blanches */
+.panel {
+  border: none;
+  border-radius: var(--radius-xl);
+  padding: 24px;
+}
+.choice {
+  background: var(--card);
+  border: 2px solid transparent;
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+}
+.panel .choice {
+  box-shadow: 0 0 0 1px #eee4dc;
+}
+.choice:hover:not(:disabled) {
+  border-color: #f2c79f;
+}
+.choice.is-selected {
+  border-color: var(--parquet);
+  box-shadow: 0 0 0 3px rgba(226, 122, 44, 0.25);
+}
+.choice-key {
+  border-radius: 12px;
+  background: #f6ede6;
+  color: var(--card-accent);
+  font-size: 1.1rem;
+  min-width: 36px;
+}
+.choice.is-selected .choice-key {
+  background: var(--parquet);
+  color: #fff;
+}
+.choice-body strong {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* Étapes de la création : des points, l'étape en cours allongée */
+.stepper {
+  justify-content: center;
+  gap: 6px;
+}
+.stepper-item {
+  flex: 0 0 auto;
+}
+.stepper-item button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: width 0.2s;
+}
+.stepper-item.is-done button {
+  background: #fff;
+}
+.stepper-item.is-current button {
+  width: 32px;
+  background: #fff;
+}
+.stepper-index,
+.stepper-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.segmented button,
+.field input,
+.field select {
+  border-radius: 14px;
+  background: #f6ede6;
+  color: var(--card-ink);
+}
+.segmented button.is-selected {
+  border-color: var(--parquet);
+  color: var(--card-accent);
+}
+
+/* Accueil : des cartes de mode en couleur pleine */
+.home-menu {
+  max-width: 1120px;
+}
+.mode-grid {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+.mode-card {
+  border: none;
+  border-radius: var(--radius-xl);
+  min-height: 280px;
+  padding: 44px 18px 18px;
+  box-shadow: var(--shadow-card);
+}
+.mode-card::before {
+  background: radial-gradient(
+    ellipse 80% 55% at 50% 30%,
+    rgba(255, 255, 255, 0.18),
+    transparent 70%
+  );
+}
+.mode-label {
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+.mode-card p {
+  font-weight: 600;
+  font-style: italic;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.mode-career {
+  background: linear-gradient(160deg, var(--mode-career-light), var(--mode-career));
+}
+.mode-daily {
+  background: linear-gradient(160deg, var(--mode-daily-light), var(--mode-daily));
+}
+.mode-soon {
+  background: linear-gradient(160deg, var(--mode-quests-light), var(--mode-quests));
+  color: rgba(255, 255, 255, 0.85);
+}
+.mode-duel {
+  background: linear-gradient(160deg, var(--mode-duel-light), var(--mode-duel));
+}
+.mode-card .button {
+  color: var(--card-ink);
+}
+.mode-daily .button {
+  color: var(--mode-daily);
+}
+.mode-career .button {
+  color: var(--mode-career);
+}
+.mode-duel .button {
+  color: var(--mode-duel);
+}
+.mode-soon .button {
+  color: var(--mode-quests);
+}
+.mode-chips span {
+  background: #fff;
+  color: var(--card-ink);
+  font-weight: 600;
+}
+.mode-objective {
+  background: rgba(0, 0, 0, 0.22);
+  border: none;
+  border-radius: 16px;
+}
+.mode-objective small {
+  font-weight: 700;
+  font-size: 0.7rem;
+}
+.mode-tiers span {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.mode-daily .mode-chips {
+  margin-top: 0;
+}
+
+/* Bandeau « Création · Étape » et « Choix 07 · Titre » : une pilule blanche */
+.badge {
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 0 rgba(90, 40, 5, 0.25);
+}
+.badge-label {
+  background: var(--ink-dark);
+  color: #fff;
+  padding: 7px 14px;
+}
+.badge-title {
+  background: #fff;
+  color: var(--card-ink);
+  padding: 7px 16px;
+}
+
+/* Récapitulatif : le nom de famille en couleur parquet */
+.recap-name h3 {
+  text-transform: none;
+  font-weight: 600;
+}
+.recap-name strong {
+  color: var(--parquet);
+}
+
+@media (max-width: 600px) {
+  .mode-card {
+    min-height: 0;
+  }
+}
+
+/* Partie : la barre du haut devient une carte blanche */
+.game-nav,
+.caption {
+  --ink: var(--card-ink);
+  --ink-soft: var(--card-ink-soft);
+  --ink-muted: var(--card-ink-soft);
+  --gold: var(--card-accent);
+  color: var(--card-ink);
+  background: var(--card);
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: none;
+}
+.game-nav .button-ghost {
+  color: var(--card-ink);
+  box-shadow: inset 0 0 0 2px #e3d8cf;
+}
+.tabs {
+  background: #f6ede6;
+}
+.tabs button {
+  color: var(--card-ink-soft);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.tabs button.is-selected {
+  color: #fff;
+  background: var(--parquet);
+}
+.gauge-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+.gauge-track {
+  background: #f0e6de;
+  box-shadow: none;
+}
+.gauge-fill {
+  box-shadow: none;
+}
+.gauge-reputation .gauge-fill {
+  background: #f0b429;
+}
+
+/* Le récit : une carte blanche toute simple */
+.caption {
+  font-size: 1rem;
+  padding: 16px 20px;
+}
+.context-line {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+/* Notes des programmes : une colonne d'étiquettes assez large pour la police ronde */
+.program-bar {
+  grid-template-columns: 108px 1fr 22px;
+}
+.program-bar-track {
+  border-radius: 999px;
+  background: #f0e6de;
+}
+.program-bar-fill {
+  border-radius: 999px;
+  background: var(--parquet);
+}
+
+/* Scènes : coins arrondis comme les cartes */
+.scene {
+  border: none;
+  border-radius: var(--radius-xl);
+}
+
+@media (max-width: 760px) {
+  .app::before {
+    background:
+      linear-gradient(162deg, transparent 0 58%, rgba(120, 45, 0, 0.16) 58.1% 100%), var(--parquet);
+  }
+  .turn .actions {
+    background: linear-gradient(to bottom, transparent, var(--parquet-deep) 35%);
+  }
+}
+
+/* Bouton secondaire d'une carte de mode : blanc, contour seul */
+.mode-card .button-ghost {
+  color: #fff;
+}
+
+/* La note garde l'or des trophées */
+.profile-overall {
+  --gold: #f5b82e;
+  --gold-light: #ffd97a;
+  border-radius: 14px;
+}
+
+/* Maillots de la boutique : un échantillon de couleur, liseré compris */
+.shop-jersey-swatch {
+  display: block;
+  width: 72px;
+  height: 84px;
+  margin: 4px auto 8px;
+  border: 6px solid;
+  border-radius: 22px 22px 14px 14px;
+  box-shadow: 0 4px 10px rgba(90, 40, 5, 0.18);
+}

@@ -18,8 +18,8 @@ import { Badge } from '../components/Badge';
 import { ChoiceList } from '../components/ChoiceList';
 import { DiceButton } from '../components/DiceButton';
 import { Stepper } from '../components/Stepper';
-import { flagEmoji } from '../lib/flags';
 import { useNationText, useRegionName } from '../hooks/nationText';
+import { flagEmoji } from '../lib/flags';
 
 interface CreationScreenProps {
   onCancel: () => void;

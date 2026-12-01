@@ -17,7 +17,6 @@ import {
 } from '../lib/format';
 import { AttributeBar } from './AttributeBar';
 import { Badge } from './Badge';
-import { PlayerFigure } from './PlayerFigure';
 
 interface ProfileCardProps {
   state: GameState;
@@ -39,7 +38,6 @@ export function ProfileCard({ state }: ProfileCardProps) {
       <Badge label={badge} title={clock.season} />
 
       <div className="profile-hero">
-        <PlayerFigure heightCm={body.heightCm} weightKg={body.weightKg} />
         <div className="profile-id">
           <p className="profile-headline">
             <span>{t('profile.age', { age })}</span>
