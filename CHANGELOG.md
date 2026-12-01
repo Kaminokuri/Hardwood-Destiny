@@ -3,6 +3,15 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
+## [Non publié] « Broly »
+
+Parler au monde : le jeu en anglais, et une barre du haut sur l'accueil.
+
+### Ajouté
+
+- **Barre du haut de l'accueil** (2.11.0-broly.1) : un bouton rond en haut à droite ouvre le panneau de profil, avec le vestiaire des légendes, les badges, les quêtes (et ta série de jours) et la boutique (et tes jetons). L'emplacement de gauche accueillera le choix de la langue.
+- Mécanique de langue : la langue choisie est retenue d'une visite à l'autre ; à la première visite, celle du navigateur est proposée si elle est disponible.
+
 ## [2.10.0] « Upa » — 2026-12-02
 
 Recentrage sur la carrière joueur : les autres modes reviendront un par un.

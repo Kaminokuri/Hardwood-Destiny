@@ -1,6 +1,7 @@
 import { BADGES, profileStats, type Profile } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import type { SaveStatus } from '../save/useIronmanSave';
+import { HomeHeader } from '../components/HomeHeader';
 
 interface HomeScreenProps {
   careerStatus: SaveStatus;
@@ -17,7 +18,7 @@ interface HomeScreenProps {
   onShop: () => void;
 }
 
-/** Menu d'accueil : la carrière joueur, puis le profil (quêtes, boutique, badges, vestiaire). */
+/** Menu d'accueil : la barre du haut (langue, profil), puis la carrière joueur. */
 export function HomeScreen({
   careerStatus,
   profile,
@@ -35,6 +36,24 @@ export function HomeScreen({
 
   return (
     <main className="home home-menu">
+      <HomeHeader
+        entries={[
+          { id: 'gallery', label: t('home.gallery'), onClick: onGallery },
+          { id: 'badges', label: t('home.badges'), onClick: onBadges },
+          {
+            id: 'quests',
+            label: t('header.quests'),
+            detail: t('header.streak', { count: profile.streak.current }),
+            onClick: onQuests,
+          },
+          {
+            id: 'shop',
+            label: t('header.shop'),
+            detail: t('header.tokens', { count: profile.tokens }),
+            onClick: onShop,
+          },
+        ]}
+      />
       <h1 className="logo">
         <span>Hardwood</span>
         <span className="logo-accent">Destiny</span>
@@ -83,20 +102,6 @@ export function HomeScreen({
         </article>
       </div>
 
-      <div className="actions actions-row">
-        <button className="button button-ghost" onClick={onQuests}>
-          {t('home.quests', { streak: profile.streak.current })}
-        </button>
-        <button className="button button-ghost" onClick={onShop}>
-          {t('home.shop', { tokens: profile.tokens })}
-        </button>
-        <button className="button button-ghost" onClick={onBadges}>
-          {t('home.badges')}
-        </button>
-        <button className="button button-ghost" onClick={onGallery}>
-          {t('home.gallery')}
-        </button>
-      </div>
       <p className="notice">{t('home.ironmanNotice')}</p>
     </main>
   );

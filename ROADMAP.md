@@ -73,33 +73,34 @@ d'équilibre et une validation.
 | ------ | ------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ✅     | 2.3     | Bacterian       | Vrais clubs amateurs pour les 137 villes françaises ; projet réorganisé par pays                                                                                                      |
 | ✅     | 2.10    | Upa             | Recentrage sur la carrière joueur : retrait du Défi du jour et du duel entre amis (quêtes, boutique et badges restent) ; les modes reviendront un par un                              |
-| 📋     | 2.11    | Bora            | Les équipes américaines réelles : vrais lycées publics et catholiques, community colleges et universités de Division II et JUCO, avec leurs logos ; logos des clubs amateurs français |
-| 📋     | 2.12    | Tao Pai Pai     | Dépenses en carrière, récompenses universitaires (All-American, joueur de l'année de conférence, Wooden Award), Skills Challenge, partage depuis la liste des carrières               |
-| 📋     | 2.13    | Karin           | La ligue NBA vivante : population de joueurs simulés, classements, play-in, tableau des playoffs, course au MVP, loterie de la draft, barèmes 2026-27                                 |
-| 📋     | 2.14    | Baba la voyante | Le marché : transferts négociés (destination, clause de non-transfert, date limite), règles de contrat avancées, prêts à l'étranger, vie de sponsor en Europe                         |
-| 📋     | 2.15    | Dracula Man     | Le corps : blessures détaillées (zone, opération), rééducation jouable, retour après un arrêt de carrière                                                                             |
-| 📋     | 2.16    | Tenshinhan      | Après les parquets : reconversion jouable (coach, consultant, dirigeant), classement face aux légendes                                                                                |
+| 🚧     | 2.11    | Bora            | Parler au monde : le jeu entièrement en anglais, choix de la langue en haut de l'accueil, barre du haut avec le panneau de profil (vestiaire, badges, quêtes, boutique)               |
+| 📋     | 2.12    | Tao Pai Pai     | Les équipes américaines réelles : vrais lycées publics et catholiques, community colleges et universités de Division II et JUCO, avec leurs logos ; logos des clubs amateurs français |
+| 📋     | 2.13    | Karin           | Dépenses en carrière, récompenses universitaires (All-American, joueur de l'année de conférence, Wooden Award), Skills Challenge, partage depuis la liste des carrières               |
+| 📋     | 2.14    | Baba la voyante | La ligue NBA vivante : population de joueurs simulés, classements, play-in, tableau des playoffs, course au MVP, loterie de la draft, barèmes 2026-27                                 |
+| 📋     | 2.15    | Dracula Man     | Le marché : transferts négociés (destination, clause de non-transfert, date limite), règles de contrat avancées, prêts à l'étranger, vie de sponsor en Europe                         |
+| 📋     | 2.16    | Tenshinhan      | Le corps : blessures détaillées (zone, opération), rééducation jouable, retour après un arrêt de carrière                                                                             |
+| 📋     | 2.17    | Chaozu          | Après les parquets : reconversion jouable (coach, consultant, dirigeant), classement face aux légendes                                                                                |
 
 ### Fondations mondiales
 
 | Statut | Version | Nom            | Contenu                                                                                                                                                                                 |
 | ------ | ------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 📋     | 2.17    | Chaozu         | Le cadre des nations : moteur générique piloté par les données, États-Unis et France migrés sans changement de jeu, outils d'import, écran des nations, NCAA complète, vraies personnes |
-| 📋     | 2.18    | Piccolo Daimaô | Parler au monde : version anglaise complète, choix de la langue, jeu installable sur téléphone depuis le navigateur                                                                     |
+| 📋     | 2.18    | Piccolo Daimaô | Le cadre des nations : moteur générique piloté par les données, États-Unis et France migrés sans changement de jeu, outils d'import, écran des nations, NCAA complète, vraies personnes |
+| 📋     | 2.19    | Tambourine     | Jeu installable sur téléphone depuis le navigateur (la version anglaise est arrivée en 2.11)                                                                                            |
 
 ### L'Europe, jusqu'à la 3.0
 
 | Statut | Version | Nom          | Nations                                                                                                                                                                            |
 | ------ | ------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 📋     | 2.19    | Tambourine   | Espagne                                                                                                                                                                            |
-| 📋     | 2.20    | Cymbale      | Serbie, avec la ligue adriatique (ABA)                                                                                                                                             |
-| 📋     | 2.21    | Yajirobe     | Lituanie                                                                                                                                                                           |
-| 📋     | 2.22    | Kami-sama    | Allemagne                                                                                                                                                                          |
-| 📋     | 2.23    | Mr. Popo     | Grèce et Turquie                                                                                                                                                                   |
-| 📋     | 2.24    | Piccolo      | Italie                                                                                                                                                                             |
-| 📋     | 2.25    | Raditz       | Slovénie, Croatie, Monténégro, Bosnie (ligue adriatique au complet)                                                                                                                |
-| 📋     | 2.26    | Gohan        | Baltique et Europe centrale : Lettonie, Estonie, Pologne, Tchéquie, Hongrie, Slovaquie                                                                                             |
-| 📋     | 2.27    | Nappa        | Europe de l'Ouest et du Nord : Belgique, Pays-Bas, Luxembourg, Suisse, Autriche, Royaume-Uni, Irlande, pays nordiques, Portugal                                                    |
+| 📋     | 2.20    | Cymbale      | Espagne                                                                                                                                                                            |
+| 📋     | 2.21    | Yajirobe     | Serbie, avec la ligue adriatique (ABA)                                                                                                                                             |
+| 📋     | 2.22    | Kami-sama    | Lituanie                                                                                                                                                                           |
+| 📋     | 2.23    | Mr. Popo     | Allemagne                                                                                                                                                                          |
+| 📋     | 2.24    | Piccolo      | Grèce et Turquie                                                                                                                                                                   |
+| 📋     | 2.25    | Raditz       | Italie                                                                                                                                                                             |
+| 📋     | 2.26    | Gohan        | Slovénie, Croatie, Monténégro, Bosnie (ligue adriatique au complet)                                                                                                                |
+| 📋     | 2.27    | Nappa        | Baltique et Europe centrale : Lettonie, Estonie, Pologne, Tchéquie, Hongrie, Slovaquie                                                                                             |
+| 📋     | 2.28    | Vegeta       | Europe de l'Ouest et du Nord : Belgique, Pays-Bas, Luxembourg, Suisse, Autriche, Royaume-Uni, Irlande, pays nordiques, Portugal                                                    |
 | 📋     | 3.0     | Super Saiyan | Toute l'Europe : nations restantes (Ukraine, Géorgie, Roumanie, Bulgarie, Israël, Macédoine du Nord, Albanie, Kosovo, Chypre…), qualifications de l'EuroBasket, EuroLeague simulée |
 
 ### Les autres continents, jusqu'à la 4.0
