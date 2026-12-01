@@ -11,7 +11,7 @@ home:
   stats: '{{careers}} carrière(s) vécue(s) · record : {{record}} pts · {{badges}}/{{total}} badges'
   noStats: Aucune carrière terminée pour l'instant.
   badges: Badges
-  gallery: Galerie des carrières
+  gallery: Vestiaire des légendes
   back: Retour
   quests: 'Quêtes · série {{streak}}'
   shop: 'Boutique · {{tokens}} jetons'

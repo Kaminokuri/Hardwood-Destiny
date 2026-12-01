@@ -4,6 +4,8 @@ import type { GameState } from '../core/state';
 import { careerEpilogue } from './epilogue';
 import { PLATINUM, availableBadges, earnedBadges } from './badges';
 import { careerScore } from './score';
+import { dreamOutcome } from './dream';
+import { temperamentOf } from '../player/personality';
 import {
   QUEST_REWARDS,
   REROLL_COST,
@@ -22,7 +24,37 @@ import {
 } from '../modes/shop';
 import { challengeStars, challengeValue } from '../modes/daily';
 
-/** Une carrière terminée, dans la galerie des carrières. */
+/** Une saison de la fiche détaillée (2.9) : équipe, rôle, statistiques, distinctions. */
+export const SheetSeasonSchema = z.object({
+  season: z.string(),
+  phase: z.string(),
+  teamId: z.string().optional(),
+  league: z.string().optional(),
+  role: z.string(),
+  games: z.number().int(),
+  pts: z.number().int(),
+  reb: z.number().int(),
+  ast: z.number().int(),
+  awards: z.array(z.string()).optional(),
+  champion: z.boolean().optional(),
+});
+export type SheetSeason = z.infer<typeof SheetSeasonSchema>;
+
+/** Fiche détaillée d'une carrière (2.9) : saison par saison, personnalité, rêve, gains. */
+export const CareerSheetSchema = z.object({
+  seasons: z.array(SheetSeasonSchema),
+  traits: z.array(z.string()),
+  temperament: z.string().optional(),
+  style: z.string().optional(),
+  dream: z.string().optional(),
+  dreamAchieved: z.boolean().optional(),
+  earned: z.number(),
+  currency: z.string(),
+  peakValue: z.number().optional(),
+});
+export type CareerSheet = z.infer<typeof CareerSheetSchema>;
+
+/** Une carrière terminée, dans le vestiaire des légendes (anciennement galerie). */
 export const CareerEntrySchema = z.object({
   id: z.string(),
   firstName: z.string(),
@@ -38,6 +70,10 @@ export const CareerEntrySchema = z.object({
   /** Badges débloqués pour la première fois avec cette carrière. */
   newBadges: z.array(z.string()),
   endedAt: z.string(),
+  /** Épinglée en tête de liste (2.9). */
+  pinned: z.boolean().optional(),
+  /** Fiche détaillée (depuis la 2.9 ; absente pour les carrières plus anciennes). */
+  sheet: CareerSheetSchema.optional(),
 });
 export type CareerEntry = z.infer<typeof CareerEntrySchema>;
 
@@ -225,8 +261,69 @@ function recordCareerOnly(profile: Profile, state: GameState, today: string): Pr
     nbaSeasons: epilogue.nbaSeasons,
     newBadges,
     endedAt: today,
+    sheet: careerSheet(state),
   };
   return rememberEvents({ ...profile, careers: [...profile.careers, entry], badges }, state);
+}
+
+/** Fiche détaillée d'une carrière terminée (2.9). */
+function careerSheet(state: GameState): CareerSheet {
+  const dream = state.player.identity.dream;
+  const outcome = dream ? dreamOutcome(state) : undefined;
+  const values = state.career.seasons.flatMap((s) => (s.value !== undefined ? [s.value] : []));
+  const temperament = temperamentOf(state.personality);
+  return {
+    seasons: state.career.seasons.map((s) => ({
+      season: s.season,
+      phase: s.phase ?? 'high_school',
+      ...(s.teamId ? { teamId: s.teamId } : {}),
+      ...(s.league ? { league: s.league } : {}),
+      role: s.redshirt ? 'redshirt' : s.role,
+      games: s.totals.games,
+      pts: s.totals.pts,
+      reb: s.totals.reb,
+      ast: s.totals.ast,
+      ...(s.awards?.length ? { awards: [...s.awards] } : {}),
+      ...(s.playoffs.champion ? { champion: true } : {}),
+    })),
+    traits: (state.personality.traits ?? []).map((t) => t.id),
+    ...(temperament ? { temperament } : {}),
+    ...(state.personality.style ? { style: state.personality.style } : {}),
+    ...(dream ? { dream, dreamAchieved: outcome?.achieved ?? false } : {}),
+    earned: careerEpilogue(state).earned,
+    currency: state.finances.currency ?? 'USD',
+    ...(values.length > 0 ? { peakValue: Math.max(...values) } : {}),
+  };
+}
+
+/** Épingle (ou détache) une carrière en tête de liste. */
+export function pinCareer(profile: Profile, id: string, pinned: boolean): Profile {
+  return {
+    ...profile,
+    careers: profile.careers.map((c) =>
+      c.id === id ? (pinned ? { ...c, pinned: true } : withoutPin(c)) : c,
+    ),
+  };
+}
+
+function withoutPin(entry: CareerEntry): CareerEntry {
+  const copy = { ...entry };
+  delete copy.pinned;
+  return copy;
+}
+
+/**
+ * Efface une carrière de la liste. Les badges qu'elle a débloqués restent acquis (le joueur les a
+ * gagnés) ; le record est recalculé sur les carrières restantes.
+ */
+export function deleteCareer(profile: Profile, id: string): Profile {
+  return { ...profile, careers: profile.careers.filter((c) => c.id !== id) };
+}
+
+/** Rang d'une carrière parmi toutes (1 = meilleur score de carrière). */
+export function careerRank(profile: Profile, id: string): number {
+  const sorted = [...profile.careers].sort((a, b) => b.points - a.points);
+  return sorted.findIndex((c) => c.id === id) + 1;
 }
 
 // --- Quêtes, séries, boutique ---

@@ -352,3 +352,10 @@ export {
   type PlayStyle,
 } from './player/playStyle';
 export { MOMENT_KINDS, MomentKindSchema, type MomentBoard, type MomentKind } from './season/moment';
+export {
+  careerRank,
+  deleteCareer,
+  pinCareer,
+  type CareerSheet,
+  type SheetSeason,
+} from './legacy/profile';

@@ -84,40 +84,218 @@
   padding-top: 4px;
 }
 
-.gallery {
+/* Vestiaire des légendes (2.9). */
+.legends-screen {
+  max-width: 980px;
+}
+
+.legends-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.legends-list {
   list-style: none;
   padding: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
+  gap: 10px;
+}
+
+.legend-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 12px 16px;
+}
+
+.legend-card.is-record {
+  box-shadow:
+    0 0 0 3px #e3b93c inset,
+    var(--shadow-card);
+}
+
+.legend-card.is-pinned {
+  border-left: 6px solid var(--card-accent);
+}
+
+.legend-open {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.legend-rank {
+  min-width: 44px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--card-accent);
+}
+
+.legend-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.legend-who small {
+  color: var(--card-ink-soft);
+}
+
+.legend-points {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.legend-points em {
+  font-style: normal;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b8860b;
+}
+
+.legend-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-compare {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.career-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.career-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.career-sheet-head .screen-title {
+  margin: 0;
+}
+
+.career-sheet-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.career-sheet-facts > div {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f6ede6;
+}
+
+.career-sheet-facts dt {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--card-ink-soft);
+}
+
+.career-sheet-facts dd {
+  margin: 2px 0 0;
+  font-weight: 800;
+}
+
+.career-sheet-facts dd.is-up {
+  color: #2f7d4f;
+}
+
+.career-sheet-facts dd.is-down {
+  color: #b23a3a;
+}
+
+.career-sheet-traits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
-.gallery-card {
-  background: var(--surface-card);
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 4px 12px;
-}
-
-.gallery-card small {
-  display: block;
-  opacity: 0.8;
-}
-
-.gallery-legacy {
-  grid-column: 1;
+.career-sheet-traits li {
   font-size: 0.85rem;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 3px 12px;
+  border: 1.5px solid #e3c15a;
+  background: #fdf3d6;
 }
 
-.gallery-points {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: center;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 1.2rem;
+.career-sheet-table,
+.compare-view {
+  overflow-x: auto;
 }
 
-.gallery-card.is-record {
-  border-color: var(--accent-2);
+.career-sheet-table table,
+.compare-view table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.career-sheet-table th,
+.career-sheet-table td,
+.compare-view th,
+.compare-view td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #eee4dc;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.career-sheet-table tr.is-champion td {
+  background: #fdf3d6;
+}
+
+.compare-view tbody th {
+  color: var(--card-ink-soft);
+  font-weight: 700;
+}
+
+.career-sheet-actions {
+  flex-wrap: wrap;
+}
+
+.career-sheet-sub {
+  margin: 2px 0 0;
+  color: var(--card-ink-soft);
+}
+
+.career-sheet-head .legend-points {
+  margin-left: auto;
 }

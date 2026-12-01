@@ -8,6 +8,9 @@ import {
   emptyProfile,
   newGame,
   profileStats,
+  careerRank,
+  deleteCareer,
+  pinCareer,
   recordCareer,
   type GameState,
 } from '../../src';
@@ -173,5 +176,25 @@ describe('badges et profil global', () => {
     }
     const result = recordCareer(profile, legend(), '2026-10-02');
     expect(result.badges[PLATINUM]).toBeDefined();
+  });
+});
+
+describe('vestiaire des légendes (2.9)', () => {
+  it('enregistre la fiche détaillée, épingle, classe et efface une carrière', () => {
+    const one = recordCareer(emptyProfile(), legend('LEG1'), '2026-10-02');
+    const profile = recordCareer(one, legend('LEG2'), '2026-10-03');
+    const [a, b] = profile.careers;
+    expect(a!.sheet?.seasons.length).toBe(legend('LEG1').career.seasons.length);
+    expect(a!.sheet?.earned).toBeGreaterThanOrEqual(0);
+    expect(careerRank(profile, a!.id)).toBeGreaterThanOrEqual(1);
+
+    const pinned = pinCareer(profile, b!.id, true);
+    expect(pinned.careers.find((c) => c.id === b!.id)?.pinned).toBe(true);
+    expect('pinned' in pinCareer(pinned, b!.id, false).careers[1]!).toBe(false);
+
+    const left = deleteCareer(pinned, a!.id);
+    expect(left.careers.map((c) => c.id)).toEqual([b!.id]);
+    // Les badges débloqués restent acquis.
+    expect(Object.keys(left.badges)).toEqual(Object.keys(pinned.badges));
   });
 });

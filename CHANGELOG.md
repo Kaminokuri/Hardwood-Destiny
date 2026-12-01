@@ -3,6 +3,17 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
+## [Non publié] « Broly »
+
+Le vestiaire des légendes : toutes tes carrières au même endroit, avec leur fiche détaillée.
+
+### Ajouté
+
+- **Vestiaire des légendes** (remplace la galerie des carrières) : toutes les carrières terminées, avec leur rang au score de carrière, triées par date, par points ou par saisons NBA. Une carrière peut être épinglée en tête de liste, ou effacée après confirmation (les badges qu'elle a débloqués restent acquis).
+- **Fiche détaillée** de chaque carrière : tempérament, identité de jeu, rêve de gosse (accompli ou manqué), gains, valeur au sommet, traits, et le tableau saison par saison (équipe, rôle, matchs, points, rebonds, passes, titres et distinctions). Disponible pour les carrières terminées à partir de cette version.
+- **Face à face** : deux carrières comparées côte à côte (rang, points, héritage, saisons NBA, moyennes, titres, distinctions, traits).
+- **Copier le résumé** d'une carrière, pour le partager où tu veux.
+
 ## [2.8.0] « Général Blue » — 2026-12-02
 
 Les grands moments : des fins de match qui décident d'une saison, un mercato en cartes, un bilan de saison ouvert sur le reste du monde.
