@@ -34,6 +34,28 @@ function isAvailable(
  */
 const CRITICAL_WEIGHT = 10_000;
 
+/** À partir de ce poids, un événement est une vraie décision (offres, draft, sélection, contrat…). */
+const DECISION_WEIGHT = 3_000;
+
+/**
+ * Un événement incontournable attend encore dans la phase en cours. Ceux déjà joués pendant la
+ * phase (les `recent` derniers choix) ne la prolongent pas.
+ */
+export function hasCriticalEvent(state: GameState, content: ContentPack, recent = 1): boolean {
+  return content.events.some((e) => {
+    const seen = state.story.seen[e.id];
+    if (seen && state.clock.turnNumber - seen.lastTurn <= recent) return false;
+    return !e.followUpOnly && e.weight >= CRITICAL_WEIGHT && isAvailable(e, state, content);
+  });
+}
+
+/** Une vraie décision se présente (une intersaison sans décision est sautée). */
+export function hasDecision(state: GameState, content: ContentPack): boolean {
+  return content.events.some(
+    (e) => !e.followUpOnly && e.weight >= DECISION_WEIGHT && isAvailable(e, state, content),
+  );
+}
+
 /**
  * Choisit le prochain événement : d'abord les décisions de calendrier, puis les suites programmées
  * arrivées à échéance, sinon un tirage pondéré (poids × rareté, pénalisé par le nombre d'apparitions).

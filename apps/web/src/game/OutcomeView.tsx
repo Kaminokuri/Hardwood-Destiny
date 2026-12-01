@@ -331,7 +331,9 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
           </span>
         </p>
       )}
-      {outcome.seasonSummary && <SeasonSummary summary={outcome.seasonSummary} />}
+      {outcome.seasonSummary && (
+        <SeasonSummary summary={outcome.seasonSummary} currency={currencyOf(state.finances)} />
+      )}
       <div className="actions">
         <button className="button" onClick={onContinue} ref={continueRef}>
           {t('game.continue')}

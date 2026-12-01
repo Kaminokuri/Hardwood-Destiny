@@ -165,3 +165,117 @@
   box-shadow: none;
   border-radius: 14px;
 }
+
+/* Matchs du choix et bilan de saison : de grandes cases, puis le détail sur demande. */
+.season-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.week-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.week-tiles > div,
+.season-tiles > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  background: #f6ede6;
+  border-radius: 12px;
+}
+
+.week-tiles dd,
+.season-tiles dd {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #2f7d4f;
+}
+
+.week-tiles dt,
+.season-tiles dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--card-ink-soft);
+  text-align: center;
+}
+
+.week-details summary,
+.season-details > summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* Bilan de saison (2.6) : une carte dans la carte, encadrée selon la saison. */
+.season-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 3px solid #2ab0a7;
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  color: var(--card-ink);
+}
+
+.season-card.is-success {
+  border-color: #e3b93c;
+}
+
+.season-card.is-failure {
+  border-color: #d9534f;
+}
+
+.season-card .season-summary-title {
+  text-align: center;
+  color: var(--card-ink);
+  font-size: 1.25rem;
+}
+
+.season-card .notice {
+  text-align: center;
+}
+
+.season-value {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f1ebfc;
+  font-weight: 700;
+}
+
+.season-value strong {
+  font-size: 1.15rem;
+  color: #7a4fd1;
+}
+
+.season-details {
+  border-top: 1px solid #eee4dc;
+  padding-top: 10px;
+}
+
+.season-details[open] > summary {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+  .week-tiles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .season-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

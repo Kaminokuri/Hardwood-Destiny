@@ -24,6 +24,16 @@ export function turnDate(season: string, step: CalendarStep, turnInStep: number)
   return addDays(from, Math.round((daysBetween(from, to) * turnInStep) / step.turns));
 }
 
+/**
+ * Semaines jouées par le choix en cours : la phase répartit ses semaines sur ses choix ; un choix
+ * ajouté pour un événement incontournable (phase déjà terminée) n'en joue aucune.
+ */
+export function weeksForChoice(step: CalendarStep, turnInStep: number): number {
+  if (turnInStep >= step.turns) return 0;
+  const perChoice = Math.ceil(step.turns / (step.choices ?? step.turns));
+  return Math.min(perChoice, step.turns - turnInStep);
+}
+
 /** Nombre de matchs de saison régulière joués pendant un tour donné de la phase. */
 export function gamesForTurn(step: CalendarStep, turnInStep: number): number {
   const total = step.games ?? 0;

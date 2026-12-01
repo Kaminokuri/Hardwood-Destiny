@@ -3,6 +3,21 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
+## [2.6.0] « Murasaki » — 2026-12-01
+
+Le rythme de Destiny Eleven : deux à quatre choix par saison, le reste se joue en coulisses.
+
+### Modifié
+
+- **Une saison se joue en deux à quatre choix** (contre une dizaine avant) : un choix d'avant-saison, un choix en pleine saison régulière, un en playoffs, puis l'intersaison ou l'été seulement s'il y a une vraie décision à prendre (offres, draft, sélection, contrat). Une carrière compte environ 90 choix au lieu de plus de 200. Chaque choix fait jouer plusieurs semaines : matchs, argent, fatigue, études, progression et recrutement continuent semaine après semaine.
+- **Chaque choix pèse plus lourd** : le poids des choix sur les attributs passe de 2,15 à 5,2, pour compenser leur nombre ; les probabilités des grands jalons restent proches de la 2.4 (mesurées sur 800 carrières par profil).
+- Les événements incontournables (essais du lycée, engagement universitaire, année blanche, candidature à la draft depuis l'Europe) passent avant les autres ; une phase peut accueillir jusqu'à deux choix de plus pour ne pas en perdre un. Le prochain choix tombe en pleine saison, série en cours.
+- L'été du lycée américain est toujours joué (circuit AAU, camps, sélections jeunes).
+- La présélection All-Star se décide dès le début de la saison régulière, d'après la saison précédente.
+- **Les matchs d'un choix** se résument en cinq cases (matchs, bilan, points, rebonds, passes) ; les matchs importants restent affichés, la liste complète se déplie.
+- **Nouveau bilan de fin de saison** : une carte encadrée (or pour un titre ou un objectif atteint, rouge pour un objectif manqué), quatre grandes cases (matchs, points, rebonds, passes), équipe, rôle et bilan, objectif du coach, distinctions, valeur en fin de saison, compétitions dépliables et toutes les statistiques à la demande.
+- Une carrière en cours reprend au nouveau rythme ; défi du jour et duel suivent le même rythme.
+
 ## [2.5.0] « Général White » — 2026-12-01
 
 Le nouvel écran de jeu : le joueur toujours sous les yeux, un choix par carte, des résultats qui se lisent d'un coup d'œil.

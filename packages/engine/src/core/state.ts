@@ -145,7 +145,10 @@ export const GameStateSchema = z.object({
     yearIndex: z.number().int().min(0),
     /** Phase de la saison type (présaison, saison régulière…). */
     stepIndex: z.number().int().min(0),
+    /** Semaines déjà jouées dans la phase en cours. */
     turnInStep: z.number().int().min(0),
+    /** Choix ajoutés à la phase pour un événement incontournable (depuis la 2.6). */
+    extra: z.number().int().min(0).optional(),
     /** Date du tour en cours (AAAA-MM-JJ). */
     date: z.string().optional(),
   }),

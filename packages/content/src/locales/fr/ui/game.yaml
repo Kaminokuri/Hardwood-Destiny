@@ -32,6 +32,14 @@ game:
   success: Réussite
   failure: Échec
   weighed: 'Décisif : {{what}}'
+  tiles:
+    games: Matchs
+    record: Bilan
+    pts: Points/match
+    reb: Rebonds/match
+    ast: Passes/match
+  allGames_one: Voir le match
+  allGames_other: 'Voir les {{count}} matchs'
   odds:
     favorable: Favorable
     uncertain: Incertain
@@ -155,7 +163,15 @@ titles:
     fr_betclic: Champion de France (Betclic ÉLITE)
 
 season:
-  summaryTitle: 'Bilan de saison {{year}}'
+  summaryTitle: 'Fin de saison {{year}}'
+  tiles:
+    games: Matchs
+    pts: Points/match
+    reb: Rebonds/match
+    ast: Passes/match
+  value: Valeur en fin de saison
+  competitions: Compétitions
+  allStats: Toutes les statistiques
   record: '{{wins}} victoires, {{losses}} défaites'
   playoffsMissed: Pas qualifié pour les playoffs
   playoffsRound: 'Éliminé au tour {{round}} des playoffs'
