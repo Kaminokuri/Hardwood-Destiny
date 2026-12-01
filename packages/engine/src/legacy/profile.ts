@@ -22,7 +22,6 @@ import {
   type PerkId,
   type ShopItemId,
 } from '../modes/shop';
-import { challengeStars, challengeValue } from '../modes/daily';
 
 /** Une saison de la fiche détaillée (2.9) : équipe, rôle, statistiques, distinctions. */
 export const SheetSeasonSchema = z.object({
@@ -88,25 +87,15 @@ export const BadgeUnlockSchema = z.object({
 });
 export type BadgeUnlock = z.infer<typeof BadgeUnlockSchema>;
 
-/** Résultat d'un Défi du jour. */
-export const DailyResultSchema = z.object({
-  objective: z.string(),
-  value: z.number(),
-  stars: z.number().int().min(0).max(3),
-  firstName: z.string(),
-  lastName: z.string(),
-});
-export type DailyResult = z.infer<typeof DailyResultSchema>;
-
 /** Profil du joueur, conservé d'une partie à l'autre (hors sauvegarde Ironman). */
 export const ProfileSchema = z.object({
   version: z.literal(1),
   careers: z.array(CareerEntrySchema),
   badges: z.record(z.string(), BadgeUnlockSchema),
-  /** Défis du jour terminés, par date (un seul essai compté par jour). */
-  daily: z.record(z.string(), DailyResultSchema).default({}),
   /** Mémoire des événements vécus (anti-répétition d'une carrière à l'autre), qui s'estompe. */
   eventMemory: z.record(z.string(), z.number()).default({}),
+  /** Carrières effacées du vestiaire (2.10) : jamais réenregistrées, même si leur sauvegarde reste. */
+  deletedIds: z.array(z.string()).default([]),
   /** Carrières déjà prises en compte dans la mémoire. */
   memoryIds: z.array(z.string()).default([]),
   /** Jetons gagnés avec les quêtes et les séries, dépensés en boutique. */
@@ -178,11 +167,11 @@ const MEMORY_DECAY = 0.6;
 
 /**
  * Ajoute les événements d'une carrière (terminée, abandonnée ou écrasée) à la mémoire du profil.
- * Sans effet pour un défi du jour ou une carrière déjà prise en compte.
+ * Sans effet pour une carrière déjà prise en compte.
  */
 export function rememberEvents(profile: Profile, state: GameState): Profile {
   const id = careerId(state);
-  if (state.meta.challenge || profile.memoryIds.includes(id)) return profile;
+  if (profile.memoryIds.includes(id)) return profile;
   const memory: Record<string, number> = {};
   for (const [event, value] of Object.entries(profile.eventMemory)) {
     const decayed = value * MEMORY_DECAY;
@@ -216,21 +205,7 @@ export function recordCareer(profile: Profile, state: GameState, today: string):
 function recordCareerOnly(profile: Profile, state: GameState, today: string): Profile {
   const id = careerId(state);
   if (!isCareerOver(state)) return profile;
-  // Défi du jour : un résultat à part, qui ne compte ni pour la galerie ni pour les badges.
-  const challenge = state.meta.challenge;
-  if (challenge) {
-    if (profile.daily[challenge.date]) return profile;
-    const value = challengeValue(state, challenge.objective);
-    const result: DailyResult = {
-      objective: challenge.objective,
-      value,
-      stars: challengeStars(challenge.objective, value),
-      firstName: state.player.identity.firstName,
-      lastName: state.player.identity.lastName,
-    };
-    return { ...profile, daily: { ...profile.daily, [challenge.date]: result } };
-  }
-  if (profile.careers.some((c) => c.id === id)) return profile;
+  if (profile.careers.some((c) => c.id === id) || profile.deletedIds.includes(id)) return profile;
   const { identity } = state.player;
   const years = careerYears(state);
   const who = {
@@ -317,7 +292,11 @@ function withoutPin(entry: CareerEntry): CareerEntry {
  * gagnés) ; le record est recalculé sur les carrières restantes.
  */
 export function deleteCareer(profile: Profile, id: string): Profile {
-  return { ...profile, careers: profile.careers.filter((c) => c.id !== id) };
+  return {
+    ...profile,
+    careers: profile.careers.filter((c) => c.id !== id),
+    deletedIds: profile.deletedIds.includes(id) ? profile.deletedIds : [...profile.deletedIds, id],
+  };
 }
 
 /** Rang d'une carrière parmi toutes (1 = meilleur score de carrière). */

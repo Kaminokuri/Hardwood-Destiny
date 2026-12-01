@@ -61,10 +61,10 @@ L'argent ouvre des options et pèse dans les dilemmes.
   All-Star, MVP, titre, Hall of Fame…
 - **Succès persistants** (bronze → légendaire), conservés d'une partie à l'autre, certains cachés.
 - **Legacy score** et classement historique en fin de carrière, avec comparaison aux légendes.
-- **Galerie des carrières** : historique des parties terminées.
+- **Vestiaire des légendes** : toutes les carrières terminées, avec leur fiche détaillée.
 - **Badges et trophées** par catégorie, jusqu'au Platine ; chaque badge garde la trace du joueur et de la
   carrière qui l'ont débloqué.
-- **Points de carrière** gagnés selon les performances, dépensés en boutique (jamais dans le Défi du jour).
+- **Points de carrière** gagnés selon les performances ; les jetons des quêtes se dépensent en boutique.
 
 ## Réalisme vs rêve
 

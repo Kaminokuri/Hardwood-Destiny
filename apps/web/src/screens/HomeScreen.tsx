@@ -1,108 +1,29 @@
-import {
-  BADGES,
-  profileStats,
-  type DailyChallenge,
-  type GameState,
-  type Profile,
-} from '@hd/engine';
+import { BADGES, profileStats, type Profile } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import type { SaveStatus } from '../save/useIronmanSave';
-import type { DuelInvite } from '../share/duelLink';
-import { flagEmoji } from '../lib/flags';
 
 interface HomeScreenProps {
   careerStatus: SaveStatus;
-  dailyStatus: SaveStatus;
-  /** Défi reçu d'un ami, pas encore lancé. */
-  duelInvite?: DuelInvite | undefined;
-  /** Le lien de défi ouvert est abîmé. */
-  duelInvalid?: boolean;
-  /** Défi d'un ami en cours. */
-  ongoingDuel?: GameState | undefined;
-  onDuel: () => void;
-  onDismissDuel: () => void;
   profile: Profile;
-  challenge: DailyChallenge;
   /** Commencer ou reprendre la carrière. */
   onCareer: () => void;
   /** Lancer une nouvelle carrière (avec confirmation si une partie est en cours). */
   onNewCareer: () => void;
   /** Supprime une sauvegarde irrécupérable (sans confirmation : elle est déjà perdue). */
   onAbandonBroken: () => void;
-  onDaily: () => void;
   onBadges: () => void;
   onGallery: () => void;
   onQuests: () => void;
   onShop: () => void;
 }
 
-const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(3 - n);
-
-/** Défi d'un ami : le joueur à rejouer et le score à battre. */
-function DuelCard({
-  invite,
-  ongoing,
-  onDuel,
-  onDismiss,
-}: {
-  invite: DuelInvite | undefined;
-  ongoing: GameState | undefined;
-  onDuel: () => void;
-  onDismiss: () => void;
-}) {
-  const { t } = useTranslation();
-  const duel = invite?.duel ?? ongoing?.meta.duel;
-  const identity = invite?.setup.identity ?? ongoing?.player.identity;
-  const setup = invite?.setup;
-  if (!duel || !identity) return null;
-  const name = `${identity.firstName} ${identity.lastName}`;
-  return (
-    <article className="mode-card mode-duel">
-      <span className="mode-label">{t('duel.cardLabel')}</span>
-      {setup && (
-        <div className="mode-chips">
-          <span>
-            {flagEmoji(setup.nationality)} {t(`geo:countries.${setup.nationality}`)}
-          </span>
-          <span>{t(`positions.${setup.position}.short`)}</span>
-          <span>{t(`origins.${setup.origin}.label`)}</span>
-          <span>{t(`adolescences.${setup.adolescence}.label`)}</span>
-        </div>
-      )}
-      <p>
-        <strong>{t('duel.invite', { from: duel.from, score: duel.score, name })}</strong>
-      </p>
-      {duel.legacy && (
-        <p className="notice">{t('duel.legacy', { legacy: t(`end.legacy.${duel.legacy}`) })}</p>
-      )}
-      <p className="notice">{t('duel.rules')}</p>
-      <button className="button" onClick={onDuel}>
-        {invite ? t('duel.accept') : t('duel.resume')}
-      </button>
-      {invite && (
-        <button className="button button-ghost mode-secondary" onClick={onDismiss}>
-          {t('duel.dismiss')}
-        </button>
-      )}
-    </article>
-  );
-}
-
-/** Menu d'accueil : un mode de jeu par carte, puis le profil (badges, galerie). */
+/** Menu d'accueil : la carrière joueur, puis le profil (quêtes, boutique, badges, vestiaire). */
 export function HomeScreen({
   careerStatus,
-  dailyStatus,
-  duelInvite,
-  duelInvalid,
-  ongoingDuel,
-  onDuel,
-  onDismissDuel,
   profile,
-  challenge,
   onCareer,
   onNewCareer,
   onAbandonBroken,
-  onDaily,
   onBadges,
   onGallery,
   onQuests,
@@ -110,10 +31,7 @@ export function HomeScreen({
 }: HomeScreenProps) {
   const { t } = useTranslation();
   const stats = profileStats(profile);
-  const result = profile.daily[challenge.challenge.date];
   const ongoing = careerStatus.kind === 'ready' ? careerStatus.state : undefined;
-  const dailyOngoing = dailyStatus.kind === 'ready';
-  const { setup } = challenge;
 
   return (
     <main className="home home-menu">
@@ -126,16 +44,6 @@ export function HomeScreen({
           ? t('home.stats', { ...stats, total: BADGES.length + 1 })
           : t('home.noStats')}
       </p>
-
-      {duelInvalid && <p className="notice notice-error">{t('duel.invalid')}</p>}
-      {(duelInvite || ongoingDuel) && (
-        <DuelCard
-          invite={duelInvite}
-          ongoing={ongoingDuel}
-          onDuel={onDuel}
-          onDismiss={onDismissDuel}
-        />
-      )}
 
       <div className="mode-grid">
         <article className="mode-card mode-career">
@@ -172,43 +80,6 @@ export function HomeScreen({
               {t('home.newCareer')}
             </button>
           )}
-        </article>
-
-        <article className="mode-card mode-daily">
-          <span className="mode-label">{t('modes.daily.label')}</span>
-          <div className="mode-chips">
-            <span>
-              {flagEmoji(setup.nationality)} {t(`geo:countries.${setup.nationality}`)}
-            </span>
-            <span>{t(`positions.${setup.position}.short`)}</span>
-            <span>{t(`origins.${setup.origin}.label`)}</span>
-            <span>{t(`adolescences.${setup.adolescence}.label`)}</span>
-          </div>
-          <div className="mode-objective">
-            <small>{t('modes.daily.objective')}</small>
-            <strong>{t(`modes.daily.kinds.${challenge.challenge.objective}`)}</strong>
-            <div className="mode-tiers">
-              {challenge.tiers.map((tier, i) => (
-                <span key={tier}>
-                  {'★'.repeat(i + 1)} {tier}
-                </span>
-              ))}
-            </div>
-          </div>
-          <p>
-            {result
-              ? t('modes.daily.done', { stars: stars(result.stars), value: result.value })
-              : dailyOngoing
-                ? t('modes.daily.ongoing')
-                : t('modes.daily.notTried')}
-          </p>
-          <button className="button" onClick={onDaily} disabled={!!result && !dailyOngoing}>
-            {result && !dailyOngoing
-              ? t('modes.daily.tomorrow')
-              : dailyOngoing
-                ? t('modes.daily.continue')
-                : t('modes.daily.play')}
-          </button>
         </article>
       </div>
 

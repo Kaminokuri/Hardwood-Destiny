@@ -3,7 +3,6 @@ import {
   careerHonours,
   careerScore,
   careerYears,
-  duelSetup,
   groupHonours,
   type GameState,
 } from '@hd/engine';
@@ -12,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { useHonourLabel } from '../components/PalmaresPanel';
 import { perGame } from '../lib/stats';
 import { formatNumber } from '../lib/money';
-import { SITE_URL, duelUrl } from './duelLink';
+import { SITE_URL } from './site';
 import { renderShareCard, type ShareCardData } from './shareCard';
 
 /** Prestige d'un honneur, pour choisir les faits marquants de la carte. */
@@ -70,15 +69,7 @@ export function useShareContent(state: GameState) {
       .map((g) => `${g.count > 1 ? `${g.count} × ` : ''}${honourLabel(g.id)}`);
     const name = `${identity.firstName} ${identity.lastName}`;
     const legacy = t(`end.legacy.${epilogue.legacy}`);
-    // Défi du jour : tout le monde a déjà le même départ ; sinon, un lien de défi.
-    const daily = !!state.meta.challenge;
-    const url = daily
-      ? SITE_URL
-      : duelUrl({
-          setup: duelSetup(state),
-          seed: state.rng.seed,
-          duel: { from: name, score, legacy: epilogue.legacy },
-        });
+    const url = SITE_URL;
     const card: ShareCardData = {
       title: 'HARDWOOD DESTINY',
       kicker: t('share.kicker'),
@@ -90,21 +81,21 @@ export function useShareContent(state: GameState) {
       highlights,
       score: String(score),
       scoreLabel: t('share.points'),
-      footer: t(daily ? 'share.footerDaily' : 'share.footerDuel'),
+      footer: t('share.footer'),
       url: SITE_URL.replace(/^https?:\/\//, ''),
     };
-    const text = t(daily ? 'share.textDaily' : 'share.text', { name, legacy, score, url });
-    return { card, text, url, daily, name };
+    const text = t('share.text', { name, legacy, score, url });
+    return { card, text, url, name };
   }, [state, t, honourLabel]);
 }
 
 /**
  * Partage en fin de carrière : la carte image (aperçu, partage depuis le téléphone ou
- * téléchargement), un texte prêt à coller et le lien de défi pour les amis.
+ * téléchargement), un texte prêt à coller et le lien du jeu.
  */
 export function SharePanel({ state }: { state: GameState }) {
   const { t } = useTranslation();
-  const { card, text, url, daily, name } = useShareContent(state);
+  const { card, text, url, name } = useShareContent(state);
   const [image, setImage] = useState<{ blob: Blob; url: string } | null>(null);
   const [copied, setCopied] = useState<'link' | 'text' | null>(null);
 
@@ -151,7 +142,7 @@ export function SharePanel({ state }: { state: GameState }) {
   return (
     <section className="panel share-panel">
       <h3 className="season-summary-title">{t('share.title')}</h3>
-      <p className="caption">{t(daily ? 'share.introDaily' : 'share.intro')}</p>
+      <p className="caption">{t('share.intro')}</p>
       {image ? (
         <img className="share-preview" src={image.url} alt={t('share.previewAlt', { name })} />
       ) : (
@@ -170,7 +161,7 @@ export function SharePanel({ state }: { state: GameState }) {
         )}
         <button className="button button-ghost" onClick={() => void copy('link')}>
           {' '}
-          {copied === 'link' ? t('share.copied') : t(daily ? 'share.copySite' : 'share.copyLink')}
+          {copied === 'link' ? t('share.copied') : t('share.copySite')}
         </button>
         <button className="button button-ghost" onClick={() => void copy('text')}>
           {copied === 'text' ? t('share.copied') : t('share.copyText')}

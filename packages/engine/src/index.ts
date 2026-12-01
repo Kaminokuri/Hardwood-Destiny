@@ -260,18 +260,9 @@ export {
   rememberEvents,
   type BadgeUnlock,
   type CareerEntry,
-  type DailyResult,
   type Profile,
 } from './legacy/profile';
 export { type Objective } from './season/objectives';
-export {
-  CHALLENGE_TIERS,
-  challengeStars,
-  challengeValue,
-  dailyChallenge,
-  type DailyChallenge,
-} from './modes/daily';
-export { CHALLENGE_KINDS, type Challenge, type ChallengeKind } from './modes/challenge';
 export { describeScene, type SceneActor, type SceneDescriptor } from './events/scene';
 export {
   TOURNAMENTS,
@@ -322,7 +313,6 @@ export {
   teamOf,
   type TeamChange,
 } from './career/teamChange';
-export { DuelSchema, duelOutcome, duelSetup, type Duel } from './modes/duel';
 export {
   CHARACTER_TAGS,
   CharacterTagSchema,

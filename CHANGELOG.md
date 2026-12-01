@@ -3,6 +3,19 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
+## [2.10.0] « Upa » — 2026-12-02
+
+Recentrage sur la carrière joueur : les autres modes reviendront un par un.
+
+### Supprimé
+
+- **Défi du jour** et **duel entre amis** (le lien de défi) : l'accueil ne propose plus que la carrière, avec les quêtes, la boutique, les badges et le vestiaire des légendes. Les avantages de la boutique s'appliquent désormais à toutes les carrières.
+- La carte de partage de fin de carrière renvoie vers le jeu, sans lien de défi.
+
+### Corrigé
+
+- Une carrière effacée du vestiaire des légendes pouvait réapparaître au démarrage, tant que sa sauvegarde terminée restait chargée.
+
 ## [2.9.0] « Arale » — 2026-12-02
 
 Le vestiaire des légendes : toutes tes carrières au même endroit, avec leur fiche détaillée.

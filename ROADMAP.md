@@ -12,7 +12,7 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré · ❌ aba
   (All-Star Game, soirée des trophées, stats et MVP en coupe d'Europe, sponsors, prêts, moyenne
   sur 20), 2.2 « Giran », le partage de carrière (carte image et défi entre amis), 2.3 « Bacterian »,
   les vrais clubs amateurs français et le projet réorganisé par pays.
-- ✅ **Refonte de la carrière terminée** (voir ci-dessous) : de la 2.4 « Colonel Silver » à la 2.9 « Arale », tout est livré. Ensuite, la 2.10 recentre le jeu sur la carrière joueur.
+- ✅ **Refonte de la carrière terminée** (voir ci-dessous) : de la 2.4 « Colonel Silver » à la 2.9 « Arale », tout est livré. La 2.10 « Upa » a recentré le jeu sur la carrière joueur.
 - 🧭 **Cap** : un jeu mondial. Toute l'Europe jouable en 3.0, puis tous les continents en 4.0.
 
 ## La refonte de la carrière (validée le 2026-12-01)
@@ -72,7 +72,7 @@ d'équilibre et une validation.
 | Statut | Version | Nom             | Contenu                                                                                                                                                                               |
 | ------ | ------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ✅     | 2.3     | Bacterian       | Vrais clubs amateurs pour les 137 villes françaises ; projet réorganisé par pays                                                                                                      |
-| 📋     | 2.10    | Upa             | Recentrage sur la carrière joueur : retrait du Défi du jour et du duel entre amis (quêtes, boutique et badges restent) ; les modes reviendront un par un                              |
+| ✅     | 2.10    | Upa             | Recentrage sur la carrière joueur : retrait du Défi du jour et du duel entre amis (quêtes, boutique et badges restent) ; les modes reviendront un par un                              |
 | 📋     | 2.11    | Bora            | Les équipes américaines réelles : vrais lycées publics et catholiques, community colleges et universités de Division II et JUCO, avec leurs logos ; logos des clubs amateurs français |
 | 📋     | 2.12    | Tao Pai Pai     | Dépenses en carrière, récompenses universitaires (All-American, joueur de l'année de conférence, Wooden Award), Skills Challenge, partage depuis la liste des carrières               |
 | 📋     | 2.13    | Karin           | La ligue NBA vivante : population de joueurs simulés, classements, play-in, tableau des playoffs, course au MVP, loterie de la draft, barèmes 2026-27                                 |

@@ -46,7 +46,7 @@ hardwood-destiny/
 │  │  │  ├─ europe/            # parcours européen : formation, clubs, ligues, contrats, saisons
 │  │  │  └─ pro/               # draft, G League et NBA, contrats, sponsors, blessures
 │  │  ├─ src/legacy/           # palmarès, points, badges, héritage, profil global
-│  │  ├─ src/modes/            # Défi du jour, quêtes, boutique, défi entre amis
+│  │  ├─ src/modes/            # quêtes, boutique
 │  │  ├─ src/save/             # sérialisation, migrations, stockage
 │  │  └─ test/                 # tests, rangés comme le code (core, us, europe, pro, meta)
 │  ├─ data/                    # données de référence + schémas Zod
@@ -61,9 +61,9 @@ hardwood-destiny/
 ├─ apps/web/src/               # application React
 │  ├─ components/              # panneaux et composants réutilisables
 │  ├─ game/                    # écrans de partie (tour, résultat, bilans, fin de carrière)
-│  ├─ screens/                 # accueil, création, badges, galerie, quêtes, boutique
+│  ├─ screens/                 # accueil, création, badges, vestiaire des légendes, quêtes, boutique
 │  ├─ hooks/                   # noms d'équipes, textes d'événements, notes, finances…
-│  ├─ share/                   # carte de partage et lien de défi
+│  ├─ share/                   # carte de partage
 │  ├─ save/                    # sauvegarde Ironman et profil (IndexedDB)
 │  ├─ lib/                     # mise en forme (nombres, argent, typographie, drapeaux)
 │  ├─ theme/                   # couleurs des personnages et maillots
@@ -91,7 +91,7 @@ describeScene(state, event.scene): SceneDescriptor // ce que montre la scène (2
 - Lectures complémentaires, sans effet : `careerEpilogue`, `careerScore`, `careerHonours`, `earnedBadges`,
   `appeal`, `teamAmbition`, `contractYearsLeft`, `dailyChallenge`, `recordCareer` (profil)…
 - Tous les textes sont des **clés de traduction avec des paramètres**, jamais du texte brut.
-- Les dates (création, jour du défi) sont **injectées** par l'application : le moteur reste déterministe.
+- Les dates (création, jour des quêtes) sont **injectées** par l'application : le moteur reste déterministe.
 
 ### Description de scène
 
@@ -204,15 +204,16 @@ Une faute de frappe fait échouer les tests au lieu de planter le jeu.
 
 ## Sauvegarde Ironman
 
-- Un emplacement par mode : `ironman` (carrière) et `daily` (Défi du jour). Sauvegarde automatique
+- Un emplacement pour la carrière : `ironman`. Sauvegarde automatique
   **juste après chaque choix, avant l'affichage du résultat**.
 - L'état contient la graine et la position du générateur aléatoire : recharger la page redonne le même résultat.
   Impossible de relancer les dés.
 - Stockage via une interface `SaveStorage` (IndexedDB sur le web, système de fichiers sur mobile / bureau plus tard).
 - Chaque sauvegarde porte la **version du jeu** et une **version de schéma**, avec une empreinte (FNV-1a).
   Des migrations assurent que les sauvegardes survivent aux mises à jour.
-- Le **profil** (emplacement `profile`) est stocké à part : carrières terminées, record, badges et résultats
-  du Défi du jour, conservés d'une partie à l'autre.
+- Le **profil** (emplacement `profile`) est stocké à part : carrières terminées, record, badges, quêtes
+  et boutique, conservés d'une partie à l'autre. (Les emplacements `daily` et `duel` des anciens modes,
+  retirés en 2.10, ne sont plus lus.)
 
 ## Extensibilité prévue (sans l'implémenter tout de suite)
 

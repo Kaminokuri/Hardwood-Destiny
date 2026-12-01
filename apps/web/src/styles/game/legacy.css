@@ -191,11 +191,3 @@
 .share-actions .button {
   text-decoration: none;
 }
-
-/* Défi d'un ami : résultat */
-.duel-won {
-  border-color: var(--gold);
-}
-.duel-lost {
-  border-color: var(--color-bad);
-}
