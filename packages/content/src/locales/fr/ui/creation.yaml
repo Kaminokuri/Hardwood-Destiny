@@ -49,6 +49,27 @@ creation:
     mental: Men
     reputation: Rép
 
+scouting:
+  title: Les recruteurs t'ont repéré
+  subtitle: Ils sont venus te voir jouer. Choisis où tu passeras ta première saison.
+  surprise: "Personne ne s'y attendait : ils ont fait le déplacement rien que pour toi."
+  tags:
+    public: Public
+    private: Privé
+    national_prep: Prep nationale
+    home_club: Ta ville
+    top_club: Régional
+    pole: Pôle Espoirs
+    u15_elite: Centre de formation
+  pitch:
+    public: 'Le lycée du quartier : du temps de jeu tout de suite, et tes amis dans les tribunes.'
+    private: 'Un vrai programme, un coach exigeant et des recruteurs qui passent plus souvent.'
+    national_prep: "L'élite du pays, des matchs télévisés : chaque soir, tu joues contre de futurs pros."
+    home_club: 'Le club où tu as appris à dribbler : tes potes, et la balle dans tes mains.'
+    top_club: 'Plus de niveau, plus de concurrence : il faudra gagner ta place.'
+    pole: 'Internat, entraînement tous les jours : le premier pas vers le haut niveau.'
+    u15_elite: 'Un club professionnel te prend sous son aile dès 14 ans.'
+
 hand:
   right: Droitier
   left: Gaucher

@@ -166,8 +166,16 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
         <ul className="score-lines">
           {score.lines.map((l) => (
             <li key={l.id}>
-              <span>{t(`score.${l.id}`)}</span>
-              <strong>+{l.points}</strong>
+              <span>
+                {l.id.startsWith('dream_')
+                  ? t(`score.${l.id}`, {
+                      dream: t(`dreams.${state.player.identity.dream}.label`),
+                    })
+                  : t(`score.${l.id}`)}
+              </span>
+              <strong className={l.points < 0 ? 'is-danger' : undefined}>
+                {l.points < 0 ? `−${-l.points}` : `+${l.points}`}
+              </strong>
             </li>
           ))}
         </ul>

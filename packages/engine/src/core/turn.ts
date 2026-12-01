@@ -131,6 +131,8 @@ export interface OptionView {
   locked?: 'level' | 'tuition';
   /** Le lycée proposé offre une bourse. */
   scholarship?: boolean;
+  /** Offre surprise des recruteurs (premier choix de la carrière). */
+  surprise?: boolean;
   /** Prix de l'option (USD). */
   cost?: number;
   /** Option générée : engagement universitaire (et université précise). */
@@ -285,6 +287,7 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
             school: choice.school,
             ...(choice.locked ? { locked: choice.locked } : {}),
             ...(choice.scholarship ? { scholarship: true } : {}),
+            ...(choice.surprise ? { surprise: true } : {}),
           },
         ];
       }

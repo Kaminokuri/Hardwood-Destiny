@@ -263,6 +263,25 @@ describe('migration 0.5 → 0.6', () => {
   });
 });
 
+describe('offre surprise des recruteurs', () => {
+  it('ouvre parfois la prep school nationale à un joueur trop juste, bourse comprise', () => {
+    let surprises = 0;
+    let locked = 0;
+    for (let i = 0; i < 300; i++) {
+      const state = prepareTurn(newGame({ ...gameOptions, seed: `SURPRISE${i}` }), content);
+      const prep = state.pending?.schools?.find((c) => c.id === 'd');
+      if (prep?.surprise) {
+        surprises++;
+        expect(prep.locked).toBeUndefined();
+        expect(prep.scholarship).toBe(true);
+      } else if (prep?.locked === 'level') locked++;
+    }
+    const rate = surprises / (surprises + locked);
+    expect(rate).toBeGreaterThan(0.04);
+    expect(rate).toBeLessThan(0.18);
+  });
+});
+
 describe('frais de scolarité', () => {
   it('verrouille un lycée trop cher sans bourse, et accorde une bourse aux talents', () => {
     const modest = prepareTurn(

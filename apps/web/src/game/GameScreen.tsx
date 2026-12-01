@@ -24,6 +24,7 @@ import { content } from '../content';
 import { EndScreen } from './EndScreen';
 import { OutcomeView } from './OutcomeView';
 import { StatusBar } from './StatusBar';
+import { ScoutingView, isScouting } from './ScoutingView';
 import { TurnView } from './TurnView';
 
 interface GameScreenProps {
@@ -75,6 +76,18 @@ export function GameScreen({
   const view = getTurnView(state, content);
   const outcome = state.lastOutcome;
   const outcomeEvent = outcome && content.events.find((e) => e.id === outcome.eventId);
+
+  // Premier choix de la carrière : la dernière étape de la création, sans la barre de jeu.
+  if (!outcome && tab === 'play' && isScouting(view)) {
+    return (
+      <ScoutingView
+        state={state}
+        view={view}
+        onChoose={(optionId) => void run(() => choose(state, content, optionId))}
+        onHome={onHome}
+      />
+    );
+  }
 
   return (
     <main className="game">

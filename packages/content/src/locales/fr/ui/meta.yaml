@@ -206,6 +206,8 @@ score:
   euro_seasons: Saisons pros en Europe
   euro_titles: Titres en Europe
   euro_awards: Distinctions et coupes d'Europe
+  dream_achieved: 'Rêve de gosse accompli : {{dream}}'
+  dream_missed: 'Rêve de gosse manqué : {{dream}}'
 
 badges:
   title: Badges

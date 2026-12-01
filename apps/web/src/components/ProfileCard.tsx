@@ -1,6 +1,7 @@
 import { cityName } from '@hd/data';
 import {
   ATTRIBUTE_GROUPS,
+  DREAMS,
   ageOn,
   overallRating,
   seasonStartDate,
@@ -76,6 +77,15 @@ export function ProfileCard({ state }: ProfileCardProps) {
             <dd>{t(`adolescences.${identity.adolescence}.label`)}</dd>
             <dt>{t('profile.entourage')}</dt>
             <dd>{nt(`entourages.${identity.entourage}.label`)}</dd>
+            {identity.dream && (
+              <>
+                <dt>{t('profile.dream')}</dt>
+                <dd>
+                  {t(`dreams.${identity.dream}.label`)} ·{' '}
+                  {t('creation.dream.stake', { points: DREAMS[identity.dream].stake })}
+                </dd>
+              </>
+            )}
             <dt>{t('profile.hand')}</dt>
             <dd>{t(`hand.${identity.hand}`)}</dd>
           </dl>

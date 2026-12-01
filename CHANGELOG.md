@@ -14,6 +14,8 @@ Développement de la 2.4 : la nouvelle création, premier pas de la refonte de l
   - **Adolescence** : discipline de fer, équilibré ou roi des soirées (travail, fatigue, moral, train de vie, études).
   - **Entourage** : tes parents aux commandes, un agent qui voit grand ou les potes du quartier.
   - **Rêve de gosse** : six rêves proposés selon la nation, de « Jouer en NBA » (±10 points) à « Devenir MVP » (±26). Accompli en fin de carrière, il rapporte sa mise ; manqué, il la coûte. Mises fixées d'après 4 000 carrières simulées (`packages/content/balance/dreams.sim.ts`).
+- « Les recruteurs t'ont repéré » (2.4.0-broly.3) : le premier choix de la carrière (lycée aux États-Unis, club des 14 ans en France) devient la dernière étape de la création, en grandes cartes : niveau (Public, Privé, Prep nationale ; Ta ville, Régional, Pôle Espoirs, Centre de formation), nom, ce que le choix représente, frais et notes du programme. Une fois sur dix, une **offre surprise** : la prep school nationale (bourse comprise) ou le centre de formation d'un club pro veut le joueur malgré son niveau.
+- Le rêve de gosse apparaît dans le profil (avec sa mise) et dans le décompte des points en fin de carrière, accompli ou manqué.
 
 ### Modifié
 

@@ -144,6 +144,46 @@
   font-size: 0.9rem;
 }
 
+.option-card:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.option-card.is-highlight {
+  border-color: var(--gold, #f5b82e);
+  box-shadow:
+    0 0 0 4px rgba(245, 184, 46, 0.35),
+    var(--shadow-card);
+}
+
+.option-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.option-card-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--card-accent);
+  background: #f6ede6;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.option-card.is-highlight .option-card-tag {
+  color: #fff;
+  background: linear-gradient(90deg, #b8860b, #f5b82e);
+}
+
+.option-card-surprise {
+  font-weight: 800;
+  color: var(--card-ink);
+}
+
 @media (max-width: 600px) {
   .option-cards {
     grid-template-columns: 1fr;
