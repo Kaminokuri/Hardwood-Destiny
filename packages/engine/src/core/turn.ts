@@ -69,6 +69,13 @@ import {
   record as recordMoney,
 } from '../player/finances';
 import { develop } from '../player/progression';
+import { clampRating } from '../player/attributes';
+import {
+  STYLE_ATTRIBUTES,
+  STYLE_BONUS,
+  playStyleChoices,
+  type PlayStyle,
+} from '../player/playStyle';
 import {
   characterOf,
   disciplineMultiplier,
@@ -166,6 +173,8 @@ export interface OptionView {
   euroOffer?: EuroOffer;
   /** Le joueur est épuisé et l'option le fatigue encore : risque de blessure. */
   exhausted?: boolean;
+  /** Option générée (2.7) : identité de jeu proposée. */
+  playStyle?: PlayStyle;
   /** Caractère du choix (2.7) : Bosseur, Audacieux, Meneur, Fidèle, Star. */
   character?: CharacterTag;
 }
@@ -253,6 +262,8 @@ function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
     const later = step?.stage === 'offseason' || step?.stage === 'summer';
     const start = later ? nextSeason(state.clock.season) : state.clock.season;
     state.pending.sponsorOffers = sponsorOffers(state, rng, start);
+  } else if (event.dynamic === 'play_style') {
+    state.pending.playStyles = playStyleChoices(state.player.attributes);
   } else if (event.dynamic === 'youth_club_choice') {
     state.pending.youthClubs = youthClubChoices(state);
   } else if (event.dynamic === 'academy_offers') {
@@ -348,6 +359,10 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
       if (event.dynamic === 'free_agency') {
         const offer = state.pending?.offers?.find((c) => c.id === o.id);
         return offer ? [{ id: o.id, available: true, offer }] : [];
+      }
+      if (event.dynamic === 'play_style') {
+        const choice = state.pending?.playStyles?.find((c) => c.id === o.id);
+        return choice ? [{ id: o.id, available: true, playStyle: choice.style }] : [];
       }
       if (event.dynamic === 'youth_club_choice') {
         const choice = state.pending?.youthClubs?.find((c) => c.id === o.id);
@@ -726,6 +741,7 @@ function liveWeek(state: GameState, content: ContentPack, rng: Rng, step: Calend
     age,
     minutesShare,
     fatigue: state.status.fatigue,
+    ...(state.personality.style ? { focus: STYLE_ATTRIBUTES[state.personality.style] } : {}),
     multiplier:
       coaching *
       FOCUS_PROGRESS[state.academics.focus] *
@@ -866,6 +882,21 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   // France : club de la saison des 14 ans, puis carrefour des 15 ans.
   let club: string | undefined;
   let formation: string | undefined;
+  // Identité de jeu : choisie une fois pour toutes, avec un premier gain sur ses attributs clés.
+  let playStyle: PlayStyle | undefined;
+  if (view.event.dynamic === 'play_style') {
+    const choice = next.pending?.playStyles?.find((c) => c.id === optionId);
+    if (choice) {
+      playStyle = choice.style;
+      next.personality.style = choice.style;
+      for (const id of STYLE_ATTRIBUTES[choice.style]) {
+        const before = next.player.attributes[id];
+        next.player.attributes[id] = clampRating(before + STYLE_BONUS);
+        changes.push({ kind: 'attribute', id, delta: next.player.attributes[id] - before });
+      }
+      next.flags.push('play_style_chosen', `style_${choice.style}`);
+    }
+  }
   if (view.event.dynamic === 'youth_club_choice') {
     const choice = next.pending?.youthClubs?.find((c) => c.id === optionId);
     if (choice) {
@@ -1187,6 +1218,7 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
         }
       : {}),
     ...(character ? { character } : {}),
+    ...(playStyle ? { playStyle } : {}),
     ...(Math.round(next.personality.discipline) !== Math.round(disciplineBefore)
       ? {
           discipline: {

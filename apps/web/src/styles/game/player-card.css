@@ -496,3 +496,20 @@
   margin: 0;
   font-size: 0.95rem;
 }
+
+/* Identité de jeu (2.7). */
+.card-style {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #b9a5e8;
+  background: #f1ebfc;
+  font-size: 0.85rem;
+}
+
+.card-style span {
+  color: var(--card-ink-soft);
+}

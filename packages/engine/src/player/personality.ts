@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { EarnedTraitSchema } from './traits';
+import { PlayStyleSchema } from './playStyle';
 import type { Effect, EventOption, GameEvent } from '../events/schema';
 
 /**
@@ -15,6 +16,8 @@ export const PersonalitySchema = z.object({
   tags: z.partialRecord(CharacterTagSchema, z.number().int().min(0)),
   /** Discipline (0-100) : monte avec le travail, baisse avec les écarts ; joue sur la progression. */
   discipline: z.number().min(0).max(100),
+  /** Identité de jeu, choisie vers 21 ans (2.7.0-broly.3). */
+  style: PlayStyleSchema.optional(),
   /** Traits gagnés (2.7.0-broly.2), dans l'ordre. */
   traits: z.array(EarnedTraitSchema).optional(),
   /** Tests réussis en playoffs (vers le trait Clutch). */

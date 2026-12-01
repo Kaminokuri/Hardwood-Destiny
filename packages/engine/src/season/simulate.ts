@@ -1,6 +1,7 @@
 import type { Rng } from '../core/rng';
 import type { Attributes } from '../player/attributes';
 import { MINUTES_BY_ROLE, PRO_MINUTES_BY_ROLE } from './role';
+import { styleModifiers, type PlayStyle } from '../player/playStyle';
 import { EMPTY_LINE, type GameRecord, type Role, type StatLine } from './types';
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
@@ -35,6 +36,8 @@ export interface PlayerContext {
   fatigue: number;
   /** Durée d'un match : 32 min au lycée, 40 en NCAA, 48 chez les pros. */
   gameMinutes?: number;
+  /** Identité de jeu (2.7) : oriente la feuille de match. */
+  style?: PlayStyle;
 }
 
 /** Feuille de stats du joueur pour un match, face à une défense de niveau `opponentRating`. */
@@ -48,16 +51,25 @@ export function simulateLine(rng: Rng, p: PlayerContext, opponentRating: number)
 
   const offense = mean(a.closeShot, a.midRange, a.finishing, a.threePoint, a.ballHandling);
   const starBonus = p.role === 'star' ? 0.05 : 0;
-  const usage = clamp(0.16 + (offense - p.rosterRating) / 100 + starBonus, 0.08, 0.36);
+  const style = styleModifiers(p.style);
+  const usage = clamp(
+    (0.16 + (offense - p.rosterRating) / 100 + starBonus) * style.usage,
+    0.08,
+    0.36,
+  );
   const possessions = (POSSESSIONS * min * usage) / 32;
   const tired = p.fatigue / 500;
 
   const tovRate = clamp(0.16 - a.ballHandling / 600, 0.05, 0.16);
-  const ftRate = clamp(0.1 + (mean(a.finishing, a.strength) - 40) / 200, 0.04, 0.3);
+  const ftRate = clamp(
+    (0.1 + (mean(a.finishing, a.strength) - 40) / 200) * style.ftRate,
+    0.04,
+    0.36,
+  );
   const tov = poisson(rng, possessions * tovRate);
   const fta = 2 * poisson(rng, possessions * ftRate * 0.5);
   const fga = Math.max(0, Math.round(possessions * (1 - tovRate) - fta * 0.44 + rng.normal(0, 1)));
-  const threeShare = clamp(0.12 + (a.threePoint - 40) / 70, 0.02, 0.6);
+  const threeShare = clamp(0.12 + (a.threePoint - 40) / 70 + style.threeShare, 0.02, 0.65);
   const tpa = binomial(rng, fga, threeShare);
   const twoPa = fga - tpa;
 
@@ -66,7 +78,8 @@ export function simulateLine(rng: Rng, p: PlayerContext, opponentRating: number)
   const p2 = clamp(
     (elite ? 0.5 : 0.44) +
       (mean(a.closeShot, a.finishing, a.midRange) - opponentRating) / 120 -
-      tired,
+      tired +
+      style.twoPct,
     0.25,
     0.7,
   );
@@ -106,6 +119,11 @@ export function simulateLine(rng: Rng, p: PlayerContext, opponentRating: number)
     stl = poisson(rng, min * (a.steal / 100) ** 2 * 0.1);
     blk = poisson(rng, min * (a.block / 100) ** 2 * 0.1);
   }
+
+  reb = Math.round(reb * style.reb);
+  ast = Math.round(ast * style.ast);
+  stl = Math.round(stl * style.stl);
+  blk = Math.round(blk * style.blk);
 
   return {
     games: 1,

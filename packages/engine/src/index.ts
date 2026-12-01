@@ -343,3 +343,11 @@ export {
   type EarnedTrait,
   type TraitId,
 } from './player/traits';
+export {
+  PLAY_STYLES,
+  PLAY_STYLE_AGE,
+  PlayStyleSchema,
+  STYLE_ATTRIBUTES,
+  playStyleChoices,
+  type PlayStyle,
+} from './player/playStyle';

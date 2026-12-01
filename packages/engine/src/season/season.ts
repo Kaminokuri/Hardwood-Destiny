@@ -249,6 +249,7 @@ function playerContext(state: GameState, season: SeasonState): PlayerContext {
     rosterRating: season.rosterRating,
     fatigue: state.status.fatigue,
     gameMinutes: gameMinutes(state),
+    ...(state.personality.style ? { style: state.personality.style } : {}),
   };
 }
 

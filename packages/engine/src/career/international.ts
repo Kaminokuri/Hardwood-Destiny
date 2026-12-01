@@ -251,6 +251,7 @@ export function playTournament(
     rosterRating: roster,
     fatigue: state.status.fatigue,
     gameMinutes: 40,
+    ...(state.personality.style ? { style: state.personality.style } : {}),
   };
   const pool = opponentsOf(nation, invite.id);
   const draw = (strength: number) => {

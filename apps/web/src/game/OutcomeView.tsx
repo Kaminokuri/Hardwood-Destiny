@@ -99,9 +99,16 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         ? brandName(outcome.sponsor.signed.brandId)
         : t('sponsors.noDeal')
       : '';
+  const styleLabel = outcome.playStyle ? t(`personality.styles.${outcome.playStyle}.name`) : '';
   const resultParams = {
     school: outcome.school ? schoolName(outcome.school) : '',
-    target: formationLabel || commitmentLabel || transferLabel || freeAgencyLabel || sponsorLabel,
+    target:
+      formationLabel ||
+      commitmentLabel ||
+      transferLabel ||
+      freeAgencyLabel ||
+      sponsorLabel ||
+      styleLabel,
   };
   const chosenLabel = negotiated
     ? t('sponsors.negotiate')
@@ -110,7 +117,7 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         ? formationLabel
         : outcome.school
           ? schoolName(outcome.school)
-          : commitmentLabel || transferLabel || freeAgencyLabel || sponsorLabel
+          : commitmentLabel || transferLabel || freeAgencyLabel || sponsorLabel || styleLabel
       : text(`${base}.label`);
 
   useEffect(() => {

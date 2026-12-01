@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { CharacterTagSchema, PersonalitySchema } from '../player/personality';
 import { TraitIdSchema } from '../player/traits';
+import { PlayStyleChoiceSchema, PlayStyleSchema } from '../player/playStyle';
 import { RelationIdSchema, StatusIdSchema } from '../events/schema';
 import { PlayerSchema } from '../player/player';
 import { GameRecordSchema, SeasonRecordSchema, SeasonStateSchema } from '../season/types';
@@ -58,6 +59,8 @@ export const ChangeSchema = z.object({
 export type Change = z.infer<typeof ChangeSchema>;
 
 export const OutcomeSchema = z.object({
+  /** Identité de jeu choisie pendant le tour (2.7). */
+  playStyle: PlayStyleSchema.optional(),
   /** Traits gagnés pendant le tour (2.7). */
   traits: z.array(TraitIdSchema).optional(),
   /** Caractère du choix fait (2.7). */
@@ -214,6 +217,7 @@ export const GameStateSchema = z.object({
       sponsorOffers: z.array(SponsorOfferSchema).optional(),
       /** Options générées (France, 14 ans) : clubs de la saison. */
       youthClubs: z.array(YouthClubChoiceSchema).optional(),
+      playStyles: z.array(PlayStyleChoiceSchema).optional(),
       /** Options générées (France, 15 ans) : propositions du carrefour. */
       academyOffers: z.array(AcademyOfferSchema).optional(),
       /** Options générées (Europe) : propositions de contrat de l'intersaison. */

@@ -1,0 +1,114 @@
+# Identité de jeu (2.7).
+ps:
+  choice:
+    title: Quel joueur veux-tu être ?
+    text: "Le coach t'attend dans son bureau, la vidéo de ta saison en pause sur l'écran. « Tu as 21 ans. Il est temps de savoir qui tu es sur un terrain. Je vois trois chemins pour toi. Lequel est le tien ? »"
+    result: "C'est décidé : tu seras {{target}}. Le coach hoche la tête : « Alors on construit tout autour de ça. »"
+
+  shooter:
+    title: La main chaude
+    text: 'Trois tirs de suite dedans. Le banc adverse demande temps mort. Au retour, ton défenseur te colle à la peau.'
+    options:
+      a:
+        label: Prendre le tir quand même, en pleine face
+        success: Ficelle. La salle explose, le match bascule.
+        failure: Le tir est contré. Ton défenseur te le fait savoir.
+      b:
+        label: Rester après l'entraînement, 300 tirs de plus
+        result: Le geste devient automatique. Tes jambes, elles, s'en souviennent.
+      c:
+        label: Te servir de l'attention pour faire briller les autres
+        result: Deux défenseurs sur toi, un coéquipier seul sous le cercle. Il ne rate pas.
+      d:
+        label: Souffler un peu ce soir
+        result: Une soirée calme. Tu reviens frais.
+
+  playmaker:
+    title: Le chef d'orchestre
+    text: "L'attaque cale depuis trois matchs. Dans le vestiaire, tout le monde regarde vers toi."
+    options:
+      a:
+        label: Reprendre les rênes et distribuer le jeu
+        success: Chaque possession trouve le bon joueur. L'équipe respire à nouveau.
+        failure: Tes passes ne trouvent personne. Le doute s'installe.
+      b:
+        label: Passer la nuit sur la vidéo avec le coach
+        result: Tu vois des espaces que personne n'avait vus. Le coach apprécie.
+      c:
+        label: Travailler ton dribble sous pression
+        result: Le ballon colle à ta main. Les séances sont rudes.
+      d:
+        label: Exiger plus de ballons pour toi
+        result: Tu marques davantage. Certains coéquipiers grincent des dents.
+
+  slasher:
+    title: Attaquer le cercle
+    text: "La défense adverse resserre la raquette sur toi. Leur pivot t'attend, bras levés."
+    options:
+      a:
+        label: Foncer quand même et finir au contact
+        success: And one ! Le pivot reste au sol, toi tu cours déjà en défense.
+        failure: Tu prends le choc de plein fouet. Le corps encaisse.
+      b:
+        label: Passer en salle de musculation pour encaisser les chocs
+        result: Plus solide à chaque séance. Plus fatigué aussi.
+      c:
+        label: Travailler le tir à mi-distance pour les punir
+        result: Un pull-up de plus dans ta panoplie. Le coach approuve.
+      d:
+        label: Ménager ton corps cette semaine
+        result: Une semaine plus calme. Les genoux te remercient.
+
+  post:
+    title: Le combat dans la raquette
+    text: "Leur intérieur te pousse, te tient, te parle à l'oreille depuis le début du match."
+    options:
+      a:
+        label: Lui rentrer dedans poste bas, possession après possession
+        success: Il finit par céder. Les rebonds sont tous pour toi.
+        failure: Le duel tourne au corps à corps épuisant, sans vainqueur.
+      b:
+        label: Peaufiner ton jeu de pieds au poste
+        result: Pivot, feinte, crochet. Le mouvement devient naturel.
+      c:
+        label: Ressortir le ballon vers les shooteurs
+        result: Ils te remercient d'un tir dedans. Le vestiaire apprécie.
+      d:
+        label: Te concentrer sur le rebond défensif
+        result: Chaque ballon perdu est pour toi. Le coach le remarque.
+
+  stopper:
+    title: La mission défensive
+    text: 'Le coach pose une feuille devant toi : le meilleur joueur adverse. « Ce soir, il est à toi. »'
+    options:
+      a:
+        label: Accepter et lui coller à la peau tout le match
+        success: Il ne trouve jamais son rythme. Le coach te serre la main.
+        failure: Il te fait la misère. Tu repars avec une leçon.
+      b:
+        label: Étudier toutes ses habitudes en vidéo
+        result: Tu connais sa main forte, ses feintes, ses tics. Tu es prêt.
+      c:
+        label: Organiser la défense de toute l'équipe
+        result: Les rotations se font enfin à temps. Le vestiaire suit ta voix.
+      d:
+        label: Refuser, tu veux aussi attaquer
+        result: Tu prends quelques tirs de plus. Le coach n'apprécie pas.
+
+  all_round:
+    title: Partout à la fois
+    text: 'Le coach a besoin de boucher des trous : un meneur blessé, un ailier malade. Il te regarde.'
+    options:
+      a:
+        label: Tout faire sur le terrain ce soir
+        success: Rebonds, passes, défense. Une ligne de stats complète, une victoire.
+        failure: À vouloir tout faire, tu t'épuises sans peser.
+      b:
+        label: Jouer où le coach te demande, sans discuter
+        result: Le coach sait qu'il peut compter sur toi. Le vestiaire aussi.
+      c:
+        label: Ajouter un tir à trois points à ta panoplie
+        result: Encore une arme de plus. Les séances s'allongent.
+      d:
+        label: Réclamer un rôle fixe et plus de lumière
+        result: Tu obtiens un peu plus de visibilité. Le groupe l'a noté.

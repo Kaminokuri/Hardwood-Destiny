@@ -318,6 +318,15 @@ export function PlayerCard({ state }: { state: GameState }) {
             <LifeGauge key={id} id={id} value={value} label={label} />
           ))}
         </div>
+        <h4 className="card-subtitle">{t('personality.styleTitle')}</h4>
+        {state.personality.style ? (
+          <p className="card-style">
+            <strong>{t(`personality.styles.${state.personality.style}.name`)}</strong>
+            <span>{t(`personality.styles.${state.personality.style}.describe`)}</span>
+          </p>
+        ) : (
+          <p className="card-empty">{t('personality.styleLater')}</p>
+        )}
         <h4 className="card-subtitle">{t('personality.traitsTitle')}</h4>
         {(state.personality.traits ?? []).length === 0 ? (
           <p className="card-empty">{t('personality.noTrait')}</p>

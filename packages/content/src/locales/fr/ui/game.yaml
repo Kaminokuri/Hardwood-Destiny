@@ -225,6 +225,28 @@ personality:
     discipline: Discipline
     coach: Coach
     teammates: Vestiaire
+  styleTitle: Identité de jeu
+  styleLater: Se choisira vers 21 ans.
+  styleFit: Taillé pour toi
+  styles:
+    shooter:
+      name: Shooteur
+      describe: Tu fais mal de loin. Plus de tirs à trois points, et ton tir progresse plus vite.
+    playmaker:
+      name: Créateur
+      describe: Le jeu passe par tes mains. Plus de passes décisives, et ta vision progresse plus vite.
+    slasher:
+      name: Slasher
+      describe: Tu attaques le cercle. Plus de lancers francs, et ta finition progresse plus vite.
+    post:
+      name: Pivot dominant
+      describe: La raquette est à toi. Plus de rebonds et de contres, et ton jeu au poste progresse plus vite.
+    stopper:
+      name: Défenseur verrouilleur
+      describe: Tu éteins le meilleur adverse. Plus d'interceptions et de contres, et ta défense progresse plus vite.
+    all_round:
+      name: Couteau suisse
+      describe: Tu fais tout un peu. Rebonds, passes et interceptions en hausse, une progression équilibrée.
   traitsTitle: Traits
   noTrait: Aucun trait pour l'instant. Ils se gagnent par ce que tu fais sur et hors du terrain.
   earned: 'Nouveau trait : {{trait}}'

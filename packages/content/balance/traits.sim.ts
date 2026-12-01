@@ -3,7 +3,7 @@
  * carrière, par nation et par profil (au hasard, « bon joueur »). Lancer :
  * BALANCE_FILE=packages/content/balance/traits.sim.ts pnpm balance
  */
-import { TRAIT_IDS, CHARACTER_TAGS, temperamentOf } from '@hd/engine';
+import { TRAIT_IDS, CHARACTER_TAGS, PLAY_STYLES, temperamentOf } from '@hd/engine';
 import { it } from 'vitest';
 import { play } from './players';
 
@@ -17,6 +17,7 @@ it('mesure la fréquence des traits et des tempéraments', () => {
       const traits: Record<string, number> = Object.fromEntries(TRAIT_IDS.map((k) => [k, 0]));
       const temps: Record<string, number> = Object.fromEntries(CHARACTER_TAGS.map((k) => [k, 0]));
       let count = 0;
+      const styles: Record<string, number> = Object.fromEntries(PLAY_STYLES.map((k) => [k, 0]));
       const diag: Record<string, number[]> = {
         clutch: [],
         scandals: [],
@@ -51,6 +52,7 @@ it('mesure la fréquence des traits et des tempéraments', () => {
               .map((s) => Math.round((100 * s.totals.tpm) / s.totals.tpa)),
           ),
         );
+        if (career.personality.style) styles[career.personality.style]! += 1;
         const temp = temperamentOf(career.personality);
         if (temp) temps[temp]! += 1;
       }
@@ -61,6 +63,8 @@ it('mesure la fréquence des traits et des tempéraments', () => {
         )
           .map(([k, v]) => `${k}=${pct(v)}`)
           .join(' ')}\n  tempéraments : ${Object.entries(temps)
+          .map(([k, v]) => `${k}=${pct(v)}`)
+          .join(' ')}\n  identités : ${Object.entries(styles)
           .map(([k, v]) => `${k}=${pct(v)}`)
           .join(' ')}\n  diag : ${Object.entries(diag)
           .map(([k, v]) => {

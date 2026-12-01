@@ -292,6 +292,8 @@ export const EventSchema = z
         'euro_offers',
         /** Europe : prêt d'un jeune joueur peu utilisé en ÉLITE 2 ou en NM1. */
         'loan_offers',
+        /** Vers 21 ans : identité de jeu, trois propositions selon le profil (2.7). */
+        'play_style',
       ])
       .optional(),
     scene: z
