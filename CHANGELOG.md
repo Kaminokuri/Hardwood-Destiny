@@ -3,7 +3,7 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
-## [Non publié] « Broly »
+## [2.9.0] « Arale » — 2026-12-02
 
 Le vestiaire des légendes : toutes tes carrières au même endroit, avec leur fiche détaillée.
 
