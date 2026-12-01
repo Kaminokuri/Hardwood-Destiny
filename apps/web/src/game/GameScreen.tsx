@@ -23,7 +23,7 @@ import { ProfileCard } from '../components/ProfileCard';
 import { content } from '../content';
 import { EndScreen } from './EndScreen';
 import { OutcomeView } from './OutcomeView';
-import { StatusBar } from './StatusBar';
+import { PlayerCard } from '../components/PlayerCard';
 import { ScoutingView, isScouting } from './ScoutingView';
 import { TurnView } from './TurnView';
 
@@ -90,82 +90,89 @@ export function GameScreen({
   }
 
   return (
-    <main className="game">
+    <main className="game game-layout">
       <nav className="game-nav">
-        <button className="button button-ghost menu-button" onClick={onHome}>
-          ← {t('modes.menu')}
-        </button>
-        <div className="tabs" role="tablist">
-          {(['play', 'profile'] as const).map((id) => (
-            <button
-              key={id}
-              role="tab"
-              aria-selected={tab === id}
-              className={tab === id ? 'is-selected' : ''}
-              onClick={() => setTab(id)}
-            >
-              {t(`game.${id}`)}
-            </button>
-          ))}
-        </div>
-        <StatusBar state={state} />
-      </nav>
-
-      {tab === 'profile' ? (
-        <>
-          <ProfileCard state={state} />
-          <EuroPanel state={state} />
-          <NcaaPanel state={state} />
-          <ProPanel state={state} />
-          <PalmaresPanel state={state} />
-          <InternationalPanel state={state} />
-          <SponsorsPanel state={state} />
-          {state.college && <CollegePanel state={state} />}
-          <AcademicsPanel state={state} />
-          <FinancesPanel state={state} />
-          <CareerStats state={state} />
-          {import.meta.env.DEV && (
-            <GrowthPreview
-              player={state.player}
-              today={state.clock.date ?? seasonStartDate(state.clock.season)}
-            />
-          )}
-          <div className="actions">
-            <button className="button button-ghost" onClick={onAbandon}>
-              {t('home.abandon')}
-            </button>
+          <button className="button button-ghost menu-button" onClick={onHome}>
+            ← {t('modes.menu')}
+          </button>
+          <div className="tabs" role="tablist">
+            {(['play', 'profile'] as const).map((id) => (
+              <button
+                key={id}
+                role="tab"
+                aria-selected={tab === id}
+                className={tab === id ? 'is-selected' : ''}
+                onClick={() => setTab(id)}
+              >
+                {t(`game.${id}`)}
+              </button>
+            ))}
           </div>
-        </>
-      ) : outcome && outcomeEvent ? (
-        <OutcomeView
-          state={state}
-          outcome={outcome}
-          event={outcomeEvent}
-          onContinue={() => void run(() => acknowledgeOutcome(state))}
-        />
-      ) : view.kind === 'event' ? (
-        <TurnView
-          key={view.number}
-          state={state}
-          view={view}
-          onChoose={(optionId) => void run(() => choose(state, content, optionId))}
-        />
-      ) : state.phase === 'retired' || state.phase === 'overseas' ? (
-        <EndScreen state={state} profile={profile} onNewCareer={onNewCareer} onBadges={onBadges} />
-      ) : (
-        <section className="turn">
-          <h2 className="screen-title">{t('game.endTitle')}</h2>
-          <p className="caption">{t('game.endText')}</p>
-          <EuroPanel state={state} />
-          <NcaaPanel state={state} />
-          <ProPanel state={state} />
-          {state.college && <CollegePanel state={state} />}
-          <AcademicsPanel state={state} />
-          <CareerStats state={state} />
-        </section>
-      )}
+        </nav>
+      <PlayerCard state={state} />
+      <div className="game-main">
+  
+        {tab === 'profile' ? (
+          <>
+            <ProfileCard state={state} />
+            <EuroPanel state={state} />
+            <NcaaPanel state={state} />
+            <ProPanel state={state} />
+            <PalmaresPanel state={state} />
+            <InternationalPanel state={state} />
+            <SponsorsPanel state={state} />
+            {state.college && <CollegePanel state={state} />}
+            <AcademicsPanel state={state} />
+            <FinancesPanel state={state} />
+            <CareerStats state={state} />
+            {import.meta.env.DEV && (
+              <GrowthPreview
+                player={state.player}
+                today={state.clock.date ?? seasonStartDate(state.clock.season)}
+              />
+            )}
+            <div className="actions">
+              <button className="button button-ghost" onClick={onAbandon}>
+                {t('home.abandon')}
+              </button>
+            </div>
+          </>
+        ) : outcome && outcomeEvent ? (
+          <OutcomeView
+            state={state}
+            outcome={outcome}
+            event={outcomeEvent}
+            onContinue={() => void run(() => acknowledgeOutcome(state))}
+          />
+        ) : view.kind === 'event' ? (
+          <TurnView
+            key={view.number}
+            state={state}
+            view={view}
+            onChoose={(optionId) => void run(() => choose(state, content, optionId))}
+          />
+        ) : state.phase === 'retired' || state.phase === 'overseas' ? (
+          <EndScreen
+            state={state}
+            profile={profile}
+            onNewCareer={onNewCareer}
+            onBadges={onBadges}
+          />
+        ) : (
+          <section className="turn">
+            <h2 className="screen-title">{t('game.endTitle')}</h2>
+            <p className="caption">{t('game.endText')}</p>
+            <EuroPanel state={state} />
+            <NcaaPanel state={state} />
+            <ProPanel state={state} />
+            {state.college && <CollegePanel state={state} />}
+            <AcademicsPanel state={state} />
+            <CareerStats state={state} />
+          </section>
+        )}
 
-      <p className="notice seed">{t('career.seed', { seed: state.rng.seed })}</p>
+        <p className="notice seed">{t('career.seed', { seed: state.rng.seed })}</p>
+      </div>
     </main>
   );
 }

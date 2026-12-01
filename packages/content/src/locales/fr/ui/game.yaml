@@ -31,6 +31,7 @@ game:
   continue: Continuer
   success: Réussite
   failure: Échec
+  weighed: 'Décisif : {{what}}'
   odds:
     favorable: Favorable
     uncertain: Incertain

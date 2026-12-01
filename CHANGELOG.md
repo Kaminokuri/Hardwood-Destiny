@@ -3,6 +3,21 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
+## [2.5.0] « Général White » — 2026-12-01
+
+Le nouvel écran de jeu : le joueur toujours sous les yeux, un choix par carte, des résultats qui se lisent d'un coup d'œil.
+
+### Ajouté
+
+- **Carte joueur** toujours visible à gauche (au-dessus du choix sur téléphone) : nom, drapeau, âge, poste, note dans une pastille dorée avec sa flèche de progression, réputation et potentiel en étoiles, équipe avec son logo, son niveau et sa note, rôle et contrat. Sections repliables : rêve de gosse et sa mise, statistiques (Tir, Jeu, Défense, Physique, Mental, réputation, moyenne scolaire, jauges de forme et de moral), palmarès, carrière (matchs, points, rebonds, passes, saisons, sélections, gains, frise des équipes). Bandeau du bas : saison et fortune.
+- **Valeur marchande** : estimée selon la note, l'âge, le potentiel et la réputation, enregistrée à chaque fin de saison. La carte affiche la valeur actuelle, le sommet et sa courbe, avec un repère à chaque changement d'équipe.
+
+### Modifié
+
+- **Le choix du tour** devient une seule carte : le thème et l'âge en en-tête, le récit, puis de grands boutons centrés avec leur étiquette au-dessus (chances, prix). Un clic choisit l'option, sans bouton de validation ; les touches A à D aussi.
+- **Le résultat** se lit d'un coup d'œil : cadre doré pour une réussite, rouge pour un échec, sarcelle sans test ; une pastille par effet (vert, rouge, doré pour l'argent, bleu pour un changement d'équipe), la fatigue présentée en forme (« -7 Forme ») et la qualité qui a décidé d'un test (« Décisif : Tir à 3 points »). Le détail de l'argent se déplie à la demande.
+- La barre d'état du haut disparaît : moral, forme, réputation, argent et moyenne sont dans la carte joueur.
+
 ## [2.4.0] « Colonel Silver » — 2026-12-01
 
 La nouvelle création, premier pas de la refonte de la carrière : une étape par écran, des parcours de vie, un rêve de gosse à miser et les recruteurs qui viennent te voir jouer.

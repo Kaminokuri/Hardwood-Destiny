@@ -13,6 +13,7 @@
 @import './creation/mobile.css';
 @import './creation/cards.css';
 @import './game/nav.css';
+@import './game/player-card.css';
 @import './game/turn.css';
 @import './game/scenes.css';
 @import './game/changes.css';
@@ -29,3 +30,4 @@
 @import './game/celebration.css';
 @import './base/mobile.css';
 @import './theme/parquet.css';
+@import './game/turn-card.css';

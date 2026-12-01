@@ -84,3 +84,53 @@ relations:
   teammates: Coéquipiers
   teachers: Profs
   mentor: Mentor
+
+# Carte joueur (écran de jeu, 2.5).
+card:
+  reputation: Réputation
+  potential: Potentiel
+  contract: "{{amount}}/an jusqu'en {{year}}"
+  dreamOngoing: en cours
+  stake: Mise
+  stats: Statistiques
+  values:
+    shooting: Tir
+    game: Jeu
+    defense: Défense
+    physical: Physique
+    mental: Mental
+  form: Forme
+  palmares: Palmarès
+  noTitle: aucun titre
+  titles_one: '{{count}} titre'
+  titles_other: '{{count}} titres'
+  titlesWon: Titres remportés
+  awards: Distinctions individuelles
+  palmaresEmpty: Rien encore. Les titres viennent avec les grandes saisons.
+  career: Carrière
+  games: Matchs joués
+  seasons: Saisons jouées
+  points: Points marqués
+  rebounds: Rebonds
+  assists: Passes décisives
+  caps: Sélections
+  earned: Gains de carrière
+  valueNow: Valeur actuelle
+  valuePeak: Sommet
+  valueOngoing: en cours
+  valueChart: Évolution de ta valeur marchande, saison après saison
+  valueMoves: Les repères marquent tes changements d'équipe.
+  timelineEmpty: Ta carrière s'écrira ici, équipe après équipe.
+  ageShort: '{{age}} ans'
+  fortune: 'Fortune : {{amount}}'
+  phases:
+    high_school: Lycée
+    ncaa: NCAA
+    draft: Draft
+    pro_pending: Pro
+    g_league: G League
+    nba: NBA
+    overseas: Étranger
+    retired: Retraite
+    fr_youth: Jeunes
+    euro_pro: Pro
