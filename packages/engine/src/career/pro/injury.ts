@@ -1,4 +1,5 @@
 import type { Rng } from '../../core/rng';
+import { traitInjuryFactor } from '../../player/traits';
 import type { Change, GameState } from '../../core/state';
 import { clampRating } from '../../player/attributes';
 
@@ -27,6 +28,13 @@ export function inflictInjury(
     }
     state.player.hidden.injuryProneness = Math.min(1, state.player.hidden.injuryProneness + 0.05);
   }
+  // Blessure longue : comptée pour les traits Fragile et Increvable.
+  if (severity !== 'minor') {
+    state.personality.injuries = [
+      ...(state.personality.injuries ?? []),
+      state.career.seasons.length,
+    ];
+  }
   const current = state.pro.injury?.gamesLeft ?? 0;
   state.pro.injury = { severity, gamesLeft: Math.max(current, games) };
   if (!state.flags.includes('injured')) state.flags.push('injured');
@@ -45,7 +53,7 @@ export function rollInjury(state: GameState, rng: Rng, age: number) {
     state.status.fatigue / 1000 +
     Math.max(0, age - 29) * 0.006 -
     (state.finances.services.includes('physio') ? 0.015 : 0);
-  if (!rng.chance(Math.max(0.005, p))) return undefined;
+  if (!rng.chance(Math.max(0.005, p) * traitInjuryFactor(state))) return undefined;
   const roll = rng.float();
   return inflictInjury(state, rng, roll < 0.72 ? 'minor' : roll < 0.95 ? 'moderate' : 'severe');
 }

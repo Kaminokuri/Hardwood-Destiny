@@ -92,26 +92,25 @@ export function GameScreen({
   return (
     <main className="game game-layout">
       <nav className="game-nav">
-          <button className="button button-ghost menu-button" onClick={onHome}>
-            ← {t('modes.menu')}
-          </button>
-          <div className="tabs" role="tablist">
-            {(['play', 'profile'] as const).map((id) => (
-              <button
-                key={id}
-                role="tab"
-                aria-selected={tab === id}
-                className={tab === id ? 'is-selected' : ''}
-                onClick={() => setTab(id)}
-              >
-                {t(`game.${id}`)}
-              </button>
-            ))}
-          </div>
-        </nav>
+        <button className="button button-ghost menu-button" onClick={onHome}>
+          ← {t('modes.menu')}
+        </button>
+        <div className="tabs" role="tablist">
+          {(['play', 'profile'] as const).map((id) => (
+            <button
+              key={id}
+              role="tab"
+              aria-selected={tab === id}
+              className={tab === id ? 'is-selected' : ''}
+              onClick={() => setTab(id)}
+            >
+              {t(`game.${id}`)}
+            </button>
+          ))}
+        </div>
+      </nav>
       <PlayerCard state={state} />
       <div className="game-main">
-  
         {tab === 'profile' ? (
           <>
             <ProfileCard state={state} />

@@ -1,4 +1,5 @@
 import { SponsorCategorySchema, balance, brands, teams, type Brand } from '@hd/data';
+import { traitSponsorFactor } from '../../player/traits';
 import { z } from 'zod';
 import { convert, type Currency } from '../../core/nation';
 import type { Rng } from '../../core/rng';
@@ -229,7 +230,8 @@ export function sponsorOffers(state: GameState, rng: Rng, startSeason: string): 
       sponsorValue(value, brand) *
       OBLIGATION_PAY[obligations] *
       (signature ? 1.6 : 1) *
-      (europe ? balance.economy.euroSponsorFactor : 1);
+      (europe ? balance.economy.euroSponsorFactor : 1) *
+      traitSponsorFactor(state);
     const years = brand.tier === 'elite' ? rng.int(3, 5) : rng.int(2, 4);
     return {
       id: ids[i]!,

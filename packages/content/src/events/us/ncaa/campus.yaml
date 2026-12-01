@@ -184,7 +184,8 @@
   phase: ncaa
   when: { stage: [offseason], gpa: { max: 2.6 } }
   cooldown: 8
-  weight: 10
+  # Vraie décision (2.7) : une moyenne fragile menace l'éligibilité ; l'intersaison n'a qu'un choix.
+  weight: 3000
   scene: { location: school, with: teacher, mood: calm }
   options:
     - id: a

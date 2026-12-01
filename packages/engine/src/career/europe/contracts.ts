@@ -1,4 +1,5 @@
 import { balance, getNationData, teams, type Team } from '@hd/data';
+import { traitContractFactor, traitEuroFactor } from '../../player/traits';
 import { z } from 'zod';
 import { ageOn } from '../../core/date';
 import { Rng } from '../../core/rng';
@@ -80,7 +81,12 @@ const PAY_BASE = 70_000;
 export function euroSalary(state: GameState, clubId: string): number {
   const league = leagueOf(ensureWorld(state), clubId) ?? 'fr.nm1';
   const factor = LEAGUE_PAY[league] ?? FOREIGN_PAY;
-  const raw = PAY_BASE * factor * Math.exp((overallOf(state) - 63) / 5);
+  const raw =
+    PAY_BASE *
+    factor *
+    Math.exp((overallOf(state) - 63) / 5) *
+    traitContractFactor(state, clubId === state.europe?.clubId) *
+    traitEuroFactor(state);
   const floor = PAY_BASE * factor * 0.4;
   return Math.round(Math.min(4_000_000, Math.max(floor, raw)) / 1_000) * 1_000;
 }

@@ -1,6 +1,8 @@
 import type { GameState } from '../core/state';
 import type { Rng } from '../core/rng';
 import { matches } from './conditions';
+import { hasSponsorInterest } from '../career/pro/sponsors';
+import { temperamentAffinity, temperamentOf } from '../player/personality';
 import { currentStep } from './context';
 import type { ContentPack, GameEvent } from './schema';
 
@@ -23,6 +25,9 @@ function isAvailable(
   if (!phases.includes(step.phase)) return false;
   const seen = state.story.seen[event.id];
   if (event.once && seen) return false;
+  // Offres de marques : seulement si une marque s'intéresse encore au joueur (l'intérêt noté en fin
+  // de saison peut être retombé, ou la catégorie déjà prise entre-temps).
+  if (event.dynamic === 'sponsor_offer' && !hasSponsorInterest(state)) return false;
   if (!ignoreCooldown && seen && state.clock.turnNumber - seen.lastTurn < event.cooldown)
     return false;
   return matches(event.when, state, step);
@@ -118,5 +123,7 @@ export function selectionWeight(event: GameEvent, state: GameState): number {
   if (seen && state.clock.turnNumber - seen.lastTurn < Math.max(8, event.cooldown * 2))
     weight *= 0.3;
   const familiarity = state.story.familiarity?.[event.id] ?? 0;
+  // Le tempérament colore la carrière : les situations qui lui ressemblent reviennent plus souvent.
+  weight *= temperamentAffinity(event, temperamentOf(state.personality));
   return weight / (1 + 1.2 * familiarity);
 }

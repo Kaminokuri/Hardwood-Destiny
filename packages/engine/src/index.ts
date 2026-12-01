@@ -323,3 +323,31 @@ export {
   type TeamChange,
 } from './career/teamChange';
 export { DuelSchema, duelOutcome, duelSetup, type Duel } from './modes/duel';
+export {
+  CHARACTER_TAGS,
+  CharacterTagSchema,
+  PersonalitySchema,
+  TEMPERAMENT_MIN_CHOICES,
+  characterOf,
+  disciplineMultiplier,
+  temperamentOf,
+  type CharacterTag,
+  type Personality,
+} from './player/personality';
+export {
+  NEGATIVE_TRAITS,
+  TRAIT_IDS,
+  TRAIT_SCORE,
+  TraitIdSchema,
+  hasTrait,
+  type EarnedTrait,
+  type TraitId,
+} from './player/traits';
+export {
+  PLAY_STYLES,
+  PLAY_STYLE_AGE,
+  PlayStyleSchema,
+  STYLE_ATTRIBUTES,
+  playStyleChoices,
+  type PlayStyle,
+} from './player/playStyle';

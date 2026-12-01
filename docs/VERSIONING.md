@@ -91,6 +91,7 @@ n'est qu'un épisode.)
 |         |             |     | 2.4     | Colonel Silver |
 |         |             |     | 2.5     | Général White  |
 |         |             |     | 2.6     | Murasaki       |
+|         |             |     | 2.7     | Hatchan        |
 
 Les versions suivantes continueront la liste (ordre approximatif, à vérifier au moment de nommer) :
 Colonel Silver, Général White, Murasaki, Hatchan, Général Blue, Arale, Upa, Bora, Tao Pai Pai, Karin,

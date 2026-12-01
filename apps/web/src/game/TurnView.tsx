@@ -459,6 +459,18 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
             };
           }
           if (o.offer) return offerOption(o.id, o.offer, t);
+          if (o.playStyle) {
+            // Identité de jeu : la première proposition est celle qui colle le mieux au profil.
+            return {
+              id: o.id,
+              prefix: o.id.toUpperCase(),
+              title: t(`personality.styles.${o.playStyle}.name`),
+              description: t(`personality.styles.${o.playStyle}.describe`),
+              ...(o.id === 'a'
+                ? { badge: t('personality.styleFit'), badgeTone: 'favorable' as const }
+                : {}),
+            };
+          }
           if (o.youthClub) return youthClubOption(o.id, o.youthClub, o.available, clubName, t);
           if (o.euroOffer) {
             return euroOption(
@@ -506,6 +518,9 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
             prefix: o.id.toUpperCase(),
             title: text(`${event.id}.options.${o.id}.label`),
             disabled: !o.available,
+            ...(o.character
+              ? { tag: { id: o.character, label: t(`personality.tags.${o.character}`) } }
+              : {}),
             badge: !o.available
               ? t('game.unavailable')
               : o.odds

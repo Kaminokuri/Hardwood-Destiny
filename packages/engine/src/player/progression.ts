@@ -1,3 +1,4 @@
+import { STYLE_PROGRESS } from './playStyle';
 import type { Change } from '../core/state';
 import { balance } from '@hd/data';
 import type { Rng } from '../core/rng';
@@ -16,6 +17,8 @@ function ageFactor(age: number): number {
 const MENTAL = new Set<AttributeId>(ATTRIBUTE_GROUPS.mental);
 
 export interface DevelopmentContext {
+  /** Attributs de l'identité de jeu, qui progressent plus vite. */
+  focus?: readonly AttributeId[];
   age: number;
   /** Part du temps de jeu (0 à 1). */
   minutesShare: number;
@@ -42,7 +45,9 @@ export function develop(player: Player, rng: Rng, ctx: DevelopmentContext): Chan
     if (id === 'workEthic') continue; // le caractère ne progresse que par les choix
     const value = player.attributes[id];
     if (value >= player.hidden.potential + 10) continue;
-    const e = MENTAL.has(id) ? expected / 2 : expected;
+    // Identité de jeu (2.7) : ses attributs clés progressent plus vite.
+    const focus = ctx.focus?.includes(id) ? STYLE_PROGRESS : 1;
+    const e = (MENTAL.has(id) ? expected / 2 : expected) * focus;
     const gain = Math.floor(e) + (rng.chance(e - Math.floor(e)) ? 1 : 0);
     if (gain > 0) {
       player.attributes[id] = clampRating(value + gain);

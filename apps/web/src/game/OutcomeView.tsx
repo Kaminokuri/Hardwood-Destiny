@@ -1,4 +1,11 @@
-import { currencyOf, type Change, type GameEvent, type GameState, type Outcome } from '@hd/engine';
+import {
+  NEGATIVE_TRAITS,
+  currencyOf,
+  type Change,
+  type GameEvent,
+  type GameState,
+  type Outcome,
+} from '@hd/engine';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TeamLogo } from '../components/TeamLogo';
@@ -92,9 +99,16 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         ? brandName(outcome.sponsor.signed.brandId)
         : t('sponsors.noDeal')
       : '';
+  const styleLabel = outcome.playStyle ? t(`personality.styles.${outcome.playStyle}.name`) : '';
   const resultParams = {
     school: outcome.school ? schoolName(outcome.school) : '',
-    target: formationLabel || commitmentLabel || transferLabel || freeAgencyLabel || sponsorLabel,
+    target:
+      formationLabel ||
+      commitmentLabel ||
+      transferLabel ||
+      freeAgencyLabel ||
+      sponsorLabel ||
+      styleLabel,
   };
   const chosenLabel = negotiated
     ? t('sponsors.negotiate')
@@ -103,7 +117,7 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         ? formationLabel
         : outcome.school
           ? schoolName(outcome.school)
-          : commitmentLabel || transferLabel || freeAgencyLabel || sponsorLabel
+          : commitmentLabel || transferLabel || freeAgencyLabel || sponsorLabel || styleLabel
       : text(`${base}.label`);
 
   useEffect(() => {
@@ -162,6 +176,11 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
       </header>
       <p className="turn-text">{text(resultKey, resultParams)}</p>
       <ul className="result-pills">
+        {outcome.character && (
+          <li className={`pill-character tag-${outcome.character}`}>
+            {t(`personality.tags.${outcome.character}`)}
+          </li>
+        )}
         {outcome.success !== null && (
           <li className={outcome.success ? 'pill-good' : 'pill-bad'}>
             {t(outcome.success ? 'game.success' : 'game.failure')}
@@ -172,6 +191,16 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
             {signed(shown(c))} {label(c)}
           </li>
         ))}
+        {outcome.discipline && (
+          <li
+            className={
+              outcome.discipline.after > outcome.discipline.before ? 'pill-good' : 'pill-bad'
+            }
+          >
+            {signed(outcome.discipline.after - outcome.discipline.before)}{' '}
+            {t('personality.values.discipline')}
+          </li>
+        )}
         {money !== 0 && (
           <li className="pill-money">{formatMoneyDelta(money, currencyOf(state.finances))}</li>
         )}
@@ -192,6 +221,17 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
           </p>
         </section>
       )}
+      {outcome.traits?.map((trait) => (
+        <p
+          key={trait}
+          className={`trait-earned ${NEGATIVE_TRAITS.includes(trait) ? 'is-negative' : ''}`}
+        >
+          <strong>
+            {t('personality.earned', { trait: t(`personality.traits.${trait}.name`) })}
+          </strong>
+          <span>{t(`personality.traits.${trait}.effect`)}</span>
+        </p>
+      ))}
       {outcome.awards?.map((award) => (
         <p key={award} className="notice notice-highlight">
           {t('awards.earned', { award: t(`awards.${award}`) })}

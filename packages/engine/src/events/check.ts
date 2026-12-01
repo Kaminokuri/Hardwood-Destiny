@@ -1,4 +1,5 @@
 import { Rng } from '../core/rng';
+import { traitCheckBonus } from '../player/traits';
 import type { GameState } from '../core/state';
 import type { CastRole, Check } from './schema';
 
@@ -36,14 +37,17 @@ export function formOfTheDay(state: GameState): number {
 export function successChance(
   state: GameState,
   check: Check,
-  scene?: { with?: CastRole | undefined },
+  scene?: { with?: CastRole | undefined; mood?: string | undefined },
 ): number {
   const weights = Object.entries(check.attributes) as [
     keyof GameState['player']['attributes'],
     number,
   ][];
   const total = weights.reduce((sum, [, w]) => sum + w, 0);
-  const score = weights.reduce((sum, [id, w]) => sum + state.player.attributes[id] * w, 0) / total;
+  // Les traits (Clutch, Tireur d'élite, Mur défensif…) comptent comme des points d'attribut.
+  const score =
+    weights.reduce((sum, [id, w]) => sum + state.player.attributes[id] * w, 0) / total +
+    traitCheckBonus(state, check, scene);
   // Dans un grand programme, tout est plus dur (essais, concurrence) : +15 environ en prep school.
   const difficulty =
     check.difficulty +

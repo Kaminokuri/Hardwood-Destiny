@@ -1,4 +1,5 @@
 import { balance, getNationData, teams } from '@hd/data';
+import { traitRoleBonus } from '../player/traits';
 import type { Rng } from '../core/rng';
 import { ageOn } from '../core/date';
 import type { GameState } from '../core/state';
@@ -67,10 +68,12 @@ function levelsFor(state: GameState, level: 'varsity' | 'jv'): { team: number; r
  * talents : un joueur de 23 ans ou moins reçoit un bonus de confiance.
  */
 function coachTrust(state: GameState): number {
-  if (state.phase !== 'euro_pro') return state.relations.coach;
+  // Chouchou du coach, Ingérable : environ un rang de rôle de plus ou de moins.
+  const trait = traitRoleBonus(state);
+  if (state.phase !== 'euro_pro') return state.relations.coach + trait;
   const date = state.clock.date ?? `${state.clock.season.slice(0, 4)}-10-01`;
   const young = ageOn(state.player.identity.birthDate, date) <= 23;
-  return state.relations.coach + (young ? balance.france.youthTrust * 10 : 0);
+  return state.relations.coach + trait + (young ? balance.france.youthTrust * 10 : 0);
 }
 
 /** Le joueur regarde les matchs : moyenne sous 2,0 ou année de redshirt. */
@@ -246,6 +249,7 @@ function playerContext(state: GameState, season: SeasonState): PlayerContext {
     rosterRating: season.rosterRating,
     fatigue: state.status.fatigue,
     gameMinutes: gameMinutes(state),
+    ...(state.personality.style ? { style: state.personality.style } : {}),
   };
 }
 

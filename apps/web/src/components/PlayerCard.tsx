@@ -1,5 +1,6 @@
 import {
   DREAMS,
+  NEGATIVE_TRAITS,
   SUMMARY_IDS,
   ageOn,
   careerEpilogue,
@@ -13,6 +14,7 @@ import {
   seasonStartDate,
   summaryValues,
   teamOf,
+  temperamentOf,
   worldOf,
   type GameState,
 } from '@hd/engine';
@@ -37,6 +39,23 @@ function Stars({ count }: { count: number }) {
 }
 
 /** Section repliable de la carte, avec un résumé à droite du titre quand elle est fermée. */
+const signed = (n: number) => (n > 0 ? `+${Math.round(n)}` : String(Math.round(n)));
+
+/** Jauge d'une valeur de vie : couleur selon le niveau, valeur affichée. */
+function LifeGauge({ id, value, label }: { id: string; value: number; label: string }) {
+  const { t } = useTranslation();
+  const tone = value >= 60 ? 'is-high' : value <= 35 ? 'is-low' : 'is-mid';
+  return (
+    <>
+      <span>{t(`personality.values.${id}`)}</span>
+      <span className={`card-gauge is-life ${tone}`}>
+        <span style={{ width: `${Math.max(0, Math.min(100, value))}%` }} />
+      </span>
+      <strong className="card-life-value">{label}</strong>
+    </>
+  );
+}
+
 function Section({
   title,
   summary,
@@ -119,6 +138,13 @@ export function PlayerCard({ state }: { state: GameState }) {
     : undefined;
 
   const values = summaryValues(attributes);
+  const temperament = temperamentOf(state.personality);
+  // Valeurs de vie (2.7) : discipline (0-100), relations avec le coach et le vestiaire (-100 à 100).
+  const life: [string, number, string][] = [
+    ['discipline', state.personality.discipline, String(Math.round(state.personality.discipline))],
+    ['coach', (state.relations.coach + 100) / 2, signed(state.relations.coach)],
+    ['teammates', (state.relations.teammates + 100) / 2, signed(state.relations.teammates)],
+  ];
   const form = clamp(100 - state.status.fatigue, 0, 100);
   const morale = clamp(state.status.morale, 0, 100);
 
@@ -186,6 +212,11 @@ export function PlayerCard({ state }: { state: GameState }) {
           <span className="player-card-chip">
             {position.primary} · {t(`positions.${position.primary}.short`)}
           </span>
+          {temperament && (
+            <span className={`player-card-chip is-temperament tag-${temperament}`}>
+              {t(`personality.temperaments.${temperament}`)}
+            </span>
+          )}
         </div>
         <div className="player-card-rating">
           <span className="player-card-overall">
@@ -271,6 +302,47 @@ export function PlayerCard({ state }: { state: GameState }) {
             <span style={{ width: `${morale}%` }} />
           </span>
         </div>
+      </Section>
+
+      <Section
+        title={t('personality.title')}
+        summary={
+          temperament ? t(`personality.temperaments.${temperament}`) : t('personality.forming')
+        }
+      >
+        {temperament && (
+          <p className="card-temperament">{t(`personality.describe.${temperament}`)}</p>
+        )}
+        <div className="card-gauges card-life">
+          {life.map(([id, value, label]) => (
+            <LifeGauge key={id} id={id} value={value} label={label} />
+          ))}
+        </div>
+        <h4 className="card-subtitle">{t('personality.styleTitle')}</h4>
+        {state.personality.style ? (
+          <p className="card-style">
+            <strong>{t(`personality.styles.${state.personality.style}.name`)}</strong>
+            <span>{t(`personality.styles.${state.personality.style}.describe`)}</span>
+          </p>
+        ) : (
+          <p className="card-empty">{t('personality.styleLater')}</p>
+        )}
+        <h4 className="card-subtitle">{t('personality.traitsTitle')}</h4>
+        {(state.personality.traits ?? []).length === 0 ? (
+          <p className="card-empty">{t('personality.noTrait')}</p>
+        ) : (
+          <ul className="card-traits">
+            {state.personality.traits!.map((trait) => (
+              <li
+                key={trait.id}
+                className={NEGATIVE_TRAITS.includes(trait.id) ? 'is-negative' : ''}
+              >
+                <strong>{t(`personality.traits.${trait.id}.name`)}</strong>
+                <span>{t(`personality.traits.${trait.id}.effect`)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </Section>
 
       <Section

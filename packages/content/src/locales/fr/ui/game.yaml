@@ -198,3 +198,95 @@ schoolYears:
 career:
   season: 'Saison {{season}}'
   seed: 'Graine : {{seed}}'
+
+# Personnalité (2.7) : caractère des choix, tempérament, valeurs de vie.
+personality:
+  title: Personnalité
+  forming: en construction
+  tags:
+    worker: Bosseur
+    bold: Audacieux
+    leader: Meneur
+    loyal: Fidèle
+    star: Star
+  temperaments:
+    worker: Bosseur
+    bold: Tête brûlée
+    leader: Meneur d'hommes
+    loyal: Fidèle
+    star: Star
+  describe:
+    worker: Le premier arrivé à la salle, le dernier parti. Le travail avant tout.
+    bold: Le dernier tir, le pari risqué, le coup d'éclat. Tu tentes ta chance.
+    leader: Le vestiaire t'écoute. Tu tires le groupe vers le haut.
+    loyal: Fidèle à ton coach, à ta famille, à ceux qui t'ont fait confiance.
+    star: Les projecteurs, l'argent, l'image. Tu joues aussi pour la lumière.
+  values:
+    discipline: Discipline
+    coach: Coach
+    teammates: Vestiaire
+  styleTitle: Identité de jeu
+  styleLater: Se choisira vers 21 ans.
+  styleFit: Taillé pour toi
+  styles:
+    shooter:
+      name: Shooteur
+      describe: Tu fais mal de loin. Plus de tirs à trois points, et ton tir progresse plus vite.
+    playmaker:
+      name: Créateur
+      describe: Le jeu passe par tes mains. Plus de passes décisives, et ta vision progresse plus vite.
+    slasher:
+      name: Slasher
+      describe: Tu attaques le cercle. Plus de lancers francs, et ta finition progresse plus vite.
+    post:
+      name: Pivot dominant
+      describe: La raquette est à toi. Plus de rebonds et de contres, et ton jeu au poste progresse plus vite.
+    stopper:
+      name: Défenseur verrouilleur
+      describe: Tu éteins le meilleur adverse. Plus d'interceptions et de contres, et ta défense progresse plus vite.
+    all_round:
+      name: Couteau suisse
+      describe: Tu fais tout un peu. Rebonds, passes et interceptions en hausse, une progression équilibrée.
+  traitsTitle: Traits
+  noTrait: Aucun trait pour l'instant. Ils se gagnent par ce que tu fais sur et hors du terrain.
+  earned: 'Nouveau trait : {{trait}}'
+  traits:
+    clutch:
+      name: Clutch
+      effect: +12 aux tests sous pression ; +5 points au score final.
+    gym_rat:
+      name: Rat de salle
+      effect: Progression +20 %.
+    locker_leader:
+      name: Leader de vestiaire
+      effect: +8 aux tests avec tes coéquipiers ; objectifs du coach plus souples.
+    coach_pet:
+      name: Chouchou du coach
+      effect: Un rang de plus dans la hiérarchie de l'équipe ; +10 aux tests face au coach.
+    sharpshooter:
+      name: Tireur d'élite
+      effect: +10 aux tests de tir ; offres de contrat +15 %.
+    lockdown:
+      name: Mur défensif
+      effect: +10 aux tests défensifs.
+    showman:
+      name: Showman
+      effect: Contrats de marques +40 %.
+    bad_boy:
+      name: Bad boy
+      effect: Réputation +10 ; contrats de marques −30 %.
+    loyal:
+      name: Fidèle
+      effect: Prolongations +15 % ; +8 points au score final.
+    globetrotter:
+      name: Globe-trotter
+      effect: Contrats en Europe +10 % ; +4 points au score final.
+    iron_man:
+      name: Increvable
+      effect: Récupération +30 %.
+    fragile:
+      name: Fragile
+      effect: Risque de blessure +25 %.
+    unmanageable:
+      name: Ingérable
+      effect: Un rang de moins dans la hiérarchie ; offres de contrat −15 %.

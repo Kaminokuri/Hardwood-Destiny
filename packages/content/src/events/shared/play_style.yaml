@@ -1,0 +1,132 @@
+# Identité de jeu (2.7) : choisie vers 21 ans parmi trois propositions qui collent au profil,
+# puis des situations propres à chaque identité.
+
+- id: ps.choice
+  phase: [ncaa, g_league, nba, euro_pro]
+  when: { stage: [preseason], age: { min: 21 }, notFlags: [play_style_chosen] }
+  # Moment décisif : incontournable dès qu'il se présente.
+  weight: 100000
+  once: true
+  dynamic: play_style
+  scene: { location: coach_office, with: coach, mood: calm }
+  options:
+    - { id: a, effects: [] }
+    - { id: b, effects: [] }
+    - { id: c, effects: [] }
+
+- id: ps.shooter
+  phase: [ncaa, g_league, nba, euro_pro]
+  when: { stage: [regular_season], flags: [style_shooter] }
+  weight: 60
+  cooldown: 12
+  scene: { location: arena, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { threePoint: 2, composure: 1 }, difficulty: 64 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 9 }, { status: reputation, delta: 5 }]
+      onFailure: [{ status: morale, delta: -4 }]
+    - id: b
+      effects: [{ attribute: threePoint, delta: 1 }, { status: fatigue, delta: 6 }]
+    - id: c
+      effects: [{ attribute: passing, delta: 1 }, { relation: teammates, delta: 5 }]
+    - id: d
+      effects: [{ status: fatigue, delta: -8 }]
+
+- id: ps.playmaker
+  phase: [ncaa, g_league, nba, euro_pro]
+  when: { stage: [regular_season], flags: [style_playmaker] }
+  weight: 60
+  cooldown: 12
+  scene: { location: locker_room, with: teammate, mood: calm }
+  options:
+    - id: a
+      check: { attributes: { passing: 2, basketballIQ: 1 }, difficulty: 62 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: ast, delta: 6 }, { relation: teammates, delta: 6 }]
+      onFailure: [{ relation: teammates, delta: -3 }]
+    - id: b
+      effects: [{ attribute: basketballIQ, delta: 1 }, { relation: coach, delta: 4 }]
+    - id: c
+      effects: [{ attribute: ballHandling, delta: 1 }, { status: fatigue, delta: 6 }]
+    - id: d
+      effects: [{ status: reputation, delta: 3 }, { relation: teammates, delta: -4 }]
+
+- id: ps.slasher
+  phase: [ncaa, g_league, nba, euro_pro]
+  when: { stage: [regular_season], flags: [style_slasher] }
+  weight: 60
+  cooldown: 12
+  scene: { location: arena, with: rival, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { finishing: 2, acceleration: 1 }, difficulty: 63 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 8 }, { status: morale, delta: 5 }]
+      onFailure: [{ status: fatigue, delta: 8 }, { status: morale, delta: -3 }]
+    - id: b
+      effects: [{ attribute: strength, delta: 1 }, { status: fatigue, delta: 6 }]
+    - id: c
+      effects: [{ attribute: midRange, delta: 1 }, { relation: coach, delta: 3 }]
+    - id: d
+      effects: [{ status: fatigue, delta: -10 }, { status: morale, delta: 2 }]
+
+- id: ps.post
+  phase: [ncaa, g_league, nba, euro_pro]
+  when: { stage: [regular_season], flags: [style_post] }
+  weight: 60
+  cooldown: 12
+  scene: { location: arena, with: rival, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { postMoves: 2, strength: 1 }, difficulty: 63 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: reb, delta: 7 }, { status: reputation, delta: 4 }]
+      onFailure: [{ status: fatigue, delta: 8 }]
+    - id: b
+      effects: [{ attribute: postMoves, delta: 1 }, { status: fatigue, delta: 6 }]
+    - id: c
+      effects: [{ attribute: passing, delta: 1 }, { relation: teammates, delta: 4 }]
+    - id: d
+      effects: [{ attribute: defReb, delta: 1 }, { relation: coach, delta: 3 }]
+
+- id: ps.stopper
+  phase: [ncaa, g_league, nba, euro_pro]
+  when: { stage: [regular_season], flags: [style_stopper] }
+  weight: 60
+  cooldown: 12
+  scene: { location: coach_office, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { perimeterD: 2, steal: 1 }, difficulty: 63 }
+      onSuccess: [{ gameResult: win }, { gameStat: stl, delta: 4 }, { relation: coach, delta: 6 }]
+      onFailure: [{ status: morale, delta: -4 }]
+    - id: b
+      effects: [{ attribute: basketballIQ, delta: 1 }, { status: fatigue, delta: 4 }]
+    - id: c
+      effects: [{ attribute: interiorD, delta: 1 }, { relation: teammates, delta: 4 }]
+    - id: d
+      effects: [{ status: reputation, delta: 2 }, { relation: coach, delta: -6 }]
+
+- id: ps.all_round
+  phase: [ncaa, g_league, nba, euro_pro]
+  when: { stage: [regular_season], flags: [style_all_round] }
+  weight: 60
+  cooldown: 12
+  scene: { location: locker_room, with: coach, mood: calm }
+  options:
+    - id: a
+      check: { attributes: { basketballIQ: 1, passing: 1, defReb: 1 }, difficulty: 62 }
+      onSuccess:
+        [
+          { gameResult: win },
+          { gameStat: reb, delta: 4 },
+          { gameStat: ast, delta: 4 },
+          { relation: coach, delta: 5 },
+        ]
+      onFailure: [{ status: fatigue, delta: 6 }]
+    - id: b
+      effects: [{ relation: coach, delta: 6 }, { relation: teammates, delta: 3 }]
+    - id: c
+      effects: [{ attribute: threePoint, delta: 1 }, { status: fatigue, delta: 5 }]
+    - id: d
+      effects: [{ status: reputation, delta: 4 }, { relation: teammates, delta: -3 }]

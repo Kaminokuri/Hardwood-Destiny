@@ -1,4 +1,10 @@
 import { balance } from '@hd/data';
+import {
+  earnTraits,
+  traitProgressFactor,
+  traitRecoveryFactor,
+  type TraitId,
+} from '../player/traits';
 import { successChance } from '../events/check';
 import { matches } from '../events/conditions';
 import { currentStep, phaseCalendar } from '../events/context';
@@ -63,6 +69,19 @@ import {
   record as recordMoney,
 } from '../player/finances';
 import { develop } from '../player/progression';
+import { clampRating } from '../player/attributes';
+import {
+  STYLE_ATTRIBUTES,
+  STYLE_BONUS,
+  playStyleChoices,
+  type PlayStyle,
+} from '../player/playStyle';
+import {
+  characterOf,
+  disciplineMultiplier,
+  recordCharacter,
+  type CharacterTag,
+} from '../player/personality';
 import { commitChoices, prospectScore, updateRecruiting, type Tier } from '../player/recruiting';
 import { schoolChoices, transferTarget, type School } from '../player/school';
 import { playerValue } from '../player/value';
@@ -154,6 +173,10 @@ export interface OptionView {
   euroOffer?: EuroOffer;
   /** Le joueur est épuisé et l'option le fatigue encore : risque de blessure. */
   exhausted?: boolean;
+  /** Option générée (2.7) : identité de jeu proposée. */
+  playStyle?: PlayStyle;
+  /** Caractère du choix (2.7) : Bosseur, Audacieux, Meneur, Fidèle, Star. */
+  character?: CharacterTag;
 }
 
 export type Odds = 'favorable' | 'uncertain' | 'risky';
@@ -239,6 +262,8 @@ function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
     const later = step?.stage === 'offseason' || step?.stage === 'summer';
     const start = later ? nextSeason(state.clock.season) : state.clock.season;
     state.pending.sponsorOffers = sponsorOffers(state, rng, start);
+  } else if (event.dynamic === 'play_style') {
+    state.pending.playStyles = playStyleChoices(state.player.attributes);
   } else if (event.dynamic === 'youth_club_choice') {
     state.pending.youthClubs = youthClubChoices(state);
   } else if (event.dynamic === 'academy_offers') {
@@ -335,6 +360,10 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
         const offer = state.pending?.offers?.find((c) => c.id === o.id);
         return offer ? [{ id: o.id, available: true, offer }] : [];
       }
+      if (event.dynamic === 'play_style') {
+        const choice = state.pending?.playStyles?.find((c) => c.id === o.id);
+        return choice ? [{ id: o.id, available: true, playStyle: choice.style }] : [];
+      }
       if (event.dynamic === 'youth_club_choice') {
         const choice = state.pending?.youthClubs?.find((c) => c.id === o.id);
         return choice ? [{ id: o.id, available: !choice.locked, youthClub: choice }] : [];
@@ -369,6 +398,7 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
             state.finances.cash >= optionCost(o),
           odds: o.check ? oddsOf(successChance(state, o.check, event.scene)) : undefined,
           ...(optionCost(o) > 0 ? { cost: optionCost(o) } : {}),
+          ...(characterOf(o) ? { character: characterOf(o) } : {}),
           ...(state.status.fatigue >= EXHAUSTION && addsFatigue(o.effects)
             ? { exhausted: true }
             : {}),
@@ -676,8 +706,10 @@ function liveWeek(state: GameState, content: ContentPack, rng: Rng, step: Calend
     dropped = scandalDrop(state, rng);
     driftImage(state);
   }
-  const recovery =
-    FATIGUE_RECOVERY + (state.finances.services.includes('physio') ? PHYSIO_RECOVERY : 0);
+  const recovery = Math.round(
+    (FATIGUE_RECOVERY + (state.finances.services.includes('physio') ? PHYSIO_RECOVERY : 0)) *
+      traitRecoveryFactor(state),
+  );
   state.status.fatigue = Math.max(0, state.status.fatigue - recovery);
 
   // Scolarité : la moyenne évolue pendant l'année scolaire (pas l'été).
@@ -709,8 +741,13 @@ function liveWeek(state: GameState, content: ContentPack, rng: Rng, step: Calend
     age,
     minutesShare,
     fatigue: state.status.fatigue,
+    ...(state.personality.style ? { focus: STYLE_ATTRIBUTES[state.personality.style] } : {}),
     multiplier:
-      coaching * FOCUS_PROGRESS[state.academics.focus] * moneyProgressMultiplier(state.finances),
+      coaching *
+      FOCUS_PROGRESS[state.academics.focus] *
+      moneyProgressMultiplier(state.finances) *
+      disciplineMultiplier(state.personality.discipline) *
+      traitProgressFactor(state),
   });
 
   // Recrutement : à partir de l'été qui suit la saison freshman.
@@ -722,7 +759,11 @@ function liveWeek(state: GameState, content: ContentPack, rng: Rng, step: Calend
     const last = state.career.seasons[state.career.seasons.length - 1]?.totals;
     const line = current && current.games > 0 ? current : last;
     const ppg = line && line.games > 0 ? line.pts / line.games : 0;
-    const result = updateRecruiting(state, rng, prospectScore(state, playerOverall(state), age, ppg));
+    const result = updateRecruiting(
+      state,
+      rng,
+      prospectScore(state, playerOverall(state), age, ppg),
+    );
     newOffers = result.newOffers;
   }
   return {
@@ -798,6 +839,27 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   }
   const fatigueBefore = next.status.fatigue;
   const changes = applyEffects(next, effects, rng, view.event.id);
+  // Caractère du choix : il forge le tempérament et la discipline.
+  const character = characterOf(option);
+  const disciplineBefore = next.personality.discipline;
+  recordCharacter(next.personality, character);
+  // Écart public : image abîmée, clash avec le coach ou le vestiaire, scandale (vers Bad boy).
+  if (
+    effects.some(
+      (e) =>
+        ('image' in e && e.image <= -4) ||
+        ('setFlag' in e && e.setFlag.includes('scandal')) ||
+        ('relation' in e &&
+          (e.relation === 'coach' || e.relation === 'teammates') &&
+          e.delta <= -8),
+    )
+  ) {
+    next.personality.scandals = (next.personality.scandals ?? 0) + 1;
+  }
+  // Un test réussi en playoffs : le chemin du Clutch.
+  if (success && view.step.stage === 'postseason') {
+    next.personality.clutch = (next.personality.clutch ?? 0) + 1;
+  }
 
   // Options générées : lycée choisi, engagement universitaire.
   let school: School | undefined;
@@ -820,6 +882,21 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   // France : club de la saison des 14 ans, puis carrefour des 15 ans.
   let club: string | undefined;
   let formation: string | undefined;
+  // Identité de jeu : choisie une fois pour toutes, avec un premier gain sur ses attributs clés.
+  let playStyle: PlayStyle | undefined;
+  if (view.event.dynamic === 'play_style') {
+    const choice = next.pending?.playStyles?.find((c) => c.id === optionId);
+    if (choice) {
+      playStyle = choice.style;
+      next.personality.style = choice.style;
+      for (const id of STYLE_ATTRIBUTES[choice.style]) {
+        const before = next.player.attributes[id];
+        next.player.attributes[id] = clampRating(before + STYLE_BONUS);
+        changes.push({ kind: 'attribute', id, delta: next.player.attributes[id] - before });
+      }
+      next.flags.push('play_style_chosen', `style_${choice.style}`);
+    }
+  }
   if (view.event.dynamic === 'youth_club_choice') {
     const choice = next.pending?.youthClubs?.find((c) => c.id === optionId);
     if (choice) {
@@ -1140,6 +1217,16 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
           },
         }
       : {}),
+    ...(character ? { character } : {}),
+    ...(playStyle ? { playStyle } : {}),
+    ...(Math.round(next.personality.discipline) !== Math.round(disciplineBefore)
+      ? {
+          discipline: {
+            before: Math.round(disciplineBefore),
+            after: Math.round(next.personality.discipline),
+          },
+        }
+      : {}),
     ...(Math.abs(next.academics.gpa - gpaBefore) >= 0.01
       ? { gpa: { before: gpaBefore, after: next.academics.gpa } }
       : {}),
@@ -1190,6 +1277,12 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     }
   }
   // Changement d'équipe pendant le tour (transfert, signature, nouvelle saison ailleurs) : annoncé.
+  // Traits gagnés pendant le tour : annoncés dans le résultat.
+  const traits: TraitId[] = earnTraits(next);
+  if (traits.includes('bad_boy')) {
+    next.status.reputation = Math.min(100, next.status.reputation + 10);
+  }
+  if (traits.length > 0) outcome.traits = traits;
   const teamChange = detectTeamChange(teamBefore, next, tradeInfo);
   if (teamChange) outcome.teamChange = teamChange;
   const teamNow = teamOf(next);

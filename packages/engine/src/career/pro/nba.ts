@@ -1,4 +1,5 @@
 import { balance, teams } from '@hd/data';
+import { traitContractFactor } from '../../player/traits';
 import { z } from 'zod';
 import { ageOn } from '../../core/date';
 import type { Rng } from '../../core/rng';
@@ -100,7 +101,9 @@ const nbaTeamIds = () => teams.filter((t) => t.level === 'nba').map((t) => t.id)
 
 /** Contrat NBA commençant la saison prochaine. */
 function nbaContract(state: GameState, teamId: string, salary: number, years: number): Contract {
-  const amount = round10k(Math.min(maxFor(state), Math.max(SALARY.minimum, salary)));
+  // Traits : Tireur d'élite, Ingérable ; Fidèle quand il prolonge avec son équipe.
+  const factor = traitContractFactor(state, teamId === state.pro.contract?.teamId);
+  const amount = round10k(Math.min(maxFor(state), Math.max(SALARY.minimum, salary * factor)));
   return {
     kind: amount >= maxFor(state) ? 'max' : 'standard',
     teamId,

@@ -1,6 +1,7 @@
 import type { GameState } from '../core/state';
 import { careerEpilogue } from './epilogue';
 import { dreamOutcome } from './dream';
+import { TRAIT_SCORE } from '../player/traits';
 import type { Award } from '../career/pro/nba';
 
 /** Une ligne du décompte des points de carrière. */
@@ -64,6 +65,11 @@ export function careerScore(state: GameState): { total: number; lines: ScoreLine
     ),
   );
   if (epilogue.legacy === 'hall_of_fame') add('hall_of_fame', 30);
+  // Traits (2.7) : Clutch, Fidèle, Globe-trotter.
+  for (const trait of state.personality.traits ?? []) {
+    const points = TRAIT_SCORE[trait.id];
+    if (points) add(`trait_${trait.id}`, points);
+  }
   // Europe : formation, saisons pros (selon le niveau), titres, coupes et distinctions.
   if (state.flags.includes('joined_insep')) add('formation', 6);
   else if (state.flags.includes('joined_academy')) add('formation', 3);

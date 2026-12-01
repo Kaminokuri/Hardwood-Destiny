@@ -116,6 +116,9 @@ describe('contenu narratif', () => {
   });
 
   it('propose 4 options par événement, comme dans la vidéo de référence', () => {
-    for (const event of content.events) expect(event.options, event.id).toHaveLength(4);
+    // Seule exception : l'identité de jeu (2.7), trois propositions selon le profil.
+    for (const event of content.events) {
+      expect(event.options, event.id).toHaveLength(event.dynamic === 'play_style' ? 3 : 4);
+    }
   });
 });

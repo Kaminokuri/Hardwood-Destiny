@@ -279,3 +279,80 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Personnalité (2.7) : étiquettes de caractère, une couleur par caractère. */
+.choice-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.turn-card .choice-tag,
+.pill-character,
+.player-card-chip.is-temperament {
+  border: 1.5px solid;
+}
+
+.tag-worker {
+  --tag-ink: #2f6f8f;
+  --tag-bg: #e8f3f8;
+  --tag-line: #8fc0d8;
+  color: var(--tag-ink);
+  background: var(--tag-bg);
+  border-color: var(--tag-line);
+}
+
+.tag-bold {
+  --tag-ink: #b5532a;
+  --tag-bg: #fdeee6;
+  --tag-line: #eba985;
+  color: var(--tag-ink);
+  background: var(--tag-bg);
+  border-color: var(--tag-line);
+}
+
+.tag-leader {
+  --tag-ink: #7a4fd1;
+  --tag-bg: #f1ebfc;
+  --tag-line: #b9a5e8;
+  color: var(--tag-ink);
+  background: var(--tag-bg);
+  border-color: var(--tag-line);
+}
+
+.tag-loyal {
+  --tag-ink: #2f7d4f;
+  --tag-bg: #e8f6ee;
+  --tag-line: #8fd0a8;
+  color: var(--tag-ink);
+  background: var(--tag-bg);
+  border-color: var(--tag-line);
+}
+
+.tag-star {
+  --tag-ink: #8a6400;
+  --tag-bg: #fdf3d6;
+  --tag-line: #e3c15a;
+  color: var(--tag-ink);
+  background: var(--tag-bg);
+  border-color: var(--tag-line);
+}
+
+.turn-card .choice-badge.choice-tag {
+  text-transform: uppercase;
+}
+
+.turn-card .choice-badge.tag-worker,
+.turn-card .choice-badge.tag-bold,
+.turn-card .choice-badge.tag-leader,
+.turn-card .choice-badge.tag-loyal,
+.turn-card .choice-badge.tag-star {
+  color: var(--tag-ink);
+  background: var(--tag-bg);
+  border-color: var(--tag-line);
+}
+
+.player-card-chip.is-temperament {
+  margin-left: 6px;
+}
