@@ -411,10 +411,51 @@ badges:
 
 gallery:
   record: Record
-  title: Galerie des carrières
-  empty: Aucune carrière terminée.
   points: '{{points}} pts'
-  nbaSeasons: '{{count}} saison(s) NBA'
+
+# Vestiaire des légendes (2.9) : toutes les carrières terminées.
+legends:
+  title: Vestiaire des légendes
+  empty: Aucune carrière terminée pour l'instant. Tes légendes t'attendront ici.
+  backToList: Toutes les carrières
+  sort:
+    recent: Récentes
+    points: Points
+    nba: Saisons NBA
+  select: Comparer
+  compare_one: 'Comparer ({{count}}/2)'
+  compare_other: 'Comparer ({{count}}/2)'
+  compareTitle: Face à face
+  pin: Épingler
+  unpin: Détacher
+  share: Copier le résumé
+  copied: Résumé copié
+  shareFooter: Hardwood Destiny
+  delete: Effacer cette carrière
+  deleteTitle: Effacer cette carrière ?
+  deleteMessage: "La carrière de {{name}} disparaîtra du vestiaire. Les badges qu'elle a débloqués restent acquis. Impossible de revenir en arrière."
+  deleteConfirm: Effacer
+  noSheet: Fiche détaillée indisponible pour les carrières terminées avant la version 2.9.
+  dreamDone: accompli
+  dreamMissed: manqué
+  champion: Champion
+  table:
+    season: Saison
+    team: Équipe
+    role: Rôle
+    games: MJ
+    pts: PTS
+    reb: REB
+    ast: PD
+    honours: Distinctions
+  compareRows:
+    rank: Rang
+    points: Points
+    legacy: Héritage
+    nba: Saisons NBA
+    games: Matchs joués
+    titles: Titres
+    awards: Distinctions
 
 # Célébration d'un titre.
 celebration:

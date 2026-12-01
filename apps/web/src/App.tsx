@@ -1,5 +1,7 @@
 import {
   buyItem,
+  deleteCareer,
+  pinCareer,
   dailyChallenge,
   isCareerOver,
   rerollQuest,
@@ -16,7 +18,7 @@ import { ConfirmDialog } from './components/ConfirmDialog';
 import { GameScreen } from './game/GameScreen';
 import { BadgesScreen } from './screens/BadgesScreen';
 import { CreationScreen } from './screens/CreationScreen';
-import { GalleryScreen } from './screens/GalleryScreen';
+import { LegendsScreen } from './screens/LegendsScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { QuestsScreen } from './screens/QuestsScreen';
 import { ShopScreen } from './screens/ShopScreen';
@@ -160,7 +162,14 @@ export function App() {
   } else if (page === 'badges') {
     screen = <BadgesScreen profile={profile} onBack={home} />;
   } else if (page === 'gallery') {
-    screen = <GalleryScreen profile={profile} onBack={home} />;
+    screen = (
+      <LegendsScreen
+        profile={profile}
+        onBack={home}
+        onPin={(id, pinned) => void update((p) => pinCareer(p, id, pinned))}
+        onDelete={(id) => void update((p) => deleteCareer(p, id))}
+      />
+    );
   } else if (
     page === 'create' &&
     (career.status.kind === 'empty' || career.status.kind === 'ready')

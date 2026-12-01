@@ -69,7 +69,9 @@ body {
 .attr-group,
 .celebration-card,
 .badge-card,
-.gallery-card,
+.legend-card,
+.career-sheet,
+.compare-view,
 .shop-item,
 .progression {
   --ink: var(--card-ink);
@@ -99,7 +101,9 @@ body {
 .attr-group,
 .celebration-card,
 .badge-card,
-.gallery-card,
+.legend-card,
+.career-sheet,
+.compare-view,
 .shop-item {
   background: var(--card);
   border: none;
