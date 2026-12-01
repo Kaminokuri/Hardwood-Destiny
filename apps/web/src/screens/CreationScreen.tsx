@@ -20,7 +20,7 @@ import {
   type PlayerSetup,
   type Position,
 } from '@hd/engine';
-import { useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DiceButton } from '../components/DiceButton';
 import { OptionCards } from '../components/OptionCards';
@@ -100,6 +100,11 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
   const nt = useNationText(choices.nationality);
   const birthRegion = regionName(choices.nationality, identity.birthPlace.region);
   const currency = homeCurrency(choices.nationality);
+
+  // Chaque étape commence en haut de l'écran (sur téléphone, le choix est souvent tout en bas).
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [step]);
 
   const current: Step = ACTIVE_STEPS[step]!;
   const last = ACTIVE_STEPS.length - 1;

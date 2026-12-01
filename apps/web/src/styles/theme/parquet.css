@@ -495,3 +495,9 @@ body {
   border-radius: 22px 22px 14px 14px;
   box-shadow: 0 4px 10px rgba(90, 40, 5, 0.18);
 }
+
+/* Points de progression : jamais étirés par la règle des cibles tactiles (44 px). */
+.stepper .stepper-item button {
+  min-height: 0;
+  height: 10px;
+}

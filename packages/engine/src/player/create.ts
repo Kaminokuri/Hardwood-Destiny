@@ -47,8 +47,9 @@ export function summaryValues(attributes: Attributes): Record<SummaryId, number>
 export const STARTING_AGE = 14;
 
 /** Niveau moyen d'un attribut technique chez un freshman prometteur. */
-// 35,3 (et non 36) depuis la 2.4 : les parcours d'origine donnent un peu plus de points au départ.
-const BASE_RATING = 35.3;
+// 34,8 (et non 36) depuis la 2.4 : les parcours d'origine donnent un peu plus de points au départ
+// (mesuré : même niveau de début de carrière qu'en 2.3).
+const BASE_RATING = 34.8;
 /** Bornes des attributs à la création : un gamin de 14 ans n'est jamais déjà pro. */
 const START_MIN = 15;
 const START_MAX = 70;

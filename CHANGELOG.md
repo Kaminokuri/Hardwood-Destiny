@@ -3,9 +3,9 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
-## [Non publié] « Broly »
+## [2.4.0] « Colonel Silver » — 2026-12-01
 
-Développement de la 2.4 : la nouvelle création, premier pas de la refonte de la carrière.
+La nouvelle création, premier pas de la refonte de la carrière : une étape par écran, des parcours de vie, un rêve de gosse à miser et les recruteurs qui viennent te voir jouer.
 
 ### Ajouté
 
@@ -22,6 +22,11 @@ Développement de la 2.4 : la nouvelle création, premier pas de la refonte de l
 - Une carrière commencée avant la 2.4 continue : ses anciens choix (milieu, style de vie, entourage à cinq choix) sont traduits dans le nouveau modèle, sans rêve de gosse. Les anciens liens de défi restent valables.
 - Nouveau thème « Parquet » (2.4.0-broly.1) : fond orange parquet coupé d'une grande diagonale, police ronde et épaisse (Poppins), cartes blanches très arrondies, boutons en pilule, progression de la création en points. Les cartes de mode prennent des couleurs accordées à l'orange (brun espresso, sarcelle, bordeaux, ocre).
 - Plus aucun personnage ni emoji dans le jeu, sauf les drapeaux : les silhouettes des scènes, du profil et de la boutique disparaissent (les maillots sont présentés en échantillons de couleur) ; médailles, jetons et blessures sont écrits en toutes lettres ; le bouton du dé affiche « Tirer au hasard ».
+
+### Technique
+
+- Équilibre mesuré sur 1 500 carrières par profil et par nation, comparé à la 2.3 : même niveau en début de carrière (base des attributs ramenée de 36 à 34,8 pour compenser les parcours d'origine). Seules hausses : les offres surprises (centres de formation en France, grandes universités aux États-Unis).
+- Sauvegardes au format 12 ; liens de défi en version 2 (les liens de la version 1 restent lisibles).
 
 ## [2.3.0] « Bacterian » — 2026-12-01
 

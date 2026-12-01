@@ -12,7 +12,7 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré · ❌ aba
   (All-Star Game, soirée des trophées, stats et MVP en coupe d'Europe, sponsors, prêts, moyenne
   sur 20), 2.2 « Giran », le partage de carrière (carte image et défi entre amis), 2.3 « Bacterian »,
   les vrais clubs amateurs français et le projet réorganisé par pays.
-- 🚧 **En cours** : la refonte de la carrière, de la 2.4 à la 2.9 (voir ci-dessous).
+- 🚧 **En cours** : la refonte de la carrière, de la 2.4 à la 2.9 (voir ci-dessous) ; 2.4 « Colonel Silver », la nouvelle création, est livrée.
 - 🧭 **Cap** : un jeu mondial. Toute l'Europe jouable en 3.0, puis tous les continents en 4.0.
 
 ## La refonte de la carrière (validée le 2026-12-01)
@@ -28,8 +28,8 @@ possible, une liste de toutes les carrières jouées (chacune conservée ou effa
 
 | Statut | Version | Nom            | Contenu                                                                                                                                                                                                                                                                                   |
 | ------ | ------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🚧     | 2.4     | Colonel Silver | La nouvelle création : thème « Parquet », sous-titre à chaque étape, postes en grandes cartes, origine en parcours de vie avec 5 valeurs, adolescence, entourage aux suites durables, rêve de gosse avec sa mise, « Les recruteurs t'ont repéré » avec une offre surprise rare            |
-| 📋     | 2.5     | Général White  | Le nouvel écran de jeu : deux colonnes, carte joueur repliable (note et progression, étoiles, équipe et rôle, valeurs, forme et moral, palmarès, frise, valeur marchande et sa courbe), trois formats de choix, résultats épurés (cadre doré, rouge ou sarcelle, pastilles, « … a pesé ») |
+| ✅     | 2.4     | Colonel Silver | La nouvelle création : thème « Parquet », sous-titre à chaque étape, postes en grandes cartes, origine en parcours de vie avec 5 valeurs, adolescence, entourage aux suites durables, rêve de gosse avec sa mise, « Les recruteurs t'ont repéré » avec une offre surprise rare            |
+| 🚧     | 2.5     | Général White  | Le nouvel écran de jeu : deux colonnes, carte joueur repliable (note et progression, étoiles, équipe et rôle, valeurs, forme et moral, palmarès, frise, valeur marchande et sa courbe), trois formats de choix, résultats épurés (cadre doré, rouge ou sarcelle, pastilles, « … a pesé ») |
 | 📋     | 2.6     | Murasaki       | Le rythme : deux à quatre choix par saison, saison simulée d'un bloc, nouveau bilan (quatre cases, équipe et objectif, compétitions dépliables, reste du monde, rang dans les courses aux récompenses, « Autour de toi ») ; défi du jour et duel au même rythme                           |
 | 📋     | 2.7     | Hatchan        | La personnalité : tempérament, traits gagnés au plus fort impact (tests, événements, offres, sponsors, score), identité de jeu vers 21 ans, valeurs de vie (discipline, relation avec le coach, vestiaire)                                                                                |
 | 📋     | 2.8     | Général Blue   | Les grands moments : moments décisifs (dernière possession, lancers francs), rival généré suivi toute la carrière, cartes du mercato avec rôle prévu, suites signalées, événements de club, de blessure et insolites                                                                      |
