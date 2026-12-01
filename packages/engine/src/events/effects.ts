@@ -120,6 +120,7 @@ export function applyEffects(
       state.story.queue.push({
         eventId: effect.followUp,
         dueTurn: state.clock.turnNumber + effect.inTurns,
+        ...(source ? { from: source } : {}),
       });
     }
     // Les effets de match (gameResult, gameStat) et les transferts sont appliqués par le tour de jeu.

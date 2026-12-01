@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { MomentBoardSchema } from '../season/moment';
 import { CharacterTagSchema, PersonalitySchema } from '../player/personality';
 import { TraitIdSchema } from '../player/traits';
 import { PlayStyleChoiceSchema, PlayStyleSchema } from '../player/playStyle';
@@ -59,6 +60,8 @@ export const ChangeSchema = z.object({
 export type Change = z.infer<typeof ChangeSchema>;
 
 export const OutcomeSchema = z.object({
+  /** Moment décisif joué pendant le tour (2.8) : tableau d'affichage de départ. */
+  moment: MomentBoardSchema.optional(),
   /** Identité de jeu choisie pendant le tour (2.7). */
   playStyle: PlayStyleSchema.optional(),
   /** Traits gagnés pendant le tour (2.7). */
@@ -170,7 +173,14 @@ export const GameStateSchema = z.object({
   flags: z.array(z.string()),
   story: z.object({
     seen: z.record(z.string(), z.object({ count: z.number().int(), lastTurn: z.number().int() })),
-    queue: z.array(z.object({ eventId: z.string(), dueTurn: z.number().int() })),
+    queue: z.array(
+      z.object({
+        eventId: z.string(),
+        dueTurn: z.number().int(),
+        /** Événement à l'origine de la suite (2.8, « Suite : … »). */
+        from: z.string().optional(),
+      }),
+    ),
     /** Familiarité avec chaque événement, héritée des carrières précédentes (anti-répétition). */
     familiarity: z.record(z.string(), z.number()).optional(),
   }),
@@ -218,6 +228,9 @@ export const GameStateSchema = z.object({
       /** Options générées (France, 14 ans) : clubs de la saison. */
       youthClubs: z.array(YouthClubChoiceSchema).optional(),
       playStyles: z.array(PlayStyleChoiceSchema).optional(),
+      moment: MomentBoardSchema.optional(),
+      /** Suite d'un événement précédent (2.8) : son identifiant. */
+      sequelOf: z.string().optional(),
       /** Options générées (France, 15 ans) : propositions du carrefour. */
       academyOffers: z.array(AcademyOfferSchema).optional(),
       /** Options générées (Europe) : propositions de contrat de l'intersaison. */

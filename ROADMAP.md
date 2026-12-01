@@ -26,14 +26,14 @@ graphique d'un autre jeu n'est réutilisé.
 Décisions : deux à quatre choix par saison (le reste est simulé), des traits au plus fort impact
 possible, une liste de toutes les carrières jouées (chacune conservée ou effacée).
 
-| Statut | Version | Nom            | Contenu                                                                                                                                                                                                                                                                                                                                      |
-| ------ | ------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ✅     | 2.4     | Colonel Silver | La nouvelle création : thème « Parquet », sous-titre à chaque étape, postes en grandes cartes, origine en parcours de vie avec 5 valeurs, adolescence, entourage aux suites durables, rêve de gosse avec sa mise, « Les recruteurs t'ont repéré » avec une offre surprise rare                                                               |
-| ✅     | 2.5     | Général White  | Le nouvel écran de jeu : deux colonnes, carte joueur repliable (note et progression, étoiles, équipe et rôle, valeurs, forme et moral, palmarès, frise, valeur marchande et sa courbe), trois formats de choix, résultats épurés (cadre doré, rouge ou sarcelle, pastilles, « … a pesé »)                                                    |
-| ✅     | 2.6     | Murasaki       | Le rythme : deux à quatre choix par saison, saison simulée d'un bloc, nouveau bilan (quatre cases, équipe et objectif, compétitions dépliables) ; défi du jour et duel au même rythme                                                                                                                                                        |
-| ✅     | 2.7     | Hatchan        | La personnalité : tempérament, traits gagnés au plus fort impact (tests, événements, offres, sponsors, score), identité de jeu vers 21 ans, valeurs de vie (discipline, relation avec le coach, vestiaire)                                                                                                                                   |
-| 📋     | 2.8     | Général Blue   | Les grands moments : moments décisifs (dernière possession, lancers francs), rival généré suivi toute la carrière, bilan de saison enrichi (reste du monde, rang dans les courses aux récompenses, « Autour de toi », reportés de la 2.6), cartes du mercato avec rôle prévu, suites signalées, événements de club, de blessure et insolites |
-| 📋     | 2.9     | Arale          | La liste de toutes les carrières (remplace la galerie) : tri, rang, partager, comparer, épingler, effacer ; fiche détaillée avec tableau saison par saison et traits ; recommandation par une légende (carrière libre seulement)                                                                                                             |
+| Statut | Version | Nom            | Contenu                                                                                                                                                                                                                                                                                                               |
+| ------ | ------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ✅     | 2.4     | Colonel Silver | La nouvelle création : thème « Parquet », sous-titre à chaque étape, postes en grandes cartes, origine en parcours de vie avec 5 valeurs, adolescence, entourage aux suites durables, rêve de gosse avec sa mise, « Les recruteurs t'ont repéré » avec une offre surprise rare                                        |
+| ✅     | 2.5     | Général White  | Le nouvel écran de jeu : deux colonnes, carte joueur repliable (note et progression, étoiles, équipe et rôle, valeurs, forme et moral, palmarès, frise, valeur marchande et sa courbe), trois formats de choix, résultats épurés (cadre doré, rouge ou sarcelle, pastilles, « … a pesé »)                             |
+| ✅     | 2.6     | Murasaki       | Le rythme : deux à quatre choix par saison, saison simulée d'un bloc, nouveau bilan (quatre cases, équipe et objectif, compétitions dépliables) ; défi du jour et duel au même rythme                                                                                                                                 |
+| ✅     | 2.7     | Hatchan        | La personnalité : tempérament, traits gagnés au plus fort impact (tests, événements, offres, sponsors, score), identité de jeu vers 21 ans, valeurs de vie (discipline, relation avec le coach, vestiaire)                                                                                                            |
+| 🚧     | 2.8     | Général Blue   | Les grands moments : moments décisifs (dernière possession, lancers francs, stop défensif), bilan de saison enrichi (reste du monde, rang dans les courses aux récompenses, « Autour de toi », reportés de la 2.6), cartes du mercato avec rôle prévu, suites signalées, événements de club, de blessure et insolites |
+| 📋     | 2.9     | Arale          | La liste de toutes les carrières (remplace la galerie) : tri, rang, partager, comparer, épingler, effacer ; fiche détaillée avec tableau saison par saison et traits ; recommandation par une légende (carrière libre seulement)                                                                                      |
 
 ## Plan vers un jeu mondial (validé le 2026-10-06, 2.3 insérée le 2026-11-17, refonte insérée le 2026-12-01)
 
@@ -251,8 +251,9 @@ Ordre d'intégration proposé ; les dépendances sont indiquées entre parenthè
 
 ## Abandonné
 
-| Statut | Idée            | Notes                                                                    |
-| ------ | --------------- | ------------------------------------------------------------------------ |
-| ❌     | Mode Flash      | Carrière courte proposée par un testeur ; écarté le 2026-10-06           |
-| ❌     | Mode 3x3        | Mode centré sur le basket 3x3 olympique ; écarté le 2026-10-06           |
-| ❌     | Joueuses (WNBA) | Carrières féminines (WNBA, championnats féminins) ; écarté le 2026-10-06 |
+| Statut | Idée            | Notes                                                                      |
+| ------ | --------------- | -------------------------------------------------------------------------- |
+| ❌     | Mode Flash      | Carrière courte proposée par un testeur ; écarté le 2026-10-06             |
+| ❌     | Mode 3x3        | Mode centré sur le basket 3x3 olympique ; écarté le 2026-10-06             |
+| ❌     | Joueuses (WNBA) | Carrières féminines (WNBA, championnats féminins) ; écarté le 2026-10-06   |
+| ❌     | Rival généré    | Rival suivi toute la carrière (proposé pour la 2.8) ; écarté le 2026-12-01 |

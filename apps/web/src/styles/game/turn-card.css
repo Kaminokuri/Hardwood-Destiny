@@ -356,3 +356,180 @@
 .player-card-chip.is-temperament {
   margin-left: 6px;
 }
+
+/* Moment décisif (2.8) : cadre rouge et or, tableau d'affichage au-dessus du récit. */
+.turn-card.is-moment {
+  border-color: #c0392b;
+  box-shadow:
+    0 0 0 3px #e3b93c inset,
+    var(--shadow-card);
+}
+
+.moment-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: -6px -10px 4px;
+  padding: 12px 16px 14px;
+  border-radius: 16px;
+  background: #2b1d16;
+  color: #fff;
+}
+
+.moment-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e3b93c;
+}
+
+.moment-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.moment-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 64px;
+}
+
+.moment-side small {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.moment-side strong {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.moment-clock {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ff6b4a;
+  padding: 4px 10px;
+  border: 2px solid #ff6b4a;
+  border-radius: 10px;
+}
+
+.moment-stakes {
+  font-size: 0.8rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.moment-final {
+  margin: 0;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+
+.moment-final.is-win {
+  color: #2f7d4f;
+  background: #eaf7ef;
+}
+
+.moment-final.is-loss {
+  color: #b23a3a;
+  background: #fcefef;
+}
+
+/* Suites signalées et rôle prévu du mercato (2.8). */
+.turn-card .choice-badge.choice-sequel {
+  color: #2b4c8c;
+  background: #eaf0fb;
+  border-color: #9fb6e3;
+  text-transform: uppercase;
+}
+
+.sequel-line {
+  margin: 0;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2b4c8c;
+}
+
+.planned-role {
+  align-self: center;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 2px 12px;
+  border: 1.5px solid #ddd3ca;
+}
+
+.planned-role.role-star {
+  color: #8a6400;
+  background: #fdf3d6;
+  border-color: #e3c15a;
+}
+
+.planned-role.role-starter {
+  color: #2f7d4f;
+  background: #eaf7ef;
+  border-color: #8fd0a8;
+}
+
+.planned-role.role-rotation {
+  color: #2b4c8c;
+  background: #eaf0fb;
+  border-color: #9fb6e3;
+}
+
+.planned-role.role-bench {
+  color: #b23a3a;
+  background: #fcefef;
+  border-color: #e7a3a3;
+}
+
+/* Bilan enrichi (2.8) : courses aux récompenses, reste du monde, autour de toi. */
+.season-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.season-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.92rem;
+}
+
+.season-list li span {
+  color: var(--card-ink-soft);
+}
+
+.season-list li.is-winner strong {
+  color: #b8860b;
+}
+
+.season-list li.is-up strong {
+  color: #2f7d4f;
+}
+
+.season-list li.is-down strong {
+  color: #b23a3a;
+}

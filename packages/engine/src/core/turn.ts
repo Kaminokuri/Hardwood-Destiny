@@ -12,6 +12,7 @@ import { transferChoices, type CollegeState } from '../career/us/college';
 import { afterStep, endOfYear, enterGLeague } from '../career/transitions';
 import {
   detectTeamChange,
+  plannedRole,
   teamOf,
   tradeCounterpart,
   tradeReason,
@@ -57,7 +58,7 @@ import { nextSeason } from './season';
 import { record as recordLedger } from '../player/finances';
 import { EXHAUSTION, applyEffects } from '../events/effects';
 import type { CalendarStep, ContentPack, Effect, EventOption, GameEvent } from '../events/schema';
-import { hasCriticalEvent, hasDecision, selectEvent } from '../events/select';
+import { hasCriticalEvent, hasDecision, selectEvent, selectMoment } from '../events/select';
 import { bodyAt } from '../player/growth';
 import { FOCUS_PROGRESS, applyGpa, coreGpa, eligibilityOf, gpaDrift } from '../player/academics';
 import {
@@ -69,6 +70,9 @@ import {
   record as recordMoney,
 } from '../player/finances';
 import { develop } from '../player/progression';
+import type { Role } from '../season/types';
+import { MOMENT_CHANCE, momentBoard, settleMomentScore } from '../season/moment';
+import { enrichSeason, seasonStart } from '../season/world';
 import { clampRating } from '../player/attributes';
 import {
   STYLE_ATTRIBUTES,
@@ -173,6 +177,10 @@ export interface OptionView {
   euroOffer?: EuroOffer;
   /** Le joueur est épuisé et l'option le fatigue encore : risque de blessure. */
   exhausted?: boolean;
+  /** Offre de contrat (2.8) : rôle prévu dans l'équipe. */
+  plannedRole?: Role;
+  /** Option qui entraîne une suite (2.8) : « À suivre ». */
+  followUp?: boolean;
   /** Option générée (2.7) : identité de jeu proposée. */
   playStyle?: PlayStyle;
   /** Caractère du choix (2.7) : Bosseur, Audacieux, Meneur, Fidèle, Star. */
@@ -239,12 +247,23 @@ function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
     nextStep(state, content, rng, now.stage);
     syncDate(state, content);
   }
-  const event = currentStep(state, content) ? selectEvent(state, content, rng) : undefined;
+  const step = currentStep(state, content);
+  const moment = step ? selectMoment(state, content, rng) : undefined;
+  const event = moment ?? (step ? selectEvent(state, content, rng) : undefined);
   if (!event) {
     state.pending = null;
     return;
   }
   state.pending = { eventId: event.id };
+  // Suite d'un événement précédent : annoncée comme telle (« Suite : … »).
+  const sequel = state.story.queue.find(
+    (q) => q.eventId === event.id && q.dueTurn <= state.clock.turnNumber && q.from,
+  );
+  if (sequel?.from) state.pending.sequelOf = sequel.from;
+  // Moment décisif : le tableau d'affichage (score, temps restant, enjeu) est tiré maintenant.
+  if (event.moment && step) {
+    state.pending.moment = momentBoard(state, rng, event.moment, step.stage, event.board);
+  }
   // Événements dynamiques : les options sont générées maintenant et sauvegardées (Ironman).
   if (event.dynamic === 'school_choice') {
     state.pending.schools = schoolChoices(state, rng, playerOverall(state));
@@ -358,7 +377,11 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
       }
       if (event.dynamic === 'free_agency') {
         const offer = state.pending?.offers?.find((c) => c.id === o.id);
-        return offer ? [{ id: o.id, available: true, offer }] : [];
+        if (!offer) return [];
+        const role = offer.contract
+          ? plannedRole(state, { nbaStrength: offer.teamStrength })
+          : undefined;
+        return [{ id: o.id, available: true, offer, ...(role ? { plannedRole: role } : {}) }];
       }
       if (event.dynamic === 'play_style') {
         const choice = state.pending?.playStyles?.find((c) => c.id === o.id);
@@ -370,7 +393,15 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
       }
       if (event.dynamic === 'euro_offers' || event.dynamic === 'loan_offers') {
         const offer = state.pending?.euroOffers?.find((c) => c.id === o.id);
-        return offer ? [{ id: o.id, available: true, euroOffer: offer }] : [];
+        if (!offer) return [];
+        // Club pro : rôle prévu dans son effectif (une offre NBA n'a pas d'effectif connu ici).
+        const role =
+          offer.kind === 'pro' || offer.kind === 'loan'
+            ? plannedRole(state, { clubId: offer.clubId })
+            : undefined;
+        return [
+          { id: o.id, available: true, euroOffer: offer, ...(role ? { plannedRole: role } : {}) },
+        ];
       }
       if (event.dynamic === 'academy_offers') {
         const offer = state.pending?.academyOffers?.find((c) => c.id === o.id);
@@ -398,7 +429,12 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
             state.finances.cash >= optionCost(o),
           odds: o.check ? oddsOf(successChance(state, o.check, event.scene)) : undefined,
           ...(optionCost(o) > 0 ? { cost: optionCost(o) } : {}),
-          ...(characterOf(o) ? { character: characterOf(o) } : {}),
+          // Un moment décisif n'affiche pas de caractère : tout s'y joue sur l'action.
+          ...(characterOf(o) && !event.moment ? { character: characterOf(o) } : {}),
+          // Suite signalée (2.8) : l'option programme un événement de suite.
+          ...([...o.effects, ...o.onSuccess, ...o.onFailure].some((e) => 'followUp' in e)
+            ? { followUp: true }
+            : {}),
           ...(state.status.fatigue >= EXHAUSTION && addsFatigue(o.effects)
             ? { exhausted: true }
             : {}),
@@ -506,8 +542,17 @@ function preselectAllStar(state: GameState, rng: Rng): void {
 }
 
 /** Entre en saison régulière : effectif, rôle, objectif, puis présélection All-Star. */
+/** Fin de saison : bilan enrichi (2.8), valeur marchande, puis entrée dans l'historique. */
+function archiveSeason(state: GameState, summary: SeasonRecord): void {
+  enrichSeason(state, summary);
+  state.career.seasons.push({ ...summary, value: playerValue(state) });
+}
+
 function beginRegularSeason(state: GameState, rng: Rng, games: number, yearIndex: number): void {
   state.season = startSeason(state, rng, games, yearIndex);
+  state.season.start = seasonStart(state);
+  // Une saison sur trois environ n'a pas de moment décisif.
+  if (rng.chance(MOMENT_CHANCE)) state.season.moment = 'due';
   preselectAllStar(state, rng);
 }
 
@@ -536,7 +581,7 @@ function nbaPostseason(
   for (const award of awards) {
     if (!state.flags.includes(`award_${award}`)) state.flags.push(`award_${award}`);
   }
-  state.career.seasons.push({ ...summary, value: playerValue(state) });
+  archiveSeason(state, summary);
   return { games, summary, ...(awards.length > 0 ? { awards } : {}) };
 }
 
@@ -586,7 +631,7 @@ function euroPostseason(
   for (const award of awards) {
     if (!state.flags.includes(`award_${award}`)) state.flags.push(`award_${award}`);
   }
-  state.career.seasons.push({ ...summary, value: playerValue(state) });
+  archiveSeason(state, summary);
   return { games, summary, ...(awards.length > 0 ? { awards } : {}) };
 }
 
@@ -635,7 +680,7 @@ function playSeason(
         ? playCollegePostseason(state, rng, effects)
         : playPlayoffs(state, rng, effects);
     const summary = finishSeason(state, step.schoolYear);
-    state.career.seasons.push({ ...summary, value: playerValue(state) });
+    archiveSeason(state, summary);
     if (state.phase === 'g_league') markProInterest(state, summary);
     // Moyenne de l'année ; à la fin du lycée, vérification de l'éligibilité NCAA.
     state.academics.yearGpas.push(state.academics.gpa);
@@ -840,7 +885,8 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   const fatigueBefore = next.status.fatigue;
   const changes = applyEffects(next, effects, rng, view.event.id);
   // Caractère du choix : il forge le tempérament et la discipline.
-  const character = characterOf(option);
+  // (Un moment décisif ne compte pas : tout s'y joue sur l'action.)
+  const character = view.event.moment ? undefined : characterOf(option);
   const disciplineBefore = next.personality.discipline;
   recordCharacter(next.personality, character);
   // Écart public : image abîmée, clash avec le coach ou le vestiaire, scandale (vers Bad boy).
@@ -1091,7 +1137,12 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
 
   // Les semaines du choix (depuis la 2.6, un choix en fait jouer plusieurs) : matchs, argent,
   // fatigue, études, progression et recrutement, semaine après semaine, comme avant.
-  const weeks = weeksForChoice(view.step, next.clock.turnInStep);
+  // Un moment décisif se joue sur une semaine, prise sur la phase en cours.
+  const weeks = view.event.moment
+    ? Math.min(1, Math.max(0, view.step.turns - next.clock.turnInStep))
+    : weeksForChoice(view.step, next.clock.turnInStep);
+  const momentBoardShown = view.event.moment ? next.pending?.moment : undefined;
+  if (view.event.moment && next.season) next.season.moment = 'done';
   const firstWeek = next.clock.turnInStep;
   const gpaBefore = next.academics.gpa;
   const games: GameRecord[] = [];
@@ -1142,6 +1193,11 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     if (week.starsBefore !== next.recruiting.stars) {
       stars = { before: stars?.before ?? week.starsBefore, after: next.recruiting.stars };
     }
+  }
+  // Moment décisif : le match décidé reprend le score du tableau d'affichage, et sa fin.
+  if (momentBoardShown) {
+    const game = games.find((g) => g.featured);
+    if (game) settleMomentScore(game, momentBoardShown);
   }
   next.clock.turnInStep = firstWeek;
   // Les étoiles revenues à leur niveau de départ ne sont pas annoncées.
@@ -1218,6 +1274,7 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
         }
       : {}),
     ...(character ? { character } : {}),
+    ...(momentBoardShown ? { moment: momentBoardShown } : {}),
     ...(playStyle ? { playStyle } : {}),
     ...(Math.round(next.personality.discipline) !== Math.round(disciplineBefore)
       ? {

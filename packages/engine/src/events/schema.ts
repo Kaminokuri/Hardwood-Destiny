@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { MomentKindSchema } from '../season/moment';
 import { CharacterTagSchema } from '../player/personality';
 import { ATTRIBUTE_IDS, type AttributeId } from '../player/attributes';
 import {
@@ -277,6 +278,13 @@ export const EventSchema = z
      * Options générées par le moteur (lycées proposés, offres universitaires) : les options du
      * contenu servent alors de gabarit (identifiants a-d, textes génériques).
      */
+    /** Moment décisif (2.8) : tiré à part, au plus un par saison, avec un tableau d'affichage. */
+    moment: MomentKindSchema.optional(),
+    /** Tableau d'affichage imposé par le texte du moment : écart (nous − eux) et secondes. */
+    board: z
+      .object({ gap: z.number().int().optional(), seconds: z.number().int().min(0).optional() })
+      .strict()
+      .optional(),
     dynamic: z
       .enum([
         'school_choice',

@@ -196,6 +196,7 @@
 
 - id: n.game_seven
   phase: nba
+  moment: last_shot
   when:
     { stage: [postseason], flags: [playoffs_qualified], notFlags: [playoffs_deep, playoffs_out] }
   weight: 700

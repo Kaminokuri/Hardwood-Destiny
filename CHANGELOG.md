@@ -3,6 +3,22 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
+## [Non publié] « Broly »
+
+Les grands moments : des fins de match qui décident d'une saison, un mercato en cartes, un bilan de saison ouvert sur le reste du monde.
+
+### Ajouté
+
+- **Moments décisifs** : au plus un par saison (deux saisons sur trois environ), en saison régulière ou en playoffs, en plus des choix habituels. Une carte à part, au cadre rouge et or, avec le tableau d'affichage (score, temps restant, enjeu) : dernière possession, lancers francs ou stop défensif. L'issue décide du match, dont le score final reprend le tableau. Six nouveaux moments (lancers francs à l'université, en G League, en NBA et en Europe ; stops défensifs en Europe et chez les jeunes en France).
+- **Mercato en cartes** : chaque offre de contrat NBA ou de club européen affiche le rôle prévu dans l'équipe (Remplaçant, Rotation, Titulaire, Star de l'équipe).
+- **Suites signalées** : un choix qui entraîne une suite porte l'étiquette « À suivre » ; l'événement qui en découle s'ouvre sur « Suite : … ».
+- **Bilan de saison enrichi** : rang dans les courses aux récompenses (MVP, défenseur, rookie en NBA ; MVP, défenseur, meilleur jeune en Europe), reste du monde (champion et MVP de la ligue) et « Autour de toi » (relation avec le coach, vestiaire, famille, discipline, traits gagnés dans la saison).
+- **Quatorze nouveaux événements** : vie de club (nouveau coach, recrue star et sa suite, conflit de vestiaire, colère des supporters), blessures (rééducation, retour anticipé et sa suite, alerte) et insolites (valises perdues, tournage, légende du playground, maillot mal floqué, nuit bloqués par la neige).
+
+### Modifié
+
+- Les moments de fin de match existants (dernier tir, lancers francs, stop défensif, match 7) ne sortent plus que comme moments décisifs, et peuvent aussi tomber en playoffs. Ils n'affichent pas d'étiquette de caractère.
+
 ## [2.7.0] « Hatchan » — 2026-12-01
 
 La personnalité : chaque choix a un caractère, et le joueur se forge un tempérament.

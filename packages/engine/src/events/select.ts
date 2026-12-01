@@ -1,6 +1,7 @@
 import type { GameState } from '../core/state';
 import type { Rng } from '../core/rng';
 import { matches } from './conditions';
+import { MOMENT_NOW } from '../season/moment';
 import { hasSponsorInterest } from '../career/pro/sponsors';
 import { temperamentAffinity, temperamentOf } from '../player/personality';
 import { currentStep } from './context';
@@ -88,12 +89,15 @@ export function selectEvent(
     .find((e): e is GameEvent => e !== undefined && isAvailable(e, state, content));
   if (due) return due;
 
-  let pool = content.events.filter((e) => !e.followUpOnly && isAvailable(e, state, content));
+  // Les moments décisifs ne sortent que par leur propre tirage (selectMoment).
+  let pool = content.events.filter(
+    (e) => !e.followUpOnly && !e.moment && isAvailable(e, state, content),
+  );
   if (pool.length === 0) {
     // Filet de sécurité : plutôt que de bloquer la carrière, on accepte un événement récurrent
     // dont le délai de réapparition n'est pas écoulé (le moins récent en priorité).
     pool = content.events
-      .filter((e) => !e.followUpOnly && isAvailable(e, state, content, true))
+      .filter((e) => !e.followUpOnly && !e.moment && isAvailable(e, state, content, true))
       .sort(
         (a, b) =>
           (state.story.seen[a.id]?.lastTurn ?? -1) - (state.story.seen[b.id]?.lastTurn ?? -1),
@@ -126,4 +130,51 @@ export function selectionWeight(event: GameEvent, state: GameState): number {
   // Le tempérament colore la carrière : les situations qui lui ressemblent reviennent plus souvent.
   weight *= temperamentAffinity(event, temperamentOf(state.personality));
   return weight / (1 + 1.2 * familiarity);
+}
+
+/**
+ * Moment décisif de la saison (2.8) : en saison régulière (le plus souvent) ou en playoffs, quand
+ * aucun événement incontournable n'attend. Le premier tirage de la saison régulière décide s'il
+ * tombe tout de suite ou s'il est repoussé aux playoffs. Modifie l'état de la saison.
+ */
+export function selectMoment(
+  state: GameState,
+  content: ContentPack,
+  rng: Rng,
+): GameEvent | undefined {
+  const season = state.season;
+  const step = currentStep(state, content);
+  if (!season || !step || !season.moment || season.moment === 'done') return undefined;
+  if (step.stage !== 'regular_season' && step.stage !== 'postseason') return undefined;
+  if (state.clock.extra || state.clock.turnInStep >= step.turns) return undefined;
+  const critical = content.events.some(
+    (e) => !e.followUpOnly && e.weight >= CRITICAL_WEIGHT && isAvailable(e, state, content),
+  );
+  if (critical) return undefined;
+  // En playoffs, seulement si l'équipe y est encore.
+  if (step.stage === 'postseason') {
+    const inPlayoffs =
+      (state.flags.includes('playoffs_qualified') || state.flags.includes('march_madness')) &&
+      !state.flags.includes('playoffs_out') &&
+      !state.flags.includes('playoffs_over');
+    if (!inPlayoffs) {
+      season.moment = 'done';
+      return undefined;
+    }
+  }
+  if (step.stage === 'regular_season') {
+    if (season.moment === 'later') return undefined;
+    if (!rng.chance(MOMENT_NOW)) {
+      season.moment = 'later';
+      return undefined;
+    }
+  }
+  const pool = content.events.filter((e) => e.moment && isAvailable(e, state, content));
+  if (pool.length === 0) {
+    season.moment = step.stage === 'postseason' ? 'done' : 'later';
+    return undefined;
+  }
+  return rng.weighted(
+    pool.map((event) => ({ value: event, weight: selectionWeight(event, state) })),
+  );
 }

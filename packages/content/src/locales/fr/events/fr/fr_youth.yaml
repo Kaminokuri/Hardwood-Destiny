@@ -276,3 +276,24 @@ fy:
       d:
         label: Passer l'été chez tes grands-parents
         result: Loin du bruit, entouré des tiens. Tu repars apaisé, prêt à tout.
+
+  defensive_stop:
+    title: Tenir le score
+    text: "Un point d'avance, six secondes à jouer. Leur meilleur joueur a le ballon. Le gymnase est debout."
+    options:
+      a:
+        label: Coller au porteur de balle jusqu'au bout
+        success: Il ne trouve aucun angle. Tu touches le ballon, c'est fini.
+        failure: Un crossover, un pas d'avance, panier. Ils passent devant.
+      b:
+        label: Rester en aide pour contrer au cercle
+        success: Contre à la sirène ! Le banc se jette sur le terrain.
+        failure: Il te voit venir et dépose le ballon sur ton épaule.
+      c:
+        label: Organiser la défense et annoncer les écrans
+        success: Chaque écran est annoncé, chaque rotation à l'heure. Tir forcé, raté.
+        failure: Un écran oublié, un tireur seul. Dedans.
+      d:
+        label: Défendre le poste bas, le corps en barrage
+        success: Tu tiens ta position, le ballon ressort. Rebond, victoire.
+        failure: Il te fait reculer d'un coup d'épaule et marque.

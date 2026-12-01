@@ -3,7 +3,9 @@
 
 - id: m.last_shot
   phase: high_school
-  when: { stage: [regular_season], role: [rotation, starter, star] }
+  moment: last_shot
+  board: { gap: -1, seconds: 8 }
+  when: { stage: [regular_season, postseason], role: [rotation, starter, star] }
   weight: 18
   cooldown: 3
   scene: { location: hs_gym, with: coach, mood: tense }
@@ -35,7 +37,9 @@
 
 - id: m.free_throws
   phase: high_school
-  when: { stage: [regular_season], role: [rotation, starter, star] }
+  moment: free_throws
+  board: { gap: 0, seconds: 2 }
+  when: { stage: [regular_season, postseason], role: [rotation, starter, star] }
   weight: 18
   cooldown: 3
   scene: { location: hs_gym, mood: tense }
@@ -63,7 +67,9 @@
 
 - id: m.defensive_stop
   phase: high_school
-  when: { stage: [regular_season], role: [rotation, starter, star] }
+  moment: defense
+  board: { gap: 2, seconds: 10 }
+  when: { stage: [regular_season, postseason], role: [rotation, starter, star] }
   weight: 18
   cooldown: 3
   scene: { location: hs_gym, with: coach, mood: tense }

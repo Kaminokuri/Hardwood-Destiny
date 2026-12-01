@@ -469,3 +469,45 @@ ep:
       d:
         label: Demander à partir pour de bon
         result: Ton agent est prévenu. Tu écoutes les offres l'été prochain.
+
+  free_throws:
+    title: Lancers sous pression
+    text: 'Égalité, deux secondes à jouer. Tu vas sur la ligne pour deux lancers. Les sifflets descendent des tribunes.'
+    options:
+      a:
+        label: Ta routine, rien d'autre
+        success: Deux sur deux. La salle explose, le match est à vous.
+        failure: Le premier rentre, le second ressort. Le match vous échappe.
+      b:
+        label: Respirer, fixer l'arceau, tirer
+        success: Dedans, dedans. Le sang-froid d'un vétéran.
+        failure: Le cercle recrache le ballon deux fois. Défaite.
+      c:
+        label: Faire taire la salle du regard avant de tirer
+        success: Deux lancers parfaits, et le silence des tribunes adverses.
+        failure: La provocation te retombe dessus. Deux briques.
+      d:
+        label: Laisser le coach poser un dernier temps mort
+        success: La pause casse la pression. Deux sur deux.
+        failure: Même après le temps mort, la main tremble. Défaite.
+
+  defensive_stop:
+    title: Le dernier stop
+    text: "Deux points d'avance, neuf secondes à jouer. Leur meneur remonte le ballon. Une défense, et c'est gagné."
+    options:
+      a:
+        label: Coller au porteur de balle jusqu'au bout
+        success: Il ne trouve aucun angle. Tu touches le ballon, c'est fini.
+        failure: Un crossover, un pas d'avance, panier. Ils passent devant.
+      b:
+        label: Rester en aide pour contrer au cercle
+        success: Contre à la sirène ! Le banc se jette sur le terrain.
+        failure: Il te voit venir et dépose le ballon sur ton épaule.
+      c:
+        label: Organiser la défense et annoncer les écrans
+        success: Chaque écran est annoncé, chaque rotation à l'heure. Tir forcé, raté.
+        failure: Un écran oublié, un tireur seul. Dedans.
+      d:
+        label: Défendre le poste bas, le corps en barrage
+        success: Tu tiens ta position, le ballon ressort. Rebond, victoire.
+        failure: Il te fait reculer d'un coup d'épaule et marque.

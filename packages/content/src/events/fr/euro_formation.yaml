@@ -187,7 +187,9 @@
 
 - id: fe.last_shot
   phase: euro_pro
-  when: { stage: [regular_season], role: [rotation, starter, star] }
+  moment: last_shot
+  board: { gap: 0, seconds: 7 }
+  when: { stage: [regular_season, postseason], role: [rotation, starter, star] }
   weight: 16
   cooldown: 3
   scene: { location: arena, with: coach, mood: tense }

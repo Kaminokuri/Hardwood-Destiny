@@ -1,0 +1,253 @@
+# Vie de club, blessures et insolites (2.8).
+cl:
+  new_coach:
+    title: Un nouveau coach
+    text: "L'équipe a changé de coach pendant l'été. Il réunit tout le monde dans son bureau : nouvelles règles, nouveau système, et personne n'est assuré de sa place."
+    options:
+      a:
+        label: Apprendre son système avant tout le monde
+        result: Tu connais ses schémas par cœur dès la première semaine. Il le remarque.
+      b:
+        label: Aller le voir pour parler de ton rôle
+        success: Une vraie discussion. Il sait désormais ce que tu veux, et toi ce qu'il attend.
+        failure: "Il te coupe : « Les rôles se gagnent à l'entraînement. »"
+      c:
+        label: Faire savoir que l'ancien coach te manque
+        result: La presse adore. Le nouveau coach beaucoup moins.
+      d:
+        label: Te tuer à la tâche dès le premier jour
+        result: Tu donnes tout. Le corps le sent passer.
+
+  star_signing:
+    title: Une recrue star
+    text: "Le club vient de signer un joueur très attendu, au même poste que toi. Les journalistes parlent déjà d'un duel pour la place de titulaire."
+    options:
+      a:
+        label: L'accueillir et apprendre à jouer avec lui
+        result: Vous trouvez vite des automatismes. Le vestiaire suit.
+      b:
+        label: Lui montrer à l'entraînement qui est le patron
+        success: Tu le domines dès la première séance. Le coach a vu.
+        failure: Il te fait la leçon devant tout le monde. Dur à encaisser.
+      c:
+        label: Te plaindre publiquement de la concurrence
+        result: Les titres sont pour toi. Le vestiaire, lui, se ferme.
+      d:
+        label: L'inviter à dîner pour faire connaissance
+        result: Un bon moment. Vous verrez sur le terrain.
+
+  star_signing_after:
+    title: Le duo
+    text: 'Quelques semaines ont passé. Sur le terrain, la recrue et toi commencez à vous trouver. La salle attend de voir le duo en action.'
+    options:
+      a:
+        label: Fêter la première victoire ensemble
+        result: Le duo devient la fierté du vestiaire.
+      b:
+        label: Le servir dans les meilleures conditions
+        success: Passe après passe, il régale. Et toi avec lui.
+        failure: Les automatismes ne sont pas encore là. Il faudra du temps.
+      c:
+        label: Prendre la parole pour fixer les rôles
+        result: Chacun sait ce qu'il a à faire. Le coach apprécie.
+      d:
+        label: Réclamer d'être la première option
+        result: Tu as plus de ballons. Lui, moins de sourires.
+
+  locker_conflict:
+    title: Ça chauffe au vestiaire
+    text: 'Deux coéquipiers en viennent presque aux mains après une défaite. Tout le monde se tourne vers toi.'
+    options:
+      a:
+        label: T'interposer et calmer tout le monde
+        success: Ta voix porte. Le vestiaire se ressoude autour de toi.
+        failure: Personne ne t'écoute. La tension reste.
+      b:
+        label: Prévenir le coach
+        result: Le coach règle l'affaire. Certains n'ont pas aimé que tu parles.
+      c:
+        label: Prendre parti pour ton ami
+        result: Le vestiaire se coupe en deux.
+      d:
+        label: Rester en dehors de tout ça
+        result: Tu te tais. L'ambiance reste lourde quelques jours.
+
+  fans_anger:
+    title: La colère des supporters
+    text: "Série de défaites. À la sortie de la salle, des supporters attendent l'équipe. Les caméras sont là."
+    options:
+      a:
+        label: Aller leur parler au nom de l'équipe
+        result: Tu assumes. Les supporters respectent, tes coéquipiers aussi.
+      b:
+        label: Répondre aux questions face caméra
+        success: Des mots justes, calmes. La séquence tourne en ta faveur.
+        failure: Un mot de trop, repris en boucle toute la soirée.
+      c:
+        label: Rentrer directement et revoir les matchs
+        result: Tu passes la nuit sur la vidéo. Le moral en prend un coup.
+      d:
+        label: Les ignorer et poster une photo de vacances
+        result: La photo fait scandale. Toi, tu as la tête ailleurs.
+
+inj:
+  rehab:
+    title: La rééducation
+    text: "Le kiné te montre le programme : des semaines d'exercices répétitifs, loin du terrain."
+    options:
+      a:
+        label: Faire deux séances par jour
+        result: Tu avances plus vite que prévu. Au prix de quelques courbatures.
+      b:
+        label: Suivre le programme, sans plus
+        result: Tu guéris à ton rythme, l'esprit tranquille.
+      c:
+        label: Payer un spécialiste réputé
+        result: Ses méthodes font des merveilles. Le retour se rapproche.
+      d:
+        label: Étudier les matchs depuis le banc
+        result: Tu vois le jeu autrement. Le coach apprécie ton implication.
+
+  early_return:
+    title: Revenir plus tôt ?
+    text: "Le staff médical hésite. Tu te sens presque prêt, et l'équipe a besoin de toi pour la fin de saison."
+    options:
+      a:
+        label: Rejouer dès ce soir
+        success: Ton corps tient. Ton retour galvanise toute l'équipe.
+        failure: La douleur revient au premier sprint. Retour à l'infirmerie.
+      b:
+        label: Écouter les médecins et attendre
+        result: Prudent. Le coach aurait aimé te voir plus tôt.
+      c:
+        label: En parler avec ta famille avant de décider
+        result: Ils te rassurent. Tu prépares ton retour sereinement.
+      d:
+        label: Travailler le mental pendant l'attente
+        result: Tu reviendras plus lucide.
+
+  comeback:
+    title: Le retour
+    text: 'Premier match après la blessure. La salle se lève quand ton nom est annoncé.'
+    options:
+      a:
+        label: Marquer ton retour d'un grand match
+        success: Comme si tu n'étais jamais parti. La salle scande ton nom.
+        failure: Les jambes ne suivent pas encore. Patience.
+      b:
+        label: Reprendre doucement, quelques minutes
+        result: Le coach dose ton temps de jeu. Le corps récupère.
+      c:
+        label: Remercier tes coéquipiers d'avoir tenu sans toi
+        result: Un geste apprécié de tout le vestiaire.
+      d:
+        label: Raconter ta rééducation aux journalistes
+        result: Ton histoire touche le public.
+
+  scare:
+    title: Une alerte
+    text: "Une douleur au genou en fin d'entraînement. Rien de grave a priori, mais le kiné fronce les sourcils."
+    options:
+      a:
+        label: Sauter le prochain entraînement
+        result: Le repos fait du bien. Le coach note ton absence.
+      b:
+        label: Serrer les dents et continuer
+        success: La douleur passe. Le coach admire ta solidité.
+        failure: Le genou lâche un peu. Quelques matchs d'absence.
+      c:
+        label: Renforcer les muscles autour du genou
+        result: Un travail ingrat mais utile.
+      d:
+        label: Prendre une semaine complète de repos
+        result: Le genou va mieux, mais tu rumines sur le banc.
+
+ins:
+  lost_luggage:
+    title: Valises perdues
+    text: "Déplacement à l'extérieur : la compagnie aérienne a perdu les sacs de l'équipe. Tu dois jouer ce soir avec des chaussures prêtées, une pointure trop grande."
+    options:
+      a:
+        label: Jouer comme si de rien n'était
+        success: Même avec des chaussures de clown, tu fais le match.
+        failure: Tu glisses à chaque appui. Soirée à oublier.
+      b:
+        label: En rire avec les coéquipiers
+        result: Le fou rire du vestiaire détend tout le monde.
+      c:
+        label: Acheter une paire en urgence
+        result: Une paire neuve, achetée deux heures avant le match.
+      d:
+        label: Poster une photo de tes chaussures géantes
+        result: La photo fait le tour des réseaux.
+
+  documentary:
+    title: Une équipe de tournage
+    text: 'Une plateforme veut te suivre toute la saison pour un documentaire : entraînements, vie privée, coulisses.'
+    options:
+      a:
+        label: Accepter, caméras partout
+        result: Les images sont fortes. Mais les caméras fatiguent.
+      b:
+        label: Accepter, mais montrer surtout ta famille
+        result: Un portrait touchant, loin du terrain.
+      c:
+        label: Refuser poliment
+        result: Tu gardes ta vie pour toi.
+      d:
+        label: Proposer d'écrire toi-même le scénario
+        success: Le résultat est saisissant. Le public découvre qui tu es.
+        failure: Le montage final ne te ressemble pas. Raté.
+
+  pickup_legend:
+    title: Le vétéran du playground
+    text: 'Sur un terrain de quartier, un ancien joueur du coin, une légende locale, te défie en un-contre-un devant une petite foule.'
+    options:
+      a:
+        label: Relever le défi
+        success: Tu gagnes 11-9. La foule te porte en triomphe.
+        failure: Il te fait la leçon. Il a encore de beaux restes.
+      b:
+        label: Lui demander ses secrets
+        result: Une heure à l'écouter parler de lecture de jeu. Précieux.
+      c:
+        label: Faire venir ta famille pour voir le match
+        result: Tes proches adorent l'ambiance du quartier.
+      d:
+        label: Décliner et rentrer te reposer
+        result: Une soirée calme.
+
+  wrong_jersey:
+    title: Le mauvais maillot
+    text: "À dix minutes du coup d'envoi, tu découvres que l'intendant a floqué ton maillot avec une faute dans ton nom."
+    options:
+      a:
+        label: En rire et le porter fièrement
+        result: Le vestiaire est mort de rire. L'ambiance est excellente.
+      b:
+        label: Garder ton calme et jouer ton match
+        success: Faute ou pas, ce soir ton nom est sur toutes les lèvres.
+        failure: L'histoire te trotte dans la tête tout le match.
+      c:
+        label: Prévenir discrètement le coach
+        result: Le coach règle ça pour le prochain match.
+      d:
+        label: En faire une blague en conférence de presse
+        result: La séquence amuse tout le monde.
+
+  snowed_in:
+    title: Bloqués par la neige
+    text: "Tempête de neige : l'équipe est coincée une nuit entière dans la salle d'un adversaire, sans pouvoir rentrer."
+    options:
+      a:
+        label: Organiser un tournoi de cartes géant
+        result: Une nuit inoubliable. Le groupe en ressort soudé.
+      b:
+        label: Regarder des vidéos de match avec le coach
+        result: Une nuit studieuse. Le coach apprécie.
+      c:
+        label: Dormir dans les vestiaires
+        result: Tu récupères comme jamais.
+      d:
+        label: Filmer l'aventure pour tes réseaux
+        result: Les vidéos font sourire tout le monde.

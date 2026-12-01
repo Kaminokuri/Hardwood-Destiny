@@ -9,6 +9,8 @@ export interface ChoiceOption<T extends string> {
   badge?: string;
   /** Teinte du badge : favorable (vert), incertain (jaune), risqué (rouge). */
   badgeTone?: 'favorable' | 'uncertain' | 'risky';
+  /** Suite signalée (2.8) : « À suivre ». */
+  sequel?: string;
   /** Caractère du choix (2.7) : étiquette colorée au-dessus du titre. */
   tag?: { id: string; label: string };
   /** Contenu supplémentaire (ex. notes d'un lycée). */
@@ -45,13 +47,14 @@ export function ChoiceList<T extends string>({
           disabled={option.disabled}
           onClick={() => onChange(option.id)}
         >
-          {(option.tag || option.badge) && (
+          {(option.tag || option.badge || option.sequel) && (
             <span className="choice-badges">
               {option.tag && (
                 <em className={`choice-badge choice-tag tag-${option.tag.id}`}>
                   {option.tag.label}
                 </em>
               )}
+              {option.sequel && <em className="choice-badge choice-sequel">{option.sequel}</em>}
               {option.badge && (
                 <em
                   className={`choice-badge ${option.badgeTone ? `tone-${option.badgeTone}` : ''}`}
