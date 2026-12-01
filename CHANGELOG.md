@@ -3,6 +3,15 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
+## [Non publié] « Broly »
+
+Développement de la 2.4 : la nouvelle création, premier pas de la refonte de la carrière.
+
+### Modifié
+
+- Nouveau thème « Parquet » (2.4.0-broly.1) : fond orange parquet coupé d'une grande diagonale, police ronde et épaisse (Poppins), cartes blanches très arrondies, boutons en pilule, progression de la création en points. Les cartes de mode prennent des couleurs accordées à l'orange (brun espresso, sarcelle, bordeaux, ocre).
+- Plus aucun personnage ni emoji dans le jeu, sauf les drapeaux : les silhouettes des scènes, du profil et de la boutique disparaissent (les maillots sont présentés en échantillons de couleur) ; médailles, jetons et blessures sont écrits en toutes lettres ; le bouton du dé affiche « Tirer au hasard ».
+
 ## [2.3.0] « Bacterian » — 2026-12-01
 
 Les vrais clubs amateurs français, et un projet rangé par pays pour préparer la refonte de la carrière et le jeu mondial.
