@@ -3,7 +3,7 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
-## [Non publié] « Broly »
+## [2.6.0] « Murasaki » — 2026-12-01
 
 Le rythme de Destiny Eleven : deux à quatre choix par saison, le reste se joue en coulisses.
 
