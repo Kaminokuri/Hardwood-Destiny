@@ -162,6 +162,11 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
       </header>
       <p className="turn-text">{text(resultKey, resultParams)}</p>
       <ul className="result-pills">
+        {outcome.character && (
+          <li className={`pill-character tag-${outcome.character}`}>
+            {t(`personality.tags.${outcome.character}`)}
+          </li>
+        )}
         {outcome.success !== null && (
           <li className={outcome.success ? 'pill-good' : 'pill-bad'}>
             {t(outcome.success ? 'game.success' : 'game.failure')}
@@ -172,6 +177,16 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
             {signed(shown(c))} {label(c)}
           </li>
         ))}
+        {outcome.discipline && (
+          <li
+            className={
+              outcome.discipline.after > outcome.discipline.before ? 'pill-good' : 'pill-bad'
+            }
+          >
+            {signed(outcome.discipline.after - outcome.discipline.before)}{' '}
+            {t('personality.values.discipline')}
+          </li>
+        )}
         {money !== 0 && (
           <li className="pill-money">{formatMoneyDelta(money, currencyOf(state.finances))}</li>
         )}

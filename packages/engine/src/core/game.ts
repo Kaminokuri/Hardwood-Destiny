@@ -10,6 +10,7 @@ import { isValidBirthPlace } from '../player/identity';
 import { PlayerSetupSchema, type PlayerSetup } from '../player/player';
 import type { Duel } from '../modes/duel';
 import { INITIAL_STATUS, initialRelations, initialStatus } from './initial';
+import { initialPersonality } from '../player/personality';
 import { Rng } from './rng';
 import { FIRST_SEASON } from './season';
 import { SCHEMA_VERSION, type GameState } from './state';
@@ -87,6 +88,7 @@ export function newGame({
     ncaa: { ...INITIAL_NCAA },
     pro: { ...INITIAL_PRO },
     sponsors: { ...INITIAL_SPONSORS, contracts: [] },
+    personality: initialPersonality(validSetup.adolescence, validSetup.origin),
     recruiting: { ...INITIAL_RECRUITING, offers: [] },
     log: [],
   };

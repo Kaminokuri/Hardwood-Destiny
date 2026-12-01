@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { CharacterTagSchema, PersonalitySchema } from '../player/personality';
 import { RelationIdSchema, StatusIdSchema } from '../events/schema';
 import { PlayerSchema } from '../player/player';
 import { GameRecordSchema, SeasonRecordSchema, SeasonStateSchema } from '../season/types';
@@ -24,7 +25,7 @@ import { EuroOfferSchema } from '../career/europe/contracts';
 import { TeamChangeSchema } from '../career/teamChange';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
-export const SCHEMA_VERSION = 12;
+export const SCHEMA_VERSION = 13;
 
 /** Phases de carrière. « draft » et « pro_pending » : en attente du contenu pro (0.9). */
 export const CareerPhaseSchema = z.enum([
@@ -56,6 +57,10 @@ export const ChangeSchema = z.object({
 export type Change = z.infer<typeof ChangeSchema>;
 
 export const OutcomeSchema = z.object({
+  /** Caractère du choix fait (2.7). */
+  character: CharacterTagSchema.optional(),
+  /** Discipline avant et après le choix (2.7). */
+  discipline: z.object({ before: z.number(), after: z.number() }).optional(),
   turn: z.number().int().min(1),
   eventId: z.string(),
   optionId: z.string(),
@@ -177,6 +182,8 @@ export const GameStateSchema = z.object({
   ncaa: NcaaStateSchema,
   pro: ProStateSchema,
   sponsors: SponsorsStateSchema,
+  /** Personnalité (2.7) : caractère des choix, tempérament, discipline. */
+  personality: PersonalitySchema,
   /** Carrière européenne (filière française, clubs). */
   europe: EuropeStateSchema.optional(),
   /** Monde du basket européen : ligues, force des clubs, coupes d'Europe. */

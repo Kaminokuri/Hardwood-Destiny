@@ -6,6 +6,7 @@ import { INITIAL_PRO } from '../career/pro/pro';
 import { INITIAL_SPONSORS } from '../career/pro/sponsors';
 import type { FamilyBackground } from '../player/player';
 import { SCHEMA_VERSION } from '../core/state';
+import { initialPersonality } from '../player/personality';
 import type { Adolescence, Entourage, Origin } from '../player/player';
 import { SaveError } from './errors';
 
@@ -239,6 +240,16 @@ const MIGRATIONS: Record<number, Migration | null> = {
           entourage: legacyEntourage(player.identity.entourage),
         },
       },
+    };
+  },
+  // 2.6 → 2.7 : personnalité (caractère des choix, discipline selon l'adolescence).
+  12: (state) => {
+    const identity = (state.player as { identity?: { adolescence?: string; origin?: string } })
+      ?.identity;
+    return {
+      ...state,
+      meta: { ...(state.meta as object), schemaVersion: 13 },
+      personality: initialPersonality(identity?.adolescence ?? 'balanced', identity?.origin),
     };
   },
 };

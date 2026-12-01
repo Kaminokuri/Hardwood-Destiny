@@ -63,6 +63,12 @@ import {
   record as recordMoney,
 } from '../player/finances';
 import { develop } from '../player/progression';
+import {
+  characterOf,
+  disciplineMultiplier,
+  recordCharacter,
+  type CharacterTag,
+} from '../player/personality';
 import { commitChoices, prospectScore, updateRecruiting, type Tier } from '../player/recruiting';
 import { schoolChoices, transferTarget, type School } from '../player/school';
 import { playerValue } from '../player/value';
@@ -154,6 +160,8 @@ export interface OptionView {
   euroOffer?: EuroOffer;
   /** Le joueur est épuisé et l'option le fatigue encore : risque de blessure. */
   exhausted?: boolean;
+  /** Caractère du choix (2.7) : Bosseur, Audacieux, Meneur, Fidèle, Star. */
+  character?: CharacterTag;
 }
 
 export type Odds = 'favorable' | 'uncertain' | 'risky';
@@ -369,6 +377,7 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
             state.finances.cash >= optionCost(o),
           odds: o.check ? oddsOf(successChance(state, o.check, event.scene)) : undefined,
           ...(optionCost(o) > 0 ? { cost: optionCost(o) } : {}),
+          ...(characterOf(o) ? { character: characterOf(o) } : {}),
           ...(state.status.fatigue >= EXHAUSTION && addsFatigue(o.effects)
             ? { exhausted: true }
             : {}),
@@ -710,7 +719,10 @@ function liveWeek(state: GameState, content: ContentPack, rng: Rng, step: Calend
     minutesShare,
     fatigue: state.status.fatigue,
     multiplier:
-      coaching * FOCUS_PROGRESS[state.academics.focus] * moneyProgressMultiplier(state.finances),
+      coaching *
+      FOCUS_PROGRESS[state.academics.focus] *
+      moneyProgressMultiplier(state.finances) *
+      disciplineMultiplier(state.personality.discipline),
   });
 
   // Recrutement : à partir de l'été qui suit la saison freshman.
@@ -722,7 +734,11 @@ function liveWeek(state: GameState, content: ContentPack, rng: Rng, step: Calend
     const last = state.career.seasons[state.career.seasons.length - 1]?.totals;
     const line = current && current.games > 0 ? current : last;
     const ppg = line && line.games > 0 ? line.pts / line.games : 0;
-    const result = updateRecruiting(state, rng, prospectScore(state, playerOverall(state), age, ppg));
+    const result = updateRecruiting(
+      state,
+      rng,
+      prospectScore(state, playerOverall(state), age, ppg),
+    );
     newOffers = result.newOffers;
   }
   return {
@@ -798,6 +814,10 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   }
   const fatigueBefore = next.status.fatigue;
   const changes = applyEffects(next, effects, rng, view.event.id);
+  // Caractère du choix : il forge le tempérament et la discipline.
+  const character = characterOf(option);
+  const disciplineBefore = next.personality.discipline;
+  recordCharacter(next.personality, character);
 
   // Options générées : lycée choisi, engagement universitaire.
   let school: School | undefined;
@@ -1137,6 +1157,15 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
             delta: next.finances.cash - cashBefore,
             cancelled: flow.cancelled,
             entries: next.finances.ledger.filter((e) => e.turn === turn),
+          },
+        }
+      : {}),
+    ...(character ? { character } : {}),
+    ...(Math.round(next.personality.discipline) !== Math.round(disciplineBefore)
+      ? {
+          discipline: {
+            before: Math.round(disciplineBefore),
+            after: Math.round(next.personality.discipline),
           },
         }
       : {}),

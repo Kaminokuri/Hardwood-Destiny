@@ -198,3 +198,30 @@ schoolYears:
 career:
   season: 'Saison {{season}}'
   seed: 'Graine : {{seed}}'
+
+# Personnalité (2.7) : caractère des choix, tempérament, valeurs de vie.
+personality:
+  title: Personnalité
+  forming: en construction
+  tags:
+    worker: Bosseur
+    bold: Audacieux
+    leader: Meneur
+    loyal: Fidèle
+    star: Star
+  temperaments:
+    worker: Bosseur
+    bold: Tête brûlée
+    leader: Meneur d'hommes
+    loyal: Fidèle
+    star: Star
+  describe:
+    worker: Le premier arrivé à la salle, le dernier parti. Le travail avant tout.
+    bold: Le dernier tir, le pari risqué, le coup d'éclat. Tu tentes ta chance.
+    leader: Le vestiaire t'écoute. Tu tires le groupe vers le haut.
+    loyal: Fidèle à ton coach, à ta famille, à ceux qui t'ont fait confiance.
+    star: Les projecteurs, l'argent, l'image. Tu joues aussi pour la lumière.
+  values:
+    discipline: Discipline
+    coach: Coach
+    teammates: Vestiaire

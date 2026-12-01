@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { CharacterTagSchema } from '../player/personality';
 import { ATTRIBUTE_IDS, type AttributeId } from '../player/attributes';
 import {
   AdolescenceSchema,
@@ -221,6 +222,8 @@ export const OptionSchema = z
     check: CheckSchema.optional(),
     onSuccess: z.array(EffectSchema).default([]),
     onFailure: z.array(EffectSchema).default([]),
+    /** Caractère du choix (2.7) : déduit des effets si absent ; « none » : aucune étiquette. */
+    character: z.union([CharacterTagSchema, z.literal('none')]).optional(),
   })
   .strict()
   .refine((o) => o.check || (o.onSuccess.length === 0 && o.onFailure.length === 0), {

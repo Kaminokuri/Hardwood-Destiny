@@ -506,6 +506,9 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
             prefix: o.id.toUpperCase(),
             title: text(`${event.id}.options.${o.id}.label`),
             disabled: !o.available,
+            ...(o.character
+              ? { tag: { id: o.character, label: t(`personality.tags.${o.character}`) } }
+              : {}),
             badge: !o.available
               ? t('game.unavailable')
               : o.odds

@@ -421,3 +421,31 @@
     max-height: none;
   }
 }
+
+/* Valeurs de vie (2.7) : discipline, coach, vestiaire. */
+.card-temperament {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  color: var(--card-ink-soft);
+}
+
+.card-life {
+  grid-template-columns: auto 1fr auto;
+}
+
+.card-life-value {
+  min-width: 34px;
+  text-align: right;
+}
+
+.card-gauge.is-life.is-high > span {
+  background: #2f8f5b;
+}
+
+.card-gauge.is-life.is-mid > span {
+  background: #e0a63a;
+}
+
+.card-gauge.is-life.is-low > span {
+  background: #d9534f;
+}

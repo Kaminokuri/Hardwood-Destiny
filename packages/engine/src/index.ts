@@ -323,3 +323,14 @@ export {
   type TeamChange,
 } from './career/teamChange';
 export { DuelSchema, duelOutcome, duelSetup, type Duel } from './modes/duel';
+export {
+  CHARACTER_TAGS,
+  CharacterTagSchema,
+  PersonalitySchema,
+  TEMPERAMENT_MIN_CHOICES,
+  characterOf,
+  disciplineMultiplier,
+  temperamentOf,
+  type CharacterTag,
+  type Personality,
+} from './player/personality';

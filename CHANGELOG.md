@@ -3,6 +3,21 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
+## [Non publié] « Broly »
+
+La personnalité : chaque choix a un caractère, et le joueur se forge un tempérament.
+
+### Ajouté
+
+- **Caractère des choix** (2.7.0-broly.1) : une étiquette colorée au-dessus de chaque option, Bosseur, Audacieux, Meneur, Fidèle ou Star, déduite de ce que le choix implique (travail, prise de risque, vestiaire, fidélité, argent et image). Le résultat rappelle le caractère du choix fait.
+- **Tempérament** : le caractère que le joueur choisit le plus souvent (Bosseur, Tête brûlée, Meneur d'hommes, Fidèle, Star), affiché sur la carte joueur après quelques choix ; il peut changer en cours de carrière. Les situations qui lui ressemblent reviennent plus souvent.
+- **Valeurs de vie** dans une nouvelle section « Personnalité » de la carte joueur : discipline, relation avec le coach et vestiaire, en jauges. La discipline part de l'adolescence choisie, monte avec les choix de Bosseur, baisse avec ceux de Star, et accélère ou freine la progression (de −15 % à +15 %).
+
+### Corrigé
+
+- Une offre de marque pouvait se présenter sans aucune proposition quand l'intérêt des marques était retombé entre-temps.
+- L'école d'été universitaire, qui sauve une moyenne fragile, devient une vraie décision d'intersaison (elle n'apparaissait presque plus depuis la 2.6).
+
 ## [2.6.0] « Murasaki » — 2026-12-01
 
 Le rythme de Destiny Eleven : deux à quatre choix par saison, le reste se joue en coulisses.
