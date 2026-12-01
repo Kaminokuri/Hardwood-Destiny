@@ -6,11 +6,45 @@ import { INITIAL_PRO } from '../career/pro/pro';
 import { INITIAL_SPONSORS } from '../career/pro/sponsors';
 import type { FamilyBackground } from '../player/player';
 import { SCHEMA_VERSION } from '../core/state';
-import type { Entourage } from '../player/player';
+import type { Adolescence, Entourage, Origin } from '../player/player';
 import { SaveError } from './errors';
 
 type RawState = { meta?: { schemaVersion?: unknown } } & Record<string, unknown>;
 type Migration = (state: RawState) => RawState;
+
+/** Ancienne identité (avant la 2.4) : milieu choisi, style de vie et entourage à cinq choix. */
+export interface LegacyIdentity {
+  background: FamilyBackground;
+  lifestyle: string;
+  entourage: string;
+}
+
+/** Entourage d'avant la 2.4 → entourage actuel (famille, agent, bande du quartier). */
+export function legacyEntourage(entourage: string): Entourage {
+  if (entourage === 'aau_mentor') return 'agent';
+  if (entourage === 'distant_family') return 'crew';
+  return 'family';
+}
+
+/** Choix de création d'avant la 2.4 → parcours d'origine et adolescence. */
+export function legacyCreation(identity: LegacyIdentity): {
+  origin: Origin;
+  adolescence: Adolescence;
+} {
+  const origin: Origin =
+    identity.lifestyle === 'streetballer' || identity.background === 'modest'
+      ? 'playground'
+      : identity.entourage === 'former_player_brother'
+        ? 'pro_parent'
+        : 'academy';
+  const adolescence: Adolescence =
+    identity.lifestyle === 'gym_rat'
+      ? 'pro_hygiene'
+      : identity.lifestyle === 'showman' || identity.lifestyle === 'carefree'
+        ? 'good_life'
+        : 'balanced';
+  return { origin, adolescence };
+}
 
 /**
  * Migrations d'un format de sauvegarde vers le suivant, indexées par version de départ.
@@ -23,14 +57,14 @@ const MIGRATIONS: Record<number, Migration | null> = {
   2: null,
   // 0.3 → 0.4 : ajout des jauges, relations, drapeaux et de l'historique des choix.
   3: (state) => {
-    const player = state.player as { identity: { entourage: Entourage } };
+    const player = state.player as { identity: { entourage: string } };
     const clock = state.clock as Record<string, unknown>;
     return {
       ...state,
       meta: { ...(state.meta as object), schemaVersion: 4 },
       clock: { ...clock, calendarIndex: 0, turnInStep: 0 },
       status: { ...INITIAL_STATUS },
-      relations: initialRelations(player.identity.entourage),
+      relations: initialRelations(legacyEntourage(player.identity.entourage)),
       flags: [],
       story: { seen: {}, queue: [] },
       log: [],
@@ -185,6 +219,28 @@ const MIGRATIONS: Record<number, Migration | null> = {
     meta: { ...(state.meta as object), schemaVersion: 11 },
     sponsors: { ...INITIAL_SPONSORS, contracts: [] },
   }),
+  // 2.3 → 2.4 : nouvelle création (parcours d'origine, adolescence, entourage à trois choix, rêve).
+  // La carrière continue sans rêve de gosse (aucune mise).
+  11: (state) => {
+    const player = state.player as { identity: LegacyIdentity } & Record<string, unknown>;
+    if (!player || typeof player.identity?.lifestyle !== 'string') {
+      return { ...state, meta: { ...(state.meta as object), schemaVersion: 12 } };
+    }
+    const identity: Record<string, unknown> = { ...player.identity };
+    delete identity.lifestyle;
+    return {
+      ...state,
+      meta: { ...(state.meta as object), schemaVersion: 12 },
+      player: {
+        ...player,
+        identity: {
+          ...identity,
+          ...legacyCreation(player.identity),
+          entourage: legacyEntourage(player.identity.entourage),
+        },
+      },
+    };
+  },
 };
 
 export function migrate(raw: RawState): RawState {

@@ -8,10 +8,13 @@ import {
   ageOn,
   bodyAt,
   createPlayer,
+  originPreview,
+  summaryValues,
   overallRating,
   seasonStartDate,
   type Player,
   type Position,
+  type SummaryId,
 } from '../../src';
 import { setup } from '../fixtures';
 
@@ -72,46 +75,51 @@ describe('création du joueur', () => {
     expect(avg('SG', 'threePoint')).toBeGreaterThan(avg('PF', 'threePoint') + 8);
   });
 
-  it('applique les effets du style de vie et de l’entourage', () => {
-    const rngA = Rng.fromSeed('LS');
-    const rngB = Rng.fromSeed('LS');
-    const gymRats = Array.from({ length: N }, () =>
-      createPlayer({ ...setup, lifestyle: 'gym_rat' }, rngA, FIRST_SEASON),
-    );
-    const carefree = Array.from({ length: N }, () =>
-      createPlayer({ ...setup, lifestyle: 'carefree' }, rngB, FIRST_SEASON),
-    );
-    expect(mean(gymRats.map((p) => p.attributes.workEthic))).toBeGreaterThan(
-      mean(carefree.map((p) => p.attributes.workEthic)) + 10,
-    );
-    const rngC = Rng.fromSeed('ENT');
-    const rngD = Rng.fromSeed('ENT');
-    const brothers = Array.from({ length: N }, () =>
-      createPlayer({ ...setup, entourage: 'former_player_brother' }, rngC, FIRST_SEASON),
-    );
-    const distant = Array.from({ length: N }, () =>
-      createPlayer({ ...setup, entourage: 'distant_family' }, rngD, FIRST_SEASON),
-    );
-    expect(mean(brothers.map((p) => p.attributes.basketballIQ))).toBeGreaterThan(
-      mean(distant.map((p) => p.attributes.basketballIQ)) + 3,
+  it('applique les effets du parcours, de l’adolescence et de l’entourage', () => {
+    const many = (patch: Partial<typeof setup>, seed: string) => {
+      const rng = Rng.fromSeed(seed);
+      return Array.from({ length: N }, () =>
+        createPlayer({ ...setup, ...patch }, rng, FIRST_SEASON),
+      );
+    };
+    const summary = (players: ReturnType<typeof many>, id: SummaryId) =>
+      mean(players.map((p) => summaryValues(p.attributes)[id]));
+    const athletes = many({ origin: 'other_sport' }, 'OR');
+    const playground = many({ origin: 'playground' }, 'OR');
+    const academy = many({ origin: 'academy' }, 'OR');
+    expect(summary(athletes, 'physical')).toBeGreaterThan(summary(academy, 'physical') + 6);
+    expect(summary(playground, 'game')).toBeGreaterThan(summary(academy, 'game') + 4);
+    expect(summary(academy, 'shooting')).toBeGreaterThan(summary(athletes, 'shooting') + 6);
+
+    const pros = many({ adolescence: 'pro_hygiene' }, 'AD');
+    const party = many({ adolescence: 'good_life' }, 'AD');
+    expect(mean(pros.map((p) => p.attributes.workEthic))).toBeGreaterThan(
+      mean(party.map((p) => p.attributes.workEthic)) + 8,
     );
   });
 
-  it('valorise le milieu familial', () => {
-    const rngA = Rng.fromSeed('BG');
-    const rngB = Rng.fromSeed('BG');
-    const modest = Array.from({ length: N }, () =>
-      createPlayer({ ...setup, background: 'modest' }, rngA, FIRST_SEASON),
+  it('tire le milieu familial selon le parcours, et fait grandir plus tard le joueur tardif', () => {
+    const rng = Rng.fromSeed('BG');
+    const pros = Array.from({ length: N }, () =>
+      createPlayer({ ...setup, origin: 'pro_parent' }, rng, FIRST_SEASON),
     );
-    const wealthy = Array.from({ length: N }, () =>
-      createPlayer({ ...setup, background: 'wealthy' }, rngB, FIRST_SEASON),
+    const street = Array.from({ length: N }, () =>
+      createPlayer({ ...setup, origin: 'playground' }, rng, FIRST_SEASON),
     );
-    expect(mean(modest.map((p) => p.attributes.workEthic))).toBeGreaterThan(
-      mean(wealthy.map((p) => p.attributes.workEthic)) + 6,
+    expect(pros.some((p) => p.identity.background === 'modest')).toBe(false);
+    expect(street.some((p) => p.identity.background === 'wealthy')).toBe(false);
+    const late = Array.from({ length: N }, () =>
+      createPlayer({ ...setup, origin: 'late_bloomer' }, rng, FIRST_SEASON),
     );
-    expect(mean(wealthy.map((p) => p.attributes.threePoint))).toBeGreaterThan(
-      mean(modest.map((p) => p.attributes.threePoint)) + 2,
+    expect(mean(late.map((p) => p.hidden.genetics.adultHeightCm))).toBeGreaterThan(
+      mean(street.map((p) => p.hidden.genetics.adultHeightCm)) + 2,
     );
+  });
+
+  it('donne un aperçu des parcours proche des joueurs créés', () => {
+    const preview = originPreview('SF', 'other_sport');
+    expect(preview.reputation).toBe(3);
+    expect(preview.physical).toBeGreaterThan(preview.shooting + 8);
   });
 });
 

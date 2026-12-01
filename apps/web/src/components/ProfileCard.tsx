@@ -70,10 +70,10 @@ export function ProfileCard({ state }: ProfileCardProps) {
               {cityName(identity.nationality, identity.birthPlace.cityId)},{' '}
               {regionName(identity.nationality, identity.birthPlace.region)}
             </dd>
-            <dt>{t('profile.background')}</dt>
-            <dd>{t(`backgrounds.${identity.background}.label`)}</dd>
-            <dt>{t('profile.lifestyle')}</dt>
-            <dd>{t(`lifestyles.${identity.lifestyle}.label`)}</dd>
+            <dt>{t('profile.origin')}</dt>
+            <dd>{t(`origins.${identity.origin}.label`)}</dd>
+            <dt>{t('profile.adolescence')}</dt>
+            <dd>{t(`adolescences.${identity.adolescence}.label`)}</dd>
             <dt>{t('profile.entourage')}</dt>
             <dd>{nt(`entourages.${identity.entourage}.label`)}</dd>
             <dt>{t('profile.hand')}</dt>

@@ -8,7 +8,7 @@ import {
   prepareTurn,
   type GameState,
 } from '../../src';
-import { gameOptions, setup } from '../fixtures';
+import { gameOptions, setup, withBackground } from '../fixtures';
 
 const content = ContentPackSchema.parse({
   calendar: {
@@ -32,7 +32,7 @@ const content = ContentPackSchema.parse({
 });
 
 const start = (background: 'modest' | 'middle' | 'wealthy' = 'middle'): GameState =>
-  prepareTurn(newGame({ ...gameOptions, setup: { ...setup, background } }), content);
+  prepareTurn(withBackground(newGame({ ...gameOptions, setup }), background), content);
 const play = (s: GameState, id: string) => acknowledgeOutcome(choose(s, content, id));
 
 /** Dépenses écrites comme des effets : achat certain, et pari qui peut coûter plus qu'on a. */
@@ -59,7 +59,7 @@ const spending = ContentPackSchema.parse({
 });
 const playSpending = (s: GameState, id: string) => acknowledgeOutcome(choose(s, spending, id));
 const startSpending = (background: 'modest' | 'middle' | 'wealthy' = 'middle'): GameState =>
-  prepareTurn(newGame({ ...gameOptions, setup: { ...setup, background } }), spending);
+  prepareTurn(withBackground(newGame({ ...gameOptions, setup }), background), spending);
 
 describe('dépenses et détail des mouvements', () => {
   it('traite une dépense certaine comme un prix : affiché, exigé et débité une seule fois', () => {

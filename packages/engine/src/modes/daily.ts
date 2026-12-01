@@ -7,10 +7,11 @@ import { earnedBadges } from '../legacy/badges';
 import { careerHonours, groupHonours } from '../legacy/honours';
 import { careerScore } from '../legacy/score';
 import { rollIdentity } from '../player/identity';
+import { dreamChoices } from '../legacy/dream';
 import {
+  AdolescenceSchema,
   EntourageSchema,
-  FamilyBackgroundSchema,
-  LifestyleSchema,
+  OriginSchema,
   type PlayerSetup,
 } from '../player/player';
 import { POSITIONS } from '../player/positions';
@@ -60,9 +61,10 @@ export function dailyChallenge(date: string): DailyChallenge {
     setup: {
       nationality,
       position: rng.pick(POSITIONS),
-      background: rng.pick(FamilyBackgroundSchema.options),
-      lifestyle: rng.pick(LifestyleSchema.options),
+      origin: rng.pick(OriginSchema.options),
+      adolescence: rng.pick(AdolescenceSchema.options),
       entourage: rng.pick(EntourageSchema.options),
+      dream: rng.pick(dreamChoices(nationality, rng)),
       identity,
     },
     tiers: CHALLENGE_TIERS[objective],

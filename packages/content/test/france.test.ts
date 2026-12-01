@@ -18,9 +18,10 @@ const content = ContentPackSchema.parse(rawContent);
 const setup: PlayerSetup = {
   nationality: 'FR',
   position: 'PG',
-  background: 'modest',
-  lifestyle: 'gym_rat',
-  entourage: 'single_mother',
+  origin: 'playground',
+  adolescence: 'pro_hygiene',
+  entourage: 'family',
+  dream: 'fr_champion',
   identity: {
     firstName: 'Yanis',
     lastName: 'Traoré',

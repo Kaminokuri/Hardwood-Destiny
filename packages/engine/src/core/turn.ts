@@ -75,7 +75,12 @@ import {
   type AcademyOffer,
   type YouthClubChoice,
 } from '../career/europe/formation';
-import { acceptEuroOffer, euroOffers, loanOffers, type EuroOffer } from '../career/europe/contracts';
+import {
+  acceptEuroOffer,
+  euroOffers,
+  loanOffers,
+  type EuroOffer,
+} from '../career/europe/contracts';
 import {
   FINAL_MVP,
   cupLine,

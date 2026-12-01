@@ -1,11 +1,18 @@
-import type { NewGameOptions, PlayerSetup } from '../src';
+import {
+  initialFinances,
+  type FamilyBackground,
+  type GameState,
+  type NewGameOptions,
+  type PlayerSetup,
+} from '../src';
 
 export const setup: PlayerSetup = {
   nationality: 'US',
   position: 'SF',
-  background: 'middle',
-  lifestyle: 'gym_rat',
-  entourage: 'involved_parents',
+  origin: 'academy',
+  adolescence: 'pro_hygiene',
+  entourage: 'family',
+  dream: 'nba',
   identity: {
     firstName: 'Marcus',
     lastName: 'Hill',
@@ -39,3 +46,12 @@ export const frSetup: PlayerSetup = {
 };
 
 export const frGameOptions: NewGameOptions = { ...gameOptions, setup: frSetup, seed: 'FR-SEED' };
+
+/** Fixe le milieu familial (tiré selon le parcours d'origine depuis la 2.4) d'une partie neuve. */
+export function withBackground(state: GameState, background: FamilyBackground): GameState {
+  return {
+    ...state,
+    player: { ...state.player, identity: { ...state.player.identity, background } },
+    finances: initialFinances(background, state.finances.currency),
+  };
+}

@@ -12,7 +12,11 @@ import { FreeAgencyOfferSchema } from '../career/pro/nba';
 import { ChallengeSchema } from '../modes/challenge';
 import { DuelSchema } from '../modes/duel';
 import { InternationalStateSchema, TournamentRecordSchema } from '../career/international';
-import { SponsorContractSchema, SponsorOfferSchema, SponsorsStateSchema } from '../career/pro/sponsors';
+import {
+  SponsorContractSchema,
+  SponsorOfferSchema,
+  SponsorsStateSchema,
+} from '../career/pro/sponsors';
 import { EuropeStateSchema } from '../career/europe/europe';
 import { WorldStateSchema } from '../career/europe/leagues';
 import { AcademyOfferSchema, YouthClubChoiceSchema } from '../career/europe/formation';
@@ -20,7 +24,7 @@ import { EuroOfferSchema } from '../career/europe/contracts';
 import { TeamChangeSchema } from '../career/teamChange';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */
-export const SCHEMA_VERSION = 11;
+export const SCHEMA_VERSION = 12;
 
 /** Phases de carrière. « draft » et « pro_pending » : en attente du contenu pro (0.9). */
 export const CareerPhaseSchema = z.enum([

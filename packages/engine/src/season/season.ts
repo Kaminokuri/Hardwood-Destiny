@@ -6,7 +6,11 @@ import { NO_PASS_NO_PLAY_GPA } from '../player/academics';
 import { isInjured, passInjuryGame } from '../career/pro/injury';
 import { NBA_ROSTER_OFFSET, NBA_TEAM_MEAN } from '../career/pro/nba';
 import { euroSeasonSetup } from '../career/europe/europe';
-import { EURO_PLAYOFF_ROUNDS, EURO_SERIES_WINS, playoffOpponent } from '../career/europe/europeSeason';
+import {
+  EURO_PLAYOFF_ROUNDS,
+  EURO_SERIES_WINS,
+  playoffOpponent,
+} from '../career/europe/europeSeason';
 import { hostNation } from '../core/nation';
 import { overallRating } from '../player/overall';
 import { MINUTES_BY_ROLE, computeRole } from './role';

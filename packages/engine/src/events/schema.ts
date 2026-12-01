@@ -1,6 +1,11 @@
 import { z } from 'zod';
 import { ATTRIBUTE_IDS, type AttributeId } from '../player/attributes';
-import { EntourageSchema, FamilyBackgroundSchema, LifestyleSchema } from '../player/player';
+import {
+  AdolescenceSchema,
+  EntourageSchema,
+  FamilyBackgroundSchema,
+  OriginSchema,
+} from '../player/player';
 import { PositionSchema } from '../player/positions';
 
 const AttributeIdSchema = z.enum(ATTRIBUTE_IDS as [AttributeId, ...AttributeId[]]);
@@ -72,7 +77,8 @@ export const ConditionSchema = z
     notFlags: z.array(z.string()).optional(),
     position: z.array(PositionSchema).optional(),
     background: z.array(FamilyBackgroundSchema).optional(),
-    lifestyle: z.array(LifestyleSchema).optional(),
+    origin: z.array(OriginSchema).optional(),
+    adolescence: z.array(AdolescenceSchema).optional(),
     entourage: z.array(EntourageSchema).optional(),
     attributes: z.partialRecord(AttributeIdSchema, Range).optional(),
     /** Note générale du joueur à son poste. */

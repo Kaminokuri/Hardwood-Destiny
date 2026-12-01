@@ -1,5 +1,6 @@
 import type { GameState } from '../core/state';
 import { careerEpilogue } from './epilogue';
+import { dreamOutcome } from './dream';
 import type { Award } from '../career/pro/nba';
 
 /** Une ligne du décompte des points de carrière. */
@@ -133,5 +134,15 @@ export function careerScore(state: GameState): { total: number; lines: ScoreLine
   if (state.sponsors.signatureShoe) add('signature_shoe', 8);
   if (state.pro.exit?.kind === 'overseas') add('overseas', 4);
   if (epilogue.degree) add('degree', 4);
-  return { total: lines.reduce((sum, l) => sum + l.points, 0), lines };
+  // Rêve de gosse : sa mise, gagnée ou perdue (la seule ligne qui peut être négative).
+  const dream = dreamOutcome(state);
+  if (dream)
+    lines.push({ id: dream.achieved ? 'dream_achieved' : 'dream_missed', points: dream.points });
+  return {
+    total: Math.max(
+      0,
+      lines.reduce((sum, l) => sum + l.points, 0),
+    ),
+    lines,
+  };
 }

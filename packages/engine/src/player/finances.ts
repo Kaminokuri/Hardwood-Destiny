@@ -165,11 +165,11 @@ export function cashFlow(
     record(f, turn, 'royalties', Math.round((income.royalties * SPONSOR_NET_RATE) / turnsPerYear));
   }
   if (state.phase === 'nba') {
-    // Train de vie : maison, voitures, entourage… selon le style de vie du joueur.
+    // Train de vie : maison, voitures, entourage… selon les habitudes du joueur.
     const net = contract ? (contract.salary * NET_RATE[contract.kind]) / turnsPerYear : 0;
     const spending = Math.min(
       f.cash,
-      Math.round(net * LIFESTYLE_SPENDING[state.player.identity.lifestyle]),
+      Math.round(net * LIFESTYLE_SPENDING[state.player.identity.adolescence]),
     );
     record(f, turn, 'lifestyle', -spending);
   }
@@ -196,13 +196,11 @@ export const EURO_NET_RATE: Record<EuroContractKind, number> = {
 /** Revenus comptés dans les gains de carrière. */
 const EARNINGS = new Set(['salary', 'ten_day', 'nil', 'revenue_share', 'sponsors', 'royalties']);
 
-/** Part du salaire net dépensée en train de vie, selon le style de vie. */
-export const LIFESTYLE_SPENDING: Record<GameState['player']['identity']['lifestyle'], number> = {
-  gym_rat: 0.3,
-  student: 0.25,
-  streetballer: 0.45,
-  carefree: 0.6,
-  showman: 0.75,
+/** Part du salaire net dépensée en train de vie, selon l'adolescence (les habitudes restent). */
+export const LIFESTYLE_SPENDING: Record<GameState['player']['identity']['adolescence'], number> = {
+  pro_hygiene: 0.3,
+  balanced: 0.45,
+  good_life: 0.7,
 };
 
 /**

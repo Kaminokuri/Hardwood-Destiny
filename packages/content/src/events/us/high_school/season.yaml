@@ -262,7 +262,7 @@
     - id: c
       effects: [{ status: fatigue, delta: -25 }, { status: morale, delta: 5 }]
     - id: d
-      requires: { entourage: [aau_mentor] }
+      requires: { entourage: [agent] }
       effects: [{ status: reputation, delta: 8 }, { relation: mentor, delta: 6 }]
 
 - id: s.neighborhood_pro

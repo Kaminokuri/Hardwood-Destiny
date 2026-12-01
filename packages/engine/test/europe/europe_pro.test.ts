@@ -15,7 +15,12 @@ import {
   hasEuroAllStar,
   simulateCup,
 } from '../../src/career/europe/europeSeason';
-import { appeal, interestedBrands, sponsorIncome, sponsorOffers } from '../../src/career/pro/sponsors';
+import {
+  appeal,
+  interestedBrands,
+  sponsorIncome,
+  sponsorOffers,
+} from '../../src/career/pro/sponsors';
 import { clubCoach } from '../../src/career/europe/staff';
 import { endOfYear } from '../../src/career/transitions';
 import { frGameOptions } from '../fixtures';

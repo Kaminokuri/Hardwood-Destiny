@@ -13,7 +13,7 @@ import {
   starsFor,
   type GameState,
 } from '../../src';
-import { gameOptions } from '../fixtures';
+import { gameOptions, withBackground } from '../fixtures';
 
 const option = (id: string, effects: unknown[] = []) => ({ id, effects });
 
@@ -266,11 +266,7 @@ describe('migration 0.5 → 0.6', () => {
 describe('frais de scolarité', () => {
   it('verrouille un lycée trop cher sans bourse, et accorde une bourse aux talents', () => {
     const modest = prepareTurn(
-      newGame({
-        ...gameOptions,
-        seed: 'TUITION',
-        setup: { ...gameOptions.setup, background: 'modest' },
-      }),
+      withBackground(newGame({ ...gameOptions, seed: 'TUITION' }), 'modest'),
       content,
     );
     const view = getTurnView(modest, content);

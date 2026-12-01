@@ -53,8 +53,47 @@ describe('sauvegarde', () => {
     const migrated = deserialize(save);
     expect(migrated.player).toEqual(state.player);
     expect(migrated.status.morale).toBe(60);
-    expect(migrated.relations.family).toBe(35);
+    expect(migrated.relations.family).toBe(40);
     expect(migrated.pending).toBeUndefined();
+  });
+
+  it('convertit la création d’une carrière 2.3 (style de vie, entourage à cinq choix)', () => {
+    const current = JSON.parse(serialize(state)).state;
+    const identity = { ...current.player.identity };
+    for (const key of ['origin', 'adolescence', 'dream']) delete identity[key];
+    const v11 = {
+      ...current,
+      meta: { ...current.meta, schemaVersion: 11 },
+      player: {
+        ...current.player,
+        identity: {
+          ...identity,
+          background: 'middle',
+          lifestyle: 'streetballer',
+          entourage: 'aau_mentor',
+        },
+      },
+    };
+    const body = JSON.stringify(v11);
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < body.length; i++) {
+      hash ^= body.charCodeAt(i);
+      hash = Math.imul(hash, 0x01000193);
+    }
+    const migrated = deserialize(
+      JSON.stringify({
+        format: 'hardwood-destiny-save',
+        checksum: (hash >>> 0).toString(16).padStart(8, '0'),
+        state: v11,
+      }),
+    );
+    expect(migrated.player.identity).toMatchObject({
+      origin: 'playground',
+      adolescence: 'balanced',
+      entourage: 'agent',
+    });
+    expect(migrated.player.identity.dream).toBeUndefined();
+    expect('lifestyle' in migrated.player.identity).toBe(false);
   });
 
   it('signale une sauvegarde 0.1 comme trop ancienne', () => {

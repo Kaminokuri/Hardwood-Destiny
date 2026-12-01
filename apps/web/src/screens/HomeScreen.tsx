@@ -65,8 +65,8 @@ function DuelCard({
             {flagEmoji(setup.nationality)} {t(`geo:countries.${setup.nationality}`)}
           </span>
           <span>{t(`positions.${setup.position}.short`)}</span>
-          <span>{t(`backgrounds.${setup.background}.label`)}</span>
-          <span>{t(`lifestyles.${setup.lifestyle}.label`)}</span>
+          <span>{t(`origins.${setup.origin}.label`)}</span>
+          <span>{t(`adolescences.${setup.adolescence}.label`)}</span>
         </div>
       )}
       <p>
@@ -181,8 +181,8 @@ export function HomeScreen({
               {flagEmoji(setup.nationality)} {t(`geo:countries.${setup.nationality}`)}
             </span>
             <span>{t(`positions.${setup.position}.short`)}</span>
-            <span>{t(`backgrounds.${setup.background}.label`)}</span>
-            <span>{t(`lifestyles.${setup.lifestyle}.label`)}</span>
+            <span>{t(`origins.${setup.origin}.label`)}</span>
+            <span>{t(`adolescences.${setup.adolescence}.label`)}</span>
           </div>
           <div className="mode-objective">
             <small>{t('modes.daily.objective')}</small>

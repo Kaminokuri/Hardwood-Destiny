@@ -7,8 +7,17 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 Développement de la 2.4 : la nouvelle création, premier pas de la refonte de la carrière.
 
+### Ajouté
+
+- Nouvelle création du joueur (2.4.0-broly.2), une étape par écran avec de grandes cartes à choisir : nationalité, poste, origine, adolescence, entourage, rêve de gosse, puis le récapitulatif. Chaque étape a sa phrase d'ambiance ; choisir une carte fait passer à la suivante.
+  - **Origine** : cinq parcours de vie (académie de formation, fils d'ancien pro, enfant des playgrounds, venu d'un autre sport, poussée de croissance tardive), chacun avec ses 5 valeurs de départ affichées pour le poste choisi (Tir, Jeu, Déf, Phy, Men) et sa réputation. Le milieu familial (argent de départ) est tiré selon le parcours. Le joueur tardif grandit plus longtemps ; l'ancien athlète a plus de marge de progression.
+  - **Adolescence** : discipline de fer, équilibré ou roi des soirées (travail, fatigue, moral, train de vie, études).
+  - **Entourage** : tes parents aux commandes, un agent qui voit grand ou les potes du quartier.
+  - **Rêve de gosse** : six rêves proposés selon la nation, de « Jouer en NBA » (±10 points) à « Devenir MVP » (±26). Accompli en fin de carrière, il rapporte sa mise ; manqué, il la coûte. Mises fixées d'après 4 000 carrières simulées (`packages/content/balance/dreams.sim.ts`).
+
 ### Modifié
 
+- Une carrière commencée avant la 2.4 continue : ses anciens choix (milieu, style de vie, entourage à cinq choix) sont traduits dans le nouveau modèle, sans rêve de gosse. Les anciens liens de défi restent valables.
 - Nouveau thème « Parquet » (2.4.0-broly.1) : fond orange parquet coupé d'une grande diagonale, police ronde et épaisse (Poppins), cartes blanches très arrondies, boutons en pilule, progression de la création en points. Les cartes de mode prennent des couleurs accordées à l'orange (brun espresso, sarcelle, bordeaux, ocre).
 - Plus aucun personnage ni emoji dans le jeu, sauf les drapeaux : les silhouettes des scènes, du profil et de la boutique disparaissent (les maillots sont présentés en échantillons de couleur) ; médailles, jetons et blessures sont écrits en toutes lettres ; le bouton du dé affiche « Tirer au hasard ».
 

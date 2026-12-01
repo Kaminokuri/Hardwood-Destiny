@@ -11,6 +11,7 @@
 @import './profile/dev.css';
 @import './creation/wizard.css';
 @import './creation/mobile.css';
+@import './creation/cards.css';
 @import './game/nav.css';
 @import './game/turn.css';
 @import './game/scenes.css';
