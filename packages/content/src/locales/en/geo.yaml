@@ -1,0 +1,92 @@
+# US state names (USPS codes).
+usStates:
+  AL: Alabama
+  AK: Alaska
+  AZ: Arizona
+  AR: Arkansas
+  CA: California
+  CO: Colorado
+  CT: Connecticut
+  DE: Delaware
+  DC: District of Columbia
+  FL: Florida
+  GA: Georgia
+  HI: Hawaii
+  ID: Idaho
+  IL: Illinois
+  IN: Indiana
+  IA: Iowa
+  KS: Kansas
+  KY: Kentucky
+  LA: Louisiana
+  ME: Maine
+  MD: Maryland
+  MA: Massachusetts
+  MI: Michigan
+  MN: Minnesota
+  MS: Mississippi
+  MO: Missouri
+  MT: Montana
+  NE: Nebraska
+  NV: Nevada
+  NH: New Hampshire
+  NJ: New Jersey
+  NM: New Mexico
+  NY: New York
+  NC: North Carolina
+  ND: North Dakota
+  OH: Ohio
+  OK: Oklahoma
+  OR: Oregon
+  PA: Pennsylvania
+  RI: Rhode Island
+  SC: South Carolina
+  SD: South Dakota
+  TN: Tennessee
+  TX: Texas
+  UT: Utah
+  VT: Vermont
+  VA: Virginia
+  WA: Washington
+  WV: West Virginia
+  WI: Wisconsin
+  WY: Wyoming
+
+# French regions (codes from data/nations/fr/places.json).
+frRegions:
+  IDF: Île-de-France
+  ARA: Auvergne-Rhône-Alpes
+  NAQ: Nouvelle-Aquitaine
+  OCC: Occitanie
+  HDF: Hauts-de-France
+  GES: Grand Est
+  PAC: Provence-Alpes-Côte d'Azur
+  PDL: Pays de la Loire
+  BRE: Brittany
+  NOR: Normandy
+  BFC: Bourgogne-Franche-Comté
+  CVL: Centre-Val de Loire
+  COR: Corsica
+  GUA: Guadeloupe
+  MTQ: Martinique
+  GUY: French Guiana
+  REU: Réunion
+  MAY: Mayotte
+
+countries:
+  US: United States
+  FR: France
+  CA: Canada
+  RS: Serbia
+  ES: Spain
+  AU: Australia
+  DE: Germany
+  GR: Greece
+  LT: Lithuania
+  SI: Slovenia
+  NG: Nigeria
+  AR: Argentina
+  TR: Turkey
+  IT: Italy
+  LV: Latvia
+  PL: Poland

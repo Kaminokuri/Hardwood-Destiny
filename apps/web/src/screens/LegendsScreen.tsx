@@ -14,6 +14,7 @@ import { useClubName } from '../hooks/useClubName';
 import { useCollegeName } from '../hooks/useCollegeName';
 import { flagEmoji } from '../lib/flags';
 import { formatMoney } from '../lib/money';
+import { formatDecimal } from '../lib/locale';
 
 type Sort = 'recent' | 'points' | 'nba';
 
@@ -197,7 +198,7 @@ function useTeamLabel() {
 }
 
 const perGame = (total: number, games: number) =>
-  games > 0 ? (total / games).toFixed(1).replace('.', ',') : '–';
+  games > 0 ? formatDecimal(total / games, 1) : '–';
 
 /** Fiche détaillée d'une carrière : identité, personnalité, rêve, saison par saison. */
 function CareerSheetView({

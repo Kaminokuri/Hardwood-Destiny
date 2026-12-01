@@ -1,0 +1,139 @@
+# High school life: recurring events.
+l:
+  skill_focus:
+    title: One-on-one session
+    text: 'The coach offers you an hour of individual work after practice. What do you want to improve?'
+    options:
+      a:
+        label: Outside shooting
+        result: Hundreds of shots corrected one by one. Your mechanics get sharper.
+      b:
+        label: Ball handling and creating
+        result: Changes of pace, protecting the ball. You gain confidence.
+      c:
+        label: On-ball defense
+        result: Footwork, slides, active hands. Nobody gets past you easily anymore.
+      d:
+        label: Back-to-the-basket game
+        result: Pivots, fakes, hooks. You become dangerous near the rim.
+
+  weight_room:
+    title: Weight room
+    text: 'Strength session with the trainer. The seniors are pushing impressive loads.'
+    options:
+      a:
+        label: Go all out
+        result: Personal records broken. Your muscles scream for three days.
+      b:
+        label: Focus on technique
+        result: Moderate loads, perfect reps. Solid.
+      c:
+        label: Skip the session
+        result: You rest. The trainer notes your absence.
+      d:
+        label: Fire up your teammates
+        result: The whole team finishes the session together. Great vibe.
+
+  party:
+    title: The party
+    text: 'A senior is throwing a big party on Saturday night. The whole school will be there. Game on Monday.'
+    options:
+      a:
+        label: Go and enjoy it
+        success: A great night, nothing excessive. You come back Monday in good shape.
+        failure: Things get out of hand, photos circulate. The coach is not happy at all.
+      b:
+        label: Stay home
+        result: You go to bed early. On Monday, you will be ready.
+      c:
+        label: Show up for an hour and head home
+        result: Just enough to see everyone.
+      d:
+        label: Throw your own party
+        result: Everyone talks about it. Your teachers too, on Monday morning.
+
+  team_conflict:
+    title: Tension in the locker room
+    text: 'Two teammates nearly come to blows in the locker room after a loss. Everyone is looking at you.'
+    options:
+      a:
+        label: Step in and calm everyone down
+        result: You separate them, find the right words. The team pulls together again.
+      b:
+        label: Let the coach handle it
+        result: The coach settles it his way. He appreciates you staying out of it.
+      c:
+        label: Take sides
+        result: A clique forms. The atmosphere turns heavy.
+      d:
+        label: Defuse it with a joke
+        result: Everyone bursts out laughing. Crisis averted.
+
+  local_press:
+    title: The local paper
+    text: 'The local paper wants to run a profile on you. The reporter is waiting in the school lobby.'
+    options:
+      a:
+        label: Talk about your NBA ambitions
+        result: A catchy front-page headline. Some find it pretentious.
+      b:
+        label: Stay humble
+        result: A modest, flattering profile. Your coach likes it.
+      c:
+        label: Talk mostly about the team
+        result: Your teammates cut out the article and pin it up in the locker room.
+      d:
+        label: Politely decline
+        result: You prefer to do your talking on the court.
+
+  rest_day:
+    title: The body says stop
+    text: 'Your legs are heavy, you are sleeping badly. Your body is begging for a break.'
+    options:
+      a:
+        label: Full rest
+        result: A day without a ball. You come back to life.
+      b:
+        label: A few free throws, nothing more
+        result: Just enough to keep your rhythm.
+      c:
+        label: Grit your teeth and practice anyway
+        result: You hold on, but your body keeps the mark.
+      d:
+        label: A quiet day with the family
+        result: Rest and laughter. You come back recharged.
+
+  fall_league:
+    title: Fall league
+    text: 'Before the season, a fall league brings together the best players in the region. College coaches sometimes drop by.'
+    options:
+      a:
+        label: Play and show yourself
+        success: You dominate the league. A college assistant takes notes.
+        failure: You lack rhythm. But you learn.
+      b:
+        label: Recover before the season
+        result: You arrive fresh for the restart.
+      c:
+        label: Play your high school's practice games
+        result: The coach appreciates your commitment.
+      d:
+        label: Work on your shot alone
+        result: Hundreds of shots, in peace and quiet.
+
+  family_dinner:
+    title: Family dinner
+    text: 'Family dinner on a Sunday night. Everyone asks how things are going, at school and in basketball.'
+    options:
+      a:
+        label: Tell them everything
+        result: Everyone listens to you. It feels good.
+      b:
+        label: Talk only about basketball
+        result: Your family would sometimes like to talk about something else.
+      c:
+        label: Listen to the elders' advice
+        result: Family stories that bring you back down to earth.
+      d:
+        label: Talk about your classes and your plans
+        result: Your family is reassured. So are you.

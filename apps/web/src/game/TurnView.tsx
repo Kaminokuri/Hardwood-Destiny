@@ -29,6 +29,7 @@ import { useCollegeName } from '../hooks/useCollegeName';
 import { useEventText } from '../hooks/useEventText';
 import { useNationalTeam } from '../hooks/national';
 import { useClubName, useLeagueName } from '../hooks/useClubName';
+import { formatDecimal } from '../lib/locale';
 
 interface TurnViewProps {
   state: GameState;
@@ -454,7 +455,7 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
         <p className="objective-line">
           {t('objectives.title')} :{' '}
           {t(`objectives.${state.season.objective.kind}`, {
-            target: String(state.season.objective.target).replace('.', ','),
+            target: formatDecimal(state.season.objective.target, 1, 0),
           })}
         </p>
       )}

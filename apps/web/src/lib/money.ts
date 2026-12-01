@@ -1,18 +1,20 @@
 import type { Currency } from '@hd/engine';
+import { formatDecimal, isEnglish } from './locale';
 
-const usd = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
-
-/**
- * Nombre à la française : « 1 250 000 ». L'espace fine insécable produite par Intl n'existe pas
- * dans les polices du jeu : on la remplace par une espace insécable classique.
- */
+/** Nombre entier dans la langue du jeu : « 1 250 000 » ou « 1,250,000 ». */
 export function formatNumber(value: number): string {
-  return usd.format(value).replace(/\u202f/g, '\u00a0');
+  return formatDecimal(value, 0);
 }
 
-/** Montant à la française, en dollars ou en euros : « 1 250 $ », « 1 250 € ». */
+/**
+ * Montant en dollars ou en euros, dans la langue du jeu : « 1 250 $ » en français, « $1,250 » en
+ * anglais (le symbole devant).
+ */
 export function formatMoney(amount: number, currency: Currency = 'USD'): string {
-  return `${formatNumber(amount)}\u00a0${currency === 'EUR' ? '€' : '$'}`;
+  const symbol = currency === 'EUR' ? '€' : '$';
+  return isEnglish()
+    ? `${symbol}${formatNumber(amount)}`
+    : `${formatNumber(amount)}\u00a0${symbol}`;
 }
 
 /** Variation signée : « +200 $ », « −1 500 € ». */

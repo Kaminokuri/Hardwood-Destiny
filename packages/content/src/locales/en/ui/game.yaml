@@ -1,0 +1,328 @@
+# Game: turns, seasons, objectives, career table, team changes, end of career.
+objectives:
+  title: "Coach's objective"
+  ppg: '{{target}} points per game'
+  playoffs: Lead the team to the playoffs
+  gpa: 'Keep a GPA of {{target}}'
+  starter: Earn a starting spot
+  met: Objective met
+  missed: Objective missed
+
+careerTable:
+  tableTitle: Season-by-season career
+  swipeHint: 'Swipe the table to see the stats →'
+  season: Season
+  team: Team
+  level: Level
+  playoffs: Playoffs
+  total: Total
+  levels:
+    high_school: High school
+    ncaa: NCAA
+    g_league: G League
+    nba: NBA
+    fr_youth: Youth
+    euro_pro: Europe
+    international: National teams
+
+game:
+  choice: 'Choice {{number}}'
+  confirm: Confirm this choice
+  continue: Continue
+  success: Success
+  failure: Failure
+  weighed: 'Decisive: {{what}}'
+  tiles:
+    games: Games
+    record: Record
+    pts: Points/game
+    reb: Rebounds/game
+    ast: Assists/game
+  allGames_one: See the game
+  allGames_other: 'See all {{count}} games'
+  odds:
+    favorable: Favorable
+    uncertain: Uncertain
+    risky: Risky
+  unavailable: Unavailable
+  exhausted: 'Exhausted: injury risk'
+  profile: Profile
+  play: Play
+  endTitle: To be continued…
+  context: '{{year}} · {{level}} · {{role}} · age {{age}}'
+  contextPreseason: '{{year}} · {{season}} · age {{age}}'
+  week: Your games this week
+  playoffsTitle: Playoffs
+  weekAverage: 'Average: {{pts}} pts · {{reb}} reb · {{ast}} ast'
+  win: W
+  loss: L
+  featured: Deciding game
+  progression: Progress
+  overall: 'Overall {{before}} → {{after}}'
+  endText: This game is over.
+  record: 'Record {{wins}}-{{losses}}'
+
+teams:
+  highSchool: '{{city}} High'
+  communityCollege: '{{city}} College'
+  # French amateur clubs: name generated from the city (a stable variant for each city).
+  amateur:
+    '0': '{{city}} Basket'
+    '1': 'US {{city}}'
+    '2': 'AS {{city}} Basket'
+    '3': 'Basket Club {{city}}'
+
+teamChange:
+  titles:
+    trade: Traded!
+    signed: New contract
+    nba: Welcome to the NBA
+    g_league: Off to the G League
+    europe: Heading to Europe
+    club: New club
+    loan: Loaned out for a season
+    loan_return: Back from loan
+    college: Off to college
+    college_transfer: New university
+    school: New high school
+  from: 'You leave {{team}}'
+  role: 'Expected role: {{role}}'
+  counterpart: 'In return: {{name}} joins your former team'
+  contract: 'Contract: {{amount}} per year · {{count}} season(s)'
+  reasons:
+    minutes: You lacked playing time. Your agent got you a fresh start.
+    contender: A team chasing the title wanted a player like you.
+    rebuild: Your team is rebuilding and betting on youth.
+    salary: Financial reasons. Your team had to clear cap space.
+  continue: "Let's go"
+
+end:
+  title: End of career
+  retiredAt: 'Retired at {{age}} · {{season}} season'
+  overseasAt: 'Moved overseas at {{age}} · {{season}} season'
+  reasons:
+    choice: Your decision.
+    age: At 42, the body says stop.
+    no_offers: 'No NBA team wanted you anymore.'
+    g_league: 'Five G League seasons without an NBA contract: the world opens its doors to you.'
+  nbaSeasons: '{{count}} NBA season(s)'
+  noNba: You never played in the NBA.
+  careerLine: '{{pts}} points, {{reb}} rebounds and {{ast}} assists in {{games}} NBA games'
+  averages: '{{pts}} pts · {{reb}} reb · {{ast}} ast per game'
+  earned: 'Career earnings: {{amount}}'
+  cash: 'Net worth: {{amount}}'
+  degree: College graduate
+  legacyTitle: Legacy
+  planB: What's next?
+  newCareer: New career
+  legacy:
+    hall_of_fame: Hall of Fame
+    all_star: All-Star
+    starter: Respected starter
+    journeyman: League journeyman
+    cup_of_coffee: Cup of coffee
+    euro_legend: European legend
+    euro_star: Star in Europe
+    euro_pro: Established pro in Europe
+    never_made_it: The unfinished dream
+  legacyText:
+    hall_of_fame: 'Your jersey is retired, your name enters the Hall of Fame in Springfield. You are part of the history of the game.'
+    all_star: 'The fans will remember your All-Star selections. A truly great career.'
+    starter: 'A long career, respected in every locker room you passed through.'
+    journeyman: 'Several NBA seasons, several jerseys. You made your place in the best league in the world.'
+    cup_of_coffee: 'A short stint in the NBA. Few players can say they made it.'
+    euro_legend: 'Your name echoes in every arena in Europe. The continent''s biggest clubs will remember you.'
+    euro_star: 'Titles, awards, packed arenas: you were a star of European basketball.'
+    euro_pro: 'Long seasons at the highest European level. A solid career, respected everywhere.'
+    never_made_it: 'The NBA never opened its doors to you. But your journey made you who you are.'
+  reconversion:
+    overseas: 'You become a star overseas: comfortable contracts, packed arenas, and another basketball life.'
+    coach: 'Your basketball IQ and leadership take you to the bench. From assistant to head coach, you pass it on.'
+    broadcaster: 'Networks fight over you. A star analyst, your voice comes with the big games.'
+    business: 'Restaurant franchises, real estate, a stake in a team: you grow your fortune.'
+    foundation: 'Your foundation changes lives in your hometown: courts, scholarships, youth centers.'
+    trainer: 'You open your own gym and train the kids of your town. Your work ethic becomes your method.'
+    teacher: 'Degree in hand, you become a teacher and high school coach. You inspire a new generation.'
+    regular_job: 'Basketball fades away. You find a steady job and tell your stories to the younger ones.'
+    broke: 'The money left as fast as it came: lifestyle, entourage, bad investments. Everything must be rebuilt.'
+
+# Exact title names, by competition (season reports, honours, celebrations).
+titles:
+  won: '{{title}}!'
+  generic: 'Champion · {{league}}'
+  league:
+    fr_u15: U15 regional champion
+    fr_u15_elite: French U15 Elite champion
+    fr_u18: U18 regional champion
+    fr_u18_elite: French U18 Elite champion
+    fr_nm3: Nationale 3 champion
+    fr_nm2: Nationale 2 champion
+    fr_espoirs: French Espoirs champion
+    fr_nm1: Nationale 1 champion
+    fr_elite2: ÉLITE 2 champion
+    fr_betclic: French champion (Betclic ÉLITE)
+
+season:
+  summaryTitle: 'End of season · {{year}}'
+  tiles:
+    games: Games
+    pts: Points/game
+    reb: Rebounds/game
+    ast: Assists/game
+  value: End-of-season value
+  competitions: Competitions
+  allStats: All statistics
+  races: Award races
+  raceWon: Winner
+  raceRank: '#{{rank}}'
+  raceOut: Outside the top 15
+  world: Around the league
+  worldChampion: Champion
+  worldMvp: Season MVP
+  worldMvpYou: You
+  around: Around you
+  aroundTrait: New trait
+  aroundQuiet: A season without drama.
+  aroundLabels:
+    coach: Relationship with the coach
+    teammates: Locker room
+    family: Family
+    discipline: Discipline
+  record: '{{wins}} wins, {{losses}} losses'
+  playoffsMissed: Did not make the playoffs
+  playoffsRound: 'Knocked out in round {{round}} of the playoffs'
+  champion: State champion!
+  gLeagueChampion: G League champion!
+  careerTitle: Career statistics
+  noSeason: No season finished yet.
+  current: Current season
+
+schoolYears:
+  u15: U15
+  u16: U16
+  u17: U17
+  u18: U18
+  draft: Draft
+  pro: Pro
+  postgrad: Postgrad
+  graduate: Graduate
+  freshman: Freshman
+  sophomore: Sophomore
+  junior: Junior
+  senior: Senior
+
+career:
+  season: '{{season}} season'
+  seed: 'Seed: {{seed}}'
+
+# Personality (2.7): character of choices, temperament, life values.
+personality:
+  title: Personality
+  forming: taking shape
+  tags:
+    worker: Grinder
+    bold: Daring
+    leader: Leader
+    loyal: Loyal
+    star: Star
+  temperaments:
+    worker: Grinder
+    bold: Hothead
+    leader: Natural leader
+    loyal: Loyal
+    star: Star
+  describe:
+    worker: First into the gym, last to leave. Work above all.
+    bold: The last shot, the risky bet, the big play. You take your chances.
+    leader: The locker room listens to you. You lift the group up.
+    loyal: Loyal to your coach, your family, to those who believed in you.
+    star: The spotlight, the money, the image. You also play for the lights.
+  values:
+    discipline: Discipline
+    coach: Coach
+    teammates: Locker room
+  styleTitle: Play style
+  styleLater: Will be chosen around age 21.
+  styleFit: Made for you
+  styles:
+    shooter:
+      name: Shooter
+      describe: You hurt teams from deep. More three-point attempts, and your shooting improves faster.
+    playmaker:
+      name: Playmaker
+      describe: The game goes through your hands. More assists, and your vision improves faster.
+    slasher:
+      name: Slasher
+      describe: You attack the rim. More free throws, and your finishing improves faster.
+    post:
+      name: Dominant big
+      describe: The paint is yours. More rebounds and blocks, and your post game improves faster.
+    stopper:
+      name: Lockdown defender
+      describe: You shut down the best opponent. More steals and blocks, and your defense improves faster.
+    all_round:
+      name: Swiss army knife
+      describe: You do a bit of everything. More rebounds, assists and steals, with balanced progress.
+  traitsTitle: Traits
+  noTrait: No traits yet. They are earned through what you do on and off the court.
+  earned: 'New trait: {{trait}}'
+  traits:
+    clutch:
+      name: Clutch
+      effect: +12 on checks under pressure; +5 points on the final score.
+    gym_rat:
+      name: Gym rat
+      effect: Progress +20%.
+    locker_leader:
+      name: Locker room leader
+      effect: +8 on checks with your teammates; softer coach objectives.
+    coach_pet:
+      name: "Coach's favorite"
+      effect: One rank higher in the team pecking order; +10 on checks with the coach.
+    sharpshooter:
+      name: Sharpshooter
+      effect: +10 on shooting checks; contract offers +15%.
+    lockdown:
+      name: Defensive wall
+      effect: +10 on defensive checks.
+    showman:
+      name: Showman
+      effect: Brand deals +40%.
+    bad_boy:
+      name: Bad boy
+      effect: Reputation +10; brand deals −30%.
+    loyal:
+      name: Loyal
+      effect: Extensions +15%; +8 points on the final score.
+    globetrotter:
+      name: Globetrotter
+      effect: Contracts in Europe +10%; +4 points on the final score.
+    iron_man:
+      name: Iron man
+      effect: Recovery +30%.
+    fragile:
+      name: Injury-prone
+      effect: Injury risk +25%.
+    unmanageable:
+      name: Uncoachable
+      effect: One rank lower in the pecking order; contract offers −15%.
+
+# Decisive moments (2.8).
+moment:
+  title: Decisive moment
+  us: Us
+  them: Them
+  final: 'Final score: {{team}}-{{opponent}}'
+  kinds:
+    last_shot: Last possession
+    free_throws: Free throws
+    defense: Defensive stop
+  stakes:
+    season: Regular season
+    playoffs: Playoffs
+
+# Flagged follow-ups and transfer market (2.8).
+sequel:
+  badge: To be continued
+  of: 'Follow-up: {{title}}'
+  plannedRole: 'Planned role: {{role}}'

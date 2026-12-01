@@ -1,0 +1,136 @@
+# Player: attributes, profile, status, relations, roles, statistics.
+attributeGroups:
+  shooting: Shooting
+  offense: Offense
+  defense: Defense
+  rebounding: Rebounding
+  physical: Physical
+  mental: Mental
+
+attributes:
+  closeShot: Close shot
+  midRange: Mid-range
+  threePoint: Three-point shot
+  freeThrow: Free throws
+  finishing: Finishing
+  dunk: Dunk
+  ballHandling: Ball handling
+  passing: Passing
+  postMoves: Post moves
+  perimeterD: Perimeter defense
+  interiorD: Interior defense
+  steal: Steals
+  block: Blocks
+  offReb: Offensive rebounding
+  defReb: Defensive rebounding
+  speed: Speed
+  acceleration: Acceleration
+  vertical: Vertical
+  strength: Strength
+  stamina: Stamina
+  basketballIQ: Basketball IQ
+  composure: Composure
+  workEthic: Work ethic
+  leadership: Leadership
+
+profile:
+  badge: Starting profile
+  badgeCurrent: Profile
+  age: '{{age}} years old'
+  overall: Overall
+  position: Position
+  birthPlace: Born in
+  origin: Background
+  adolescence: Teenage years
+  dream: Childhood dream
+  entourage: Entourage
+  hand: Hand
+  wingspan: Wingspan
+  standingReach: Standing reach
+  body: Build
+
+levels:
+  varsity: Varsity
+  jv: JV
+
+roles:
+  bench: Bench
+  rotation: Rotation
+  starter: Starter
+  star: Team star
+
+stats:
+  games: GP
+  min: MIN
+  pts: PTS
+  reb: REB
+  ast: AST
+  stl: STL
+  blk: BLK
+  tov: TOV
+  fgPct: 'FG%'
+  tpPct: '3P%'
+  ftPct: 'FT%'
+
+status:
+  morale: Morale
+  fatigue: Fatigue
+  reputation: Reputation
+  image: Image
+
+relations:
+  coach: Coach
+  family: Family
+  teammates: Teammates
+  teachers: Teachers
+  mentor: Mentor
+
+# Player card (game screen, 2.5).
+card:
+  reputation: Reputation
+  potential: Potential
+  contract: '{{amount}}/year until {{year}}'
+  dreamOngoing: in progress
+  stake: Stake
+  stats: Statistics
+  values:
+    shooting: Shooting
+    game: Playmaking
+    defense: Defense
+    physical: Physical
+    mental: Mental
+  form: Form
+  palmares: Honours
+  noTitle: no title
+  titles_one: '{{count}} title'
+  titles_other: '{{count}} titles'
+  titlesWon: Titles won
+  awards: Individual awards
+  palmaresEmpty: Nothing yet. Titles come with the great seasons.
+  career: Career
+  games: Games played
+  seasons: Seasons played
+  points: Points scored
+  rebounds: Rebounds
+  assists: Assists
+  caps: Caps
+  earned: Career earnings
+  valueNow: Current value
+  valuePeak: Peak
+  valueOngoing: ongoing
+  valueChart: How your market value has changed, season after season
+  valueMoves: The markers show your team changes.
+  timelineEmpty: Your career will be written here, team after team.
+  ageShort: '{{age}} y/o'
+  fortune: 'Fortune: {{amount}}'
+  phases:
+    high_school: High school
+    ncaa: NCAA
+    draft: Draft
+    pro_pending: Pro
+    g_league: G League
+    nba: NBA
+    overseas: Abroad
+    retired: Retired
+    fr_youth: Youth
+    euro_pro: Pro

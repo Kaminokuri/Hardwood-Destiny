@@ -1,12 +1,14 @@
+import { formatDecimal } from './locale';
+
 /** Taille façon vidéo de référence : 178 → « 1M78 ». */
 export function formatHeightShort(cm: number): string {
   const rounded = Math.round(cm);
   return `${Math.floor(rounded / 100)}M${String(rounded % 100).padStart(2, '0')}`;
 }
 
-/** Taille en français : 178 → « 1,78 m ». */
+/** Taille en mètres, dans la langue du jeu : 178 → « 1,78 m » ou « 1.78 m ». */
 export function formatHeight(cm: number): string {
-  return `${(Math.round(cm) / 100).toFixed(2).replace('.', ',')} m`;
+  return `${formatDecimal(Math.round(cm) / 100, 2)} m`;
 }
 
 /** Taille en pieds et pouces, l'unité du basket américain : 178 → « 5'10" ». */

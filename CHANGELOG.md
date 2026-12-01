@@ -11,6 +11,8 @@ Parler au monde : le jeu en anglais, et une barre du haut sur l'accueil.
 
 - **Barre du haut de l'accueil** (2.11.0-broly.1) : un bouton rond en haut à droite ouvre le panneau de profil, avec le vestiaire des légendes, les badges, les quêtes (et ta série de jours) et la boutique (et tes jetons). L'emplacement de gauche accueillera le choix de la langue.
 - Mécanique de langue : la langue choisie est retenue d'une visite à l'autre ; à la première visite, celle du navigateur est proposée si elle est disponible.
+- Traduction anglaise en cours (2.11.0-broly.2) : toute l'interface, la création, les noms de pays et d'États, et les premiers événements. Les nombres, les moyennes et les montants suivent la langue (« 12,4 » et « 1 250 $ » en français, « 12.4 » et « $1,250 » en anglais). Le choix de la langue n'apparaîtra qu'une fois tout le jeu traduit.
+- Test de traduction : une langue proposée doit avoir toutes les clés du français, avec les mêmes variables.
 
 ## [2.10.0] « Upa » — 2026-12-02
 

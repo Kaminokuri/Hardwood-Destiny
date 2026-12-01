@@ -35,7 +35,8 @@ export function PalmaresPanel({ state }: { state: GameState }) {
     id === 'drafted'
       ? t('honours.drafted', {
           round: t(detail.round === 1 ? 'pro.round1' : 'pro.round2'),
-          pick: detail.pick === 1 ? '1er' : `${detail.pick}e`,
+          pick:
+            detail.pick === 1 ? t('honours.pickFirst') : t('honours.pick', { pick: detail.pick }),
         })
       : t(`honours.${id}`, detail);
   const years = (seasons: string[]) =>

@@ -1,0 +1,85 @@
+# Application: home, career, dialogs, errors and sharing.
+app:
+  title: Hardwood Destiny
+  tagline: From the high school court to the Hall of Fame.
+  version: 'v{{version}} “{{codename}}”'
+
+home:
+  newCareer: New career
+  abandon: Abandon the career
+  ironmanNotice: Ironman mode — a single save, no going back.
+  stats: '{{careers}} career(s) played · record: {{record}} pts · {{badges}}/{{total}} badges'
+  noStats: No finished career yet.
+  badges: Badges
+  gallery: Locker Room of Legends
+  back: Back
+
+# Home top bar (2.11): language and profile.
+header:
+  language: Language
+  languages:
+    fr: Français
+    en: English
+  profile: Profile
+  intro: Your careers, your badges, your quests and your shop.
+  quests: Quests
+  shop: Shop
+  streak_one: '{{count}}-day streak'
+  streak_other: '{{count}}-day streak'
+  tokens_one: '{{count}} token'
+  tokens_other: '{{count}} tokens'
+
+dialogs:
+  cancel: Cancel
+  overwrite:
+    title: Overwrite your current career?
+    message: "Ironman mode: one career at a time. {{name}}'s career will be permanently erased when the new career starts. Until you start the new one, you can still go back."
+    confirm: Yes, create a new career
+  abandonCareer:
+    title: Abandon your career?
+    message: 'Ironman mode: your career will be lost for good. This cannot be undone.'
+    confirm: Yes, abandon
+
+modes:
+  menu: Menu
+  career:
+    label: Career
+    pitch: 'From age 14 to retirement, write your basketball career, season after season. Every choice matters.'
+    start: Start my career
+    continue: 'Resume: {{name}}'
+
+share:
+  title: Share your career
+  intro: Send your card to your friends and introduce them to the game.
+  kicker: End of career
+  points: career pts
+  footer: Write your career at
+  previewAlt: "{{name}}'s end-of-career card"
+  rendering: Preparing the card…
+  share: Share
+  download: Save the image
+  copySite: Copy the game link
+  copyText: Copy the text
+  copied: Copied!
+  text: 'Career over for {{name}} in Hardwood Destiny: {{legacy}}, {{score}} points. What career will you write? {{url}}'
+  stats:
+    nbaSeasons: NBA seasons
+    nbaPoints: NBA points
+    average: NBA average
+    euroSeasons: Pro seasons in Europe
+    titles: Titles
+    awards: Awards
+    medals: Senior medals
+
+dev:
+  growthTitle: 'Developer preview: projected growth'
+  growthNote: Only visible in development. This data is hidden from the player.
+  ageCol: Age
+  heightCol: Height
+  weightCol: Weight
+  wingspanCol: Wingspan
+  hidden: 'Adult height {{adult}} · maturation {{offset}} year(s) · potential {{potential}}'
+
+errors:
+  saveCorrupted: 'Your save is unreadable or incompatible: it cannot be resumed.'
+  saveObsolete: 'Your career was created with a version of the game that is too old: it cannot be resumed.'
