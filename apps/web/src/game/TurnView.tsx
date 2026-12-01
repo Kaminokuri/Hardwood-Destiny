@@ -1,4 +1,5 @@
 import {
+  type MomentBoard,
   teamAmbition,
   ageOn,
   seasonStartDate,
@@ -349,6 +350,57 @@ function euroOption(
 }
 
 /** Écran « CHOIX n » : bandeau, contexte, scène, narration et options A–D. */
+/** Carte du mercato (2.8) : le rôle prévu dans l'équipe, sous l'offre. */
+function withRole(
+  option: ChoiceOption<OptionView['id']>,
+  role: OptionView['plannedRole'],
+): ChoiceOption<OptionView['id']> {
+  if (!role) return option;
+  return {
+    ...option,
+    extra: (
+      <>
+        {option.extra}
+        <PlannedRole role={role} />
+      </>
+    ),
+  };
+}
+
+function PlannedRole({ role }: { role: NonNullable<OptionView['plannedRole']> }) {
+  const { t } = useTranslation();
+  return (
+    <span className={`planned-role role-${role}`}>
+      {t('sequel.plannedRole', { role: t(`roles.${role}`) })}
+    </span>
+  );
+}
+
+/** Tableau d'affichage d'un moment décisif : le score, le temps restant, l'enjeu. */
+function MomentBoardView({ board }: { board: MomentBoard }) {
+  const { t } = useTranslation();
+  const time = `0:${String(board.seconds).padStart(2, '0')}`;
+  return (
+    <div className="moment-board">
+      <span className="moment-label">{t('moment.title')}</span>
+      <div className="moment-score">
+        <span className="moment-side">
+          <small>{t('moment.us')}</small>
+          <strong>{board.team}</strong>
+        </span>
+        <span className="moment-clock">{time}</span>
+        <span className="moment-side">
+          <small>{t('moment.them')}</small>
+          <strong>{board.opponent}</strong>
+        </span>
+      </div>
+      <span className="moment-stakes">
+        {t(`moment.kinds.${board.kind}`)} · {t(`moment.stakes.${board.stakes}`)}
+      </span>
+    </div>
+  );
+}
+
 export function TurnView({ state, view, onChoose }: TurnViewProps) {
   const { t, i18n } = useTranslation();
   const nationalTeam = useNationalTeam(state);
@@ -378,11 +430,20 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
     state.clock.date ?? seasonStartDate(state.clock.season),
   );
 
+  // Moment décisif (2.8) : tableau d'affichage au-dessus du récit.
+  const board = event.moment ? state.pending?.moment : undefined;
+
   // Convocation en sélection : l'événement propose de disputer le tournoi de l'été.
   const convocation = event.options.some((o) => o.effects.some((e) => 'nationalTeam' in e));
 
   return (
-    <section className="turn turn-card">
+    <section className={`turn turn-card ${board ? 'is-moment' : ''}`}>
+      {board && <MomentBoardView board={board} />}
+      {state.pending?.sequelOf && (
+        <p className="sequel-line">
+          {t('sequel.of', { title: text(`${state.pending.sequelOf}.title`) })}
+        </p>
+      )}
       <header className="turn-header">
         {text(`${event.id}.title`)} · {t('card.ageShort', { age })}
       </header>
@@ -458,7 +519,7 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
               description: college ? `${college.mascot} · ${t(`tiers.${o.commit}`)}` : undefined,
             };
           }
-          if (o.offer) return offerOption(o.id, o.offer, t);
+          if (o.offer) return withRole(offerOption(o.id, o.offer, t), o.plannedRole);
           if (o.playStyle) {
             // Identité de jeu : la première proposition est celle qui colle le mieux au profil.
             return {
@@ -473,18 +534,21 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
           }
           if (o.youthClub) return youthClubOption(o.id, o.youthClub, o.available, clubName, t);
           if (o.euroOffer) {
-            return euroOption(
-              o.id,
-              o.euroOffer,
-              state.europe?.formationClubId,
-              {
-                clubName,
-                leagueName,
-                collegeName,
-                clubLeague: (id) => (id ? leagueOf(worldOf(state), id) : undefined),
-              },
-              t,
-              view.event.dynamic === 'loan_offers',
+            return withRole(
+              euroOption(
+                o.id,
+                o.euroOffer,
+                state.europe?.formationClubId,
+                {
+                  clubName,
+                  leagueName,
+                  collegeName,
+                  clubLeague: (id) => (id ? leagueOf(worldOf(state), id) : undefined),
+                },
+                t,
+                view.event.dynamic === 'loan_offers',
+              ),
+              o.plannedRole,
             );
           }
           if (o.academyOffer) {
@@ -521,6 +585,7 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
             ...(o.character
               ? { tag: { id: o.character, label: t(`personality.tags.${o.character}`) } }
               : {}),
+            ...(o.followUp ? { sequel: t('sequel.badge') } : {}),
             badge: !o.available
               ? t('game.unavailable')
               : o.odds

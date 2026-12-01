@@ -70,7 +70,9 @@
 
 - id: g.clutch_defense
   phase: g_league
-  when: { stage: [regular_season], role: [rotation, starter, star] }
+  moment: defense
+  board: { gap: 1 }
+  when: { stage: [regular_season, postseason], role: [rotation, starter, star] }
   cooldown: 4
   weight: 10
   scene: { location: hs_gym, with: coach, mood: tense }

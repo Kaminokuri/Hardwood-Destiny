@@ -1,4 +1,4 @@
-import type { Currency, SeasonRecord } from '@hd/engine';
+import type { Currency, SeasonRecord, TraitId } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { names, teamDisplayName } from '@hd/data';
 import { useClubName, useLeagueName, useTitleName } from '../hooks/useClubName';
@@ -15,9 +15,12 @@ import { formatMoney } from '../lib/money';
 export function SeasonSummary({
   summary,
   currency,
+  traits,
 }: {
   summary: SeasonRecord;
   currency?: Currency;
+  /** Traits gagnés pendant la saison (2.8, « Autour de toi »). */
+  traits?: TraitId[];
 }) {
   const { t } = useTranslation();
   const collegeName = useCollegeName();
@@ -25,6 +28,8 @@ export function SeasonSummary({
   const leagueName = useLeagueName();
   const titleName = useTitleName();
   const european = summary.phase === 'fr_youth' || summary.phase === 'euro_pro';
+  // Équipe d'une autre franchise (NBA, G League) ou d'un club européen.
+  const teamLabel = (id: string) => (european ? clubName(id) : teamDisplayName(id));
   const line = summary.totals;
   const { playoffs } = summary;
   const tiles: [string, string][] = [
@@ -182,6 +187,79 @@ export function SeasonSummary({
           </p>
         )}
       </details>
+      {summary.races && summary.races.length > 0 && (
+        <details className="season-details" open>
+          <summary>{t('season.races')}</summary>
+          <ul className="season-list">
+            {summary.races.map((race) => (
+              <li key={race.award} className={race.rank === 1 ? 'is-winner' : ''}>
+                <span>{t(`awards.${race.award}`)}</span>
+                <strong>
+                  {race.rank === 1
+                    ? t('season.raceWon')
+                    : race.rank <= 15
+                      ? t('season.raceRank', { rank: race.rank })
+                      : t('season.raceOut')}
+                </strong>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      {summary.world && (
+        <details className="season-details">
+          <summary>{t('season.world')}</summary>
+          <ul className="season-list">
+            {summary.world.champion && (
+              <li>
+                <span>{t('season.worldChampion')}</span>
+                <strong className="logo-inline">
+                  <TeamLogo id={summary.world.champion} size="sm" />
+                  {teamLabel(summary.world.champion)}
+                </strong>
+              </li>
+            )}
+            {summary.world.mvp && (
+              <li>
+                <span>{t('season.worldMvp')}</span>
+                <strong>
+                  {'player' in summary.world.mvp
+                    ? t('season.worldMvpYou')
+                    : `${summary.world.mvp.firstName} ${summary.world.mvp.lastName} · ${teamLabel(summary.world.mvp.teamId)}`}
+                </strong>
+              </li>
+            )}
+          </ul>
+        </details>
+      )}
+      {(summary.around || (traits && traits.length > 0)) && (
+        <details className="season-details">
+          <summary>{t('season.around')}</summary>
+          <ul className="season-list">
+            {summary.around &&
+              (['coach', 'teammates', 'family', 'discipline'] as const)
+                .filter((id) => summary.around![id] !== 0)
+                .map((id) => (
+                  <li key={id} className={summary.around![id] > 0 ? 'is-up' : 'is-down'}>
+                    <span>{t(`season.aroundLabels.${id}`)}</span>
+                    <strong>
+                      {summary.around![id] > 0 ? '+' : ''}
+                      {summary.around![id]}
+                    </strong>
+                  </li>
+                ))}
+            {traits?.map((trait) => (
+              <li key={trait} className="is-up">
+                <span>{t('season.aroundTrait')}</span>
+                <strong>{t(`personality.traits.${trait}.name`)}</strong>
+              </li>
+            ))}
+            {summary.around &&
+              Object.values(summary.around).every((v) => v === 0) &&
+              !traits?.length && <li>{t('season.aroundQuiet')}</li>}
+          </ul>
+        </details>
+      )}
       <details className="season-details">
         <summary>{t('season.allStats')}</summary>
         <dl className="stat-grid">

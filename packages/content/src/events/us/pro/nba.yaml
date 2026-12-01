@@ -100,7 +100,9 @@
 
 - id: n.clutch
   phase: nba
-  when: { stage: [regular_season], role: [rotation, starter, star] }
+  moment: last_shot
+  board: { gap: 0, seconds: 12 }
+  when: { stage: [regular_season, postseason], role: [rotation, starter, star] }
   weight: 18
   cooldown: 3
   scene: { location: arena, with: coach, mood: tense }
@@ -148,7 +150,9 @@
 
 - id: n.lockdown
   phase: nba
-  when: { stage: [regular_season], role: [rotation, starter, star] }
+  moment: defense
+  board: { gap: 1, seconds: 40 }
+  when: { stage: [regular_season, postseason], role: [rotation, starter, star] }
   weight: 10
   cooldown: 4
   scene: { location: arena, with: coach, mood: tense }
@@ -674,3 +678,33 @@
       effects: [{ relation: family, delta: 6 }, { attribute: leadership, delta: 1 }]
     - id: d
       effects: [{ status: fatigue, delta: -15 }]
+
+- id: n.free_throws
+  phase: nba
+  moment: free_throws
+  board: { gap: -1, seconds: 1 }
+  when: { stage: [regular_season, postseason], role: [rotation, starter, star] }
+  weight: 18
+  cooldown: 3
+  scene: { location: arena, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { freeThrow: 1 }, difficulty: 70 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 2 }, { attribute: composure, delta: 1 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -5 }]
+    - id: b
+      check: { attributes: { freeThrow: 1, composure: 1 }, difficulty: 70 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 2 }, { status: reputation, delta: 4 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]
+    - id: c
+      check: { attributes: { composure: 2, freeThrow: 1 }, difficulty: 72 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 2 }, { status: reputation, delta: 6 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -6 }]
+    - id: d
+      requires: { relations: { coach: { min: 10 } } }
+      check: { attributes: { freeThrow: 1 }, difficulty: 66 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 2 }, { relation: coach, delta: 3 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]

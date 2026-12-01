@@ -594,3 +594,24 @@ n:
       d:
         label: Décliner
         result: Tu préfères te reposer.
+
+  free_throws:
+    title: La ligne de vérité
+    text: 'Un point de retard, une seconde au chrono. Faute sur ton tir. Vingt mille personnes retiennent leur souffle.'
+    options:
+      a:
+        label: Ta routine, rien d'autre
+        success: Deux sur deux. La salle explose, le match est à vous.
+        failure: Le premier rentre, le second ressort. Le match vous échappe.
+      b:
+        label: Respirer, fixer l'arceau, tirer
+        success: Dedans, dedans. Le sang-froid d'un vétéran.
+        failure: Le cercle recrache le ballon deux fois. Défaite.
+      c:
+        label: Faire taire la salle du regard avant de tirer
+        success: Deux lancers parfaits, et le silence des tribunes adverses.
+        failure: La provocation te retombe dessus. Deux briques.
+      d:
+        label: Laisser le coach poser un dernier temps mort
+        success: La pause casse la pression. Deux sur deux.
+        failure: Même après le temps mort, la main tremble. Défaite.

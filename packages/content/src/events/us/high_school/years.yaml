@@ -77,7 +77,8 @@
   phase: high_school
   when: { relations: { teachers: { min: 15 } }, stage: [preseason, regular_season] }
   once: true
-  weight: 30
+  # Plus probable depuis la 2.8 (nouveaux événements de saison) : il ne doit pas se perdre.
+  weight: 60
   scene: { location: school, with: teacher, mood: calm }
   options:
     - id: a

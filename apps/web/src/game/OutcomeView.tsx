@@ -99,6 +99,8 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         ? brandName(outcome.sponsor.signed.brandId)
         : t('sponsors.noDeal')
       : '';
+  // Moment décisif : le match qu'il a décidé (premier match marqué de la semaine).
+  const momentGame = outcome.moment ? outcome.games?.find((g) => g.featured) : undefined;
   const styleLabel = outcome.playStyle ? t(`personality.styles.${outcome.playStyle}.name`) : '';
   const resultParams = {
     school: outcome.school ? schoolName(outcome.school) : '',
@@ -175,6 +177,11 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         {text(`${event.id}.title`)} · {chosenLabel}
       </header>
       <p className="turn-text">{text(resultKey, resultParams)}</p>
+      {outcome.moment && momentGame && (
+        <p className={`moment-final ${momentGame.win ? 'is-win' : 'is-loss'}`}>
+          {t('moment.final', { team: momentGame.teamPts, opponent: momentGame.oppPts })}
+        </p>
+      )}
       <ul className="result-pills">
         {outcome.character && (
           <li className={`pill-character tag-${outcome.character}`}>
@@ -372,7 +379,13 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         </p>
       )}
       {outcome.seasonSummary && (
-        <SeasonSummary summary={outcome.seasonSummary} currency={currencyOf(state.finances)} />
+        <SeasonSummary
+          summary={outcome.seasonSummary}
+          currency={currencyOf(state.finances)}
+          traits={(state.personality.traits ?? [])
+            .filter((tr) => tr.season === outcome.seasonSummary!.season)
+            .map((tr) => tr.id)}
+        />
       )}
       <div className="actions">
         <button className="button" onClick={onContinue} ref={continueRef}>

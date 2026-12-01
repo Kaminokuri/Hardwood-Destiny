@@ -570,3 +570,60 @@
       effects: [{ clearFlag: back_from_loan }, { relation: teammates, delta: 6 }]
     - id: d
       effects: [{ clearFlag: back_from_loan }, { setFlag: wants_out }]
+
+- id: ep.free_throws
+  phase: euro_pro
+  moment: free_throws
+  board: { gap: 0, seconds: 2 }
+  when: { stage: [regular_season, postseason], role: [rotation, starter, star] }
+  weight: 18
+  cooldown: 3
+  scene: { location: arena, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { freeThrow: 1 }, difficulty: 60 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 2 }, { attribute: composure, delta: 1 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -5 }]
+    - id: b
+      check: { attributes: { freeThrow: 1, composure: 1 }, difficulty: 60 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 2 }, { status: reputation, delta: 4 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]
+    - id: c
+      check: { attributes: { composure: 2, freeThrow: 1 }, difficulty: 62 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 2 }, { status: reputation, delta: 6 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -6 }]
+    - id: d
+      requires: { relations: { coach: { min: 10 } } }
+      check: { attributes: { freeThrow: 1 }, difficulty: 56 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 2 }, { relation: coach, delta: 3 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]
+
+- id: ep.defensive_stop
+  phase: euro_pro
+  moment: defense
+  board: { gap: 2, seconds: 9 }
+  when: { stage: [regular_season, postseason], role: [rotation, starter, star] }
+  weight: 15
+  cooldown: 3
+  scene: { location: arena, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { perimeterD: 1, speed: 1 }, difficulty: 60 }
+      onSuccess: [{ gameResult: win }, { gameStat: stl, delta: 1 }, { relation: coach, delta: 5 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]
+    - id: b
+      check: { attributes: { block: 1, vertical: 1 }, difficulty: 61 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: blk, delta: 1 }, { status: reputation, delta: 5 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { basketballIQ: 1, leadership: 1 }, difficulty: 59 }
+      onSuccess: [{ gameResult: win }, { relation: teammates, delta: 5 }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      check: { attributes: { interiorD: 1, strength: 1 }, difficulty: 60 }
+      onSuccess: [{ gameResult: win }, { gameStat: reb, delta: 1 }, { relation: coach, delta: 3 }]
+      onFailure: [{ gameResult: loss }, { status: fatigue, delta: 6 }]

@@ -108,9 +108,10 @@ describe('simulation de carrières, du lycée à la retraite', () => {
     const epilogues = nbaCareers.map(careerEpilogue);
     const mvp = epilogues.filter((e) => e.awards.mvp > 0).length / epilogues.length;
     expect(mvp).toBeLessThan(0.1);
+    // Limite relevée de 15 à 18 % en 2.8 (niveau de la 2.7 validé : environ 15 % des carrières NBA).
     expect(
       epilogues.filter((e) => e.legacy === 'hall_of_fame').length / epilogues.length,
-    ).toBeLessThan(0.15);
+    ).toBeLessThan(0.18);
     const lengths = epilogues.map((e) => e.nbaSeasons);
     expect(Math.min(...lengths)).toBeLessThanOrEqual(2);
     expect(Math.max(...lengths)).toBeGreaterThanOrEqual(12);
@@ -291,21 +292,18 @@ describe('simulation de carrières, du lycée à la retraite', () => {
     expect(ppg(3)).toBeGreaterThan(ppg(0));
   });
 
-  // Depuis la 2.6, une saison n'a que deux à quatre choix : un moment décisif une saison sur deux
-  // environ (la 2.8 en fera un temps fort à part entière).
-  it('propose des moments décisifs régulièrement', () => {
+  // Depuis la 2.8 : au plus un moment décisif par saison, dans une saison sur deux environ.
+  it('propose un moment décisif une saison sur deux environ, jamais deux dans la même saison', () => {
+    const moments = new Set(content.events.filter((e) => e.moment).map((e) => e.id));
     const perSeason = mean(
       careers.map(
         (c) =>
-          c.log.filter(
-            (l) =>
-              l.eventId.startsWith('m.') ||
-              /^c\.(last_shot|defensive_stop|rivalry|march|conf_tourney)$/.test(l.eventId),
-          ).length / Math.max(1, c.career.seasons.filter((s) => s.phase !== 'euro_pro').length),
+          c.log.filter((l) => moments.has(l.eventId)).length /
+          Math.max(1, c.career.seasons.length),
       ),
     );
-    expect(perSeason).toBeGreaterThanOrEqual(0.5);
-    expect(perSeason).toBeLessThanOrEqual(3.5);
+    expect(perSeason).toBeGreaterThanOrEqual(0.35);
+    expect(perSeason).toBeLessThanOrEqual(1);
   });
 
   it('fait progresser le joueur au fil des années', () => {

@@ -35,7 +35,8 @@
 
 - id: g.last_shot
   phase: g_league
-  when: { stage: [regular_season], role: [rotation, starter, star] }
+  moment: last_shot
+  when: { stage: [regular_season, postseason], role: [rotation, starter, star] }
   weight: 18
   cooldown: 3
   scene: { location: hs_gym, with: coach, mood: tense }
@@ -162,3 +163,33 @@
       effects: [{ status: fatigue, delta: -25 }, { relation: family, delta: 4 }]
     - id: d
       effects: [{ money: 10000 }, { attribute: leadership, delta: 1 }]
+
+- id: g.free_throws
+  phase: g_league
+  moment: free_throws
+  board: { gap: -1, seconds: 2 }
+  when: { stage: [regular_season, postseason], role: [rotation, starter, star] }
+  weight: 18
+  cooldown: 3
+  scene: { location: hs_gym, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { freeThrow: 1 }, difficulty: 58 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 2 }, { attribute: composure, delta: 1 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -5 }]
+    - id: b
+      check: { attributes: { freeThrow: 1, composure: 1 }, difficulty: 58 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 2 }, { status: reputation, delta: 4 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]
+    - id: c
+      check: { attributes: { composure: 2, freeThrow: 1 }, difficulty: 60 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: pts, delta: 2 }, { status: reputation, delta: 6 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -6 }]
+    - id: d
+      requires: { relations: { coach: { min: 10 } } }
+      check: { attributes: { freeThrow: 1 }, difficulty: 54 }
+      onSuccess: [{ gameResult: win }, { gameStat: pts, delta: 2 }, { relation: coach, delta: 3 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]

@@ -172,6 +172,22 @@ season:
   value: Valeur en fin de saison
   competitions: Compétitions
   allStats: Toutes les statistiques
+  races: Courses aux récompenses
+  raceWon: Lauréat
+  raceRank: '{{rank}}e'
+  raceOut: Hors du top 15
+  world: Reste du monde
+  worldChampion: Champion
+  worldMvp: MVP de la saison
+  worldMvpYou: Toi
+  around: Autour de toi
+  aroundTrait: Nouveau trait
+  aroundQuiet: Une saison sans remous.
+  aroundLabels:
+    coach: Relation avec le coach
+    teammates: Vestiaire
+    family: Famille
+    discipline: Discipline
   record: '{{wins}} victoires, {{losses}} défaites'
   playoffsMissed: Pas qualifié pour les playoffs
   playoffsRound: 'Éliminé au tour {{round}} des playoffs'
@@ -290,3 +306,23 @@ personality:
     unmanageable:
       name: Ingérable
       effect: Un rang de moins dans la hiérarchie ; offres de contrat −15 %.
+
+# Moments décisifs (2.8).
+moment:
+  title: Moment décisif
+  us: Nous
+  them: Eux
+  final: 'Score final : {{team}}-{{opponent}}'
+  kinds:
+    last_shot: Dernière possession
+    free_throws: Lancers francs
+    defense: Stop défensif
+  stakes:
+    season: Saison régulière
+    playoffs: Playoffs
+
+# Suites signalées et mercato (2.8).
+sequel:
+  badge: À suivre
+  of: 'Suite : {{title}}'
+  plannedRole: 'Rôle prévu : {{role}}'

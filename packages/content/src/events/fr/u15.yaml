@@ -248,7 +248,9 @@
 
 - id: fy.last_shot
   phase: fr_youth
-  when: { stage: [regular_season], role: [rotation, starter, star] }
+  moment: last_shot
+  board: { gap: 0, seconds: 8 }
+  when: { stage: [regular_season, postseason], role: [rotation, starter, star] }
   weight: 16
   cooldown: 3
   scene: { location: hs_gym, with: coach, mood: tense }
@@ -357,3 +359,30 @@
           { status: morale, delta: 8 },
           { attribute: composure, delta: 1 },
         ]
+
+- id: fy.defensive_stop
+  phase: fr_youth
+  moment: defense
+  board: { gap: 1, seconds: 6 }
+  when: { stage: [regular_season, postseason], role: [rotation, starter, star] }
+  weight: 15
+  cooldown: 3
+  scene: { location: hs_gym, with: coach, mood: tense }
+  options:
+    - id: a
+      check: { attributes: { perimeterD: 1, speed: 1 }, difficulty: 45 }
+      onSuccess: [{ gameResult: win }, { gameStat: stl, delta: 1 }, { relation: coach, delta: 5 }]
+      onFailure: [{ gameResult: loss }, { status: morale, delta: -4 }]
+    - id: b
+      check: { attributes: { block: 1, vertical: 1 }, difficulty: 46 }
+      onSuccess:
+        [{ gameResult: win }, { gameStat: blk, delta: 1 }, { status: reputation, delta: 5 }]
+      onFailure: [{ gameResult: loss }]
+    - id: c
+      check: { attributes: { basketballIQ: 1, leadership: 1 }, difficulty: 44 }
+      onSuccess: [{ gameResult: win }, { relation: teammates, delta: 5 }]
+      onFailure: [{ gameResult: loss }]
+    - id: d
+      check: { attributes: { interiorD: 1, strength: 1 }, difficulty: 45 }
+      onSuccess: [{ gameResult: win }, { gameStat: reb, delta: 1 }, { relation: coach, delta: 3 }]
+      onFailure: [{ gameResult: loss }, { status: fatigue, delta: 6 }]

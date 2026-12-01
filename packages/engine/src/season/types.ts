@@ -76,6 +76,32 @@ export const NCAA_ROUNDS = 6;
 /** Tours des playoffs NBA (séries au meilleur des 7 matchs). */
 export const NBA_ROUNDS = 4;
 
+/** Bilan enrichi (2.8) : courses aux récompenses, reste du monde, autour du joueur. */
+export const RaceSchema = z.object({ award: z.string(), rank: z.number().int().min(1) });
+export type Race = z.infer<typeof RaceSchema>;
+
+const NameSchema = z.object({ firstName: z.string(), lastName: z.string() });
+
+export const SeasonWorldSchema = z.object({
+  /** Champion de la ligue (équipe) ; absent si c'est l'équipe du joueur. */
+  champion: z.string().optional(),
+  /** MVP de la ligue : le joueur lui-même, ou un nom généré et son équipe. */
+  mvp: z
+    .union([z.object({ player: z.literal(true) }), NameSchema.extend({ teamId: z.string() })])
+    .optional(),
+});
+export type SeasonWorld = z.infer<typeof SeasonWorldSchema>;
+
+export const AroundSchema = z.object({
+  coach: z.number(),
+  teammates: z.number(),
+  family: z.number(),
+  discipline: z.number(),
+});
+export type Around = z.infer<typeof AroundSchema>;
+
+/** Valeurs de début de saison, pour mesurer ce qui a bougé autour du joueur. */
+
 /** Saison en cours. */
 export const SeasonStateSchema = z.object({
   level: TeamLevelSchema,
@@ -97,6 +123,10 @@ export const SeasonStateSchema = z.object({
   awards: z.array(z.string()).optional(),
   /** Objectif de la saison fixé par le coach. */
   objective: ObjectiveSchema.optional(),
+  /** Valeurs de début de saison (2.8) : relations et discipline, pour « Autour de toi ». */
+  start: AroundSchema.optional(),
+  /** Moment décisif de la saison (2.8) : à venir, repoussé aux playoffs, ou joué. */
+  moment: z.enum(['due', 'later', 'done']).optional(),
   /** Europe : ligue de l'équipe (« fr.u18_elite », « fr.betclic »…). */
   league: z.string().optional(),
   /** Europe : rang final de la saison régulière. */
@@ -142,6 +172,12 @@ export const SeasonRecordSchema = z.object({
   awards: z.array(z.string()).optional(),
   /** Objectif du coach et résultat. */
   objective: ObjectiveSchema.extend({ met: z.boolean() }).optional(),
+  /** Rang dans les courses aux récompenses (2.8). */
+  races: z.array(RaceSchema).optional(),
+  /** Reste du monde : champion et MVP de la ligue (2.8). */
+  world: SeasonWorldSchema.optional(),
+  /** Ce qui a bougé autour du joueur pendant la saison (2.8). */
+  around: AroundSchema.optional(),
   playoffs: z.object({
     qualified: z.boolean(),
     roundReached: z.number().int().min(0),

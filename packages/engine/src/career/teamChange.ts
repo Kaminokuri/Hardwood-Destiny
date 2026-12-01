@@ -157,3 +157,21 @@ export function detectTeamChange(
     ...(contract && kind !== 'trade' ? { contract } : {}),
   };
 }
+
+/**
+ * Rôle prévu dans l'équipe d'une offre (2.8, cartes du mercato) : estimé comme le rôle de début de
+ * saison, d'après l'effectif de l'équipe (NBA) ou du club (Europe). Indéfini sans effectif connu.
+ */
+export function plannedRole(
+  state: GameState,
+  target: { nbaStrength?: number | undefined; clubId?: string | undefined },
+): Role | undefined {
+  const overall = overallRating(state.player.attributes, state.player.position.primary);
+  if (target.nbaStrength !== undefined) {
+    return computeRole(overall, target.nbaStrength + NBA_ROSTER_OFFSET, 0);
+  }
+  if (target.clubId && !isAmateurClub(target.clubId)) {
+    return computeRole(overall, clubRating(worldOf(state), target.clubId) + EURO_ROSTER_OFFSET, 0);
+  }
+  return undefined;
+}
