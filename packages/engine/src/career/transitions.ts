@@ -5,24 +5,24 @@ import { nextSeason } from '../core/season';
 import type { GameState } from '../core/state';
 import { ageOn, exactAgeOn } from '../core/date';
 import { MAX_CAREER_AGE, seasonStartYear } from '../core/season';
-import { contractYearsLeft } from './nba';
-import { endSponsorships, markSponsorInterest, syncSponsorFlags } from './sponsors';
+import { contractYearsLeft } from './pro/nba';
+import { endSponsorships, markSponsorInterest, syncSponsorFlags } from './pro/sponsors';
 import { coreGpa, eligibilityOf } from '../player/academics';
 import { overallRating } from '../player/overall';
 import { prospectScore, starsFor } from '../player/recruiting';
 import { transferTarget } from '../player/school';
-import { INITIAL_NCAA, collegeFor, tierForStars } from './college';
-import { amateurClubId, ensureWorld, isAmateurClub } from './europe';
-import { playsEuroPro } from './europeSeason';
+import { INITIAL_NCAA, collegeFor, tierForStars } from './us/college';
+import { amateurClubId, ensureWorld, isAmateurClub } from './europe/europe';
+import { playsEuroPro } from './europe/europeSeason';
 import {
   euroSalary,
   euroYearsLeft,
   loanCandidate,
   needsContractDecision,
   proRequirement,
-} from './contracts';
-import { clubRating } from './leagues';
-import { advanceWorld, type ClubResult } from './leagues';
+} from './europe/contracts';
+import { clubRating } from './europe/leagues';
+import { advanceWorld, type ClubResult } from './europe/leagues';
 import { currencyOf, switchCurrency } from '../player/finances';
 import { phaseCurrency } from '../core/nation';
 import {
@@ -31,7 +31,7 @@ import {
   randomNbaTeam,
   signContract,
   type ContractKind,
-} from './pro';
+} from './pro/pro';
 
 /** Dernière année « normale » du lycée (senior) ; l'année post-bac (prep school) vient après. */
 const SENIOR_INDEX = 3;

@@ -1,7 +1,7 @@
 import { sumLines, type GameRecord, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { perGame } from './format';
-import { useTeamName } from './useTeamName';
+import { perGame } from '../lib/stats';
+import { useTeamName } from '../hooks/useTeamName';
 import { TeamLogo } from '../components/TeamLogo';
 
 /** Récapitulatif des matchs joués pendant le tour. */

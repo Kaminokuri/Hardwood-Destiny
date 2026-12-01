@@ -3,7 +3,30 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
-## [Non publié] « Broly »
+## [2.3.0] « Bacterian » — 2026-12-01
+
+Les vrais clubs amateurs français, et un projet rangé par pays pour préparer la refonte de la carrière et le jeu mondial.
+
+### Ajouté
+
+- Les 137 villes françaises ont désormais leur **vrai club amateur** (2.3.0-broly.2) : « ASPTT Nantes Basket », « Avenir de Rennes Basket », « SMUC Marseille Basket », « Basket Club Dionysien »… au lieu d'un nom inventé (« Basket Club Nantes »). Ils apparaissent partout : choix du club, saisons, adversaires, palmarès, annonces de changement d'équipe.
+  - Un club distinct du club professionnel de la ville a été choisi chaque fois qu'il existe. Sinon, c'est la section amateur ou les équipes de jeunes du club pro (Saint-Quentin, Denain, Gravelines, Charleville-Mézières, Hyères, Fos-sur-Mer, Blois), ou le club voisin (Vichy → Cusset, Le Robert → Le Lamentin).
+  - La source consultée pour chaque club est conservée dans `packs/real/sources/fr_amateurs.json`.
+  - Les écussons en attendant les logos affichent les initiales du club (« PBA », « SMUC »…). Les dossiers des logos sont prêts : `logos/fr/amateurs/` (137 manquants dans `MANQUANTS.md`).
+
+### Technique
+
+- Projet réorganisé, sans aucun changement de jeu (vérifié : 240 carrières simulées donnent des résultats identiques avant et après, à ordre de lecture des événements égal) :
+  - données et contenu rangés **par pays**, prêts pour le jeu mondial : `data/nations/<pays>/` (lieux, noms, clubs, lycées, universités, personnes réelles) ; les clubs européens sont répartis dans le dossier de leur nation ; événements et textes dans `us/`, `fr/` et `shared/` ;
+  - logos rangés par pays puis par championnat (`logos/us/nba/`, `logos/fr/betclic-elite/`…) ;
+  - textes de l'interface découpés en 9 fichiers par thème (`locales/fr/ui/`) au lieu d'un seul de 1 379 lignes ;
+  - moteur : la carrière est rangée par parcours (`career/us`, `career/europe`, `career/pro`), les tests comme le code ;
+  - interface : `hooks/`, `lib/` et `save/` séparés des écrans, feuilles de style rangées par zone.
+- Le nouvel ordre de lecture des événements modifie les tirages au sort d'une partie donnée, mais pas les règles ni l'équilibre.
+
+### Documentation
+
+- Feuille de route : la refonte de la carrière (deux à quatre choix par saison, nouvelle création, nouvel écran de jeu, personnalité, grands moments, liste de toutes les carrières) arrive de la 2.4 à la 2.9. Les équipes américaines réelles, prévues dans la 2.3, passent en 2.10 ; le reste du plan est décalé d'autant.
 
 ## [2.2.4] « Giran » — 2026-11-17
 

@@ -1,0 +1,118 @@
+# Application : accueil, modes, dialogues, erreurs, partage et défis.
+app:
+  title: Hardwood Destiny
+  tagline: De la cour du lycée au Hall of Fame.
+  version: 'v{{version}} « {{codename}} »'
+
+home:
+  newCareer: Nouvelle carrière
+  abandon: Abandonner la carrière
+  ironmanNotice: Mode Ironman — une seule sauvegarde, aucun retour en arrière.
+  stats: '{{careers}} carrière(s) vécue(s) · record : {{record}} pts · {{badges}}/{{total}} badges'
+  noStats: Aucune carrière terminée pour l'instant.
+  badges: Badges
+  gallery: Galerie des carrières
+  back: Retour
+  quests: 'Quêtes · série {{streak}}'
+  shop: 'Boutique · {{tokens}}'
+
+dialogs:
+  overwriteDuel:
+    title: Remplacer le défi en cours ?
+    message: 'Tu as déjà un défi en cours avec {{name}}. Relever le nouveau défi effacera celui-ci.'
+    confirm: Relever le nouveau défi
+  cancel: Annuler
+  overwrite:
+    title: Écraser ta carrière en cours ?
+    message: "Mode Ironman : une seule carrière à la fois. La carrière de {{name}} sera définitivement effacée au lancement de la nouvelle carrière. Tant que tu n'as pas lancé la nouvelle, tu peux encore revenir en arrière."
+    confirm: Oui, créer une nouvelle carrière
+  abandonCareer:
+    title: Abandonner ta carrière ?
+    message: 'Mode Ironman : ta carrière sera définitivement perdue. Cette action est irréversible.'
+    confirm: Oui, abandonner
+  abandonDuel:
+    title: Abandonner le défi de ton ami ?
+    message: Le défi en cours sera perdu. Tu pourras le relever à nouveau avec le même lien.
+    confirm: Oui, abandonner
+  abandonDaily:
+    title: Abandonner le défi du jour ?
+    message: Le défi en cours sera perdu, sans résultat pour aujourd'hui. Cette action est irréversible.
+    confirm: Oui, abandonner
+
+modes:
+  menu: Menu
+  career:
+    label: Carrière
+    pitch: 'De 14 ans à la retraite, écris ta carrière de basketteur, saison après saison. Chaque choix compte.'
+    start: Commencer ma carrière
+    continue: 'Reprendre : {{name}}'
+  daily:
+    label: Défi du jour
+    objective: Objectif du jour
+    notTried: Pas encore tenté aujourd'hui.
+    ongoing: Défi en cours.
+    done: 'Résultat du jour : {{stars}} ({{value}})'
+    play: Jouer maintenant
+    continue: Reprendre le défi
+    tomorrow: Nouveau défi demain
+    result: 'Défi du jour : {{value}} · {{stars}}'
+    kinds:
+      career_points: Points de carrière
+      honours: Lignes au palmarès
+      badges: Badges obtenus
+      nba_seasons: Saisons en NBA
+
+share:
+  title: Partage ta carrière
+  intro: Envoie ta carte à tes amis. Avec le lien, ils repartent du même joueur et tentent de battre ton score.
+  introDaily: Envoie ta carte à tes amis pour comparer vos résultats du Défi du jour.
+  kicker: Fin de carrière
+  points: pts de carrière
+  footerDuel: Relève mon défi sur
+  footerDaily: Joue au Défi du jour sur
+  previewAlt: 'Carte de fin de carrière de {{name}}'
+  rendering: Préparation de la carte…
+  share: Partager
+  download: Enregistrer l'image
+  copyLink: Copier le lien du défi
+  copySite: Copier le lien du jeu
+  copyText: Copier le texte
+  copied: Copié !
+  text: '🏀 Fin de carrière pour {{name}} dans Hardwood Destiny : {{legacy}}, {{score}} points. Tu fais mieux avec le même joueur ? {{url}}'
+  textDaily: '🏀 Mon Défi du jour dans Hardwood Destiny : {{name}}, {{legacy}}, {{score}} points. À toi de jouer : {{url}}'
+  stats:
+    nbaSeasons: Saisons NBA
+    nbaPoints: Points en NBA
+    average: Moyenne NBA
+    euroSeasons: Saisons pro en Europe
+    titles: Titres
+    awards: Distinctions
+    medals: Médailles A
+
+duel:
+  cardLabel: Défi d'un ami
+  invite: 'Un ami a fini sa carrière avec {{name}} : {{score}} points. Fais mieux avec le même joueur !'
+  legacy: 'Son héritage : {{legacy}}'
+  accept: Relever le défi
+  resume: Reprendre le défi
+  dismiss: Ignorer
+  rules: Même joueur, même départ, sans avantage de boutique. À toi de faire de meilleurs choix.
+  resultTitle: Défi d'un ami
+  target: 'Score à battre : {{score}} points'
+  won: Défi relevé ! Tu fais mieux que ton ami.
+  tied: 'Égalité parfaite avec ton ami !'
+  lost: "Raté : ton ami garde l'avantage. Retente ta chance !"
+  invalid: Ce lien de défi est incomplet ou abîmé.
+
+dev:
+  growthTitle: 'Aperçu développeur : croissance projetée'
+  growthNote: Visible uniquement en développement. Ces données sont cachées au joueur.
+  ageCol: Âge
+  heightCol: Taille
+  weightCol: Poids
+  wingspanCol: Envergure
+  hidden: 'Taille adulte {{adult}} · maturation {{offset}} an(s) · potentiel {{potential}}'
+
+errors:
+  saveCorrupted: 'Ta sauvegarde est illisible ou incompatible : elle ne peut pas être reprise.'
+  saveObsolete: 'Ta carrière a été créée avec une version trop ancienne du jeu : elle ne peut pas être reprise.'

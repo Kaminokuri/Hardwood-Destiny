@@ -1,0 +1,86 @@
+# Parcours européen : championnats, formation, saisons et carrière en Europe.
+# Championnats européens (les ligues professionnelles prennent leur nom dans le pack de noms).
+leagues:
+  fr_u15: U15 Région
+  fr_u15_elite: U15 Élite
+  fr_u18: U18 Région
+  fr_u18_elite: U18 Élite
+  fr_nm3: NM3
+  fr_nm2: NM2
+  fr_espoirs: Espoirs Élite
+
+# Filière française des jeunes : choix du club (14 ans) et carrefour (15 ans).
+formation:
+  kinds:
+    home_club: Le club de ta ville
+    top_club: Le grand club de la région
+    pole: Pôle Espoirs
+    u15_elite: U15 Élite
+  details:
+    home_club: U15 Région · tes potes, du temps de jeu
+    top_club: U15 Région · plus de concurrence, plus de niveau
+    pole: Internat et entraînement chaque jour · ton club le week-end
+    u15_elite: Centre de formation d'un club professionnel
+  locked: Niveau insuffisant
+  offers:
+    insep: Pôle France (INSEP)
+    insepDetail: NM1 contre des adultes · bac · le meilleur encadrement du pays
+    academyDetail: 'Convention aspirant · {{amount}} par an · U18 Élite'
+    prep_school: Prep school aux États-Unis
+    prepDetail: Bourse complète · lycée américain
+    trials: Tenter des essais dans un centre
+    trialsDetail: "Personne ne t'a appelé : à toi de te montrer"
+    stay: 'Rester à {{club}}'
+    stayDetail: Temps de jeu, liberté, tes potes
+  # Propositions de contrat en Europe.
+  euro:
+    proDetail: 'Contrat pro · {{amount}} par an · {{count}} saisons · {{league}}'
+    stagiaireDetail: 'Convention stagiaire · Espoirs Élite · {{amount}} par an'
+    ncaaTitle: Bourse universitaire aux États-Unis
+    ncaaGeneric: une université américaine
+    amateurDetail: 'Seniors amateurs · {{league}}'
+    stayEspoirs: 'Rester en Espoirs à {{club}}'
+    stayEspoirsDetail: Une saison de plus pour mûrir au centre de formation
+    stayPro: 'Prolonger à {{club}}'
+    loanTitle: 'Prêt · {{club}}'
+    loanDetail: 'Une saison comme titulaire en {{league}}, puis retour dans ton club'
+    stayLoan: 'Rester à {{club}} et gagner ta place'
+    stayLoanDetail: 'Pas de prêt : tu te bats pour des minutes à l’entraînement'
+    loanBadge: Temps de jeu
+    formationClub: Club formateur
+    retire: Prendre ta retraite
+    retireDetail: Raccrocher les baskets à la fin de la saison
+    nbaDetail: Contrat NBA · ton club touche sa clause de sortie
+  context: '{{club}} · {{league}} · {{role}} · {{age}} ans'
+  contextPreseason: '{{club}} · saison {{season}} · {{age}} ans'
+
+# Saison européenne : classement, playoffs, coupe d'Europe.
+euroSeason:
+  rank: '{{rank}}e de la saison régulière'
+  champion: 'Champion · {{league}} !'
+  eliminated: 'Éliminé en {{round}}'
+  missed: Pas qualifié pour les playoffs
+  rounds:
+    '1': quart de finale
+    '2': demi-finale
+    '3': finale
+  cup:
+    groups: 'Éliminé en phase de groupes'
+    playoffs: 'Éliminé en playoffs'
+    semi: 'Éliminé au Final Four'
+    final: 'Finaliste'
+    champion: 'Vainqueur !'
+  cupLine: '{{cup}} : {{result}}'
+  cupStats: '{{pts}} pts, {{reb}} reb, {{ast}} passes en {{games}} matchs'
+
+euroPanel:
+  title: Carrière en Europe
+  club: Club
+  loanFrom: 'Prêté par {{club}}'
+  contract: Contrat
+  seasons: Saisons pros
+  kinds:
+    amateur: Licence amateur
+    aspirant: Convention aspirant
+    stagiaire: Convention stagiaire
+    pro: Contrat professionnel

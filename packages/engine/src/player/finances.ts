@@ -1,10 +1,10 @@
 import { z } from 'zod';
 import type { GameState } from '../core/state';
 import type { FamilyBackground } from './player';
-import { NET_RATE } from '../career/pro';
-import { SPONSOR_NET_RATE, sponsorIncome } from '../career/sponsors';
+import { NET_RATE } from '../career/pro/pro';
+import { SPONSOR_NET_RATE, sponsorIncome } from '../career/pro/sponsors';
 import { convert, type Currency } from '../core/nation';
-import type { EuroContractKind } from '../career/europe';
+import type { EuroContractKind } from '../career/europe/europe';
 
 /** Services payés à chaque tour. */
 export const SERVICE_IDS = ['trainer', 'tutor', 'physio'] as const;

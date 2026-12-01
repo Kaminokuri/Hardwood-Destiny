@@ -7,9 +7,9 @@ import { overallRating } from '../player/overall';
 import { SchoolSchema } from '../player/school';
 import { computeRole } from '../season/role';
 import { RoleSchema, type Role } from '../season/types';
-import { EURO_ROSTER_OFFSET, isAmateurClub, worldOf } from './europe';
-import { clubRating } from './leagues';
-import { NBA_ROSTER_OFFSET } from './nba';
+import { EURO_ROSTER_OFFSET, isAmateurClub, worldOf } from './europe/europe';
+import { clubRating } from './europe/leagues';
+import { NBA_ROSTER_OFFSET } from './pro/nba';
 
 /**
  * Changement d'équipe annoncé au joueur : transfert, signature, arrivée en NBA, départ pour

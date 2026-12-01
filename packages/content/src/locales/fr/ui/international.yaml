@@ -1,0 +1,48 @@
+# Sélections nationales et compétitions internationales.
+international:
+  noMedal: Pas de médaille cette fois
+  tournaments:
+    u17_world_cup: Coupe du monde U17
+    u19_world_cup: Coupe du monde U19
+    world_cup: Coupe du monde FIBA
+    olympics: Jeux olympiques
+    u16_eurobasket: EuroBasket U16
+    u18_eurobasket: EuroBasket U18
+    u20_eurobasket: EuroBasket U20
+    eurobasket: EuroBasket
+  inText:
+    u17_world_cup: la Coupe du monde U17
+    u19_world_cup: la Coupe du monde U19
+    world_cup: la Coupe du monde FIBA
+    olympics: les Jeux olympiques
+    u16_eurobasket: l'EuroBasket U16
+    u18_eurobasket: l'EuroBasket U18
+    u20_eurobasket: l'EuroBasket U20
+    eurobasket: l'EuroBasket
+  medals:
+    gold: Médaille d'or !
+    silver: Médaille d'argent
+    bronze: Médaille de bronze
+  rounds:
+    group: Poule
+    '1': Quart de finale
+    '2': Demi-finale
+    final: Finale
+    bronze: Match pour la 3e place
+  team: Team USA
+  panelTitle: Carrière internationale
+  medalShort:
+    gold: Médaille d'or
+    silver: Médaille d'argent
+    bronze: Médaille de bronze
+  youth: Chez les jeunes
+  senior: Équipe A
+  summary: '{{youth}} chez les jeunes · {{senior}} en équipe A · {{medals}} médaille(s)'
+  tournamentCount_one: '{{count}} compétition'
+  tournamentCount_other: '{{count}} compétitions'
+  tournamentLine: '{{games}} matchs · {{pts}} pts, {{reb}} reb, {{ast}} pd'
+  convocation: 'Convocation · {{team}}'
+  decisive: 'Le match décisif'
+  decisiveLine: '{{round}} contre {{team}} : {{result}} {{score}} · {{pts}} pts'
+  win: victoire
+  loss: défaite

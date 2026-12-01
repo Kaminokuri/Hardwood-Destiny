@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "season": "2026-27",
+    "updatedAt": "2026-10-04",
+    "sources": [
+      "https://www.lnb.fr/elite (calendrier et clubs Betclic ÉLITE 2026-27)",
+      "https://lnb.fr/en/news/elite-2-le-calendrier-de-la-saison-2026-2027-est-devoile",
+      "https://www.ffbb.com/actualites/les-5-choses-a-savoir-sur-la-saison-20262027-de-nm1",
+      "https://www.challans-basket.com/nm1-2026-2027-on-connait-nos-adversaires/",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_EuroLeague",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_EuroCup_Basketball",
+      "https://www.eurohoops.net/en/fiba-champions-league/1984681/bcl-confirms-30-teams-for-2026-27-regular-season/",
+      "https://about.fiba.basketball/en/news/clubs-announced-for-2026-27-fiba-europe-cup-season",
+      "https://www.basketusa.com/news/917922/coup-de-theatre-champion-de-france-las-monaco-est-exclu-de-betclic-elite/"
+    ],
+    "notes": "Clubs professionnels européens, base réelle de la saison 2026-27 (le moteur simule ensuite montées, descentes et évolution du niveau). strength : force de l'équipe (échelle des attributs) ; academy : qualité du centre de formation (0-99) ; cup : coupe d'Europe 2026-27. Le champion 2025-26, exclu des championnats professionnels pour 2026-27, est absent. Élite 2 : 19 clubs connus, la 20e place reste à vérifier. Les couleurs sont indicatives."
+  },
+  "teams": [
+    {
+      "id": "eu.olympiacos",
+      "level": "euro",
+      "leagueId": "gr.gbl",
+      "location": {
+        "country": "GR",
+        "region": "GR"
+      },
+      "colors": {
+        "primary": "#E4002B",
+        "secondary": "#FFFFFF"
+      },
+      "strength": 73,
+      "academy": 60,
+      "cup": "euroleague",
+      "tags": ["euroleague_license"]
+    },
+    {
+      "id": "eu.panathinaikos",
+      "level": "euro",
+      "leagueId": "gr.gbl",
+      "location": {
+        "country": "GR",
+        "region": "GR"
+      },
+      "colors": {
+        "primary": "#007A3D",
+        "secondary": "#FFFFFF"
+      },
+      "strength": 73,
+      "academy": 60,
+      "cup": "euroleague",
+      "tags": ["euroleague_license"]
+    }
+  ]
+}

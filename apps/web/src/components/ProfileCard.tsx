@@ -8,13 +8,13 @@ import {
   type GameState,
 } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { useNationText, useRegionName } from '../game/nationText';
+import { useNationText, useRegionName } from '../hooks/nationText';
 import {
   formatHeight,
   formatHeightImperial,
   formatHeightShort,
   formatWeightImperial,
-} from '../format';
+} from '../lib/format';
 import { AttributeBar } from './AttributeBar';
 import { Badge } from './Badge';
 import { PlayerFigure } from './PlayerFigure';

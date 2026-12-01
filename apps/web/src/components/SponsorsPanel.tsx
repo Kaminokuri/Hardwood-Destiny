@@ -2,7 +2,7 @@ import { brandName } from '@hd/data';
 import { appeal, seasonStartYear, type GameState } from '@hd/engine';
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatMoney } from '../money';
+import { formatMoney } from '../lib/money';
 
 /** Sponsors dans le profil : popularité, image, contrats en cours. */
 export function SponsorsPanel({ state }: { state: GameState }) {

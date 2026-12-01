@@ -1,8 +1,8 @@
 import type { GameState, Outcome } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { TeamLogo } from '../components/TeamLogo';
-import { useTitleName } from './useClubName';
-import { useQuietFocus } from './useQuietFocus';
+import { useTitleName } from '../hooks/useClubName';
+import { useQuietFocus } from '../hooks/useQuietFocus';
 
 /** Titres et distinctions gagnés pendant le tour, à célébrer. */
 export function useCelebration(outcome: Outcome) {

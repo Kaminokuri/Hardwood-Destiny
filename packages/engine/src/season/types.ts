@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { ObjectiveSchema } from './objectives';
-import { CupResultSchema } from '../career/europeSeason';
+import { CupResultSchema } from '../career/europe/europeSeason';
 
 export const RoleSchema = z.enum(['bench', 'rotation', 'starter', 'star']);
 export type Role = z.infer<typeof RoleSchema>;

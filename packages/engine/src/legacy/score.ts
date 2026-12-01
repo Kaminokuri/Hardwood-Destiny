@@ -1,6 +1,6 @@
 import type { GameState } from '../core/state';
-import { careerEpilogue } from '../career/epilogue';
-import type { Award } from '../career/nba';
+import { careerEpilogue } from './epilogue';
+import type { Award } from '../career/pro/nba';
 
 /** Une ligne du décompte des points de carrière. */
 export interface ScoreLine {

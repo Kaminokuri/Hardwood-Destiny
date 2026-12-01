@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { seasonStartYear } from '../core/season';
 import type { GameState } from '../core/state';
-import { careerEpilogue } from '../career/epilogue';
+import { careerEpilogue } from './epilogue';
 import { PLATINUM, availableBadges, earnedBadges } from './badges';
 import { careerScore } from './score';
 import {

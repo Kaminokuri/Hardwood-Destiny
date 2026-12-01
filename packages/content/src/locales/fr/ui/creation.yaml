@@ -1,0 +1,139 @@
+# Création du joueur et entourage (personnages, textes propres à chaque nation).
+creation:
+  badge: Création
+  back: Retour
+  next: Suivant
+  cancel: Annuler
+  start: Lancer ma carrière
+  dice: Tirer au hasard
+  allRandom: Tout aléatoire
+  steps:
+    nationality: Nationalité
+    position: Poste
+    origin: Origine
+    lifestyle: Style de vie
+    entourage: Entourage
+    recap: Récapitulatif
+  nationality:
+    title: Ta nationalité
+  position:
+    title: Ton poste
+    intro: Tu choisis ton poste, mais ta croissance décidera si tu pourras le garder.
+  origin:
+    title: Ton origine
+    birthPlace: 'Tu es né à {{city}}, {{region}}.'
+    birthPlaceHint: Ton lycée sera choisi dans ta région, au début de ta carrière.
+    background: Milieu social
+  lifestyle:
+    title: Ton style de vie
+    intro: Qui es-tu, en dehors des entraînements ?
+  entourage:
+    title: Ton entourage
+    intro: Ceux qui t'accompagnent depuis le début.
+  recap:
+    title: Ton destin commence
+    rerollName: Changer de nom
+    born: 'Né à {{city}}, {{region}}'
+
+hand:
+  right: Droitier
+  left: Gaucher
+
+positions:
+  PG:
+    short: Meneur
+    description: Le cerveau de l'équipe. Dribble, passe, vitesse. Souvent le plus petit sur le terrain.
+  SG:
+    short: Arrière
+    description: Le shooteur. Adresse à trois points, création de tir, défense sur l'extérieur.
+  SF:
+    short: Ailier
+    description: Le couteau suisse. Attaque, défense, athlétisme. Polyvalent par nature.
+  PF:
+    short: Ailier fort
+    description: Le travailleur de l'ombre. Rebond, jeu au poste, puissance près du cercle.
+  C:
+    short: Pivot
+    description: Le gardien de la raquette. Contres, rebonds, domination intérieure. Le plus grand.
+
+lifestyles:
+  gym_rat:
+    label: Rat de salle
+    description: 'Toujours le premier arrivé, le dernier parti. Bonus : éthique de travail, endurance, force. Malus : leadership.'
+  streetballer:
+    label: Streetballer
+    description: 'Formé sur les playgrounds. Bonus : dribble, finition, sang-froid. Malus : QI basket, défense.'
+  student:
+    label: Studieux
+    description: 'Le basket et les cours avec le même sérieux. Bonus : QI basket, sang-froid, lancers francs.'
+  showman:
+    label: Showman
+    description: 'Le spectacle avant tout. Bonus : dunk, dribble, passe, leadership. Malus : éthique de travail.'
+  carefree:
+    label: Insouciant
+    description: 'Du talent, peu de pression. Bonus : sang-froid, vitesse, détente. Malus : éthique de travail.'
+
+entourages:
+  involved_parents:
+    label: Parents très présents
+    description: 'Une famille derrière toi à chaque match. Bonus : éthique de travail, sang-froid.'
+  single_mother:
+    label: Mère seule
+    description: 'Elle se sacrifie pour ton rêve. Bonus : éthique de travail, leadership, sang-froid.'
+  former_player_brother:
+    label: Grand frère ancien joueur
+    description: 'Il a joué en fac et te transmet tout. Bonus : QI basket, tir, défense.'
+  aau_mentor:
+    label: Coach AAU mentor
+    description: 'Un coach de circuit qui croit en toi. Bonus : QI basket, dribble, tir à 3 points.'
+  distant_family:
+    label: Famille distante
+    description: 'Le basket, tu t’y es mis seul. Bonus : leadership. Malus : sang-froid.'
+
+backgrounds:
+  modest:
+    label: Modeste
+    description: 'Peu de moyens, beaucoup de caractère. Bonus : éthique de travail, sang-froid, leadership.'
+  middle:
+    label: Classe moyenne
+    description: 'Une famille qui soutient sans excès. Bonus : QI basket, éthique de travail.'
+  wealthy:
+    label: Aisé
+    description: "Coachs privés depuis l'enfance. Bonus : technique et adresse. Malus : éthique de travail."
+
+cast:
+  coach: Ton coach
+  parent: Ta famille
+  mother: Ta mère
+  brother: Ton grand frère
+  mentor: Ton coach AAU
+  teammate: Un coéquipier
+  rival: Tyrell Banks
+  teacher: Ta professeure
+  friend: Ton meilleur pote
+  trainer: Le préparateur
+  agent: Ton agent
+  reporter: Une journaliste
+
+# Textes propres à une nation : remplacent la clé du même nom pour un joueur de cette nation.
+byNation:
+  FR:
+    international:
+      team: Équipe de France
+    cast:
+      mentor: Ton éducateur
+    creation:
+      origin:
+        birthPlaceHint: Tu commenceras au club de basket de ta ville.
+    entourages:
+      aau_mentor:
+        label: Éducateur de quartier
+        description: "L'éducateur du city stade, qui croit en toi plus que personne. Bonus : QI basket, dribble, tir à 3 points."
+      former_player_brother:
+        label: Grand frère ancien joueur
+        description: 'Il a joué en Nationale et te transmet tout. Bonus : QI basket, tir, défense.'
+
+# Personnages des textes quand aucun nom n'est connu.
+people:
+  coachGeneric: ton coach
+  arenaGeneric: la salle

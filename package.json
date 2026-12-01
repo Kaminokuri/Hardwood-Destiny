@@ -1,11 +1,11 @@
 {
   "name": "hardwood-destiny",
-  "version": "2.2.4",
+  "version": "2.3.0",
   "private": true,
   "type": "module",
   "description": "Simulateur de carrière de basketteur par choix successifs.",
   "hardwood": {
-    "codename": "Giran"
+    "codename": "Bacterian"
   },
   "packageManager": "pnpm@12.8.1",
   "engines": {

@@ -1,0 +1,85 @@
+# Joueur : attributs, profil, état, relations, rôles, statistiques.
+attributeGroups:
+  shooting: Tir
+  offense: Attaque
+  defense: Défense
+  rebounding: Rebond
+  physical: Physique
+  mental: Mental
+
+attributes:
+  closeShot: Tir proche
+  midRange: Mi-distance
+  threePoint: Tir à 3 points
+  freeThrow: Lancers francs
+  finishing: Finition
+  dunk: Dunk
+  ballHandling: Dribble
+  passing: Passe
+  postMoves: Jeu au poste
+  perimeterD: Défense extérieure
+  interiorD: Défense intérieure
+  steal: Interceptions
+  block: Contres
+  offReb: Rebond offensif
+  defReb: Rebond défensif
+  speed: Vitesse
+  acceleration: Accélération
+  vertical: Détente
+  strength: Force
+  stamina: Endurance
+  basketballIQ: QI basket
+  composure: Sang-froid
+  workEthic: Éthique de travail
+  leadership: Leadership
+
+profile:
+  badge: Profil de départ
+  badgeCurrent: Profil
+  age: '{{age}} ans'
+  overall: Note
+  position: Poste
+  birthPlace: Naissance
+  background: Milieu
+  lifestyle: Style de vie
+  entourage: Entourage
+  hand: Main
+  wingspan: Envergure
+  standingReach: Hauteur de main
+  body: Morphologie
+
+levels:
+  varsity: Varsity
+  jv: JV
+
+roles:
+  bench: Remplaçant
+  rotation: Rotation
+  starter: Titulaire
+  star: Star de l'équipe
+
+stats:
+  games: MJ
+  min: MIN
+  pts: PTS
+  reb: REB
+  ast: PD
+  stl: INT
+  blk: CTR
+  tov: BP
+  fgPct: '%TIRS'
+  tpPct: '%3PTS'
+  ftPct: '%LF'
+
+status:
+  morale: Moral
+  fatigue: Fatigue
+  reputation: Réputation
+  image: Image
+
+relations:
+  coach: Coach
+  family: Famille
+  teammates: Coéquipiers
+  teachers: Profs
+  mentor: Mentor

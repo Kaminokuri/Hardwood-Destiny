@@ -2,7 +2,7 @@ import { balance } from '@hd/data';
 import { successChance } from '../events/check';
 import { matches } from '../events/conditions';
 import { currentStep, phaseCalendar } from '../events/context';
-import { transferChoices, type CollegeState } from '../career/college';
+import { transferChoices, type CollegeState } from '../career/us/college';
 import { afterStep, endOfYear, enterGLeague } from '../career/transitions';
 import {
   detectTeamChange,
@@ -11,8 +11,8 @@ import {
   tradeReason,
   type TeamChange,
 } from '../career/teamChange';
-import { runDraft } from '../career/draftNight';
-import { healInjury, inflictInjury, rollInjury } from '../career/injury';
+import { runDraft } from '../career/pro/draftNight';
+import { healInjury, inflictInjury, rollInjury } from '../career/pro/injury';
 import {
   declineNationalTeam,
   openNationalTeamInvite,
@@ -30,8 +30,8 @@ import {
   teamStrength,
   tradeDestination,
   type FreeAgencyOffer,
-} from '../career/nba';
-import type { Contract } from '../career/pro';
+} from '../career/pro/nba';
+import type { Contract } from '../career/pro/pro';
 import {
   NEGOTIATION_CHECK,
   NEGOTIATION_RAISE,
@@ -46,7 +46,7 @@ import {
   switchShoeBrand,
   type SponsorContract,
   type SponsorOffer,
-} from '../career/sponsors';
+} from '../career/pro/sponsors';
 import { nextSeason } from './season';
 import { record as recordLedger } from '../player/finances';
 import { EXHAUSTION, applyEffects } from '../events/effects';
@@ -65,7 +65,7 @@ import {
 import { develop } from '../player/progression';
 import { commitChoices, prospectScore, updateRecruiting, type Tier } from '../player/recruiting';
 import { schoolChoices, transferTarget, type School } from '../player/school';
-import { euroCoaching, euroExposure } from '../career/europe';
+import { euroCoaching, euroExposure } from '../career/europe/europe';
 import {
   acceptAcademyOffer,
   academyOffers,
@@ -74,8 +74,8 @@ import {
   youthClubChoices,
   type AcademyOffer,
   type YouthClubChoice,
-} from '../career/formation';
-import { acceptEuroOffer, euroOffers, loanOffers, type EuroOffer } from '../career/contracts';
+} from '../career/europe/formation';
+import { acceptEuroOffer, euroOffers, loanOffers, type EuroOffer } from '../career/europe/contracts';
 import {
   FINAL_MVP,
   cupLine,
@@ -88,8 +88,8 @@ import {
   regularSeasonRank,
   simulateCup,
   TROPHY_NIGHT_AWARDS,
-} from '../career/europeSeason';
-import { worldOf } from '../career/europe';
+} from '../career/europe/europeSeason';
+import { worldOf } from '../career/europe/europe';
 import { MINUTES_BY_ROLE } from '../season/role';
 import { objectiveEffects } from '../season/objectives';
 import {

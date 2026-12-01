@@ -1,0 +1,183 @@
+# Partie : tours, saisons, objectifs, tableau de carrière, changements d'équipe, fin de carrière.
+objectives:
+  title: Objectif du coach
+  ppg: '{{target}} points par match'
+  playoffs: Qualifier l'équipe pour les playoffs
+  gpa: 'Garder une moyenne de {{target}}'
+  starter: Gagner une place de titulaire
+  met: Objectif atteint
+  missed: Objectif manqué
+
+careerTable:
+  tableTitle: Carrière saison par saison
+  swipeHint: 'Fais glisser le tableau pour voir les statistiques →'
+  season: Saison
+  team: Équipe
+  level: Niveau
+  playoffs: Playoffs
+  total: Total
+  levels:
+    high_school: Lycée
+    ncaa: NCAA
+    g_league: G League
+    nba: NBA
+    fr_youth: Jeunes
+    euro_pro: Europe
+    international: Sélections
+
+game:
+  choice: 'Choix {{number}}'
+  confirm: Valider ce choix
+  continue: Continuer
+  success: Réussite
+  failure: Échec
+  odds:
+    favorable: Favorable
+    uncertain: Incertain
+    risky: Risqué
+  unavailable: Non disponible
+  exhausted: 'Épuisé : risque de blessure'
+  profile: Profil
+  play: Jouer
+  endTitle: À suivre…
+  context: '{{year}} · {{level}} · {{role}} · {{age}} ans'
+  contextPreseason: '{{year}} · {{season}} · {{age}} ans'
+  week: Tes matchs de la semaine
+  playoffsTitle: Playoffs
+  weekAverage: 'Moyenne : {{pts}} pts · {{reb}} reb · {{ast}} pd'
+  win: V
+  loss: D
+  featured: Match décisif
+  progression: Progression
+  overall: 'Note {{before}} → {{after}}'
+  endText: Cette partie est terminée.
+  record: 'Bilan {{wins}}-{{losses}}'
+
+teams:
+  highSchool: '{{city}} High'
+  communityCollege: '{{city}} College'
+  # Clubs amateurs français : nom généré à partir de la ville (variante stable pour chaque ville).
+  amateur:
+    '0': '{{city}} Basket'
+    '1': 'US {{city}}'
+    '2': 'AS {{city}} Basket'
+    '3': 'Basket Club {{city}}'
+
+teamChange:
+  titles:
+    trade: Transféré !
+    signed: Nouveau contrat
+    nba: Bienvenue en NBA
+    g_league: Direction la G League
+    europe: Cap sur l'Europe
+    club: Nouveau club
+    loan: Prêté pour une saison
+    loan_return: Retour de prêt
+    college: Cap sur l'université
+    college_transfer: Nouvelle université
+    school: Nouveau lycée
+  from: 'Tu quittes {{team}}'
+  role: 'Rôle attendu : {{role}}'
+  counterpart: 'En échange : {{name}} rejoint ton ancienne équipe'
+  contract: 'Contrat : {{amount}} par an · {{count}} saison(s)'
+  reasons:
+    minutes: Tu manquais de temps de jeu. Ton agent a obtenu un nouveau départ.
+    contender: Une équipe qui vise le titre voulait un joueur comme toi.
+    rebuild: Ton équipe se reconstruit et mise sur la jeunesse.
+    salary: Raisons financières. Ton équipe devait libérer de la masse salariale.
+  continue: C'est parti
+
+end:
+  title: Fin de carrière
+  retiredAt: 'Retraite à {{age}} ans · saison {{season}}'
+  overseasAt: "Départ à l'étranger à {{age}} ans · saison {{season}}"
+  reasons:
+    choice: Ta décision.
+    age: À 42 ans, le corps dit stop.
+    no_offers: "Plus aucune équipe NBA n'a voulu de toi."
+    g_league: "Cinq saisons de G League sans contrat NBA : l'étranger t'ouvre ses portes."
+  nbaSeasons: '{{count}} saison(s) en NBA'
+  noNba: "Tu n'as jamais joué en NBA."
+  careerLine: '{{pts}} points, {{reb}} rebonds et {{ast}} passes en {{games}} matchs NBA'
+  averages: '{{pts}} pts · {{reb}} reb · {{ast}} pd par match'
+  earned: 'Gains en carrière : {{amount}}'
+  cash: 'Patrimoine : {{amount}}'
+  degree: Diplômé de l'université
+  legacyTitle: Héritage
+  planB: Et après ?
+  newCareer: Nouvelle carrière
+  legacy:
+    hall_of_fame: Hall of Fame
+    all_star: All-Star
+    starter: Titulaire respecté
+    journeyman: Globe-trotter de la ligue
+    cup_of_coffee: Passage éclair
+    euro_legend: Légende européenne
+    euro_star: Star en Europe
+    euro_pro: Pro reconnu en Europe
+    never_made_it: Le rêve inachevé
+  legacyText:
+    hall_of_fame: "Ton maillot est retiré, ton nom entre au Hall of Fame de Springfield. Tu fais partie de l'histoire du jeu."
+    all_star: 'Les fans se souviendront de tes sélections au All-Star Game. Une très belle carrière.'
+    starter: 'Une longue carrière, respectée par tous les vestiaires où tu es passé.'
+    journeyman: 'Plusieurs saisons en NBA, plusieurs maillots. Tu as fait ta place dans la meilleure ligue du monde.'
+    cup_of_coffee: "Un passage rapide en NBA. Peu de joueurs peuvent dire qu'ils l'ont fait."
+    euro_legend: "Ton nom résonne dans toutes les salles d'Europe. Les plus grands clubs du continent se souviendront de toi."
+    euro_star: 'Titres, distinctions, salles pleines : tu as été une star des parquets européens.'
+    euro_pro: 'De longues saisons au plus haut niveau européen. Une carrière solide, respectée partout.'
+    never_made_it: "La NBA ne t'a jamais ouvert ses portes. Mais ton parcours t'a construit."
+  reconversion:
+    overseas: "Tu deviens une star à l'étranger : contrats confortables, salles pleines, et une autre vie de basketteur."
+    coach: "Ton QI basket et ton leadership te mènent sur un banc. D'assistant à coach principal, tu transmets."
+    broadcaster: 'Les chaînes se battent pour toi. Consultant vedette, ta voix accompagne les grands matchs.'
+    business: 'Franchises de restaurants, immobilier, parts dans une équipe : tu fais fructifier ta fortune.'
+    foundation: 'Ta fondation change des vies dans ta ville natale : terrains, bourses scolaires, centres pour les jeunes.'
+    trainer: 'Tu ouvres ta salle et entraînes les jeunes de ta ville. Ton éthique de travail devient ta méthode.'
+    teacher: 'Ton diplôme en poche, tu deviens professeur et coach de lycée. Tu inspires une nouvelle génération.'
+    regular_job: "Le basket s'éloigne. Tu trouves un emploi stable et tu racontes tes souvenirs aux plus jeunes."
+    broke: "L'argent est parti aussi vite qu'il est venu : train de vie, entourage, mauvais placements. Il faut tout reconstruire."
+
+# Intitulés exacts des titres, selon la compétition (bilans de saison, palmarès, célébrations).
+titles:
+  won: '{{title}} !'
+  generic: 'Champion · {{league}}'
+  league:
+    fr_u15: Champion régional U15
+    fr_u15_elite: Champion de France U15 Élite
+    fr_u18: Champion régional U18
+    fr_u18_elite: Champion de France U18 Élite
+    fr_nm3: Champion de Nationale 3
+    fr_nm2: Champion de Nationale 2
+    fr_espoirs: Champion de France Espoirs
+    fr_nm1: Champion de Nationale 1
+    fr_elite2: Champion d'ÉLITE 2
+    fr_betclic: Champion de France (Betclic ÉLITE)
+
+season:
+  summaryTitle: 'Bilan de saison {{year}}'
+  record: '{{wins}} victoires, {{losses}} défaites'
+  playoffsMissed: Pas qualifié pour les playoffs
+  playoffsRound: 'Éliminé au tour {{round}} des playoffs'
+  champion: Champion d'État !
+  gLeagueChampion: Champion de G League !
+  careerTitle: Statistiques en carrière
+  noSeason: Aucune saison terminée pour l'instant.
+  current: Saison en cours
+
+schoolYears:
+  u15: U15
+  u16: U16
+  u17: U17
+  u18: U18
+  draft: Draft
+  pro: Pro
+  postgrad: Post-bac
+  graduate: Graduate
+  freshman: Freshman
+  sophomore: Sophomore
+  junior: Junior
+  senior: Senior
+
+career:
+  season: 'Saison {{season}}'
+  seed: 'Graine : {{seed}}'

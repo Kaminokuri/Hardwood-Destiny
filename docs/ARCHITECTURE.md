@@ -30,33 +30,45 @@
 
 ## Structure du dépôt
 
+Principe : le **code** est rangé par domaine, les **données et le contenu** par pays (code ISO en
+minuscules : `us`, `fr`, `es`…), pour qu'un nouveau pays s'ajoute dans son propre dossier.
+
 ```
 hardwood-destiny/
 ├─ packages/
-│  ├─ engine/            # moteur de simulation (aucune dépendance d'affichage)
-│  │  ├─ src/core/       # état, RNG, boucle de tours, machine de phases
-│  │  ├─ src/player/     # attributs, croissance, progression, blessures
-│  │  ├─ src/sim/        # simulation de matchs et de saisons, moments décisifs
-│  │  ├─ src/events/     # sélection des événements, conditions, effets
-│  │  ├─ src/economy/    # argent, dépenses, contrats, sponsors
-│  │  ├─ src/career/     # lycée, NCAA, draft, G League, NBA, retraite
-│  │  └─ src/save/       # sérialisation, migrations, contrôle d'intégrité
-│  ├─ data/              # données de référence + schémas Zod
-│  │  ├─ schemas/
-│  │  ├─ leagues/        # règles par ligue et par saison (NBA, G League, NCAA, lycée)
-│  │  ├─ teams/          # équipes (identifiants et attributs, SANS les noms)
-│  │  ├─ brands/
-│  │  └─ packs/real/     # tous les noms réels (équipes, ligues, marques, trophées…)
-│  ├─ content/           # événements narratifs
-│  │  ├─ events/         # structure des événements (YAML)
-│  │  └─ locales/fr/     # textes français (UI + événements)
-│  └─ ui-kit/            # (plus tard) composants partagés web / mobile
-├─ apps/
-│  └─ web/               # application React
-├─ tools/
-│  ├─ build-content/     # compilation YAML → JSON + validation
-│  ├─ import-data/       # scripts d'import des équipes (NCAA, lycées)
-│  └─ balance-sim/       # simule des milliers de carrières, sort des statistiques
+│  ├─ engine/                  # moteur de simulation (aucune dépendance d'affichage)
+│  │  ├─ src/core/             # état, RNG, boucle de tours, calendrier, nations et monnaies
+│  │  ├─ src/player/           # création, attributs, croissance, progression, scolarité, argent
+│  │  ├─ src/season/           # saisons, matchs simulés, rôles, objectifs
+│  │  ├─ src/events/           # schéma, sélection, conditions, effets, scènes
+│  │  ├─ src/career/           # transitions entre phases, changements d'équipe, sélections nationales
+│  │  │  ├─ us/                # parcours américain : universités
+│  │  │  ├─ europe/            # parcours européen : formation, clubs, ligues, contrats, saisons
+│  │  │  └─ pro/               # draft, G League et NBA, contrats, sponsors, blessures
+│  │  ├─ src/legacy/           # palmarès, points, badges, héritage, profil global
+│  │  ├─ src/modes/            # Défi du jour, quêtes, boutique, défi entre amis
+│  │  ├─ src/save/             # sérialisation, migrations, stockage
+│  │  └─ test/                 # tests, rangés comme le code (core, us, europe, pro, meta)
+│  ├─ data/                    # données de référence + schémas Zod
+│  │  ├─ nations/<pays>/       # lieux, noms, clubs, lycées, universités, personnes réelles du pays
+│  │  ├─ brands/               # marques (sponsors)
+│  │  ├─ balance/              # réglages d'équilibre
+│  │  └─ packs/real/           # noms réels, logos déposés (logos/<pays>/<championnat>/) et allégés (logos-web/)
+│  └─ content/                 # contenu narratif
+│     ├─ src/events/           # structure des événements : calendar.yaml, us/, fr/, shared/
+│     ├─ src/locales/fr/       # textes français : ui/ (interface, par thème), events/ (us, fr, shared), geo.yaml
+│     └─ balance/              # simulations d'équilibre (milliers de carrières)
+├─ apps/web/src/               # application React
+│  ├─ components/              # panneaux et composants réutilisables
+│  ├─ game/                    # écrans de partie (tour, résultat, bilans, fin de carrière)
+│  ├─ screens/                 # accueil, création, badges, galerie, quêtes, boutique
+│  ├─ hooks/                   # noms d'équipes, textes d'événements, notes, finances…
+│  ├─ share/                   # carte de partage et lien de défi
+│  ├─ save/                    # sauvegarde Ironman et profil (IndexedDB)
+│  ├─ lib/                     # mise en forme (nombres, argent, typographie, drapeaux)
+│  ├─ theme/                   # couleurs des personnages et maillots
+│  └─ styles/                  # base, composants, écrans, création, partie, profil (ordre dans index.css)
+├─ tools/                      # vérification de version, logos
 ├─ docs/
 ├─ CHANGELOG.md
 ├─ ROADMAP.md
@@ -130,18 +142,18 @@ Les transitions autorisées et leurs conditions (âge, éligibilité) sont décr
 - `core/nation.ts` : première phase d'une nation (`firstPhase`), monnaie (`homeCurrency`, `phaseCurrency`,
   `convert`) et nation hôte (`hostNation` : un Français au lycée ou en NCAA joue sur les données américaines).
 - Filière française : `FR_YOUTH` (U15 → U18 : club amateur, Pôle Espoirs, centre de formation, INSEP),
-  puis `EURO_PRO` (Espoirs, championnats français, clubs étrangers). État du joueur : `career/europe.ts`.
-- Monde européen (`career/leagues.ts`) : part de `data/teams/europe.json` (saison réelle) puis simule
+  puis `EURO_PRO` (Espoirs, championnats français, clubs étrangers). État du joueur : `career/europe/europe.ts`.
+- Monde européen (`career/europe/leagues.ts`) : part des clubs réels (`data/nations/<pays>/clubs.json`) puis simule
   chaque saison classements, montées et descentes, force des clubs et coupes d'Europe ; il est sauvegardé
   dans la partie (`state.world`).
-- Ajouter une nation : son dossier `data/nations/<code>/` (lieux, noms), son enregistrement dans
+- Ajouter une nation : son dossier `data/nations/<code>/` (lieux, noms, clubs), son enregistrement dans
   `data/src/index.ts`, sa filière dans `core/nation.ts`, puis `playable: true` dans `nations.json` quand elle
   est complète (le moteur accepte toute nation dont les données existent ; l'interface ne propose que les
   nations publiées).
 
 ## Format d'un événement
 
-La structure (`content/events/high_school/tryouts.yaml`) :
+La structure (`content/src/events/us/high_school/tryouts.yaml`) :
 
 ```yaml
 id: hs.tryout_varsity
@@ -161,7 +173,7 @@ options:
   # … c, d
 ```
 
-Les textes (`content/locales/fr/events/high_school.yaml`) :
+Les textes (`content/src/locales/fr/events/us/high_school.yaml`) :
 
 ```yaml
 hs.tryout_varsity:
@@ -176,7 +188,8 @@ Une faute de frappe fait échouer les tests au lieu de planter le jeu.
 
 ## Traduction (i18n)
 
-- `content/locales/<langue>/` : `ui.yaml` (interface) et `events/*.yaml` (narration).
+- `content/src/locales/<langue>/` : `ui/*.yaml` (interface, un fichier par thème, fusionnés dans l'espace
+  `ui`), `events/**/*.yaml` (narration, par pays) et `geo.yaml` (lieux).
 - Paramètres nommés (`{{team}}`, `{{points}}`), pluriels et **contexte de genre** (i18next) :
   les textes pourront s'accorder au féminin quand la WNBA arrivera.
 - Les noms (équipes, marques…) passent par le pack de noms, jamais directement dans les phrases.
@@ -187,7 +200,7 @@ Une faute de frappe fait échouer les tests au lieu de planter le jeu.
 - `data/packs/real/fr.json` (et plus tard `en.json`) associe identifiant → nom affiché, abréviation, surnom.
 - Remplacer les noms réels = créer `packs/alt/` et changer une ligne de configuration.
 - Même principe pour les **personnes réelles** (joueurs, staff, agents) : leurs rattachements (équipe, saison,
-  rôle) sont dans `data/people/`, leurs noms dans `packs/real/people.json`. Voir [DATA_MODEL.md](DATA_MODEL.md).
+  rôle) sont dans `data/nations/<pays>/people.json`, leurs noms dans `packs/real/names.json`. Voir [DATA_MODEL.md](DATA_MODEL.md).
 
 ## Sauvegarde Ironman
 

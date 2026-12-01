@@ -1,11 +1,11 @@
 import type { GameState, TeamChange } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { TeamLogo } from '../components/TeamLogo';
-import { formatMoney } from '../money';
-import { useCollegeName } from './useCollegeName';
-import { useQuietFocus } from './useQuietFocus';
-import { useSchoolName } from './useSchoolName';
-import { useTeamName } from './useTeamName';
+import { formatMoney } from '../lib/money';
+import { useCollegeName } from '../hooks/useCollegeName';
+import { useQuietFocus } from '../hooks/useQuietFocus';
+import { useSchoolName } from '../hooks/useSchoolName';
+import { useTeamName } from '../hooks/useTeamName';
 
 const ICON: Record<TeamChange['kind'], string> = {
   trade: '🔁',

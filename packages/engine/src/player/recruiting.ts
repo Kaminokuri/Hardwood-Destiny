@@ -3,7 +3,7 @@ import { balance } from '@hd/data';
 import type { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
 import { NO_PASS_NO_PLAY_GPA, QUALIFIER_GPA } from './academics';
-import { pickCollege } from '../career/college';
+import { pickCollege } from '../career/us/college';
 
 /** Niveaux d'université (les vraies universités arrivent avec la NCAA, en 0.8). */
 export const TIERS = ['power', 'mid_major', 'low_major', 'd2', 'juco'] as const;

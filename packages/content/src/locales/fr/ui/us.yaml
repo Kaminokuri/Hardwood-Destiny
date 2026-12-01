@@ -1,0 +1,222 @@
+# Parcours américain : lycées, recrutement, scolarité, université, draft, NBA, récompenses.
+colleges:
+  generic:
+    d2: Université de Division II
+    juco: Fac communautaire
+  # Dans une phrase : « Bienvenue à ta fac de Division II ».
+  inText:
+    d2: ta fac de Division II
+    juco: ta fac communautaire
+  tiers:
+    power: Grande conférence
+    mid_major: Mid-major
+    low_major: Petite conférence
+    d2: Division II
+    juco: JUCO
+  stay: 'Rester à {{college}}'
+
+ncaa:
+  panelTitle: Université
+  conference: Conférence
+  eligibility: Éligibilité
+  seasonsLeft: '{{count}} saison(s) restante(s)'
+  redshirt: Année de redshirt (sans match)
+  redshirtUsed: Redshirt utilisé
+  draft: Projection draft
+  nil: NIL et partage de revenus
+  perMonth: '{{amount}} par mois'
+  context: '{{year}} · {{college}} · {{role}} · {{age}} ans'
+  contextPreseason: '{{year}} · {{college}} · {{season}} · {{age}} ans'
+  rounds:
+    '1': 1er tour
+    '2': 2e tour
+    '3': Sweet Sixteen
+    '4': Elite Eight
+    '5': Final Four
+    '6': Finale
+  conferenceTournament: Tournoi de conférence
+  tournamentMissed: Pas de March Madness
+  tournamentReached: 'March Madness : {{round}}'
+  champion: Champion NCAA !
+  conferenceChampion: Champion de conférence
+
+pro:
+  panelTitle: Carrière pro
+  draftResult: '{{round}} tour, {{pick}}e choix · {{team}}'
+  draftResultFirst: '1er choix de la draft · {{team}}'
+  undrafted: Non drafté
+  round1: 1er
+  round2: 2e
+  contract: Contrat
+  salary: '{{amount}} par an'
+  years: '{{count}} an(s)'
+  guaranteed: garanti
+  notGuaranteed: non garanti
+  gLeagueTeam: Équipe de G League
+  callUps: 'Appels en NBA cette saison : {{count}}'
+  draftNightTitle: Soirée de draft
+  draftContext: 'Draft {{year}} · {{age}} ans'
+  gLeagueContext: 'G League · {{team}} · {{role}} · {{age}} ans'
+  gLeagueContextPreseason: 'G League · {{team}} · {{season}} · {{age}} ans'
+  kinds:
+    rookie_scale: Contrat rookie (1er tour)
+    second_round: Contrat de second tour
+    two_way: Contrat two-way
+    exhibit_10: Contrat Exhibit 10
+    g_league: Contrat G League
+    standard: Contrat NBA standard
+    max: Contrat max
+    ten_day: Contrat de 10 jours
+  yearsLeft: '{{count}} saison(s) restante(s)'
+  nbaContext: 'NBA · {{team}} · {{role}} · {{age}} ans'
+  nbaContextPreseason: 'NBA · {{team}} · {{season}} · {{age}} ans'
+  injured: "Blessé : encore {{count}} match(s) d'absence"
+  injury:
+    minor: "Blessure légère : {{count}} match(s) d'absence"
+    moderate: "Blessure sérieuse : {{count}} matchs d'absence"
+    severe: "Blessure grave : {{count}} matchs d'absence. Ton physique en garde des séquelles."
+  traded: 'Transféré chez les {{team}}'
+  contractSigned: 'Contrat signé : {{kind}} · {{team}}'
+  contractDetail: '{{amount}} par an · {{count}} an(s) à partir de {{season}}'
+  offerDetail: '{{amount}} par an · {{count}} an(s)'
+  ambition:
+    contender: Prétendant au titre
+    playoff: Équipe de playoffs
+    rebuilding: En reconstruction
+  exits:
+    overseas: Partir jouer à l'étranger
+    retire: Prendre ta retraite
+  exitDetail:
+    overseas: Un gros contrat en Europe ou en Asie, loin de la NBA.
+    retire: Raccrocher les baskets et passer à la suite.
+  noOffer: "Aucune équipe NBA ne t'a fait d'offre."
+  awardsTitle: Palmarès
+  endOverseas: "Tu pars jouer à l'étranger : une nouvelle vie de basketteur commence loin de la NBA."
+  endRetired: Tu raccroches les baskets.
+
+awards:
+  all_star: All-Star
+  mvp: MVP
+  all_nba: All-NBA
+  roy: Rookie de l'année
+  dpoy: Défenseur de l'année
+  sixth_man: Meilleur 6e homme
+  champion: Champion NBA
+  finals_mvp: MVP des Finales
+  dunk_contest: Vainqueur du concours de dunks
+  three_point_contest: Vainqueur du concours à 3 points
+  all_star_mvp: MVP du All-Star Game
+  leaders_cup_champion: Vainqueur de la Leaders Cup
+  euro_mvp: MVP du championnat
+  euro_all_league: Cinq majeur du championnat
+  euro_young: Meilleur jeune du championnat
+  euro_dpoy: Meilleur défenseur du championnat
+  euro_all_star: All-Star du championnat
+  euroleague_champion: Vainqueur de l'EuroLeague
+  eurocup_champion: Vainqueur de l'EuroCup
+  bcl_champion: Vainqueur de la BCL
+  fiba_europe_cup_champion: Vainqueur de la FIBA Europe Cup
+  euroleague_final_four_mvp: MVP du Final Four de l'EuroLeague
+  eurocup_finals_mvp: MVP des finales de l'EuroCup
+  bcl_final_four_mvp: MVP du Final Four de la BCL
+  fiba_europe_cup_finals_mvp: MVP des finales de la FIBA Europe Cup
+  earned: 'Distinction : {{award}} !'
+
+nba:
+  champion: Champion NBA !
+  eliminated: 'Éliminé en {{round}}'
+  missed: Pas qualifié pour les playoffs
+  playoffLine: 'Playoffs : {{pts}} pts, {{reb}} reb, {{ast}} passes en {{games}} matchs'
+  rounds:
+    '1': premier tour
+    '2': demi-finale de conférence
+    '3': finale de conférence
+    '4': Finales NBA
+
+draft:
+  lottery: à la loterie (top 14)
+  first_round: au premier tour
+  second_round: au second tour
+  undrafted: non drafté
+  short:
+    lottery: Loterie
+    first_round: 1er tour
+    second_round: 2e tour
+    undrafted: Non drafté
+
+schools:
+  localPublic: '{{city}} High School'
+  localCatholic: '{{city}} Catholic High School'
+  types:
+    national_prep: Prep school nationale
+    private: Lycée privé
+    public: Lycée public
+  profile:
+    coaching: Encadrement
+    exposure: Exposition
+    level: Niveau
+    depth: Concurrence
+  locked: Ne te recrute pas (encore)
+  lockedTuition: Trop cher pour ta famille
+  scholarship: Bourse
+  tuition: 'Frais : {{amount}} $/an'
+  free: Gratuit
+
+focus:
+  basketball: Basket avant tout
+  balanced: Équilibre
+  academics: Études d'abord
+
+eligibility:
+  qualifier: Éligible NCAA
+  redshirt: Redshirt académique
+  nonqualifier: Non qualifié NCAA
+
+tiers:
+  power: Université d'une grande conférence
+  mid_major: Université mid-major
+  low_major: Petite université de Division I
+  d2: Université de Division II
+  juco: Fac communautaire (JUCO)
+  prep_year: Une année de prep school
+  no_college: Pas d'université
+  short:
+    power: Grande conférence
+    mid_major: Mid-major
+    low_major: Petite D1
+    d2: Division II
+    juco: JUCO
+    prep_year: Prep school
+    no_college: Aucune
+
+recruiting:
+  stars: '{{count}} étoile(s)'
+  unranked: Non classé
+  offers: Offres
+  noOffers: Aucune offre pour l'instant
+  committed: 'Engagé : {{target}}'
+  newOffer: 'Nouvelle offre : {{tier}}'
+  starsUp: 'Recrutement : {{before}} → {{after}} étoiles'
+
+academicsPanel:
+  title: Scolarité et recrutement
+  gpa: Moyenne (GPA)
+  focus: Priorité
+  core: 'Moyenne sur le lycée : {{gpa}}'
+  school: Lycée
+  ineligible: "Moyenne sous 2,0 : tu n'as pas pu jouer cette semaine."
+  gpaChange: 'Moyenne {{before}} → {{after}}'
+  # Scolarité en France : moyenne générale sur 20.
+  grade: Moyenne générale
+  gradeValue: '{{grade}}/20'
+  gauge: GPA
+  gaugeFr: Moy.
+
+# Suivi du recrutement américain d'un jeune joueur européen.
+ncaaInterest:
+  title: Universités américaines
+  none: "Aucune université ne te suit pour l'instant. Progresse (une note autour de {{level}}) pour attirer les recruteurs américains."
+  unknown: Une université s'intéresse à toi…
+  knownDetail: Bourse possible cet été, si tu n'as pas signé de contrat pro
+  rumoredDetail: Un recruteur est venu te voir. Continue à progresser pour qu'elle se dévoile
+  hint: Une bourse universitaire n'est possible que sans contrat professionnel, jusqu'à 20 ans.

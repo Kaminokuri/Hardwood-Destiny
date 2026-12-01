@@ -2,7 +2,7 @@ import { nations } from '@hd/data';
 import { CHALLENGE_KINDS, type Challenge, type ChallengeKind } from './challenge';
 import { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
-import { careerEpilogue } from '../career/epilogue';
+import { careerEpilogue } from '../legacy/epilogue';
 import { earnedBadges } from '../legacy/badges';
 import { careerHonours, groupHonours } from '../legacy/honours';
 import { careerScore } from '../legacy/score';

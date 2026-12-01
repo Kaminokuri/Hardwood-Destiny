@@ -122,10 +122,10 @@ Le registre `data/nations/nations.json` liste les nations affichées à la créa
 
 On n'affiche que le joueur et **un** autre personnage à la fois. Ce personnage porte un **vrai nom**,
 cohérent avec l'équipe et la saison en cours : un joueur ou un membre du staff de l'équipe, ou un véritable
-agent NBA. Toutes ces personnes sont dans des fichiers de données séparés (`data/people/`), avec leur rattachement.
+agent NBA. Toutes ces personnes sont dans des fichiers de données séparés (`data/nations/<pays>/people.json`), avec leur rattachement.
 
 ```ts
-interface Person {                  // data/people/*.json — aucune donnée de jeu dans le pack de noms
+interface Person {                  // data/nations/<pays>/people.json — aucune donnée de jeu dans le pack de noms
   id: PersonId                      // 'p.rich-paul'
   kind: 'player' | 'staff' | 'agent' | 'executive' | 'media'
   birthYear?: number                // sert à exclure les mineurs et à gérer les retraites

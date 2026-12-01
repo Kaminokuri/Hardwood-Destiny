@@ -6,17 +6,17 @@ import { AcademicsSchema } from '../player/academics';
 import { FinancesSchema, LedgerEntrySchema, ServiceIdSchema } from '../player/finances';
 import { CommitChoiceSchema, RecruitingSchema, TierSchema } from '../player/recruiting';
 import { SchoolChoiceSchema, SchoolSchema } from '../player/school';
-import { CollegeStateSchema, NcaaStateSchema } from '../career/college';
-import { ContractSchema, DraftResultSchema, ProStateSchema } from '../career/pro';
-import { FreeAgencyOfferSchema } from '../career/nba';
+import { CollegeStateSchema, NcaaStateSchema } from '../career/us/college';
+import { ContractSchema, DraftResultSchema, ProStateSchema } from '../career/pro/pro';
+import { FreeAgencyOfferSchema } from '../career/pro/nba';
 import { ChallengeSchema } from '../modes/challenge';
 import { DuelSchema } from '../modes/duel';
 import { InternationalStateSchema, TournamentRecordSchema } from '../career/international';
-import { SponsorContractSchema, SponsorOfferSchema, SponsorsStateSchema } from '../career/sponsors';
-import { EuropeStateSchema } from '../career/europe';
-import { WorldStateSchema } from '../career/leagues';
-import { AcademyOfferSchema, YouthClubChoiceSchema } from '../career/formation';
-import { EuroOfferSchema } from '../career/contracts';
+import { SponsorContractSchema, SponsorOfferSchema, SponsorsStateSchema } from '../career/pro/sponsors';
+import { EuropeStateSchema } from '../career/europe/europe';
+import { WorldStateSchema } from '../career/europe/leagues';
+import { AcademyOfferSchema, YouthClubChoiceSchema } from '../career/europe/formation';
+import { EuroOfferSchema } from '../career/europe/contracts';
 import { TeamChangeSchema } from '../career/teamChange';
 
 /** Version du format de l'état. À incrémenter (avec une migration) à chaque changement incompatible. */

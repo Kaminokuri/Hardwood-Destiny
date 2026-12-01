@@ -87,11 +87,12 @@ n'est qu'un épisode.)
 |         |             |     | 1.3     | Jackie Chun |
 |         |             |     | 2.1     | Ranfan      |
 |         |             |     | 2.2     | Giran       |
+|         |             |     | 2.3     | Bacterian   |
 
 Les versions suivantes continueront la liste (ordre approximatif, à vérifier au moment de nommer) :
-Bacterian, Général Blue, Arale, Upa, Bora, Tao Pai Pai, Karin,
-Baba la voyante, Tenshinhan, Chaozu, Piccolo Daimaô, Tambourine, Yajirobe, Kami-sama, Mr. Popo, Piccolo,
-Raditz, Gohan, Nappa, Vegeta, Freezer, Trunks, C-18, Cell, Buu…
+Colonel Silver, Général White, Murasaki, Hatchan, Général Blue, Arale, Upa, Bora, Tao Pai Pai, Karin,
+Baba la voyante, Dracula Man, Tenshinhan, Chaozu, Piccolo Daimaô, Tambourine, Cymbale, Yajirobe,
+Kami-sama, Mr. Popo, Piccolo, Raditz, Gohan, Nappa, Vegeta, Freezer, Trunks, C-18, Cell, Buu…
 
 Un personnage déjà utilisé ne peut pas revenir.
 

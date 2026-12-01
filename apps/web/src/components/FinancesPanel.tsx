@@ -1,7 +1,7 @@
 import { JOB_INCOME, SERVICE_COST, currencyOf, tuitionShare, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
-import { useLedgerLabel } from '../game/ledger';
-import { formatMoney, formatMoneyDelta } from '../money';
+import { useLedgerLabel } from '../hooks/ledger';
+import { formatMoney, formatMoneyDelta } from '../lib/money';
 
 /** Argent, services, petit boulot, frais de scolarité et dernières opérations. */
 export function FinancesPanel({ state }: { state: GameState }) {
