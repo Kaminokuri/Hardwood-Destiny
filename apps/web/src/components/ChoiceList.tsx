@@ -22,7 +22,10 @@ interface ChoiceListProps<T extends string> {
   columns?: boolean;
 }
 
-/** Liste d'options façon « A / B / C / D » de la vidéo de référence. */
+/**
+ * Choix du tour : de grands boutons centrés, l'étiquette (chances, prix, caractère) au-dessus du
+ * titre. Un clic choisit l'option.
+ */
 export function ChoiceList<T extends string>({
   options,
   value,
@@ -31,7 +34,7 @@ export function ChoiceList<T extends string>({
 }: ChoiceListProps<T>) {
   return (
     <div className={`choices ${columns ? 'choices-grid' : ''}`}>
-      {options.map((option, index) => (
+      {options.map((option) => (
         <button
           type="button"
           key={option.id}
@@ -40,20 +43,17 @@ export function ChoiceList<T extends string>({
           disabled={option.disabled}
           onClick={() => onChange(option.id)}
         >
-          <span className="choice-key">{option.prefix ?? String.fromCharCode(65 + index)}</span>
-          <span className="choice-body">
-            <strong className={option.icon ? 'logo-inline' : undefined}>
-              {option.icon}
-              {option.title}
-            </strong>
-            {option.description && <span>{option.description}</span>}
-            {option.extra}
-            {option.badge && (
-              <em className={`choice-badge ${option.badgeTone ? `tone-${option.badgeTone}` : ''}`}>
-                {option.badge}
-              </em>
-            )}
-          </span>
+          {option.badge && (
+            <em className={`choice-badge ${option.badgeTone ? `tone-${option.badgeTone}` : ''}`}>
+              {option.badge}
+            </em>
+          )}
+          <strong className={`choice-title ${option.icon ? 'logo-inline' : ''}`}>
+            {option.icon}
+            {option.title}
+          </strong>
+          {option.description && <span className="choice-text">{option.description}</span>}
+          {option.extra}
         </button>
       ))}
     </div>

@@ -119,6 +119,8 @@ export const SeasonRecordSchema = z.object({
   league: z.string().optional(),
   /** Europe : rang final de la saison régulière. */
   rank: z.number().int().min(1).optional(),
+  /** Valeur marchande estimée en fin de saison (depuis la 2.5 ; monnaie des finances). */
+  value: z.number().int().min(0).optional(),
   /** Europe : parcours en coupe d'Europe, et statistiques du joueur (depuis la 2.1). */
   cup: CupResultSchema.extend({ line: StatLineSchema.optional() }).optional(),
   /** Lycée de la saison (les lycées locaux n'ont pas d'identifiant dans le pack de noms). */

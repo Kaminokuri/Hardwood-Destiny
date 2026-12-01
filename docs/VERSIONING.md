@@ -89,6 +89,7 @@ n'est qu'un épisode.)
 |         |             |     | 2.2     | Giran          |
 |         |             |     | 2.3     | Bacterian      |
 |         |             |     | 2.4     | Colonel Silver |
+|         |             |     | 2.5     | Général White  |
 
 Les versions suivantes continueront la liste (ordre approximatif, à vérifier au moment de nommer) :
 Colonel Silver, Général White, Murasaki, Hatchan, Général Blue, Arale, Upa, Bora, Tao Pai Pai, Karin,

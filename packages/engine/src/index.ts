@@ -102,6 +102,7 @@ export {
 export { POSITIONS, type Position } from './player/positions';
 export { bodyAt, type Body, type Genetics } from './player/growth';
 export { overallRating } from './player/overall';
+export { playerValue } from './player/value';
 export {
   createPlayer,
   originPreview,

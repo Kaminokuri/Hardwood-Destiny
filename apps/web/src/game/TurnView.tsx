@@ -16,9 +16,8 @@ import {
   type TurnView as EngineTurnView,
 } from '@hd/engine';
 import type { TFunction } from 'i18next';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Badge } from '../components/Badge';
 import { TeamLogo } from '../components/TeamLogo';
 import { ChoiceList, type ChoiceOption } from '../components/ChoiceList';
 import { ProfileBars } from '../components/ProfileBars';
@@ -358,35 +357,35 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
   const collegeName = useCollegeName();
   const clubName = useClubName();
   const leagueName = useLeagueName();
-  const [selected, setSelected] = useState<OptionView['id'] | undefined>();
   const { event } = view;
   // Carrefour des 15 ans sans aucune proposition : le texte d'introduction change.
   const quiet =
     event.dynamic === 'academy_offers' &&
     !view.options.some((o) => o.academyOffer && !['trials', 'stay'].includes(o.academyOffer.kind));
 
-  // Raccourcis clavier : A-D pour choisir, Entrée pour valider.
+  // Raccourcis clavier : A-D choisissent directement l'option correspondante.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.repeat) return;
-      const key = e.key.toLowerCase();
-      const option = view.options.find((o) => o.id === key && o.available);
-      if (option) setSelected(option.id);
-      if (e.key === 'Enter' && selected) onChoose(selected);
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      const option = view.options.find((o) => o.id === e.key.toLowerCase() && o.available);
+      if (option) onChoose(option.id);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [view.options, selected, onChoose]);
+  }, [view.options, onChoose]);
+  const age = ageOn(
+    state.player.identity.birthDate,
+    state.clock.date ?? seasonStartDate(state.clock.season),
+  );
 
   // Convocation en sélection : l'événement propose de disputer le tournoi de l'été.
   const convocation = event.options.some((o) => o.effects.some((e) => 'nationalTeam' in e));
 
   return (
-    <section className="turn">
-      <Badge
-        label={t('game.choice', { number: String(view.number).padStart(2, '0') })}
-        title={text(`${event.id}.title`)}
-      />
+    <section className="turn turn-card">
+      <header className="turn-header">
+        {text(`${event.id}.title`)} · {t('card.ageShort', { age })}
+      </header>
       <p className="context-line">
         {contextLine(state, view.step.schoolYear, t, { club: clubName, league: leagueName })}
       </p>
@@ -405,7 +404,7 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
           {state.international.invite.year}
         </p>
       )}
-      <p className="caption">
+      <p className="turn-text">
         {quiet
           ? text(`${event.id}.textQuiet`)
           : i18n.exists(`events:${event.id}.variants.${view.step.schoolYear}`)
@@ -416,8 +415,8 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
         <p className="notice notice-error">{t('pro.noOffer')}</p>
       )}
       <ChoiceList
-        value={selected}
-        onChange={setSelected}
+        value={undefined}
+        onChange={onChoose}
         options={view.options.map((o): ChoiceOption<OptionView['id']> => {
           if (o.school) {
             return {
@@ -525,15 +524,6 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
           };
         })}
       />
-      <div className="actions">
-        <button
-          className="button"
-          disabled={!selected}
-          onClick={() => selected && onChoose(selected)}
-        >
-          {t('game.confirm')}
-        </button>
-      </div>
     </section>
   );
 }

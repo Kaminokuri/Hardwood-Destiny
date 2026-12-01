@@ -1,0 +1,167 @@
+/* Carte du choix et carte du résultat (2.5) : une seule carte blanche, le thème en en-tête, de
+   grands boutons centrés, un cadre coloré selon l'issue et des pastilles pour les effets.
+   Chargée après le thème « Parquet » : elle en reprend les jetons. */
+.turn-card,
+.result-card {
+  --ink: var(--card-ink);
+  --ink-soft: var(--card-ink-soft);
+  color: var(--card-ink);
+  background: var(--card);
+  border: 3px solid #b9a5e8;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  padding: 22px 26px 26px;
+  gap: 14px;
+}
+
+.result-card.is-success {
+  border-color: #e3b93c;
+}
+
+.result-card.is-failure {
+  border-color: #d9534f;
+}
+
+.result-card.is-neutral {
+  border-color: #2ab0a7;
+}
+
+.turn-header {
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.turn-text {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.turn-card .context-line,
+.turn-card .objective-line {
+  text-align: center;
+  color: var(--card-ink-soft);
+}
+
+/* Les choix : de grands boutons à contour, centrés, l'étiquette au-dessus du titre. */
+.turn-card .choices {
+  gap: 12px;
+}
+
+.turn-card .choice {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  padding: 16px 18px;
+  background: var(--card);
+  border: 2px solid #ddd3ca;
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.turn-card .choice:hover:not(:disabled) {
+  border-color: var(--card-ink);
+  transform: none;
+}
+
+.turn-card .choice-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.turn-card .choice-text {
+  color: var(--card-ink-soft);
+  font-size: 0.92rem;
+}
+
+.turn-card .choice-badge {
+  align-self: center;
+  margin: 0;
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #7a4fd1;
+  background: #f1ebfc;
+  border: 1.5px solid #b9a5e8;
+  border-radius: 999px;
+  padding: 1px 12px;
+}
+
+.turn-card .choice-badge.tone-favorable {
+  color: #2f7d4f;
+  background: #e8f6ee;
+  border-color: #8fd0a8;
+}
+
+.turn-card .choice-badge.tone-risky {
+  color: #b23a3a;
+  background: #fbecec;
+  border-color: #e7a3a3;
+}
+
+.turn-card .choice-badge.tone-uncertain {
+  color: #9a6a00;
+  background: #fdf5e1;
+  border-color: #e8cc84;
+}
+
+/* Effets du résultat : une pastille par effet. */
+.result-pills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.result-pills li {
+  font-weight: 800;
+  font-size: 0.88rem;
+  border-radius: 999px;
+  padding: 5px 14px;
+  border: 1.5px solid;
+}
+
+.result-pills .pill-good {
+  color: #2f7d4f;
+  background: #eaf7ef;
+  border-color: #8fd0a8;
+}
+
+.result-pills .pill-bad {
+  color: #b23a3a;
+  background: #fcefef;
+  border-color: #e7a3a3;
+}
+
+.result-pills .pill-money {
+  color: #8a6400;
+  background: #fdf3d6;
+  border-color: #e3c15a;
+}
+
+.result-pills .pill-team {
+  color: #2b4c8c;
+  background: #eaf0fb;
+  border-color: #9fb6e3;
+}
+
+.result-card .money-details summary {
+  cursor: pointer;
+}
+
+.result-card .actions .button {
+  width: 100%;
+  background: var(--card);
+  color: var(--card-ink);
+  border: 2px solid #ddd3ca;
+  box-shadow: none;
+  border-radius: 14px;
+}

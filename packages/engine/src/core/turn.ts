@@ -65,6 +65,7 @@ import {
 import { develop } from '../player/progression';
 import { commitChoices, prospectScore, updateRecruiting, type Tier } from '../player/recruiting';
 import { schoolChoices, transferTarget, type School } from '../player/school';
+import { playerValue } from '../player/value';
 import { euroCoaching, euroExposure } from '../career/europe/europe';
 import {
   acceptAcademyOffer,
@@ -483,7 +484,7 @@ function nbaPostseason(
   for (const award of awards) {
     if (!state.flags.includes(`award_${award}`)) state.flags.push(`award_${award}`);
   }
-  state.career.seasons.push(summary);
+  state.career.seasons.push({ ...summary, value: playerValue(state) });
   return { games, summary, ...(awards.length > 0 ? { awards } : {}) };
 }
 
@@ -533,7 +534,7 @@ function euroPostseason(
   for (const award of awards) {
     if (!state.flags.includes(`award_${award}`)) state.flags.push(`award_${award}`);
   }
-  state.career.seasons.push(summary);
+  state.career.seasons.push({ ...summary, value: playerValue(state) });
   return { games, summary, ...(awards.length > 0 ? { awards } : {}) };
 }
 
@@ -582,7 +583,7 @@ function playSeason(
         ? playCollegePostseason(state, rng, effects)
         : playPlayoffs(state, rng, effects);
     const summary = finishSeason(state, step.schoolYear);
-    state.career.seasons.push(summary);
+    state.career.seasons.push({ ...summary, value: playerValue(state) });
     if (state.phase === 'g_league') markProInterest(state, summary);
     // Moyenne de l'année ; à la fin du lycée, vérification de l'éligibilité NCAA.
     state.academics.yearGpas.push(state.academics.gpa);

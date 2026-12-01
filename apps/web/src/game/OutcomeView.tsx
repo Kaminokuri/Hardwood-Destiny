@@ -1,7 +1,6 @@
 import { currencyOf, type Change, type GameEvent, type GameState, type Outcome } from '@hd/engine';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Badge } from '../components/Badge';
 import { TeamLogo } from '../components/TeamLogo';
 import { brandName, teamDisplayName } from '@hd/data';
 import { formatMoney, formatMoneyDelta } from '../lib/money';
@@ -123,11 +122,25 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
     c.kind === 'attribute'
       ? t(`attributes.${c.id}`)
       : c.kind === 'status'
-        ? t(`status.${c.id}`)
+        ? c.id === 'fatigue'
+          ? t('card.form')
+          : t(`status.${c.id}`)
         : t(`relations.${c.id}`);
+  // La fatigue s'affiche en forme (sens inverse) : « -7 Forme » plutôt que « Fatigue +7 ».
+  const shown = (c: Change) => (c.kind === 'status' && c.id === 'fatigue' ? -c.delta : c.delta);
+  const signed = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+  // Ce qui a décidé d'un test : l'attribut le plus important du test de l'option choisie.
+  const check = event.options.find((o) => o.id === outcome.optionId)?.check;
+  const decisive =
+    outcome.success !== null && check
+      ? Object.entries(check.attributes).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))[0]?.[0]
+      : undefined;
+  const verdict =
+    outcome.success === null ? 'is-neutral' : outcome.success ? 'is-success' : 'is-failure';
+  const money = outcome.money && outcome.money.delta !== 0 ? outcome.money.delta : 0;
 
   return (
-    <section className="turn">
+    <section className={`turn result-card ${verdict}`}>
       {celebrating && (
         <TitleCelebration
           state={state}
@@ -144,20 +157,33 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
           onClose={() => setAnnouncing(false)}
         />
       )}
-      <Badge
-        label={t('game.choice', { number: String(outcome.turn).padStart(2, '0') })}
-        title={text(`${event.id}.title`)}
-      />
-      <p className="choice-recall">
-        <span className="choice-key-inline">{outcome.optionId.toUpperCase()}</span>
-        {chosenLabel}
+      <header className="turn-header">
+        {text(`${event.id}.title`)} · {chosenLabel}
+      </header>
+      <p className="turn-text">{text(resultKey, resultParams)}</p>
+      <ul className="result-pills">
         {outcome.success !== null && (
-          <span className={`verdict ${outcome.success ? 'verdict-success' : 'verdict-failure'}`}>
+          <li className={outcome.success ? 'pill-good' : 'pill-bad'}>
             {t(outcome.success ? 'game.success' : 'game.failure')}
-          </span>
+          </li>
         )}
-      </p>
-      <p className="caption">{text(resultKey, resultParams)}</p>
+        {outcome.changes.map((c) => (
+          <li key={`${c.kind}-${c.id}`} className={isGood(c) ? 'pill-good' : 'pill-bad'}>
+            {signed(shown(c))} {label(c)}
+          </li>
+        ))}
+        {money !== 0 && (
+          <li className="pill-money">{formatMoneyDelta(money, currencyOf(state.finances))}</li>
+        )}
+        {outcome.teamChange && (
+          <li className="pill-team">→ {teamName(outcome.teamChange, outcome.teamChange.to)}</li>
+        )}
+        {decisive && (
+          <li className={outcome.success ? 'pill-good' : 'pill-bad'}>
+            {t('game.weighed', { what: t(`attributes.${decisive}`) })}
+          </li>
+        )}
+      </ul>
       {outcome.draft && (
         <section className="panel draft-result">
           <h3 className="season-summary-title">{t('pro.draftNightTitle')}</h3>
@@ -246,14 +272,8 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
           {t('finances.cancelled', { service: t(`services.${s}`) })}
         </p>
       ))}
-      {(outcome.newOffers?.length || outcome.stars || outcome.gpa || outcome.money?.delta) && (
+      {(outcome.newOffers?.length || outcome.stars || outcome.gpa) && (
         <ul className="changes changes-secondary">
-          {outcome.money && outcome.money.delta !== 0 && (
-            <li className={outcome.money.delta > 0 ? 'change-good' : 'change-bad'}>
-              {t('finances.turnBalance')}{' '}
-              {formatMoneyDelta(outcome.money.delta, currencyOf(state.finances))}
-            </li>
-          )}
           {outcome.stars && (
             <li
               className={outcome.stars.after > outcome.stars.before ? 'change-good' : 'change-bad'}
@@ -277,8 +297,8 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         </ul>
       )}
       {outcome.money?.entries && outcome.money.entries.length > 0 && (
-        <section className="money-details">
-          <h4 className="panel-subtitle">{t('finances.turnDetails')}</h4>
+        <details className="money-details">
+          <summary className="panel-subtitle">{t('finances.turnDetails')}</summary>
           <ul className="ledger">
             {outcome.money.entries.map((entry, i) => (
               <li key={i}>
@@ -289,16 +309,7 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
               </li>
             ))}
           </ul>
-        </section>
-      )}
-      {outcome.changes.length > 0 && (
-        <ul className="changes">
-          {outcome.changes.map((c) => (
-            <li key={`${c.kind}-${c.id}`} className={isGood(c) ? 'change-good' : 'change-bad'}>
-              {label(c)} {c.delta > 0 ? `+${c.delta}` : c.delta}
-            </li>
-          ))}
-        </ul>
+        </details>
       )}
       {outcome.games && outcome.games.length > 0 && (
         <WeekRecap state={state} games={outcome.games} />
