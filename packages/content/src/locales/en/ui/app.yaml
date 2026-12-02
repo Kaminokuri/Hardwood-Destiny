@@ -36,6 +36,9 @@ header:
 footer:
   tagline: Write your basketball legend
   credit: 'Created by {{author}}'
+  # Inspiration credit (2.14), around the link to the game.
+  inspiredBefore: Inspired by the football game
+  inspiredAfter: ', adapted to basketball.'
 
 dialogs:
   cancel: Cancel

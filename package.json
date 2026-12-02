@@ -1,6 +1,6 @@
 {
   "name": "hardwood-destiny",
-  "version": "2.14.0-broly.3",
+  "version": "2.14.0-broly.4",
   "private": true,
   "type": "module",
   "description": "Simulateur de carrière de basketteur par choix successifs.",
@@ -20,6 +20,7 @@
     "test": "pnpm content && vitest run",
     "test:watch": "vitest",
     "logos": "node tools/logos.mjs",
+    "screenshots": "node tools/screenshots.mjs",
     "balance": "pnpm content && vitest run --config vitest.balance.config.ts",
     "typecheck": "pnpm content && pnpm -r typecheck",
     "lint": "eslint .",
@@ -32,6 +33,7 @@
     "eslint": "^10.11.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.12.0",
+    "playwright": "1.57.0",
     "prettier": "^3.9.9",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.71.0",

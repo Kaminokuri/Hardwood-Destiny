@@ -114,6 +114,17 @@
   color: #fff;
 }
 
+.site-footer-inspired {
+  margin: 0;
+  font-size: 0.75rem;
+  color: rgba(46, 24, 10, 0.7);
+}
+
+.site-footer-inspired a {
+  color: inherit;
+  font-weight: 700;
+}
+
 .site-footer-version {
   margin: 0;
   font-size: 0.75rem;

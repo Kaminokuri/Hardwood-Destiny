@@ -18,6 +18,15 @@ La refonte des cartes et des choix, sur le principe des meilleurs jeux de carri�
 - **L'argent de chaque tour reste en coulisses** : le détail « Argent ce tour-ci » disparaît, et la pastille d'argent ne montre plus que ce que le choix rapporte ou coûte (prix, gain, perte), pas l'argent de poche ni le salaire.
 - L'événement du prof mentor (lycée) demande une relation avec les profs de 12 au lieu de 15 : l'avant-saison, souvent jouée en coulisses, ne lui laissait presque plus de place.
 
+### Ajouté
+
+- **Mention d'inspiration** (2.14.0-broly.4) : le pied de page indique que le jeu est inspiré du jeu de football Destiny Eleven, adapté au basket (lien vers son site), en français et en anglais. Le README le précise aussi : seule l'idée d'une carrière racontée en choix est reprise, tout le reste (code, textes, graphismes, données, réglages) est propre à Hardwood Destiny.
+- **Nouveau README**, avec des captures d'écran du jeu prises automatiquement : `pnpm screenshots` joue une carrière reproductible (hasard et date fixés) dans un navigateur et photographie chaque type d'écran ; une automatisation GitHub les refait à chaque envoi sur `main` et `develop`, et les enregistre si elles ont changé.
+
+### Retiré
+
+- **Les logos officiels des clubs ne sont plus versionnés** : ce sont des marques protégées. Ils restent utilisables en local (dossier ignoré par Git) ; sans eux, le jeu affiche les écussons aux initiales des clubs.
+
 ### Corrigé
 
 - Un « −1 Discipline » apparaissait dès le premier choix : le lent retour de la discipline vers 50 reste en coulisses, seule une discipline bougée par le choix lui-même s'affiche.

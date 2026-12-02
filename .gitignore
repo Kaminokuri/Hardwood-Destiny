@@ -8,3 +8,11 @@ coverage/
 .env*
 !.env.example
 .claude/settings.local.json
+
+# Logos officiels des clubs (marques protégées) : déposés localement, jamais versionnés (2.14).
+# Sans eux, le jeu affiche un écusson aux couleurs du club, avec ses initiales.
+packages/data/packs/real/logos/
+packages/data/packs/real/logos-web/
+
+# Sauvegardes locales du dépôt (bundles Git), jamais versionnées.
+.backup/
