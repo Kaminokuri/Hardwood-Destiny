@@ -111,6 +111,17 @@ export function EndScreen({ state, profile, onNewCareer, onBadges }: EndScreenPr
           <li>
             {t('end.cash', { amount: formatMoney(epilogue.cash, currencyOf(state.finances)) })}
           </li>
+          {state.personality.nature && state.personality.natureLog && (
+            <li>
+              {t(`natures.${state.personality.nature}.name`)} ·{' '}
+              {t('natures.log', {
+                with: state.personality.natureLog.with.choices,
+                withHappy: state.personality.natureLog.with.happy,
+                against: state.personality.natureLog.against.choices,
+                againstHappy: state.personality.natureLog.against.happy,
+              })}
+            </li>
+          )}
           {epilogue.degree && <li>{t('end.degree')}</li>}
           {epilogue.signatureShoe && (
             <li>{t('sponsors.endSignature', { brand: brandName(epilogue.signatureShoe) })}</li>

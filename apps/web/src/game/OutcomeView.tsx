@@ -101,7 +101,12 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
       : '';
   // Moment décisif : le match qu'il a décidé (premier match marqué de la semaine).
   const momentGame = outcome.moment ? outcome.games?.find((g) => g.featured) : undefined;
-  const styleLabel = outcome.playStyle ? t(`personality.styles.${outcome.playStyle}.name`) : '';
+  const styleLabel = outcome.playStyle
+    ? t(`personality.styles.${outcome.playStyle}.name`)
+    : outcome.nature
+      ? t(`natures.${outcome.nature}.target`)
+      : '';
+  const natureName = outcome.nature ? t(`natures.${outcome.nature}.name`) : '';
   const resultParams = {
     school: outcome.school ? schoolName(outcome.school) : '',
     target:
@@ -119,7 +124,12 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         ? formationLabel
         : outcome.school
           ? schoolName(outcome.school)
-          : commitmentLabel || transferLabel || freeAgencyLabel || sponsorLabel || styleLabel
+          : commitmentLabel ||
+            transferLabel ||
+            freeAgencyLabel ||
+            sponsorLabel ||
+            natureName ||
+            styleLabel
       : text(`${base}.label`);
 
   useEffect(() => {
@@ -182,12 +192,12 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
           {t('moment.final', { team: momentGame.teamPts, opponent: momentGame.oppPts })}
         </p>
       )}
+      {outcome.spirit && (
+        <p className={`spirit-line is-${outcome.spirit.stance}`}>
+          {t(`spirits.${outcome.spirit.stance}`, { spirit: t(`spirits.${outcome.spirit.word}`) })}
+        </p>
+      )}
       <ul className="result-pills">
-        {outcome.character && (
-          <li className={`pill-character tag-${outcome.character}`}>
-            {t(`personality.tags.${outcome.character}`)}
-          </li>
-        )}
         {outcome.success !== null && (
           <li className={outcome.success ? 'pill-good' : 'pill-bad'}>
             {t(outcome.success ? 'game.success' : 'game.failure')}

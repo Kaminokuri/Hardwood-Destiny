@@ -1,0 +1,16 @@
+# Nature du joueur (2.12) : choisie au début de la carrière, une fois pour toutes. Elle sert certains
+# esprits de choix et en dessert d'autres (voir NATURE_AFFINITY dans le moteur).
+
+- id: nature.choice
+  phase: [high_school, ncaa, draft, g_league, nba, fr_youth, euro_pro]
+  # Après le tout premier choix (lycée ou club de la saison) : le premier vrai match.
+  when: { minTurn: 1, notFlags: [nature_chosen] }
+  weight: 100000
+  once: true
+  dynamic: nature
+  scene: { location: arena, with: coach, mood: tense }
+  options:
+    - { id: a, effects: [] }
+    - { id: b, effects: [] }
+    - { id: c, effects: [] }
+    - { id: d, effects: [] }

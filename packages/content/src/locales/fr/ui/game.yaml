@@ -40,10 +40,6 @@ game:
     ast: Passes/match
   allGames_one: Voir le match
   allGames_other: 'Voir les {{count}} matchs'
-  odds:
-    favorable: Favorable
-    uncertain: Incertain
-    risky: Risqué
   unavailable: Non disponible
   exhausted: 'Épuisé : risque de blessure'
   profile: Profil
@@ -326,3 +322,44 @@ sequel:
   badge: À suivre
   of: 'Suite : {{title}}'
   plannedRole: 'Rôle prévu : {{role}}'
+
+# Nature du joueur et esprit des choix (2.12).
+natures:
+  title: Nature
+  favors: 'Te sert : {{list}}'
+  costs: 'Te coûte : {{list}}'
+  log: 'Fidèle à ta nature : {{with}} choix, {{withHappy}} heureux · à contre-nature : {{against}} choix, {{againstHappy}} heureux.'
+  gunslinger:
+    name: La gâchette
+    target: une gâchette
+    pitch: Demander le ballon et prendre le tir, sans trembler.
+  grinder:
+    name: Le besogneux
+    target: un besogneux
+    pitch: Défendre, courir, plonger sur chaque ballon perdu.
+  floor_general:
+    name: Le général
+    target: un général
+    pitch: Organiser, parler, mettre les autres sur orbite.
+  soloist:
+    name: Le soliste
+    target: un soliste
+    pitch: Créer ton propre tir, et le revendiquer.
+
+spirits:
+  effort: Effort
+  rigor: Rigueur
+  patience: Patience
+  all_in: Va-tout
+  nerve: Cran
+  instinct: Instinct
+  team: Collectif
+  example: Exemple
+  voice: Voix
+  loyalty: Fidélité
+  roots: Racines
+  spotlight: Lumière
+  business: Business
+  ego: Ego
+  with: "{{spirit}} : c'est tout toi, et ça a pesé."
+  against: '{{spirit}} : à contre-nature, ça a pesé contre toi.'

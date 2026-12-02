@@ -35,6 +35,22 @@ possible, une liste de toutes les carrières jouées (chacune conservée ou effa
 | ✅     | 2.8     | Général Blue   | Les grands moments : moments décisifs (dernière possession, lancers francs, stop défensif), bilan de saison enrichi (reste du monde, rang dans les courses aux récompenses, « Autour de toi », reportés de la 2.6), cartes du mercato avec rôle prévu, suites signalées, événements de club, de blessure et insolites |
 | ✅     | 2.9     | Arale          | Le vestiaire des légendes, la liste de toutes les carrières (remplace la galerie) : tri, rang, partager, comparer, épingler, effacer ; fiche détaillée avec tableau saison par saison et traits                                                                                                                       |
 
+### Suite de la refonte (décidée le 2026-12-02)
+
+Des mécaniques de genre reconstruites pour le basket, avec le design, les textes et les réglages
+propres à Hardwood (les probabilités sont validées avant d'être appliquées).
+
+- ✅ **2.12 « Tao Pai Pai »** : ta nature, choisie au premier vrai match, et l'esprit des choix
+  (étiquettes rares, dorées si elles servent ta nature, prune si elles la desservent) ; carte de
+  choix compacte qui tient à l'écran.
+- ⏳ Rythme plus rapide : un ou deux événements par saison, puis le bilan.
+- ⏳ Offres de contrat plus parlantes : salaire, durée, niveau de l'équipe et rôle prévu sur des
+  cartes compactes.
+- ⏳ Tournois internationaux match par match (Coupe du monde, JO, EuroBasket) : chances avant
+  chaque match, événement de sélection entre deux tours, finale mise en scène.
+- ⏳ Fin de carrière choisie : le déclin annoncé, raccrocher quand on veut, sinon à un âge limite.
+- ⏳ Écran final enrichi : titre et surnom, rêve, « le chemin non pris », phrase de commentateur.
+
 ## Modes de jeu (à venir, ajoutés progressivement)
 
 Depuis la 2.10, le jeu se concentre sur la carrière joueur. Les autres modes reviendront un par un,
@@ -71,9 +87,9 @@ d'équilibre et une validation.
 
 | Statut | Version | Nom             | Contenu                                                                                                                                                                               |
 | ------ | ------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ✅     | 2.3     | Bacterian       | Vrais clubs amateurs pour les 137 villes françaises ; projet réorganisé par pays                                                                                                      |
-| ✅     | 2.10    | Upa             | Recentrage sur la carrière joueur : retrait du Défi du jour et du duel entre amis (quêtes, boutique et badges restent) ; les modes reviendront un par un                              |
-| ✅     | 2.11    | Bora            | Parler au monde : le jeu entièrement en anglais, choix de la langue en haut de l'accueil, barre du haut avec le panneau de profil (vestiaire, badges, quêtes, boutique)               |
+| ✅      | 2.3     | Bacterian       | Vrais clubs amateurs pour les 137 villes françaises ; projet réorganisé par pays                                                                                                      |
+| ✅      | 2.10    | Upa             | Recentrage sur la carrière joueur : retrait du Défi du jour et du duel entre amis (quêtes, boutique et badges restent) ; les modes reviendront un par un                              |
+| ✅      | 2.11    | Bora            | Parler au monde : le jeu entièrement en anglais, choix de la langue en haut de l'accueil, barre du haut avec le panneau de profil (vestiaire, badges, quêtes, boutique)               |
 | 📋     | 2.12    | Tao Pai Pai     | Les équipes américaines réelles : vrais lycées publics et catholiques, community colleges et universités de Division II et JUCO, avec leurs logos ; logos des clubs amateurs français |
 | 📋     | 2.13    | Karin           | Dépenses en carrière, récompenses universitaires (All-American, joueur de l'année de conférence, Wooden Award), Skills Challenge, partage depuis la liste des carrières               |
 | 📋     | 2.14    | Baba la voyante | La ligue NBA vivante : population de joueurs simulés, classements, play-in, tableau des playoffs, course au MVP, loterie de la draft, barèmes 2026-27                                 |

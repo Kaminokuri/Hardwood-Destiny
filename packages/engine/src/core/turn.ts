@@ -5,7 +5,7 @@ import {
   traitRecoveryFactor,
   type TraitId,
 } from '../player/traits';
-import { successChance } from '../events/check';
+import { MAX_CHANCE, MIN_CHANCE, successChance } from '../events/check';
 import { matches } from '../events/conditions';
 import { currentStep, phaseCalendar } from '../events/context';
 import { transferChoices, type CollegeState } from '../career/us/college';
@@ -83,8 +83,17 @@ import {
 import {
   characterOf,
   disciplineMultiplier,
+  NATURES,
+  NATURE_CHANCE,
+  NATURE_MORALE,
   recordCharacter,
+  recordNature,
+  spiritWord,
+  stanceOf,
   type CharacterTag,
+  type Nature,
+  type Spirit,
+  type Stance,
 } from '../player/personality';
 import { commitChoices, prospectScore, updateRecruiting, type Tier } from '../player/recruiting';
 import { schoolChoices, transferTarget, type School } from '../player/school';
@@ -185,6 +194,13 @@ export interface OptionView {
   playStyle?: PlayStyle;
   /** Caractère du choix (2.7) : Bosseur, Audacieux, Meneur, Fidèle, Star. */
   character?: CharacterTag;
+  /**
+   * Esprit du choix (2.12) : affiché seulement s'il sert ou dessert la nature du joueur, sur deux
+   * options au plus par tour.
+   */
+  spirit?: { word: Spirit; stance: Stance };
+  /** Option générée (2.12) : nature proposée au début de la carrière. */
+  nature?: Nature;
 }
 
 export type Odds = 'favorable' | 'uncertain' | 'risky';
@@ -335,113 +351,156 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
     number: state.clock.turnNumber + 1,
     event,
     step,
-    options: event.options.flatMap((o): OptionView[] => {
-      if (event.dynamic === 'school_choice') {
-        const choice = state.pending?.schools?.find((c) => c.id === o.id);
-        if (!choice) return [];
-        return [
-          {
-            id: o.id,
-            available: !choice.locked,
-            school: choice.school,
-            ...(choice.locked ? { locked: choice.locked } : {}),
-            ...(choice.scholarship ? { scholarship: true } : {}),
-            ...(choice.surprise ? { surprise: true } : {}),
-          },
-        ];
-      }
-      if (event.dynamic === 'commitment') {
-        const choice = state.pending?.commits?.find((c) => c.id === o.id);
-        return choice
-          ? [
-              {
-                id: o.id,
-                available: true,
-                commit: choice.target,
-                ...(choice.teamId ? { commitTeam: choice.teamId } : {}),
-              },
-            ]
-          : [];
-      }
-      if (event.dynamic === 'sponsor_offer') {
-        const offer = state.pending?.sponsorOffers?.find((c) => c.id === o.id);
-        if (!offer) return [];
-        return [
-          {
-            id: o.id,
-            available: true,
-            sponsorOffer: offer,
-            ...(offer.negotiate ? { odds: oddsOf(successChance(state, NEGOTIATION_CHECK)) } : {}),
-          },
-        ];
-      }
-      if (event.dynamic === 'free_agency') {
-        const offer = state.pending?.offers?.find((c) => c.id === o.id);
-        if (!offer) return [];
-        const role = offer.contract
-          ? plannedRole(state, { nbaStrength: offer.teamStrength })
-          : undefined;
-        return [{ id: o.id, available: true, offer, ...(role ? { plannedRole: role } : {}) }];
-      }
-      if (event.dynamic === 'play_style') {
-        const choice = state.pending?.playStyles?.find((c) => c.id === o.id);
-        return choice ? [{ id: o.id, available: true, playStyle: choice.style }] : [];
-      }
-      if (event.dynamic === 'youth_club_choice') {
-        const choice = state.pending?.youthClubs?.find((c) => c.id === o.id);
-        return choice ? [{ id: o.id, available: !choice.locked, youthClub: choice }] : [];
-      }
-      if (event.dynamic === 'euro_offers' || event.dynamic === 'loan_offers') {
-        const offer = state.pending?.euroOffers?.find((c) => c.id === o.id);
-        if (!offer) return [];
-        // Club pro : rôle prévu dans son effectif (une offre NBA n'a pas d'effectif connu ici).
-        const role =
-          offer.kind === 'pro' || offer.kind === 'loan'
-            ? plannedRole(state, { clubId: offer.clubId })
+    options: withSpirit(
+      state,
+      event,
+      event.options.flatMap((o): OptionView[] => {
+        if (event.dynamic === 'school_choice') {
+          const choice = state.pending?.schools?.find((c) => c.id === o.id);
+          if (!choice) return [];
+          return [
+            {
+              id: o.id,
+              available: !choice.locked,
+              school: choice.school,
+              ...(choice.locked ? { locked: choice.locked } : {}),
+              ...(choice.scholarship ? { scholarship: true } : {}),
+              ...(choice.surprise ? { surprise: true } : {}),
+            },
+          ];
+        }
+        if (event.dynamic === 'commitment') {
+          const choice = state.pending?.commits?.find((c) => c.id === o.id);
+          return choice
+            ? [
+                {
+                  id: o.id,
+                  available: true,
+                  commit: choice.target,
+                  ...(choice.teamId ? { commitTeam: choice.teamId } : {}),
+                },
+              ]
+            : [];
+        }
+        if (event.dynamic === 'sponsor_offer') {
+          const offer = state.pending?.sponsorOffers?.find((c) => c.id === o.id);
+          if (!offer) return [];
+          return [
+            {
+              id: o.id,
+              available: true,
+              sponsorOffer: offer,
+              ...(offer.negotiate ? { odds: oddsOf(successChance(state, NEGOTIATION_CHECK)) } : {}),
+            },
+          ];
+        }
+        if (event.dynamic === 'free_agency') {
+          const offer = state.pending?.offers?.find((c) => c.id === o.id);
+          if (!offer) return [];
+          const role = offer.contract
+            ? plannedRole(state, { nbaStrength: offer.teamStrength })
             : undefined;
-        return [
-          { id: o.id, available: true, euroOffer: offer, ...(role ? { plannedRole: role } : {}) },
-        ];
-      }
-      if (event.dynamic === 'academy_offers') {
-        const offer = state.pending?.academyOffers?.find((c) => c.id === o.id);
-        if (!offer) return [];
+          return [{ id: o.id, available: true, offer, ...(role ? { plannedRole: role } : {}) }];
+        }
+        if (event.dynamic === 'nature') {
+          const index = event.options.indexOf(o);
+          const nature = NATURES[index];
+          return nature ? [{ id: o.id, available: true, nature }] : [];
+        }
+        if (event.dynamic === 'play_style') {
+          const choice = state.pending?.playStyles?.find((c) => c.id === o.id);
+          return choice ? [{ id: o.id, available: true, playStyle: choice.style }] : [];
+        }
+        if (event.dynamic === 'youth_club_choice') {
+          const choice = state.pending?.youthClubs?.find((c) => c.id === o.id);
+          return choice ? [{ id: o.id, available: !choice.locked, youthClub: choice }] : [];
+        }
+        if (event.dynamic === 'euro_offers' || event.dynamic === 'loan_offers') {
+          const offer = state.pending?.euroOffers?.find((c) => c.id === o.id);
+          if (!offer) return [];
+          // Club pro : rôle prévu dans son effectif (une offre NBA n'a pas d'effectif connu ici).
+          const role =
+            offer.kind === 'pro' || offer.kind === 'loan'
+              ? plannedRole(state, { clubId: offer.clubId })
+              : undefined;
+          return [
+            { id: o.id, available: true, euroOffer: offer, ...(role ? { plannedRole: role } : {}) },
+          ];
+        }
+        if (event.dynamic === 'academy_offers') {
+          const offer = state.pending?.academyOffers?.find((c) => c.id === o.id);
+          if (!offer) return [];
+          return [
+            {
+              id: o.id,
+              available: true,
+              academyOffer: offer,
+              ...(offer.kind === 'trials' ? { odds: oddsOf(trialsChance(state)) } : {}),
+            },
+          ];
+        }
+        if (event.dynamic === 'transfer_portal') {
+          const choice = state.pending?.transfers?.find((c) => c.id === o.id);
+          return choice
+            ? [
+                {
+                  id: o.id,
+                  available: true,
+                  ...(choice.college ? { transfer: choice.college } : {}),
+                },
+              ]
+            : [];
+        }
         return [
           {
             id: o.id,
-            available: true,
-            academyOffer: offer,
-            ...(offer.kind === 'trials' ? { odds: oddsOf(trialsChance(state)) } : {}),
+            available:
+              (!o.requires || matches(o.requires, state, step)) &&
+              state.finances.cash >= optionCost(o),
+            odds: o.check ? oddsOf(successChance(state, o.check, event.scene)) : undefined,
+            ...(optionCost(o) > 0 ? { cost: optionCost(o) } : {}),
+            // Un moment décisif n'affiche pas de caractère : tout s'y joue sur l'action.
+            ...(characterOf(o) && !event.moment ? { character: characterOf(o) } : {}),
+            // Suite signalée (2.8) : l'option programme un événement de suite.
+            ...([...o.effects, ...o.onSuccess, ...o.onFailure].some((e) => 'followUp' in e)
+              ? { followUp: true }
+              : {}),
+            ...(state.status.fatigue >= EXHAUSTION && addsFatigue(o.effects)
+              ? { exhausted: true }
+              : {}),
           },
         ];
-      }
-      if (event.dynamic === 'transfer_portal') {
-        const choice = state.pending?.transfers?.find((c) => c.id === o.id);
-        return choice
-          ? [{ id: o.id, available: true, ...(choice.college ? { transfer: choice.college } : {}) }]
-          : [];
-      }
-      return [
-        {
-          id: o.id,
-          available:
-            (!o.requires || matches(o.requires, state, step)) &&
-            state.finances.cash >= optionCost(o),
-          odds: o.check ? oddsOf(successChance(state, o.check, event.scene)) : undefined,
-          ...(optionCost(o) > 0 ? { cost: optionCost(o) } : {}),
-          // Un moment décisif n'affiche pas de caractère : tout s'y joue sur l'action.
-          ...(characterOf(o) && !event.moment ? { character: characterOf(o) } : {}),
-          // Suite signalée (2.8) : l'option programme un événement de suite.
-          ...([...o.effects, ...o.onSuccess, ...o.onFailure].some((e) => 'followUp' in e)
-            ? { followUp: true }
-            : {}),
-          ...(state.status.fatigue >= EXHAUSTION && addsFatigue(o.effects)
-            ? { exhausted: true }
-            : {}),
-        },
-      ];
-    }),
+      }),
+    ),
   };
+}
+
+/**
+ * Esprits d'un tour (2.12) : chaque option dont le caractère touche la nature du joueur reçoit un
+ * mot d'esprit, affiché seulement si le tour oppose une option servie à une option desservie.
+ */
+export function withSpirit(state: GameState, event: GameEvent, views: OptionView[]): OptionView[] {
+  const nature = state.personality.nature;
+  if (!nature || event.dynamic) return views;
+  if (views.filter((v) => v.available).length < 2) return views;
+  const candidates = views.flatMap((v) => {
+    const option = event.options.find((o) => o.id === v.id);
+    const family = option && v.available ? characterOf(option) : undefined;
+    const stance = family ? stanceOf(nature, family) : undefined;
+    return option && family && stance
+      ? [{ id: v.id, spirit: { word: spiritWord(option, family), stance } }]
+      : [];
+  });
+  // Seulement quand le tour déchire la nature : une option servie face à une option desservie.
+  // Ailleurs, aucune étiquette, pour qu'elles gardent leur impact.
+  const served = candidates.find((c) => c.spirit.stance === 'with');
+  const opposed = candidates.find((c) => c.spirit.stance === 'against');
+  if (!served || !opposed) return views;
+  const kept = [served, opposed];
+  return views.map((v) => {
+    const k = kept.find((c) => c.id === v.id);
+    return k ? { ...v, spirit: k.spirit } : v;
+  });
 }
 
 /**
@@ -878,10 +937,24 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   let success: boolean | null = null;
   // Les dépenses certaines sont comprises dans le prix : elles ne sont pas débitées une seconde fois.
   const effects = option.effects.filter((e) => !('money' in e && e.money < 0));
+  // Esprit du choix (2.12) : dans sa nature, le test est plus facile ; à contre-nature, plus dur.
+  // Sans test, il donne ou coûte un peu de moral.
+  const spirit = optionView.spirit;
   if (option.check) {
-    success = rng.float() < successChance(next, option.check, view.event.scene);
+    const nudge = spirit ? (spirit.stance === 'with' ? NATURE_CHANCE : -NATURE_CHANCE) : 0;
+    const chance = Math.min(
+      MAX_CHANCE,
+      Math.max(MIN_CHANCE, successChance(next, option.check, view.event.scene) + nudge),
+    );
+    success = rng.float() < chance;
     effects.push(...(success ? option.onSuccess : option.onFailure));
+  } else if (spirit) {
+    effects.push({
+      status: 'morale',
+      delta: spirit.stance === 'with' ? NATURE_MORALE : -NATURE_MORALE,
+    });
   }
+  if (spirit) recordNature(next.personality, spirit.stance, success ?? spirit.stance === 'with');
   const fatigueBefore = next.status.fatigue;
   const changes = applyEffects(next, effects, rng, view.event.id);
   // Caractère du choix : il forge le tempérament et la discipline.
@@ -942,6 +1015,11 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
       }
       next.flags.push('play_style_chosen', `style_${choice.style}`);
     }
+  }
+  // Nature (2.12) : choisie une fois pour toutes, au début de la carrière.
+  if (view.event.dynamic === 'nature' && optionView.nature) {
+    next.personality.nature = optionView.nature;
+    next.flags.push('nature_chosen');
   }
   if (view.event.dynamic === 'youth_club_choice') {
     const choice = next.pending?.youthClubs?.find((c) => c.id === optionId);
@@ -1138,9 +1216,13 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   // Les semaines du choix (depuis la 2.6, un choix en fait jouer plusieurs) : matchs, argent,
   // fatigue, études, progression et recrutement, semaine après semaine, comme avant.
   // Un moment décisif se joue sur une semaine, prise sur la phase en cours.
-  const weeks = view.event.moment
-    ? Math.min(1, Math.max(0, view.step.turns - next.clock.turnInStep))
-    : weeksForChoice(view.step, next.clock.turnInStep);
+  // Le choix de la nature (2.12) se joue hors du temps : aucune semaine, aucun match.
+  const timeless = view.event.dynamic === 'nature';
+  const weeks = timeless
+    ? 0
+    : view.event.moment
+      ? Math.min(1, Math.max(0, view.step.turns - next.clock.turnInStep))
+      : weeksForChoice(view.step, next.clock.turnInStep);
   const momentBoardShown = view.event.moment ? next.pending?.moment : undefined;
   if (view.event.moment && next.season) next.season.moment = 'done';
   const firstWeek = next.clock.turnInStep;
@@ -1276,6 +1358,8 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     ...(character ? { character } : {}),
     ...(momentBoardShown ? { moment: momentBoardShown } : {}),
     ...(playStyle ? { playStyle } : {}),
+    ...(spirit ? { spirit } : {}),
+    ...(view.event.dynamic === 'nature' && optionView.nature ? { nature: optionView.nature } : {}),
     ...(Math.round(next.personality.discipline) !== Math.round(disciplineBefore)
       ? {
           discipline: {
@@ -1290,7 +1374,9 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   };
   next.lastOutcome = outcome;
 
-  advanceClock(next, content, rng, weeks);
+  // Hors du temps, le calendrier ne bouge pas : seul le compteur de choix avance.
+  if (timeless) next.clock.turnNumber += 1;
+  else advanceClock(next, content, rng, weeks);
   syncDate(next, content);
   // L'équipe est constituée dès l'entrée en saison régulière (affichée dans la ligne de contexte).
   const upcoming = currentStep(next, content);
@@ -1299,7 +1385,7 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   }
   // Premières semaines de la phase suivante, jouées avec ce choix : le prochain choix tombe en
   // pleine saison (série en cours, statistiques, rôle).
-  if (upcoming?.lead && next.clock.turnInStep === 0 && !next.clock.extra) {
+  if (!timeless && upcoming?.lead && next.clock.turnInStep === 0 && !next.clock.extra) {
     const lead = Math.min(upcoming.lead, upcoming.turns - 1);
     const leadGames: GameRecord[] = [];
     const leadProgression: Change[] = [...(outcome.progression ?? [])];

@@ -3,6 +3,21 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
+## [2.12.0] « Tao Pai Pai » — 2026-12-02
+
+Ta nature de joueur, et des choix qui la mettent à l'épreuve.
+
+### Ajouté
+
+- **Ta nature** : au premier vrai match, dans les tout premiers tours de la carrière et sans faire avancer le calendrier, tu décides qui tu es sur un terrain. Il y a quatre natures : la gâchette, le besogneux, le général et le soliste. Chacune dit ce qui te sert et ce qui te coûte. Les carrières déjà commencées la choisissent au tour suivant.
+- **L'esprit des choix** : quand un événement oppose une option qui sert ta nature à une option qui la dessert, les deux portent une étiquette (Effort, Va-tout, Collectif, Racines, Lumière, Ego…). L'étiquette est dorée si elle te sert, prune si elle te dessert. C'est le cas d'environ un tour sur quatre, pour qu'elles gardent leur impact. Dans ta nature, un test de réussite est un peu plus facile (+8 %) et un choix sans test donne un peu de moral (+3). À contre-nature, c'est l'inverse.
+- Le résultat le dit (« Collectif : c'est tout toi, et ça a pesé. »), la fiche du joueur affiche ta nature, et l'écran de fin compte tes choix faits dans ta nature et à contre-nature, et combien ont bien tourné.
+
+### Modifié
+
+- **La carte de choix tient à l'écran** : les options s'affichent en grille de deux colonnes sur grand écran, les marges sont réduites et le tableau du moment décisif tient sur moins de hauteur.
+- Les étiquettes « Favorable », « Incertain » et « Risqué » disparaissent des choix, tout comme les caractères (Bosseur, Audacieux…) affichés sur chaque option. Ces caractères continuent de forger ta personnalité en coulisse.
+
 ## [2.11.3] « Bora » — 2026-12-02
 
 Les emojis sont de retour pour habiller le jeu, et les pages du profil sont redessinées.

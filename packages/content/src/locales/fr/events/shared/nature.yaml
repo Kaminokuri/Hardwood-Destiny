@@ -1,0 +1,6 @@
+# Nature du joueur (2.12).
+nature:
+  choice:
+    title: Ton premier vrai match
+    text: "Trois minutes à jouer, deux points d'écart, et le coach se retourne vers le banc : « Toi. Tu rentres. » Tu enlèves ton survêtement. Ce que tu feras de ces trois minutes dira qui tu es."
+    result: 'Le buzzer retentit. Sur le chemin du vestiaire, tu le sais déjà : tu es {{target}}, et ça ne changera plus.'
