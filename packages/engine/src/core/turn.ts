@@ -34,6 +34,7 @@ import {
   NBA_ROSTER_OFFSET,
   nbaSeasonsPlayed,
   seasonAwards,
+  teamAmbition,
   teamStrength,
   tradeDestination,
   type FreeAgencyOffer,
@@ -127,7 +128,8 @@ import {
   simulateCup,
   TROPHY_NIGHT_AWARDS,
 } from '../career/europe/europeSeason';
-import { worldOf } from '../career/europe/europe';
+import { isAmateurClub, worldOf } from '../career/europe/europe';
+import { clubOutlook } from '../career/europe/leagues';
 import { MINUTES_BY_ROLE } from '../season/role';
 import { objectiveEffects } from '../season/objectives';
 import {
@@ -201,6 +203,8 @@ export interface OptionView {
   spirit?: { word: Spirit; stance: Stance };
   /** Option générée (2.12) : nature proposée au début de la carrière. */
   nature?: Nature;
+  /** Offre de contrat (2.14) : ambition de l'équipe la saison prochaine. */
+  outlook?: 'contender' | 'playoff' | 'rebuilding';
 }
 
 export type Odds = 'favorable' | 'uncertain' | 'risky';
@@ -427,7 +431,15 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
           const role = offer.contract
             ? plannedRole(state, { nbaStrength: offer.teamStrength })
             : undefined;
-          return [{ id: o.id, available: true, offer, ...(role ? { plannedRole: role } : {}) }];
+          return [
+            {
+              id: o.id,
+              available: true,
+              offer,
+              ...(role ? { plannedRole: role } : {}),
+              ...(offer.contract ? { outlook: teamAmbition(offer.teamStrength) } : {}),
+            },
+          ];
         }
         if (event.dynamic === 'nature') {
           const index = event.options.indexOf(o);
@@ -445,13 +457,28 @@ export function getTurnView(state: GameState, content: ContentPack): TurnView {
         if (event.dynamic === 'euro_offers' || event.dynamic === 'loan_offers') {
           const offer = state.pending?.euroOffers?.find((c) => c.id === o.id);
           if (!offer) return [];
-          // Club pro : rôle prévu dans son effectif (une offre NBA n'a pas d'effectif connu ici).
+          // Club pro : rôle prévu dans son effectif (une offre NBA n'a pas d'effectif connu ici),
+          // y compris pour une prolongation (2.14).
           const role =
-            offer.kind === 'pro' || offer.kind === 'loan'
+            offer.kind === 'pro' ||
+            offer.kind === 'loan' ||
+            (offer.kind === 'stay' && offer.contract && offer.level !== 'espoirs')
               ? plannedRole(state, { clubId: offer.clubId })
               : undefined;
+          // Club pro : son ambition face à sa ligue (2.14).
+          const club = offer.clubId;
+          const outlook =
+            club && offer.contract && !isAmateurClub(club)
+              ? clubOutlook(worldOf(state), club)
+              : undefined;
           return [
-            { id: o.id, available: true, euroOffer: offer, ...(role ? { plannedRole: role } : {}) },
+            {
+              id: o.id,
+              available: true,
+              euroOffer: offer,
+              ...(role ? { plannedRole: role } : {}),
+              ...(outlook ? { outlook } : {}),
+            },
           ];
         }
         if (event.dynamic === 'academy_offers') {
@@ -1387,7 +1414,8 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     ...(playStyle ? { playStyle } : {}),
     ...(spirit ? { spirit } : {}),
     ...(view.event.dynamic === 'nature' && optionView.nature ? { nature: optionView.nature } : {}),
-    ...(Math.round(next.personality.discipline) !== Math.round(disciplineBefore)
+    // Le retour lent vers 50 reste en coulisses : seule une discipline bougée par le choix s'affiche.
+    ...(character && Math.round(next.personality.discipline) !== Math.round(disciplineBefore)
       ? {
           discipline: {
             before: Math.round(disciplineBefore),

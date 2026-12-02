@@ -25,6 +25,8 @@ import { useGrade } from '../hooks/grade';
 import { useSchoolName } from '../hooks/useSchoolName';
 import { flagEmoji } from '../lib/flags';
 import { formatMoney, formatNumber } from '../lib/money';
+import { formatDecimal } from '../lib/locale';
+import { NATURE_EMOJI } from '../lib/emoji';
 import { TeamLogo } from './TeamLogo';
 import { ValueChart, type ValuePoint } from './ValueChart';
 
@@ -116,6 +118,17 @@ export function PlayerCard({ state }: { state: GameState }) {
   const potential = clamp(Math.round((state.player.hidden.potential - 40) / 12) + 1, 1, 5);
 
   const teamId = teamOf(state);
+  // Changement d'équipe (2.14) : pas d'annonce, la ligne du club s'illumine un instant.
+  const previousTeam = useRef(teamId);
+  const [arrived, setArrived] = useState(false);
+  useEffect(() => {
+    const before = previousTeam.current;
+    previousTeam.current = teamId;
+    if (!before || !teamId || before === teamId) return;
+    setArrived(true);
+    const timer = window.setTimeout(() => setArrived(false), 2600);
+    return () => window.clearTimeout(timer);
+  }, [teamId]);
   const teamLabel =
     state.phase === 'high_school' && state.school
       ? schoolName(state.school)
@@ -214,6 +227,7 @@ export function PlayerCard({ state }: { state: GameState }) {
           </span>
           {state.personality.nature ? (
             <span className="player-card-chip is-nature">
+              {NATURE_EMOJI[state.personality.nature]}{' '}
               {t(`natures.${state.personality.nature}.name`)}
             </span>
           ) : (
@@ -243,7 +257,7 @@ export function PlayerCard({ state }: { state: GameState }) {
       </div>
 
       {teamId && (
-        <div className="player-card-team">
+        <div className={`player-card-team ${arrived ? 'is-new-team' : ''}`}>
           <span className="player-card-team-name">
             <TeamLogo id={teamId} label={teamLabel} size="sm" />
             {teamLabel}
@@ -262,6 +276,15 @@ export function PlayerCard({ state }: { state: GameState }) {
                   amount: formatMoney(contract.salary, currency),
                   year: untilYear,
                 })}`}
+            </span>
+          )}
+          {/* Objectif du coach (2.14) : il quitte la carte de choix pour la fiche du joueur. */}
+          {state.season?.objective && !state.season.playoffs && (
+            <span className="player-card-objective">
+              {t('objectives.title')} :{' '}
+              {t(`objectives.${state.season.objective.kind}`, {
+                target: formatDecimal(state.season.objective.target, 1, 0),
+              })}
             </span>
           )}
         </div>

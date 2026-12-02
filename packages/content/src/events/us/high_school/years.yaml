@@ -75,9 +75,10 @@
 
 - id: a.teacher_mentor
   phase: high_school
-  when: { relations: { teachers: { min: 15 } }, stage: [preseason, regular_season] }
+  when: { relations: { teachers: { min: 12 } }, stage: [preseason, regular_season] }
   once: true
   # Plus probable depuis la 2.8 (nouveaux événements de saison) : il ne doit pas se perdre.
+  # Seuil abaissé (15 → 12) en 2.14 : l'avant-saison, souvent jouée en coulisses, lui laissait peu de place.
   weight: 60
   scene: { location: school, with: teacher, mood: calm }
   options:

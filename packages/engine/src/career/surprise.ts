@@ -1,5 +1,6 @@
 import { Rng } from '../core/rng';
 import type { GameState } from '../core/state';
+import { storyTurn } from '../events/conditions';
 
 /** Probabilité de l'offre surprise des recruteurs à la création (grand programme qui veut le joueur). */
 export const SURPRISE_CHANCE = 0.1;
@@ -10,7 +11,6 @@ export const SURPRISE_CHANCE = 0.1;
  */
 export function luckySurprise(state: GameState): boolean {
   return (
-    state.clock.turnNumber === 0 &&
-    Rng.fromSeed(`${state.rng.seed}:surprise`).chance(SURPRISE_CHANCE)
+    storyTurn(state) === 0 && Rng.fromSeed(`${state.rng.seed}:surprise`).chance(SURPRISE_CHANCE)
   );
 }

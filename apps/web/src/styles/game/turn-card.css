@@ -669,3 +669,145 @@
   text-align: center;
   font-size: 0.75rem;
 }
+
+/* Offres de contrat (2.14) : salaire, durée et rôle prévu en cases, ambition et clauses en
+   pastilles. */
+.contract-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.contract-line {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--card-ink);
+}
+
+.contract-role {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--card-ink-soft);
+}
+
+.contract-role.role-star {
+  color: #8a6400;
+}
+
+.contract-role.role-starter {
+  color: #2f7d4f;
+}
+
+.contract-role.role-rotation {
+  color: #2b4c8c;
+}
+
+.contract-role.role-bench {
+  color: #b23a3a;
+}
+
+.contract-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.contract-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 1px 10px;
+  border: 1.5px solid #ddd3ca;
+  color: var(--card-ink-soft);
+}
+
+.contract-tag.outlook-contender,
+.contract-tag.is-good {
+  color: #2f7d4f;
+  background: #eaf7ef;
+  border-color: #8fd0a8;
+}
+
+.contract-tag.outlook-playoff {
+  color: #2b4c8c;
+  background: #eaf0fb;
+  border-color: #9fb6e3;
+}
+
+.contract-tag.outlook-rebuilding,
+.contract-tag.is-bad {
+  color: #b23a3a;
+  background: #fcefef;
+  border-color: #e7a3a3;
+}
+
+/* Refonte des cartes (2.14) : emoji de thème au-dessus du titre, bilan de saison en carte à part. */
+.turn-card .turn-header,
+.result-card .turn-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.turn-emoji {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.result-card.season-page {
+  border-color: #2ab0a7;
+}
+
+/* Le bilan est la carte elle-même : pas de second cadre à l'intérieur. */
+.result-card.season-page .season-card {
+  border: none;
+  padding: 0;
+}
+
+/* Changement d'équipe (2.14) : la ligne du club s'illumine un instant dans la fiche du joueur. */
+.player-card-team.is-new-team {
+  animation: new-team 2.6s ease-out;
+  border-radius: 14px;
+}
+
+@keyframes new-team {
+  0%,
+  35% {
+    background: #fff1c9;
+    box-shadow: 0 0 0 3px #e3b93c;
+  }
+  100% {
+    background: transparent;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-card-team.is-new-team {
+    animation: none;
+    background: #fff1c9;
+  }
+}
+
+.player-card-objective {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--card-ink-soft);
+}
+
+.turn-card .choice-badge.tag-extend {
+  color: #7a4fd1;
+  background: #f1ebfc;
+  border-color: #b9a5e8;
+  text-transform: uppercase;
+}
+
+/* Choix de la nature (2.14) : au tout premier tour, les quatre natures l'une sous l'autre. */
+.turn-card.is-nature .choices {
+  grid-template-columns: 1fr;
+}

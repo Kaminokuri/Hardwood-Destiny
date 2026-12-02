@@ -5,6 +5,7 @@ import {
   ageOn,
   overallRating,
   seasonStartDate,
+  storyTurn,
   type AttributeGroup,
   type GameState,
 } from '@hd/engine';
@@ -32,7 +33,7 @@ export function ProfileCard({ state }: ProfileCardProps) {
   const nt = useNationText(identity.nationality);
   const position = player.position.primary;
   const age = ageOn(identity.birthDate, clock.date ?? seasonStartDate(clock.season));
-  const badge = clock.turnNumber === 0 ? t('profile.badge') : t('profile.badgeCurrent');
+  const badge = storyTurn(state) === 0 ? t('profile.badge') : t('profile.badgeCurrent');
 
   return (
     <section className="profile">

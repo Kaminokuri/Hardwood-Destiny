@@ -8,6 +8,7 @@ export {
   type Change,
   type Outcome,
 } from './core/state';
+export { storyTurn } from './events/conditions';
 export {
   prepareTurn,
   getTurnView,

@@ -36,6 +36,9 @@ header:
 footer:
   tagline: Écrivez votre légende du basketball
   credit: 'Créé par {{author}}'
+  # Mention d'inspiration (2.14), autour du lien vers le jeu.
+  inspiredBefore: Inspiré du jeu de football
+  inspiredAfter: ', adapté au basket.'
 
 dialogs:
   cancel: Annuler

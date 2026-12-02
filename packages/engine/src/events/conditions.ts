@@ -12,14 +12,20 @@ const inRange = (value: number, range: { min?: number; max?: number }) =>
 const oneOf = <T>(allowed: readonly T[] | undefined, value: T | undefined) =>
   allowed === undefined || (value !== undefined && allowed.includes(value));
 
+/**
+ * Tours du récit : les choix faits, sans le choix de la nature (2.12), qui se joue hors du temps
+ * au tout premier tour (2.14). Le premier vrai choix de la carrière est donc le tour 0.
+ */
+export function storyTurn(state: GameState): number {
+  return state.clock.turnNumber - (state.flags.includes('nature_chosen') ? 1 : 0);
+}
+
 /** Vrai si tous les critères de la condition sont remplis. */
 export function matches(condition: Condition, state: GameState, step: CalendarStep): boolean {
   const { identity, attributes, position } = state.player;
   if (!oneOf(condition.stage, step.stage)) return false;
   if (!oneOf(condition.schoolYear, step.schoolYear)) return false;
-  // Le choix de la nature (2.12) se joue hors du temps : il ne compte pas dans les tours du récit.
-  const turn = state.clock.turnNumber - (state.flags.includes('nature_chosen') ? 1 : 0);
-  if (condition.minTurn !== undefined && turn < condition.minTurn) return false;
+  if (condition.minTurn !== undefined && storyTurn(state) < condition.minTurn) return false;
   if (condition.flags?.some((f) => !state.flags.includes(f))) return false;
   if (condition.notFlags?.some((f) => state.flags.includes(f))) return false;
   if (!oneOf(condition.position, position.primary)) return false;

@@ -190,6 +190,14 @@ export function App() {
         <p className="site-footer-version">
           {t('app.version', { version: APP_VERSION, codename: APP_CODENAME })}
         </p>
+        {/* Inspiration assumée (2.14) : le déroulé de carrière s'inspire de Destiny Eleven. */}
+        <p className="site-footer-inspired">
+          {t('footer.inspiredBefore')}{' '}
+          <a href="https://destinyeleven.com" target="_blank" rel="noopener noreferrer">
+            Destiny Eleven
+          </a>
+          {t('footer.inspiredAfter')}
+        </p>
       </footer>
     </div>
   );

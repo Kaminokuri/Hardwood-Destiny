@@ -4,7 +4,6 @@ import {
   ageOn,
   seasonStartDate,
   currencyOf,
-  euroLeague,
   leagueOf,
   worldOf,
   type AcademyOffer,
@@ -22,7 +21,9 @@ import {
 import type { TFunction } from 'i18next';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { NATURE_EMOJI, cardEmoji } from '../lib/emoji';
 import { TeamLogo } from '../components/TeamLogo';
+import { ContractFacts } from '../components/ContractFacts';
 import { ChoiceList, type ChoiceOption } from '../components/ChoiceList';
 import { ProfileBars } from '../components/ProfileBars';
 import { formatMoney, formatNumber } from '../lib/money';
@@ -32,7 +33,6 @@ import { useCollegeName } from '../hooks/useCollegeName';
 import { useEventText } from '../hooks/useEventText';
 import { useNationalTeam } from '../hooks/national';
 import { useClubName, useLeagueName } from '../hooks/useClubName';
-import { formatDecimal } from '../lib/locale';
 
 interface TurnViewProps {
   state: GameState;
@@ -40,70 +40,15 @@ interface TurnViewProps {
   onChoose: (optionId: string) => void;
 }
 
-interface Labels {
-  club: (id: string | undefined) => string;
-  league: (id: string | undefined) => string;
-}
-
-export function contextLine(
-  state: GameState,
-  schoolYear: string | undefined,
-  t: TFunction,
-  labels: Labels,
-) {
-  const date = state.clock.date ?? seasonStartDate(state.clock.season);
-  const age = ageOn(state.player.identity.birthDate, date);
-  const year = schoolYear ? t(`schoolYears.${schoolYear}`) : '';
-  if ((state.phase === 'fr_youth' || state.phase === 'euro_pro') && state.europe) {
-    const club = labels.club(state.europe.clubId);
-    return state.season
-      ? t('formation.context', {
-          year,
-          club,
-          league: labels.league(state.season.league ?? euroLeague(state)),
-          role: t(`roles.${state.season.role}`),
-          age,
-        })
-      : t('formation.contextPreseason', { year, club, season: state.clock.season, age });
-  }
-  if (state.phase === 'draft') {
-    return t('pro.draftContext', { year: state.clock.date?.slice(0, 4) ?? '', age });
-  }
-  if (state.phase === 'nba' && state.pro.contract) {
-    const team = teamDisplayName(state.pro.contract.teamId);
-    return state.season
-      ? t('pro.nbaContext', { team, role: t(`roles.${state.season.role}`), age })
-      : t('pro.nbaContextPreseason', { team, season: state.clock.season, age });
-  }
-  if (state.phase === 'g_league' && state.pro.gLeagueTeamId) {
-    const team = teamDisplayName(state.pro.gLeagueTeamId);
-    return state.season
-      ? t('pro.gLeagueContext', { team, role: t(`roles.${state.season.role}`), age })
-      : t('pro.gLeagueContextPreseason', { team, season: state.clock.season, age });
-  }
-  if (state.phase === 'ncaa' && state.college) {
-    const id = state.college.teamId;
-    const college = id.startsWith('generic.')
-      ? t(`colleges.generic.${id.slice('generic.'.length)}`)
-      : (names.colleges[id]?.name ?? id);
-    return state.season
-      ? t('ncaa.context', { year, college, role: t(`roles.${state.season.role}`), age })
-      : t('ncaa.contextPreseason', { year, college, season: state.clock.season, age });
-  }
-  if (!state.season) return t('game.contextPreseason', { year, season: state.clock.season, age });
-  return t('game.context', {
-    year,
-    level: t(`levels.${state.season.level}`),
-    role: t(`roles.${state.season.role}`),
-    age,
-  });
-}
-
 /** Offre de free agency : équipe, salaire, durée, ambition — ou sortie de la NBA. */
 function offerOption(
   id: OptionView['id'],
   offer: FreeAgencyOffer,
   t: TFunction,
+  role?: OptionView['plannedRole'],
+  outlook?: OptionView['outlook'],
+  /** Équipe actuelle : son offre est une prolongation. */
+  currentTeam?: string,
 ): ChoiceOption<OptionView['id']> {
   if (!offer.contract) {
     const exit = offer.exit ?? 'overseas';
@@ -115,17 +60,27 @@ function offerOption(
     };
   }
   const { contract } = offer;
+  // Carte de contrat (2.14) : salaire, durée, rôle prévu, ambition de l'équipe.
   return {
     id,
     prefix: id.toUpperCase(),
     title: teamDisplayName(contract.teamId),
     icon: <TeamLogo id={contract.teamId} label={teamDisplayName(contract.teamId)} size="sm" />,
-    description: `${t(`pro.kinds.${contract.kind}`)} · ${t('pro.offerDetail', {
-      amount: formatMoney(contract.salary),
-      count: contract.years,
-    })}`,
-    badge: t(`pro.ambition.${teamAmbition(offer.teamStrength)}`),
-    badgeTone: teamAmbition(offer.teamStrength) === 'contender' ? 'favorable' : undefined,
+    description: t(`pro.kinds.${contract.kind}`),
+    ...(contract.teamId === currentTeam
+      ? { tag: { id: 'extend', label: t('contract.extend') } }
+      : {}),
+    extra: (
+      <ContractFacts
+        salary={contract.salary}
+        currency="USD"
+        years={contract.years}
+        startSeason={contract.startSeason}
+        role={role}
+        outlook={outlook ?? teamAmbition(offer.teamStrength)}
+        tags={contract.guaranteed ? [] : [{ label: t('contract.notGuaranteed'), tone: 'bad' }]}
+      />
+    ),
   };
 }
 
@@ -437,7 +392,9 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
   const convocation = event.options.some((o) => o.effects.some((e) => 'nationalTeam' in e));
 
   return (
-    <section className={`turn turn-card ${board ? 'is-moment' : ''}`}>
+    <section
+      className={`turn turn-card ${board ? 'is-moment' : ''} ${event.dynamic === 'nature' ? 'is-nature' : ''}`}
+    >
       {board && <MomentBoardView board={board} />}
       {state.pending?.sequelOf && (
         <p className="sequel-line">
@@ -445,19 +402,11 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
         </p>
       )}
       <header className="turn-header">
+        <span className="turn-emoji" aria-hidden="true">
+          {cardEmoji(event)}
+        </span>
         {text(`${event.id}.title`)} · {t('card.ageShort', { age })}
       </header>
-      <p className="context-line">
-        {contextLine(state, view.step.schoolYear, t, { club: clubName, league: leagueName })}
-      </p>
-      {state.season?.objective && !state.season.playoffs && (
-        <p className="objective-line">
-          {t('objectives.title')} :{' '}
-          {t(`objectives.${state.season.objective.kind}`, {
-            target: formatDecimal(state.season.objective.target, 1, 0),
-          })}
-        </p>
-      )}
       {convocation && state.international?.invite && (
         <p className="convocation-banner">
           {t('international.convocation', { team: nationalTeam })} ·{' '}
@@ -519,7 +468,15 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
               description: college ? `${college.mascot} · ${t(`tiers.${o.commit}`)}` : undefined,
             };
           }
-          if (o.offer) return withRole(offerOption(o.id, o.offer, t), o.plannedRole);
+          if (o.offer)
+            return offerOption(
+              o.id,
+              o.offer,
+              t,
+              o.plannedRole,
+              o.outlook,
+              state.pro.contract?.teamId,
+            );
           if (o.nature) {
             // Nature (2.12) : ce qu'elle sert, ce qu'elle coûte.
             const { favors, costs } = NATURE_AFFINITY[o.nature];
@@ -528,7 +485,7 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
             return {
               id: o.id,
               prefix: o.id.toUpperCase(),
-              title: t(`natures.${o.nature}.name`),
+              title: `${NATURE_EMOJI[o.nature] ?? ''} ${t(`natures.${o.nature}.name`)}`.trim(),
               description: t(`natures.${o.nature}.pitch`),
               extra: (
                 <span className="nature-lines">
@@ -554,22 +511,55 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
           }
           if (o.youthClub) return youthClubOption(o.id, o.youthClub, o.available, clubName, t);
           if (o.euroOffer) {
-            return withRole(
-              euroOption(
-                o.id,
-                o.euroOffer,
-                state.europe?.formationClubId,
-                {
-                  clubName,
-                  leagueName,
-                  collegeName,
-                  clubLeague: (id) => (id ? leagueOf(worldOf(state), id) : undefined),
-                },
-                t,
-                view.event.dynamic === 'loan_offers',
-              ),
-              o.plannedRole,
+            const offer = o.euroOffer;
+            const loan = view.event.dynamic === 'loan_offers';
+            const clubLeague = (id: string | undefined) =>
+              id ? leagueOf(worldOf(state), id) : undefined;
+            const option = euroOption(
+              o.id,
+              offer,
+              state.europe?.formationClubId,
+              { clubName, leagueName, collegeName, clubLeague },
+              t,
+              loan,
             );
+            // Carte de contrat (2.14) : contrat pro, convention stagiaire ou prolongation.
+            const contract = offer.contract;
+            const withContract =
+              contract &&
+              (offer.kind === 'pro' ||
+                offer.kind === 'stagiaire' ||
+                (offer.kind === 'stay' && offer.level !== 'espoirs' && !loan));
+            if (!withContract) return withRole(option, o.plannedRole);
+            const tags: { label: string; tone?: 'good' | 'bad' }[] = [];
+            if (offer.clubId && offer.clubId === state.europe?.formationClubId)
+              tags.push({ label: t('formation.euro.formationClub'), tone: 'good' });
+            if (contract.nbaOut) tags.push({ label: t('contract.nbaOut'), tone: 'good' });
+            else if (contract.buyout)
+              tags.push({
+                label: t('contract.buyout', { amount: formatMoney(contract.buyout, 'EUR') }),
+              });
+            return {
+              ...option,
+              badge: undefined,
+              badgeTone: undefined,
+              // Prolongation : étiquetée comme telle, en tête de liste (2.14).
+              ...(offer.kind === 'stay'
+                ? { tag: { id: 'extend', label: t('contract.extend') } }
+                : {}),
+              description: leagueName(clubLeague(offer.clubId)),
+              extra: (
+                <ContractFacts
+                  salary={contract.salary}
+                  currency="EUR"
+                  years={contract.years}
+                  startSeason={contract.startSeason}
+                  role={o.plannedRole}
+                  outlook={o.outlook}
+                  tags={tags}
+                />
+              ),
+            };
           }
           if (o.academyOffer) {
             return academyOption(o.id, o.academyOffer, { clubName, schoolName }, t);

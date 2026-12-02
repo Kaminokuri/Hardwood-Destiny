@@ -1,0 +1,44 @@
+name: Captures d'écran
+
+# Refait les captures du README à chaque envoi sur main et develop (2.14), et les enregistre
+# si elles ont changé. Les envois faits par cette automatisation ne la relancent pas.
+on:
+  push:
+    branches: [main, develop]
+    paths-ignore:
+      - 'docs/screenshots/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    # Ubuntu 24.04 : Playwright ne prend pas encore en charge le navigateur sur 26.04.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm screenshots
+      - name: Enregistrer les captures si elles ont changé
+        run: |
+          git add docs/screenshots
+          if git diff --cached --quiet; then
+            echo "Captures inchangées."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: captures d'écran à jour [skip ci]"
+          git push

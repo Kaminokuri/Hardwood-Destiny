@@ -66,6 +66,22 @@ export function clubRating(world: WorldState, clubId: string): number {
   return world.ratings[clubId] ?? baseOf(clubId)?.strength ?? 50;
 }
 
+/**
+ * Ambition d'un club face à sa ligue (2.14) : prétendant au titre (nettement au-dessus de la
+ * moyenne), candidat aux playoffs (au-dessus), ou en reconstruction.
+ */
+export function clubOutlook(
+  world: WorldState,
+  clubId: string,
+): 'contender' | 'playoff' | 'rebuilding' {
+  const clubs = world.leagues[leagueOf(world, clubId) ?? ''] ?? [];
+  if (clubs.length === 0) return 'playoff';
+  const mean = clubs.reduce((sum, id) => sum + clubRating(world, id), 0) / clubs.length;
+  const diff = clubRating(world, clubId) - mean;
+  if (diff >= 3) return 'contender';
+  return diff >= 0 ? 'playoff' : 'rebuilding';
+}
+
 /** Résultat réel du club du joueur, qui compte dans le classement final de sa ligue. */
 export interface ClubResult {
   clubId: string;

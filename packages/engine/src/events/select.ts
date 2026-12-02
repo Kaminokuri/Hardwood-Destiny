@@ -77,6 +77,9 @@ export function selectEvent(
     (e) => !e.followUpOnly && e.weight >= CRITICAL_WEIGHT && isAvailable(e, state, content),
   );
   if (critical.length > 0) {
+    // La nature du joueur (2.14) se choisit avant toute autre décision.
+    const nature = critical.find((e) => e.dynamic === 'nature');
+    if (nature) return nature;
     return rng.weighted(
       critical.map((event) => ({ value: event, weight: selectionWeight(event, state) })),
     );

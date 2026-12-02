@@ -8,12 +8,11 @@ import {
 } from '@hd/engine';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TeamLogo } from '../components/TeamLogo';
+import { cardEmoji } from '../lib/emoji';
 import { brandName, teamDisplayName } from '@hd/data';
 import { formatMoney, formatMoneyDelta } from '../lib/money';
 import { DraftResultLine } from './DraftResultLine';
 import { useGrade } from '../hooks/grade';
-import { useLedgerLabel } from '../hooks/ledger';
 import { useQuietFocus } from '../hooks/useQuietFocus';
 import { useSchoolName } from '../hooks/useSchoolName';
 import { useCollegeName } from '../hooks/useCollegeName';
@@ -23,7 +22,6 @@ import { TournamentPanel } from './TournamentPanel';
 import { useEventText } from '../hooks/useEventText';
 import { useClubName } from '../hooks/useClubName';
 import { TitleCelebration, useCelebration } from './TitleCelebration';
-import { TeamChangeAnnouncement, useAnyTeamName } from './TeamChangeAnnouncement';
 
 interface OutcomeViewProps {
   state: GameState;
@@ -42,12 +40,14 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
   const text = useEventText(state);
   const celebration = useCelebration(outcome);
   const [celebrating, setCelebrating] = useState(celebration.titles.length > 0);
-  // Changement d'équipe : annoncé après l'éventuelle célébration d'un titre.
-  const [announcing, setAnnouncing] = useState(!!outcome.teamChange);
-  const teamName = useAnyTeamName(state);
+  // Refonte des cartes (2.14) : le bilan de saison est une carte à part, après le résultat.
+  const [page, setPage] = useState<'result' | 'season'>('result');
+  const next = () => {
+    if (page === 'result' && outcome.seasonSummary) setPage('season');
+    else onContinue();
+  };
   const schoolName = useSchoolName(state);
   const grade = useGrade(state);
-  const ledgerLabel = useLedgerLabel(state);
   const continueRef = useQuietFocus<HTMLButtonElement>();
   const collegeName = useCollegeName();
   const clubName = useClubName();
@@ -137,12 +137,11 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
       if (e.key !== 'Enter' || e.repeat) return;
       // Entrée referme d'abord la célébration, puis passe au tour suivant.
       if (celebrating) setCelebrating(false);
-      else if (announcing) setAnnouncing(false);
-      else onContinue();
+      else next();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onContinue, celebrating, announcing]);
+  });
 
   const label = (c: Change) =>
     c.kind === 'attribute'
@@ -161,9 +160,49 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
     outcome.success !== null && check
       ? Object.entries(check.attributes).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))[0]?.[0]
       : undefined;
-  const verdict =
-    outcome.success === null ? 'is-neutral' : outcome.success ? 'is-success' : 'is-failure';
-  const money = outcome.money && outcome.money.delta !== 0 ? outcome.money.delta : 0;
+  // Argent (2.14) : seulement ce que le choix lui-même rapporte ou coûte (prix, gain, perte) ;
+  // l'argent de poche, le salaire et les abonnements de chaque tour restent en coulisses.
+  const money = (outcome.money?.entries ?? [])
+    .filter((e) => /^(cost|gain|loss):|^event$|^ten_day$/.test(e.label))
+    .reduce((sum, e) => sum + e.amount, 0);
+  // Pas de « Réussite » ni d'« Échec » affichés (2.14) : le cadre prend la couleur du bilan des
+  // effets (doré s'il est bon, rouge s'il est mauvais, sarcelle s'il est partagé).
+  const momentWin = outcome.moment ? outcome.games?.find((g) => g.featured)?.win : undefined;
+  const balance =
+    outcome.changes.reduce((sum, c) => sum + (isGood(c) ? 1 : -1), 0) +
+    Math.sign(money) +
+    (momentWin === undefined ? 0 : momentWin ? 2 : -2);
+  const verdict = balance > 0 ? 'is-success' : balance < 0 ? 'is-failure' : 'is-neutral';
+
+  if (page === 'season' && outcome.seasonSummary) {
+    return (
+      <section className="turn result-card season-page">
+        <SeasonSummary
+          summary={outcome.seasonSummary}
+          currency={currencyOf(state.finances)}
+          traits={(state.personality.traits ?? [])
+            .filter((tr) => tr.season === outcome.seasonSummary!.season)
+            .map((tr) => tr.id)}
+        />
+        {outcome.overall && outcome.overall.after !== outcome.overall.before && (
+          <p className="progression">
+            <strong>{t('game.progression')}</strong>
+            <span className="overall-up">
+              {t('game.overall', {
+                before: outcome.overall.before,
+                after: outcome.overall.after,
+              })}
+            </span>
+          </p>
+        )}
+        <div className="actions">
+          <button className="button" onClick={next} autoFocus>
+            {t('game.continue')}
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className={`turn result-card ${verdict}`}>
@@ -176,14 +215,10 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
           onClose={() => setCelebrating(false)}
         />
       )}
-      {!celebrating && announcing && outcome.teamChange && (
-        <TeamChangeAnnouncement
-          state={state}
-          change={outcome.teamChange}
-          onClose={() => setAnnouncing(false)}
-        />
-      )}
       <header className="turn-header">
+        <span className="turn-emoji" aria-hidden="true">
+          {cardEmoji(event)}
+        </span>
         {text(`${event.id}.title`)} · {chosenLabel}
       </header>
       <p className="turn-text">{text(resultKey, resultParams)}</p>
@@ -192,17 +227,20 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
           {t('moment.final', { team: momentGame.teamPts, opponent: momentGame.oppPts })}
         </p>
       )}
-      {outcome.spirit && (
+      {outcome.spirit ? (
         <p className={`spirit-line is-${outcome.spirit.stance}`}>
           {t(`spirits.${outcome.spirit.stance}`, { spirit: t(`spirits.${outcome.spirit.word}`) })}
         </p>
+      ) : (
+        decisive && (
+          <p className={`spirit-line ${outcome.success ? 'is-with' : 'is-against'}`}>
+            {t(outcome.success ? 'game.weighedWith' : 'game.weighedAgainst', {
+              what: t(`attributes.${decisive}`),
+            })}
+          </p>
+        )
       )}
       <ul className="result-pills">
-        {outcome.success !== null && (
-          <li className={outcome.success ? 'pill-good' : 'pill-bad'}>
-            {t(outcome.success ? 'game.success' : 'game.failure')}
-          </li>
-        )}
         {outcome.changes.map((c) => (
           <li key={`${c.kind}-${c.id}`} className={isGood(c) ? 'pill-good' : 'pill-bad'}>
             {signed(shown(c))} {label(c)}
@@ -220,14 +258,6 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         )}
         {money !== 0 && (
           <li className="pill-money">{formatMoneyDelta(money, currencyOf(state.finances))}</li>
-        )}
-        {outcome.teamChange && (
-          <li className="pill-team">→ {teamName(outcome.teamChange, outcome.teamChange.to)}</li>
-        )}
-        {decisive && (
-          <li className={outcome.success ? 'pill-good' : 'pill-bad'}>
-            {t('game.weighed', { what: t(`attributes.${decisive}`) })}
-          </li>
         )}
       </ul>
       {outcome.draft && (
@@ -300,19 +330,7 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
         </p>
       )}
       {outcome.tournament && <TournamentPanel state={state} record={outcome.tournament} />}
-      {outcome.teamChange ? (
-        <p className="notice notice-highlight logo-inline team-change-notice">
-          <TeamLogo id={outcome.teamChange.to} size="sm" />
-          {t(`teamChange.titles.${outcome.teamChange.kind}`)} ·{' '}
-          {teamName(outcome.teamChange, outcome.teamChange.to)}
-        </p>
-      ) : (
-        outcome.trade && (
-          <p className="notice notice-highlight">
-            {t('pro.traded', { team: teamDisplayName(outcome.trade) })}
-          </p>
-        )
-      )}
+      {/* Changement d'équipe (2.14) : pas d'annonce, la fiche du joueur change de club. */}
       {outcome.injury && (
         <p className="notice notice-error">
           {t(`pro.injury.${outcome.injury.severity}`, { count: outcome.injury.games })}
@@ -353,25 +371,10 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
           )}
         </ul>
       )}
-      {outcome.money?.entries && outcome.money.entries.length > 0 && (
-        <details className="money-details">
-          <summary className="panel-subtitle">{t('finances.turnDetails')}</summary>
-          <ul className="ledger">
-            {outcome.money.entries.map((entry, i) => (
-              <li key={i}>
-                <span>{ledgerLabel(entry)}</span>
-                <span className={entry.amount >= 0 ? 'is-positive' : 'is-danger'}>
-                  {formatMoneyDelta(entry.amount, currencyOf(state.finances))}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
-      {outcome.games && outcome.games.length > 0 && (
+      {!outcome.seasonSummary && outcome.games && outcome.games.length > 0 && (
         <WeekRecap state={state} games={outcome.games} />
       )}
-      {outcome.overall && (outcome.progression?.length ?? 0) > 0 && (
+      {!outcome.seasonSummary && outcome.overall && (outcome.progression?.length ?? 0) > 0 && (
         <p className="progression">
           <strong>{t('game.progression')}</strong>
           {outcome.overall.after !== outcome.overall.before && (
@@ -382,23 +385,14 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
           <span>
             {outcome
               .progression!.slice(0, 6)
-              .map((c) => `${t(`attributes.${c.id}`)} +${c.delta}`)
+              .map((c) => `${t(`attributes.${c.id}`)} ${signed(c.delta)}`)
               .join(' · ')}
             {outcome.progression!.length > 6 ? ' …' : ''}
           </span>
         </p>
       )}
-      {outcome.seasonSummary && (
-        <SeasonSummary
-          summary={outcome.seasonSummary}
-          currency={currencyOf(state.finances)}
-          traits={(state.personality.traits ?? [])
-            .filter((tr) => tr.season === outcome.seasonSummary!.season)
-            .map((tr) => tr.id)}
-        />
-      )}
       <div className="actions">
-        <button className="button" onClick={onContinue} ref={continueRef}>
+        <button className="button" onClick={next} ref={continueRef}>
           {t('game.continue')}
         </button>
       </div>

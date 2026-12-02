@@ -183,12 +183,11 @@ describe('simulation de carrières, du lycée à la retraite', () => {
     }
   });
 
-  it('commence par le choix du lycée puis le premier jour, la nature dans les premiers tours', () => {
+  it('commence par la nature (2.14), puis le choix du lycée et le premier jour', () => {
     for (const c of careers) {
-      expect(c.log[0]?.eventId).toBe('hs.school_choice');
-      expect(c.log.filter((l) => l.eventId !== 'nature.choice')[1]?.eventId).toBe('hs.first_day');
-      // La nature se choisit dans les premiers tours, hors du temps.
-      expect(c.log.slice(1, 5).map((l) => l.eventId)).toContain('nature.choice');
+      expect(c.log[0]?.eventId).toBe('nature.choice');
+      expect(c.log[1]?.eventId).toBe('hs.school_choice');
+      expect(c.log[2]?.eventId).toBe('hs.first_day');
       expect(c.school).toBeDefined();
     }
   });
