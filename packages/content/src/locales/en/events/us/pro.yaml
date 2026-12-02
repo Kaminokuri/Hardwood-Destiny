@@ -1,0 +1,396 @@
+# Draft and G League. Variables: {{projection}}, {{college}}.
+p:
+  combine:
+    title: The combine
+    text: 'The NBA combine: measurements, athletic testing and games, in front of all 30 teams. Every inch and every tenth of a second counts.'
+    options:
+      a:
+        label: Go all out in the athletic tests
+        success: Off-the-charts leaping and speed. The scouts exchange looks.
+        failure: An off day. Your numbers disappoint.
+      b:
+        label: Shine in the shooting drills
+        success: Everything goes in. Your shot becomes a major selling point.
+        failure: Your shot deserts you. Doubts creep in.
+      c:
+        label: Play the five-on-five games
+        success: You dominate the games. Your stock skyrockets.
+        failure: You get lost in the team play. Your stock drops.
+      d:
+        label: Stick to measurements and interviews
+        result: You take no risks. Your stock does not move.
+
+  interviews:
+    title: The interviews
+    text: 'Workouts and interviews with NBA teams. The executives want to know who you really are.'
+    options:
+      a:
+        label: Answer with honesty and maturity
+        success: The executives appreciate your maturity.
+        failure: You stay too reserved. They cannot figure you out.
+      b:
+        label: Show total confidence
+        success: '"This kid has a winner''s mentality." Your stock climbs.'
+        failure: They find you arrogant. A bad mark.
+      c:
+        label: Let your agent secure a promise
+        result: A first-round team promises to pick you. That is reassuring.
+      d:
+        label: Refuse to work out for the worst teams
+        result: A risky bet. Some teams cross you off their list.
+
+  draft_night:
+    title: Draft night
+    text: 'Draft night. Projected {{projection}}, you wait for the commissioner to call your name.'
+    options:
+      a:
+        label: Wait in the green room, in front of the cameras
+        result: A custom-tailored suit, family by your side, cameras on you.
+      b:
+        label: Watch at home with family
+        result: Everyone is squeezed onto the couch, eyes glued to the screen.
+      c:
+        label: Throw a party with your friends
+        result: The living room is packed. Every pick ratchets up the tension.
+      d:
+        label: Wait alone, in peace
+        result: You prefer to live this moment away from the noise.
+
+  rookie_contract:
+    title: Your first NBA contract
+    text: 'Picked in the first round, you sign your rookie contract: four years, two of them guaranteed. Millions of dollars. Your life changes.'
+    options:
+      a:
+        label: Celebrate it properly
+        result: A night nobody will forget.
+      b:
+        label: Back to the gym the very next day
+        result: The contract is only the beginning. The work starts now.
+      c:
+        label: Buy your family a house
+        result: Your family can hardly believe it. The best day of your life.
+      d:
+        label: Announce your signing to the fans
+        result: Your new team's fans are already adopting you.
+
+  r2_contract:
+    title: Second round
+    text: 'Picked in the second round, nothing is guaranteed. Your team offers you several options.'
+    options:
+      a:
+        label: A standard NBA contract
+        result: A spot on the NBA roster. Up to you to keep it.
+      b:
+        label: A two-way contract (NBA and G League)
+        result: You will split your season between the NBA and its G League team.
+      c:
+        label: Prove yourself in the G League
+        result: Off to the G League, to force open the NBA's door.
+      d:
+        label: A better-paid contract in Europe
+        result: A European club offers you a nice contract. You pack your bags.
+
+  undrafted:
+    title: Undrafted
+    text: 'Sixty names were called. Not yours. But as soon as the night ends, the phone rings: teams want to give you a chance.'
+    options:
+      a:
+        label: An Exhibit 10 contract (NBA camp, then G League)
+        result: You will attend an NBA team's training camp, with a bonus if you stay in the G League.
+      b:
+        label: A two-way contract
+        result: Despite the disappointment, an NBA team believes in you.
+      c:
+        label: A G League tryout
+        result: You start again from the bottom. Nothing will stop you.
+      d:
+        label: Go play in Europe
+        result: A European club offers you a real salary. A fresh start.
+
+  # --- Draft from Europe ---
+  euro_workouts:
+    title: The NBA workouts
+    text: 'You cross the Atlantic for a string of workouts: one city a day, tests, interviews. The withdrawal deadline is approaching: you can still pull your name and go back to Europe.'
+    options:
+      a:
+        label: Give everything on the court
+        success: You impress. Several teams move your name up their lists.
+        failure: Jet lag catches up with you. Disappointing workouts.
+      b:
+        label: Shine in the interviews
+        success: Your maturity wins the executives over.
+        failure: The language barrier trips you up.
+      c:
+        label: Withdraw your name and go back to Europe
+        result: Not this year. Your club welcomes you with open arms.
+      d:
+        label: Ask a team for a guarantee
+        result: A first-round team promises to pick you.
+
+  euro_draft_watch:
+    title: The draft, from afar
+    text: 'Tonight is the draft. You are watching it from home, in Europe. Next year, maybe.'
+    options:
+      a:
+        label: Turn off the TV and go to the gym
+        result: You train while others live their dream. Your turn will come.
+      b:
+        label: Watch it with your family
+        result: You comment on every pick. Your family believes in you.
+      c:
+        label: Celebrate your friends' picks
+        result: You send congratulations. A great mindset.
+      d:
+        label: Talk it over with your coach the next day
+        result: He maps out how to get there next year.
+
+  euro_r1:
+    title: Drafted in the first round
+    text: 'Your name was called in the first round! The NBA team wants you as soon as possible. But you can also stay one more season in Europe to toughen up: they will keep your rights.'
+    options:
+      a:
+        label: Go to the NBA right away
+        result: Bags packed. Your club collects its buyout, you collect your dream.
+      b:
+        label: Stay a season in Europe (draft-and-stash)
+        result: The NBA team keeps your rights. One more season to arrive ready.
+      c:
+        label: Move to the NBA with your family
+        result: The whole family follows you. A new life begins.
+      d:
+        label: Stay in Europe and work like never before
+        result: You will come back stronger. The NBA team watches every one of your games.
+
+  euro_r2:
+    title: Drafted in the second round
+    text: 'Second round: the NBA team holds your rights, but nothing is guaranteed. The options are discussed with your agent.'
+    options:
+      a:
+        label: Sign an NBA contract
+        result: A real NBA contract. Your European club collects its buyout.
+      b:
+        label: Accept a two-way contract
+        result: Between the NBA and the G League. You will have to earn your place.
+      c:
+        label: Stay in Europe, rights retained
+        result: You stay with your club. The NBA team will follow you closely.
+      d:
+        label: Try your luck in the G League
+        result: The longest road to the NBA, but in America.
+
+  euro_undrafted:
+    title: Undrafted
+    text: 'Sixty names called, not yours. The night is long. When you wake up, your agent has a few offers.'
+    options:
+      a:
+        label: Sign an Exhibit 10 contract
+        result: An NBA training camp, and a chance to convince them.
+      b:
+        label: Stay in the United States in the G League
+        result: You stay in America to show what you can do.
+      c:
+        label: Go back to Europe with your head held high
+        result: You return to your club. It is only goodbye to the NBA for now.
+      d:
+        label: Go back and prove them wrong
+        result: Burning with anger, you head back to Europe.
+
+  euro_back:
+    title: Back at the club
+    text: 'You withdrew your name from the draft. Back to the club, where everyone was waiting for you.'
+    options:
+      a:
+        label: Thank the coach for his patience
+        result: He appreciates it. He had advised you to wait.
+      b:
+        label: Get back to work the next day
+        result: Next summer will be the one.
+      c:
+        label: Reunite with your teammates
+        result: They are happy to keep you for one more season.
+      d:
+        label: Enjoy the summer
+        result: A well-earned rest.
+
+g:
+  arrival:
+    title: The G League
+    text: 'Welcome to the G League: long bus rides, small arenas, and the NBA dream within reach.'
+    options:
+      a:
+        label: Work harder than everyone
+        result: The staff notices your determination.
+      b:
+        label: Bring the group together
+        result: A team of dreamers, united by the same goal.
+      c:
+        label: Complain about the conditions
+        result: The others are fed up too. It helps no one.
+      d:
+        label: Listen to the veterans
+        result: They have seen it all. Their advice is worth gold.
+
+  callup:
+    title: The NBA calls
+    text: 'Your coach calls you in: an NBA team wants to sign you to a 10-day contract. Your chance is here.'
+    options:
+      a:
+        label: Jump on the first plane
+        result: You step onto an NBA floor. Nobody can ever take that away from you.
+      b:
+        label: Call your agent first
+        result: Your agent negotiates the details. You leave with peace of mind.
+      c:
+        label: Celebrate the news with your teammates
+        result: The whole locker room is proud of you.
+      d:
+        label: Decline to finish the season with your team
+        result: A rare choice. Your coach and teammates will never forget it.
+
+  last_shot:
+    title: The last shot
+    text: 'A tight finish, NBA scouts in the stands. The ball is yours.'
+    options:
+      a:
+        label: The mid-range shot
+        success: Good. The scouts take notes.
+        failure: The rim spits it out. Loss.
+      b:
+        label: Attack the rim
+        success: You finish in traffic. Win.
+        failure: Blocked. Loss.
+      c:
+        label: Find the open teammate
+        success: The assist, a team win.
+        failure: The pass is intercepted. Loss.
+      d:
+        label: The game-winning three
+        success: From downtown. The stands explode.
+        failure: Short. Loss.
+
+  grind:
+    title: Life in the G League
+    text: 'Twelve hours on a bus, a dull hotel, a salary that barely covers the rent. The dream has a price.'
+    options:
+      a:
+        label: Do exercises on the bus
+        result: Every minute counts, even on the highway.
+      b:
+        label: Sleep through the trip
+        result: You arrive rested.
+      c:
+        label: Liven up the bus
+        result: Laughs and cards. The trip goes by fast.
+      d:
+        label: Complain on social media
+        result: Your post gets people talking. Not necessarily in a good way.
+
+  film:
+    title: One-on-one session
+    text: 'An assistant from the affiliated NBA team comes to work with you. What do you focus on?'
+    options:
+      a:
+        label: Shooting
+        result: Your mechanics get even sharper.
+      b:
+        label: Creating
+        result: You gain confidence with the ball in your hands.
+      c:
+        label: Defense
+        result: NBA coaches love defenders.
+      d:
+        label: Strength
+        result: You handle contact better.
+
+  playoffs:
+    title: G League playoffs
+    text: 'The G League playoffs. NBA executives have made the trip.'
+    options:
+      a:
+        label: Take over the game
+        success: You carry your team. The executives take note.
+        failure: It is not happening tonight. Eliminated.
+      b:
+        label: Get the others involved
+        success: Your court vision makes the difference.
+        failure: The opponent was stronger.
+      c:
+        label: Guard their best player
+        success: You shut him down completely.
+        failure: He gets away from you. Eliminated.
+      d:
+        label: Stay calm and follow the plan
+        result: You play your game, without a false note.
+
+  missed:
+    title: Season over
+    text: 'No playoffs this year. It will be a long spring.'
+    options:
+      a:
+        label: Back to the gym tomorrow
+        result: You are already preparing for next season.
+      b:
+        label: Rest
+        result: Your body needed it.
+      c:
+        label: Watch the NBA playoffs to learn
+        result: You study the best. You know what you are missing.
+      d:
+        label: Go home to see your family
+        result: A little warmth after a difficult season.
+
+  offseason:
+    title: The offseason
+    text: 'The G League season is over. What comes next in your career?'
+    options:
+      a:
+        label: Sign the NBA contract on offer
+        result: An NBA team offers you a contract. The dream comes true.
+      b:
+        label: Stay one more season in the G League
+        result: One more year to force the door open.
+      c:
+        label: Enter the draft
+        result: You try your luck in the NBA draft.
+      d:
+        label: Go play in Europe
+        result: A European club offers you a comfortable contract.
+
+  summer:
+    title: Summer
+    text: 'Summer: Summer League, strength training or rest?'
+    options:
+      a:
+        label: Play in the Summer League
+        success: You shine in Las Vegas. NBA teams call your agent.
+        failure: You go unnoticed.
+      b:
+        label: 'Private strength training ($5,000)'
+        result: Stronger and faster.
+      c:
+        label: Rest with your family
+        result: A summer to recharge your batteries.
+      d:
+        label: Run camps for kids
+        result: You earn a little money and inspire the kids.
+
+  free_throws:
+    title: Two free throws to win it
+    text: 'Down one, two seconds left. Fouled. In the stands, NBA scouts are taking notes.'
+    options:
+      a:
+        label: Your routine, nothing else
+        success: Two for two. The arena explodes, the game is yours.
+        failure: The first one goes in, the second rims out. The game slips away.
+      b:
+        label: Breathe, lock onto the rim, shoot
+        success: In, in. A veteran's composure.
+        failure: The rim spits the ball out twice. Loss.
+      c:
+        label: Silence the crowd with a stare before shooting
+        success: Two perfect free throws, and silence in the opposing stands.
+        failure: The provocation backfires. Two bricks.
+      d:
+        label: Let the coach call one last timeout
+        success: The break eases the pressure. Two for two.
+        failure: Even after the timeout, your hand shakes. Loss.

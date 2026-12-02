@@ -1,0 +1,465 @@
+# College. Variables: {{college}} (your university), {{projection}} (draft projection).
+c:
+  arrival:
+    title: Welcome to {{college}}
+    text: 'New campus, new arena, your name stitched on a jersey. Your first day at {{college}} begins.'
+    options:
+      a:
+        label: Hit the weight room at 6 a.m.
+        result: The strength coach notices you. So does the coach.
+      b:
+        label: Get to know the team
+        result: An evening in the lounge with the upperclassmen. You find your place.
+      c:
+        label: Meet your academic advisor
+        result: Your schedule is set, your file in order.
+      d:
+        label: Post your first photo in uniform
+        result: The fans get excited. So do the expectations.
+
+  juco_arrival:
+    title: Community college
+    text: 'No big university for you this year: you are heading to a community college (JUCO). Small gym, big stakes. Two years to get back on track.'
+    options:
+      a:
+        label: Work twice as hard as everyone else
+        result: You turn this little gym into your laboratory.
+      b:
+        label: Go all in on your studies to requalify
+        result: Your grades climb. The big schools look at that too.
+      c:
+        label: Dwell on your disappointment
+        result: The first weeks are hard. You will have to bounce back.
+      d:
+        label: Listen to the coach, a former NBA player
+        result: He has seen dozens of players like you come through. He knows the way out.
+
+  juco_transfer:
+    title: The big leap
+    text: 'After two years at JUCO, you join {{college}}. Your work has paid off: you are back on the big stage.'
+    options:
+      a:
+        label: Prove to the coach he was right
+        result: From the very first practice, you set the tone.
+      b:
+        label: Fit in with the team
+        result: Your journey inspires the locker room.
+      c:
+        label: Tell your story to the media
+        result: The comeback story makes the front page of the campus paper.
+      d:
+        label: Call your family to thank them
+        result: They never doubted. They remind you, laughing.
+
+  academic_redshirt:
+    title: The year without games
+    text: 'Academic redshirt: because of your high school grades, you can practice with {{college}}, but not play this year.'
+    options:
+      a:
+        label: Transform your body
+        result: A year of intensive strength work. You will come back stronger.
+      b:
+        label: Get your academic record back on track
+        result: Your grades go up. Never again.
+      c:
+        label: Treat the year as a punishment
+        result: The bench, every night. It is long.
+      d:
+        label: Study the game from the bench
+        result: 'You see everything: the sets, the mistakes, the solutions.'
+
+  redshirt_offer:
+    title: The redshirt
+    text: 'The coach suggests you take your redshirt year: practice without playing this season, to keep your four years of eligibility and mature physically.'
+    options:
+      a:
+        label: Accept the redshirt
+        result: You will not play again this season. You have all the time you need to improve.
+      b:
+        label: Refuse and fight for your minutes
+        result: You want to play now. Up to you to earn it.
+      c:
+        label: Ask for time to think
+        result: The coach gives you time. The season goes on.
+      d:
+        label: Take it as an insult
+        result: You sulk in practice. The coach does not appreciate it.
+
+  focus:
+    title: Your semester
+    text: 'A new semester. Between practices, road trips and classes, you have to choose your priority.'
+    variants:
+      freshman: 'Your first semester at {{college}}. College life is nothing like high school: you have to choose your priority.'
+      sophomore: 'Second year at {{college}}. You have found your footing; this time, where do you put your energy?'
+      junior: 'Third year. NBA scouts are watching you, your degree is getting closer. Your priority this semester?'
+      senior: 'Last college season. The NBA or the degree: it is time to choose where to put your energy.'
+      graduate: 'A fifth year at {{college}}, the last chance to shine before the professional world. Your priority?'
+    options:
+      a:
+        label: Basketball first
+        result: You live at the gym. Your grades may slip.
+      b:
+        label: Balance
+        result: A sustainable pace, not all basketball, not all classes.
+      c:
+        label: Studies first
+        result: Your professors appreciate it. Your plan B takes shape.
+      d:
+        label: 'Pay for a tutor ($800)'
+        result: A private tutor to keep both going.
+
+  last_shot:
+    title: The buzzer
+    text: 'One possession, four seconds, tied. 15,000 people on their feet. The coach draws up the play for you.'
+    options:
+      a:
+        label: The mid-range pull-up
+        success: Swish at the buzzer. The arena explodes, you are carried off in triumph.
+        failure: The rim spits it out. Overtime lost.
+      b:
+        label: Attack the rim
+        success: You finish a layup between two defenders. Win.
+        failure: Blocked. The game turns.
+      c:
+        label: Find the open shooter
+        success: A perfect pass, a three. Win!
+        failure: The pass is read and intercepted.
+      d:
+        label: Go for the game-winning three
+        success: From the logo. Good. Your name is on a loop on every channel.
+        failure: Too long. Loss.
+
+  rivalry:
+    title: The rivalry game
+    text: 'A game against the historic rival. Tickets are reselling for a fortune, and the campus has talked about nothing else for a week.'
+    options:
+      a:
+        label: Take over the game
+        success: Your best game of the season. The fans chant your name.
+        failure: Nothing goes in tonight. The rival gloats.
+      b:
+        label: Shut down their best player
+        success: You hold him to six points. The coach is thrilled.
+        failure: He gives you a nightmare of a night.
+      c:
+        label: Keep the team together through the noise
+        success: You never crack. Win.
+        failure: The atmosphere overwhelms you. Loss.
+      d:
+        label: Play smart, without getting carried away
+        result: A serious game, without fireworks. The coach appreciates your maturity.
+
+  defensive_stop:
+    title: The last stop
+    text: 'Up three, eight seconds left. They are looking for the tying three.'
+    options:
+      a:
+        label: Stick to your man without fouling
+        success: He cannot even get a shot off. Win.
+        failure: He finds an angle and ties it. Loss in overtime.
+      b:
+        label: Go for the steal
+        success: You read the pass and race off to score. Game over.
+        failure: You lunge at nothing. Open shot, overtime lost.
+      c:
+        label: Block the shot
+        success: A spectacular block. The arena screams.
+        failure: Foul on the three-point shot. Loss.
+      d:
+        label: Foul on purpose
+        success: Two free throws, only one made. You win.
+        failure: They make both and win in overtime.
+
+  march:
+    title: March Madness
+    text: 'The NCAA tournament. A single-elimination game, a whole country in front of the TV. These are the moments you play for.'
+    options:
+      a:
+        label: Take responsibility for the last shot
+        success: 'A buzzer-beater: a moment America will replay for years.'
+        failure: The shot does not fall. Your season ends in tears.
+      b:
+        label: Get the whole team involved
+        success: Four assists in the final minutes. People are talking about a leader.
+        failure: The opponent was stronger. Eliminated.
+      c:
+        label: Guard their star
+        success: You shut him down. The NBA scout in the stands takes note.
+        failure: Your legs are gone. The opponent advances.
+      d:
+        label: Stay ice cold at the free-throw line
+        success: Perfect free throws in crunch time. You advance.
+        failure: One miss too many. Eliminated.
+
+  conf_tourney:
+    title: The conference tournament
+    text: 'No guaranteed invitation to the NCAA tournament: you have to win the conference tournament to earn your spot.'
+    options:
+      a:
+        label: Carry the team on your shoulders
+        success: You put up a huge game. There is hope.
+        failure: Your team falls despite your efforts.
+      b:
+        label: Rally the locker room
+        success: You play as one. Win.
+        failure: The opponent is fresher. Eliminated.
+      c:
+        label: Manage your energy
+        result: You stay clear-headed. What matters is lasting.
+      d:
+        label: Follow the coach's plan to the letter
+        result: The coach appreciates your discipline.
+
+  nil_collective:
+    title: The NIL collective
+    text: 'A collective of {{college}} boosters offers you an NIL deal: appearances, social media, autographs. Since 2021, it has been perfectly legal.'
+    options:
+      a:
+        label: 'Sign ($15,000)'
+        result: Deal signed. Your bank account has never been so full.
+      b:
+        label: Negotiate like a pro
+        success: You double the offer. Your future agent will be proud of you.
+        failure: They lower their offer. You sign anyway.
+      c:
+        label: Decline to stay focused
+        result: No distractions. The coach thanks you.
+      d:
+        label: 'Sign and help your family ($10,000)'
+        result: You ease your family's burden. The best deal of all.
+
+  agent:
+    title: The agent
+    text: 'A certified agent approaches you outside the arena. You are projected {{projection}}, and he wants to represent you if you enter the draft.'
+    options:
+      a:
+        label: Hear him out and take his card
+        result: He talks about millions. It makes you dream.
+      b:
+        label: Send him to your coach
+        result: Your coach appreciates your loyalty and your caution.
+      c:
+        label: Talk it over with your family
+        result: You will make the decision together.
+      d:
+        label: 'Consult a lawyer ($1,500)'
+        result: You finally understand what you would be signing. You are ready for what comes next.
+
+  draft_decision:
+    title: The NBA draft
+    text: 'The season is over. NBA scouts project you {{projection}}. Do you enter the draft, or stay at {{college}} for one more season?'
+    options:
+      a:
+        label: Stay one more season
+        result: You come back to keep improving. The coach is delighted.
+      b:
+        label: Enter the draft
+        result: It is decided. You make the big leap to the NBA.
+      c:
+        label: Enter, backed by your first-round projection
+        result: With a projection like that, the opportunity is too good. Off to the NBA.
+      d:
+        label: Seek your family's advice
+        result: You weigh the pros and cons. You stay, for now.
+
+  transfer_portal:
+    title: The transfer portal
+    text: 'The transfer window is open. Stay at {{college}}, or enter the portal and start over somewhere else?'
+    result: "It's decided: {{target}}."
+
+  coach_leaves:
+    title: The coach is leaving
+    text: 'A bombshell: your coach is leaving {{college}} for another job. A new coach arrives with his own ideas.'
+    options:
+      a:
+        label: Prove yourself to the new coach
+        result: Everything has to be rebuilt. You start from scratch, without complaining.
+      b:
+        label: Become the locker room's anchor
+        result: You hold the team together through the transition. The young players follow you.
+      c:
+        label: Take the blow hard
+        result: You feel betrayed. It will take time.
+      d:
+        label: Call your family to talk about it
+        result: They remind you why you are here.
+
+  injury:
+    title: Injury
+    text: 'A severe ankle sprain in the middle of a game. The team doctor lets you choose.'
+    options:
+      a:
+        label: Full rest
+        result: Several weeks on the bench. Your body thanks you.
+      b:
+        label: Come back as fast as possible
+        success: A quick return. Your ankle holds up.
+        failure: The ankle gives way again. You lose some explosiveness.
+      c:
+        label: Intensive treatment with your physio
+        result: Your physio works miracles. A quick return, with no lasting damage.
+      d:
+        label: Study film while you recover
+        result: You come back reading the game better.
+
+  campus_life:
+    title: Campus life
+    text: 'A student party, studying at the library, or the couch? Campus offers a thousand temptations.'
+    options:
+      a:
+        label: The big fraternity party
+        success: A memorable night, without excess.
+        failure: Videos circulate. The coach suspends you for a game.
+      b:
+        label: Study at the library
+        result: Your grades feel it, in a good way.
+      c:
+        label: Recover
+        result: A quiet evening. Your legs thank you.
+      d:
+        label: Go live with your fans
+        result: The followers pour in. Your evening, however, slipped away.
+
+  film_room:
+    title: Film session
+    text: 'A one-on-one film session with an assistant. Which part of your game do you want to work on?'
+    options:
+      a:
+        label: Outside shooting
+        result: Your mechanics are broken down frame by frame.
+      b:
+        label: Creating off the dribble
+        result: You read screens better. Defenses no longer know what to do.
+      c:
+        label: Defense
+        result: Positioning, rotations, communication. You become a defensive pest.
+      d:
+        label: Reading the game
+        result: You now see two passes ahead.
+
+  summer:
+    title: College summer
+    text: 'Summer on campus: summer classes, strength training or prestigious invitations.'
+    options:
+      a:
+        label: Take summer classes
+        result: You move toward your degree. Your plan B is taking shape.
+      b:
+        label: 'Training camp with a private coach ($2,000)'
+        result: Stronger, faster, more explosive.
+      c:
+        label: Join the youth national team camp
+        result: You rub shoulders with the elite of your generation. So do the NBA scouts.
+      d:
+        label: Go home to rest
+        result: A summer with family. You come back fresh and motivated.
+
+  senior_day:
+    title: Senior day
+    text: 'The last home game of your college career. Your family is on the floor with you for the ceremony.'
+    options:
+      a:
+        label: Give one last recital
+        success: Your best game. An endless ovation.
+        failure: The emotion freezes you. But nobody holds it against you.
+      b:
+        label: Thank the coach and the team
+        result: A speech that brings the whole locker room to tears.
+      c:
+        label: Greet the fans one by one
+        result: An hour of photos and autographs. You are a campus legend.
+      d:
+        label: Share the moment with your family
+        result: You savor it together. They gave everything for this.
+
+  academic_trouble:
+    title: Ineligible
+    text: 'Your GPA has dropped below 2.0. The NCAA rule is clear: you do not play until it comes back up.'
+    options:
+      a:
+        label: Intensive catch-up classes
+        result: Nights at the library. Your GPA goes back up.
+      b:
+        label: Change priorities for good
+        result: Studies come first, at least for a while.
+      c:
+        label: 'Pay for a tutor ($1,000)'
+        result: A personal tutor. Quick results.
+      d:
+        label: Blame the professors
+        result: Nobody is fooled. The problem remains.
+
+  offseason_work:
+    title: Spring
+    text: 'The season is over. The coming weeks are yours: gym, classes or rest.'
+    options:
+      a:
+        label: Intensive strength training
+        result: You put on muscle. Your opponents will feel it.
+      b:
+        label: Thousands of shots
+        result: Your mechanics become automatic.
+      c:
+        label: Catch up on your classes
+        result: Your academic record improves.
+      d:
+        label: Go home to see your family
+        result: Real rest, far from campus.
+
+  pro_workouts:
+    title: NBA workouts
+    text: 'NBA teams invite you to workouts to evaluate you before the draft.'
+    options:
+      a:
+        label: Impress in the athletic tests
+        success: 'Leaping, speed, strength: you blow the numbers away.'
+        failure: You lack explosiveness that day. The scouts take note.
+      b:
+        label: Shine as a shooter
+        success: 22 of 25. The executives exchange looks.
+        failure: Your shot fails you at the worst time.
+      c:
+        label: Study what the teams expect
+        result: You now know what to work on.
+      d:
+        label: Sit this one out
+        result: You recover. There will be other chances.
+
+  free_throws:
+    title: At the line
+    text: 'Tied, three seconds to play, and you get two free throws. The whole student section is waving signs behind the basket.'
+    options:
+      a:
+        label: Your routine, nothing else
+        success: Two for two. The arena explodes, the game is yours.
+        failure: The first one goes in, the second rims out. The game slips away.
+      b:
+        label: Breathe, lock onto the rim, shoot
+        success: In, in. A veteran's composure.
+        failure: The rim spits the ball out twice. Loss.
+      c:
+        label: Silence the crowd with a stare before shooting
+        success: Two perfect free throws, and silence in the opposing stands.
+        failure: The provocation backfires. Two bricks.
+      d:
+        label: Let the coach call one last timeout
+        success: The break eases the pressure. Two for two.
+        failure: Even after the timeout, your hand shakes. Loss.
+
+y:
+  postgrad_arrival:
+    title: The prep school year
+    text: 'One more year before college: here you are at prep school, among other prospects who, like you, want to get back on track.'
+    options:
+      a:
+        label: Work harder than everyone
+        result: The coach quickly understood why you were here.
+      b:
+        label: Transform your body
+        result: A year to forge a college-ready body.
+      c:
+        label: Bring your grades up to standard
+        result: Your academic record gets back on solid footing.
+      d:
+        label: Bring this group of underdogs together
+        result: A proud team forms around you.
