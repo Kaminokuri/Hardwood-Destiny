@@ -1,12 +1,12 @@
 {
   "name": "hardwood-destiny",
-  "version": "2.13.0-broly.1",
+  "version": "2.13.0",
   "private": true,
   "type": "module",
   "description": "Simulateur de carrière de basketteur par choix successifs.",
   "author": "Mathéo Fauvel",
   "hardwood": {
-    "codename": "Broly"
+    "codename": "Karin"
   },
   "packageManager": "pnpm@12.8.1",
   "engines": {

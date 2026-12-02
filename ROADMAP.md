@@ -43,7 +43,7 @@ propres à Hardwood (les probabilités sont validées avant d'être appliquées)
 - ✅ **2.12 « Tao Pai Pai »** : ta nature, choisie au premier vrai match, et l'esprit des choix
   (étiquettes rares, dorées si elles servent ta nature, prune si elles la desservent) ; carte de
   choix compacte qui tient à l'écran.
-- 🛠️ **2.13** : rythme plus rapide, un ou deux événements par saison, puis le bilan (avant-saison
+- ✅ **2.13 « Karin »** : rythme plus rapide, un ou deux événements par saison, puis le bilan (avant-saison
   facultative, playoffs joués avec la saison régulière sauf décision ou grand soir).
 - ⏳ Offres de contrat plus parlantes : salaire, durée, niveau de l'équipe et rôle prévu sur des
   cartes compactes.
