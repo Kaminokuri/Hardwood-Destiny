@@ -336,8 +336,18 @@ export const SeasonStepSchema = z
      * (`turns` reste le nombre de semaines de la phase). Absent : un choix par semaine.
      */
     choices: z.number().int().min(1).optional(),
-    /** Phase sautée s'il n'y a aucune vraie décision à prendre (intersaison, été). */
+    /** Phase sautée s'il n'y a aucune vraie décision à prendre (avant-saison, intersaison, été). */
     optional: z.boolean().optional(),
+    /**
+     * Phase jouée dans le choix précédent (2.13) : les playoffs se jouent avec la saison régulière,
+     * et le bilan suit, sauf vraie décision à prendre ou grand soir (voir `spotlight`).
+     */
+    folded: z.boolean().optional(),
+    /**
+     * Chance (0 à 1) qu'une phase facultative ou jouée dans le choix précédent garde malgré tout
+     * son propre choix (2.13). Pour des playoffs manqués, elle est réduite (×0,4).
+     */
+    spotlight: z.number().min(0).max(1).optional(),
     /**
      * Semaines jouées d'office en entrant dans la phase, avec le choix précédent : le choix de la
      * saison régulière tombe ainsi en pleine saison, avec un vrai contexte (bilan, forme…).

@@ -3,6 +3,17 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
+## [Non publié] « Broly »
+
+Un rythme plus rapide : une saison se joue en un ou deux événements, puis le bilan.
+
+### Modifié
+
+- **L'avant-saison devient facultative** (2.13.0-broly.1), comme l'intersaison et l'été. Elle n'est proposée que s'il y a une vraie décision à prendre (choix du lycée, premier jour, essais, offres…), ou environ une fois sur trois pour un événement ordinaire. Sinon ses semaines se jouent en coulisses, ainsi que les premiers matchs de la saison régulière, et le choix de la saison tombe en pleine saison.
+- **Les playoffs se jouent dans le choix de la saison régulière**, avec le bilan dans la foulée. Ils gardent leur propre choix pour une vraie décision, une fois sur deux quand l'équipe est qualifiée (les grands soirs de playoffs), et une fois sur cinq quand elle les a manqués.
+- Le rythme est réglé dans le calendrier : phases facultatives, phases jouées avec le choix précédent, et chance de garder un choix.
+- Sur 150 carrières simulées par nationalité, une saison compte désormais environ 2,7 choix en Europe (au lieu de 4), 3,7 en NBA (au lieu de 4,7), 3,2 chez les jeunes en France (au lieu de 4,3) et 4,5 en NCAA (au lieu de 5,5, où le recrutement et la draft pèsent beaucoup). Les vraies décisions (recrutement, draft, contrats, sélections) restent toutes proposées.
+
 ## [2.12.0] « Tao Pai Pai » — 2026-12-02
 
 Ta nature de joueur, et des choix qui la mettent à l'épreuve.
