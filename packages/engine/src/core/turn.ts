@@ -242,6 +242,14 @@ function syncDate(state: GameState, content: ContentPack): void {
   );
 }
 
+/** Des playoffs manqués gardent plus rarement leur propre choix (2.13). */
+const MISSED_PLAYOFFS_SPOTLIGHT = 0.4;
+
+/** L'équipe du joueur dispute les playoffs (ou le tournoi NCAA) cette saison. */
+function qualifiedForPlayoffs(state: GameState): boolean {
+  return state.flags.includes('playoffs_qualified') || state.flags.includes('march_madness');
+}
+
 /** Tire le prochain événement et l'enregistre dans l'état (modifié en place). */
 function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
   refreshSponsorInterest(state);
@@ -254,6 +262,9 @@ function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
     // Intersaison ou été sans vraie décision : la phase est sautée (comme le mercato, elle ne
     // s'ouvre que lorsqu'il y a quelque chose à décider).
     if (!now?.optional || state.clock.turnInStep > 0 || hasDecision(state, content)) break;
+    // Une part des phases facultatives garde un choix ordinaire (2.13) : leurs événements restent
+    // possibles, sans alourdir chaque saison.
+    if (now.spotlight && rng.chance(now.spotlight)) break;
     // Les semaines de la phase sautée se vivent quand même : argent, repos, progression.
     for (let w = 0; w < now.turns; w++) {
       state.clock.turnInStep = w;
@@ -262,6 +273,22 @@ function drawNext(state: GameState, content: ContentPack, rng: Rng): void {
     }
     nextStep(state, content, rng, now.stage);
     syncDate(state, content);
+    // Avant-saison sautée (2.13) : les premières semaines de la saison régulière se jouent en
+    // coulisses, et le choix tombe en pleine saison (série en cours, statistiques, rôle).
+    const entered = currentStep(state, content);
+    if (entered?.stage === 'regular_season' && state.clock.turnInStep === 0) {
+      if (!state.season) beginRegularSeason(state, rng, entered.games ?? 0, entered.yearIndex);
+      const lead = Math.min(entered.lead ?? 0, entered.turns - 1);
+      for (let w = 0; w < lead; w++) {
+        state.clock.turnInStep = w;
+        syncDate(state, content);
+        const week = playSeason(state, entered, rng, matchEffectsOf([]));
+        applyEffects(state, weekAftermath(state, week.games));
+        liveWeek(state, content, rng, entered);
+      }
+      state.clock.turnInStep = lead;
+      syncDate(state, content);
+    }
   }
   const step = currentStep(state, content);
   const moment = step ? selectMoment(state, content, rng) : undefined;
@@ -1379,9 +1406,66 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
   else advanceClock(next, content, rng, weeks);
   syncDate(next, content);
   // L'équipe est constituée dès l'entrée en saison régulière (affichée dans la ligne de contexte).
-  const upcoming = currentStep(next, content);
+  let upcoming = currentStep(next, content);
   if (upcoming?.stage === 'regular_season' && !next.season) {
     beginRegularSeason(next, rng, upcoming.games ?? 0, upcoming.yearIndex);
+  }
+  // Rythme (2.13) : une phase « folded » (les playoffs) se joue dans ce choix, et le bilan suit.
+  // Elle garde son propre choix pour une vraie décision, ou selon sa chance (`spotlight`),
+  // réduite quand l'équipe a manqué les playoffs.
+  const spotlight = upcoming?.folded
+    ? (upcoming.spotlight ?? 0) * (qualifiedForPlayoffs(next) ? 1 : MISSED_PLAYOFFS_SPOTLIGHT)
+    : 0;
+  if (
+    !timeless &&
+    upcoming?.folded &&
+    next.clock.turnInStep === 0 &&
+    !next.clock.extra &&
+    !hasDecision(next, content) &&
+    !(spotlight > 0 && rng.chance(spotlight))
+  ) {
+    const foldedGames: GameRecord[] = [];
+    const foldedProgression: Change[] = [...(outcome.progression ?? [])];
+    for (let w = 0; w < upcoming.turns; w++) {
+      next.clock.turnInStep = w;
+      syncDate(next, content);
+      const week = playSeason(next, upcoming, rng, matchEffectsOf([]));
+      foldedGames.push(...week.games);
+      if (week.summary) {
+        outcome.seasonSummary = week.summary;
+        if (week.summary.objective) {
+          merge(
+            outcome.changes,
+            applyEffects(next, objectiveEffects(next, week.summary.objective.met)),
+          );
+        }
+      }
+      if (week.awards) outcome.awards = [...(outcome.awards ?? []), ...week.awards];
+      if (week.injury) {
+        outcome.injury = week.injury;
+        merge(outcome.changes, week.injuryChanges ?? []);
+      }
+      merge(outcome.changes, applyEffects(next, weekAftermath(next, week.games)));
+      const life = liveWeek(next, content, rng, upcoming);
+      if (life.dropped) outcome.sponsor = { ...outcome.sponsor, dropped: life.dropped };
+      merge(foldedProgression, life.progression);
+      if (life.newOffers.length > 0)
+        outcome.newOffers = [...(outcome.newOffers ?? []), ...life.newOffers];
+    }
+    if (foldedGames.length > 0) outcome.games = [...(outcome.games ?? []), ...foldedGames];
+    if (foldedProgression.length > 0) outcome.progression = foldedProgression;
+    nextStep(next, content, rng, upcoming.stage);
+    syncDate(next, content);
+    outcome.changes = outcome.changes.filter((c) => c.delta !== 0);
+    outcome.overall = { before: overallBefore, after: playerOverall(next) };
+    if (next.finances.cash !== cashBefore) {
+      outcome.money = {
+        delta: next.finances.cash - cashBefore,
+        cancelled: outcome.money?.cancelled ?? [],
+        entries: next.finances.ledger.filter((e) => e.turn === turn),
+      };
+    }
+    upcoming = currentStep(next, content);
   }
   // Premières semaines de la phase suivante, jouées avec ce choix : le prochain choix tombe en
   // pleine saison (série en cours, statistiques, rôle).

@@ -43,7 +43,8 @@ propres à Hardwood (les probabilités sont validées avant d'être appliquées)
 - ✅ **2.12 « Tao Pai Pai »** : ta nature, choisie au premier vrai match, et l'esprit des choix
   (étiquettes rares, dorées si elles servent ta nature, prune si elles la desservent) ; carte de
   choix compacte qui tient à l'écran.
-- ⏳ Rythme plus rapide : un ou deux événements par saison, puis le bilan.
+- ✅ **2.13 « Karin »** : rythme plus rapide, un ou deux événements par saison, puis le bilan (avant-saison
+  facultative, playoffs joués avec la saison régulière sauf décision ou grand soir).
 - ⏳ Offres de contrat plus parlantes : salaire, durée, niveau de l'équipe et rôle prévu sur des
   cartes compactes.
 - ⏳ Tournois internationaux match par match (Coupe du monde, JO, EuroBasket) : chances avant
@@ -87,9 +88,9 @@ d'équilibre et une validation.
 
 | Statut | Version | Nom             | Contenu                                                                                                                                                                               |
 | ------ | ------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ✅      | 2.3     | Bacterian       | Vrais clubs amateurs pour les 137 villes françaises ; projet réorganisé par pays                                                                                                      |
-| ✅      | 2.10    | Upa             | Recentrage sur la carrière joueur : retrait du Défi du jour et du duel entre amis (quêtes, boutique et badges restent) ; les modes reviendront un par un                              |
-| ✅      | 2.11    | Bora            | Parler au monde : le jeu entièrement en anglais, choix de la langue en haut de l'accueil, barre du haut avec le panneau de profil (vestiaire, badges, quêtes, boutique)               |
+| ✅     | 2.3     | Bacterian       | Vrais clubs amateurs pour les 137 villes françaises ; projet réorganisé par pays                                                                                                      |
+| ✅     | 2.10    | Upa             | Recentrage sur la carrière joueur : retrait du Défi du jour et du duel entre amis (quêtes, boutique et badges restent) ; les modes reviendront un par un                              |
+| ✅     | 2.11    | Bora            | Parler au monde : le jeu entièrement en anglais, choix de la langue en haut de l'accueil, barre du haut avec le panneau de profil (vestiaire, badges, quêtes, boutique)               |
 | 📋     | 2.12    | Tao Pai Pai     | Les équipes américaines réelles : vrais lycées publics et catholiques, community colleges et universités de Division II et JUCO, avec leurs logos ; logos des clubs amateurs français |
 | 📋     | 2.13    | Karin           | Dépenses en carrière, récompenses universitaires (All-American, joueur de l'année de conférence, Wooden Award), Skills Challenge, partage depuis la liste des carrières               |
 | 📋     | 2.14    | Baba la voyante | La ligue NBA vivante : population de joueurs simulés, classements, play-in, tableau des playoffs, course au MVP, loterie de la draft, barèmes 2026-27                                 |

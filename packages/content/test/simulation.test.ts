@@ -74,10 +74,10 @@ const nbaSeasons = (c: GameState) => c.career.seasons.filter((s) => s.phase === 
 const nbaCareers = careers.filter((c) => nbaSeasons(c).length > 0);
 
 describe('simulation de carrières, du lycée à la retraite', () => {
-  it('joue deux à quatre choix par saison en moyenne', () => {
+  it('joue un ou deux événements par saison, plus les vraies décisions (2.13)', () => {
     const perSeason = mean(careers.map((c) => c.log.length / Math.max(1, c.career.seasons.length)));
-    expect(perSeason).toBeGreaterThanOrEqual(3);
-    expect(perSeason).toBeLessThanOrEqual(4.5);
+    expect(perSeason).toBeGreaterThanOrEqual(2);
+    expect(perSeason).toBeLessThanOrEqual(3.8);
   });
 
   it('va jusqu’au bout de la carrière sans blocage (étranger ou retraite)', () => {

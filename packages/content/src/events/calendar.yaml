@@ -2,14 +2,25 @@
 # (lycée → année post-bac → université → draft).
 #
 # Depuis la 2.6, « turns » est le nombre de semaines de chaque phase (jouées en coulisses) et
-# « choices » le nombre de choix proposés : une saison se joue en deux à quatre choix. Une phase
-# « optional » (intersaison, été) n'est proposée que s'il y a une vraie décision à prendre.
+# « choices » le nombre de choix proposés. Une phase « optional » (avant-saison, intersaison, été)
+# n'est proposée que s'il y a une vraie décision à prendre, ou selon sa chance « spotlight ».
+# Depuis la 2.13, les playoffs (« folded ») se jouent dans le choix de la saison régulière, bilan
+# compris, sauf décision ou grand soir (« spotlight », réduit quand l'équipe les a manqués) :
+# une saison se joue en un ou deux événements, plus les vraies décisions.
 
 - phase: high_school
   # « postgrad » : année de prep school après le lycée, si le joueur la choisit.
   years: [freshman, sophomore, junior, senior, postgrad]
   season:
-    - { stage: preseason, turns: 3, choices: 1, from: '08-20', to: '11-25' }
+    - {
+        stage: preseason,
+        turns: 3,
+        choices: 1,
+        optional: true,
+        spotlight: 0.3,
+        from: '08-20',
+        to: '11-25',
+      }
     - {
         stage: regular_season,
         turns: 5,
@@ -19,7 +30,7 @@
         to: '02-20',
         games: 25,
       }
-    - { stage: postseason, turns: 1, from: '02-25', to: '03-20' }
+    - { stage: postseason, turns: 1, folded: true, spotlight: 0.5, from: '02-25', to: '03-20' }
     # Été du lycée : toujours joué (circuit AAU, camps, sélections jeunes : la vitrine des recruteurs).
     - { stage: summer, turns: 1, from: '06-15', to: '08-15' }
 
@@ -27,7 +38,7 @@
   # Quatre saisons jouées au maximum, en cinq ans (« graduate » : cinquième année).
   years: [freshman, sophomore, junior, senior, graduate]
   season:
-    - { stage: preseason, turns: 1, from: '09-20', to: '10-30' }
+    - { stage: preseason, turns: 1, optional: true, spotlight: 0.3, from: '09-20', to: '10-30' }
     - {
         stage: regular_season,
         turns: 5,
@@ -37,7 +48,7 @@
         to: '03-05',
         games: 30,
       }
-    - { stage: postseason, turns: 1, from: '03-10', to: '04-08' }
+    - { stage: postseason, turns: 1, folded: true, spotlight: 0.5, from: '03-10', to: '04-08' }
     - { stage: offseason, turns: 2, choices: 1, optional: true, from: '04-15', to: '05-30' }
     - { stage: summer, turns: 1, optional: true, from: '06-15', to: '08-15' }
 
@@ -53,7 +64,7 @@
 - phase: g_league
   years: [pro, pro, pro, pro, pro]
   season:
-    - { stage: preseason, turns: 1, from: '10-20', to: '11-05' }
+    - { stage: preseason, turns: 1, optional: true, spotlight: 0.3, from: '10-20', to: '11-05' }
     - {
         stage: regular_season,
         turns: 5,
@@ -63,7 +74,7 @@
         to: '03-25',
         games: 34,
       }
-    - { stage: postseason, turns: 1, from: '03-28', to: '04-12' }
+    - { stage: postseason, turns: 1, folded: true, spotlight: 0.5, from: '03-28', to: '04-12' }
     - { stage: offseason, turns: 1, optional: true, from: '04-20', to: '06-10' }
     - { stage: summer, turns: 1, optional: true, from: '07-05', to: '08-15' }
 
@@ -71,7 +82,7 @@
   # Une saison NBA type ; la carrière s'arrête à 42 ans au plus tard.
   years: [pro]
   season:
-    - { stage: preseason, turns: 1, from: '10-01', to: '10-20' }
+    - { stage: preseason, turns: 1, optional: true, spotlight: 0.3, from: '10-01', to: '10-20' }
     # Quatre semaines de jeu (environ 20 matchs chacune), jouées en un seul choix.
     - {
         stage: regular_season,
@@ -83,7 +94,16 @@
         games: 82,
       }
     # Deux tours de playoffs par semaine de jeu (séries au meilleur des 7 matchs), en un seul choix.
-    - { stage: postseason, turns: 2, choices: 1, lead: 1, from: '04-18', to: '06-18' }
+    - {
+        stage: postseason,
+        turns: 2,
+        folded: true,
+        spotlight: 0.5,
+        choices: 1,
+        lead: 1,
+        from: '04-18',
+        to: '06-18',
+      }
     - { stage: offseason, turns: 1, optional: true, from: '06-25', to: '07-15' }
     - { stage: summer, turns: 1, optional: true, from: '07-20', to: '08-15' }
 
@@ -91,7 +111,7 @@
   # Filière française des jeunes : saisons des 14, 15, 16 et 17 ans (septembre à juin).
   years: [u15, u16, u17, u18]
   season:
-    - { stage: preseason, turns: 1, from: '09-01', to: '09-25' }
+    - { stage: preseason, turns: 1, optional: true, spotlight: 0.3, from: '09-01', to: '09-25' }
     - {
         stage: regular_season,
         turns: 5,
@@ -101,7 +121,7 @@
         to: '04-20',
         games: 22,
       }
-    - { stage: postseason, turns: 1, from: '04-25', to: '06-05' }
+    - { stage: postseason, turns: 1, folded: true, spotlight: 0.5, from: '04-25', to: '06-05' }
     # Intersaison : propositions des centres de formation, contrats, orientation.
     - { stage: offseason, turns: 1, optional: true, from: '06-08', to: '06-28' }
     # Été : sélections nationales jeunes, camps.
@@ -111,7 +131,7 @@
   # Une saison en Europe : championnat (et coupe d'Europe), playoffs, mercato, été en sélection.
   years: [pro]
   season:
-    - { stage: preseason, turns: 1, from: '08-25', to: '09-20' }
+    - { stage: preseason, turns: 1, optional: true, spotlight: 0.3, from: '08-25', to: '09-20' }
     - {
         stage: regular_season,
         turns: 5,
@@ -121,6 +141,15 @@
         to: '05-05',
         games: 30,
       }
-    - { stage: postseason, turns: 2, choices: 1, lead: 1, from: '05-10', to: '06-12' }
+    - {
+        stage: postseason,
+        turns: 2,
+        folded: true,
+        spotlight: 0.5,
+        choices: 1,
+        lead: 1,
+        from: '05-10',
+        to: '06-12',
+      }
     - { stage: offseason, turns: 1, optional: true, from: '06-20', to: '07-10' }
     - { stage: summer, turns: 1, optional: true, from: '07-15', to: '08-15' }
