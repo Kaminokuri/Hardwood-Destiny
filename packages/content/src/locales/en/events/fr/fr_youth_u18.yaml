@@ -1,0 +1,372 @@
+# France, ages 15 to 17. Variables: {{club}}, {{city}}, {{target}}.
+fy:
+  lycee:
+    title: Starting high school
+    text: 'Tenth grade, a new schedule, new faces. Between classes and basketball, you will have to find your rhythm for the next three years.'
+    options:
+      a:
+        label: Choose a sports program, basketball first
+        result: An adapted schedule, morning practice. Basketball comes first.
+      b:
+        label: Aim for a demanding general track
+        result: You manage both. Your teachers appreciate it, and so does your coach.
+      c:
+        label: Put the emphasis on your studies
+        result: You secure your future. Your family breathes easier.
+      d:
+        label: Live at the boarding school with the other academy kids
+        result: You live, eat and train together. A tight-knit crew, far from home.
+
+  preseason_camp:
+    title: The preseason camp
+    text: 'A week-long camp before the league restarts. Two practices a day, hill sprints, and a coach who watches everything.'
+    options:
+      a:
+        label: Give everything in the conditioning work
+        result: Your legs scream, but you finish first in every run.
+      b:
+        label: Learn the sets by heart
+        result: By the end of camp, you know the playbook better than some veterans.
+      c:
+        label: Put yourself forward as captain
+        success: The group votes for you. The armband is yours.
+        failure: The locker room is not ready. You will have to earn it.
+      d:
+        label: Take it easy to avoid injury
+        result: You stay fresh, but the coach notes your lack of commitment.
+
+  insep_life:
+    title: Against adults in NM1
+    text: 'With the Pôle France, you play in Nationale 1 against thirty-year-old men, strong and crafty. Classes in the morning, practice in the afternoon, homework at night. INSEP leaves nothing to chance.'
+    options:
+      a:
+        label: Spend hours in the weight room
+        result: You put on weight and muscle, and you can finally handle the contact.
+      b:
+        label: Use your speed to blow past them
+        result: They are stronger, but you are faster. You learn to use it.
+      c:
+        label: Watch how the veterans read the game
+        result: 'Positioning, tricks, managing the tempo: you soak it all up.'
+      d:
+        label: Never let up at school
+        result: The INSEP teachers are demanding. You hold on, and the baccalauréat gets closer.
+
+  insep_physical:
+    title: The thirty-year-old center
+    text: 'He has twenty pounds and fifteen years of experience on you. Since tip-off, he has been throwing his shoulder into you on every screen. The crowd is booing.'
+    options:
+      a:
+        label: Give it back to him blow for blow
+        success: You hold firm and eventually push him back. Win.
+        failure: He dominates you physically. A tough night.
+      b:
+        label: Avoid him by playing fast
+        success: You make him run and score in transition. He is gassed.
+        failure: You rush and lose balls.
+      c:
+        label: Ask the coach for advice during the timeout
+        result: He shows you how to use his weight against him. Lesson learned.
+      d:
+        label: Stay calm and reassure your teammates
+        success: Your composure calms the whole team. You win.
+        failure: You crack and pick up a technical foul. The coach is not pleased.
+
+  academy_pros:
+    title: Practicing with the pros
+    text: 'A pro is injured: the first-team coach calls you up to fill out practice. Across from you, an American point guard who has played in the EuroLeague.'
+    options:
+      a:
+        label: Guard the American point guard
+        success: You pick his pocket twice. The pro coach writes down your name.
+        failure: He leaves you in the dust. You learn the hard way.
+      b:
+        label: Watch, listen, learn
+        result: In a single session, you understand what separates the kids from the pros.
+      c:
+        label: Ask the team captain for advice
+        result: 'He takes you under his wing. "Come see me after practice."'
+      d:
+        label: Try a big dunk to get noticed
+        success: The gym stops. The pros applaud. You will be back.
+        failure: Missed, and the coach sends you back to the youth team.
+
+  academy_rival:
+    title: The competitor
+    text: 'Another prospect plays your position. Same age, same ambition. The coach will only keep one of you in the starting five.'
+    options:
+      a:
+        label: Stay an extra hour every evening
+        result: You work like never before. Your shot improves visibly.
+      b:
+        label: Make him a friend rather than an enemy
+        result: You push each other. The group benefits.
+      c:
+        label: Dominate him in every practice
+        success: You get the upper hand. The coach gives you the spot.
+        failure: The atmosphere turns heavy. The coach puts everyone back in line.
+      d:
+        label: Play for the team, not against him
+        result: You make the others shine. The coach loves it.
+
+  next_gen:
+    title: The Next Generation tournament
+    text: 'Your team is invited to the EuroLeague Next Generation tournament: the best U18 teams in Europe, NBA scouts in the stands.'
+    options:
+      a:
+        label: Run the offense and help the team win
+        success: You go deep, and you are named to the all-tournament team. The scouts take notes.
+        failure: A decent tournament, nothing more. A great experience.
+      b:
+        label: Be the tournament's top scorer
+        success: Thirty points in the quarter-final. Your name is going around NBA scouting circles.
+        failure: You force it too much. The scouts move on.
+      c:
+        label: Be the boss of the defense
+        success: 'Blocks, steals: you are the defensive revelation of the tournament.'
+        failure: You fight, but you do not get the chance to shine.
+      d:
+        label: Enjoy the experience with your team
+        result: Memories for life, and contacts all over Europe.
+
+  pro_debut:
+    title: First minutes as a pro
+    text: 'Four minutes left, the game is decided. The first-team coach turns to the end of the bench: "Go on, kid." The crowd applauds before you even step on the floor.'
+    options:
+      a:
+        label: Attack the rim on your first possession
+        success: And one! The crowd rises. Your first points as a pro.
+        failure: Blocked, but you dared. The crowd applauds you anyway.
+      b:
+        label: Defend like crazy
+        result: You commit a foul in ten seconds, then grab a steal. The coach smiles.
+      c:
+        label: Move the ball cleanly
+        result: An assist to your captain. He comes over to high-five you.
+      d:
+        label: Take the three
+        success: Swish! The crowd chants your name. A night that will change everything.
+        failure: Air ball. The bench bursts out laughing; you, a little less.
+
+  amateur_seniors:
+    title: First senior game
+    text: 'At 17, your club plays you with the first team, in Nationale 3. Across from you, adults who work during the week and will not do you any favors.'
+    options:
+      a:
+        label: Show that you are not afraid of contact
+        success: You hold your own. The veterans adopt you.
+        failure: You get pushed around all game. You will come back stronger.
+      b:
+        label: Use your speed on the fast break
+        result: They cannot catch you. You finish several easy baskets.
+      c:
+        label: Follow the coach's instructions to the letter
+        result: You do what you are asked, without mistakes. The coach is reassured.
+      d:
+        label: Liven up the locker room
+        result: 'The 17-year-old who makes everyone laugh: you have found your place.'
+
+  amateur_derby:
+    title: The derby
+    text: 'The derby against the neighboring town. A packed gym, drums, banners. Here, this game matters more than the rest of the season.'
+    options:
+      a:
+        label: Take charge
+        success: You score the baskets that count. The gym explodes.
+        failure: The opponent was stronger tonight. A maddening loss.
+      b:
+        label: Smother their best player
+        success: He never sees daylight. A win on willpower.
+        failure: He finds answers. Loss.
+      c:
+        label: Get everyone involved
+        result: You distribute, the team flows. A great team night.
+      d:
+        label: Rile up the opposing fans
+        result: They boo you all game. You love it, your coach a little less.
+
+  agent:
+    title: The agent
+    text: 'After the game, a man in a suit is waiting outside the locker room. He hands you his card: player agent. "Clubs are talking about you. It is time to think about your future."'
+    options:
+      a:
+        label: Choose a reputable, licensed agent
+        result: A serious agent, with pro clients. Your future is in good hands.
+      b:
+        label: Listen to the one who promises the most
+        success: He keeps his word and finds you a shoe sponsor.
+        failure: Empty promises, hidden fees. Your family is furious.
+      c:
+        label: Let your coach advise you
+        result: '"There is no rush. Focus on the court." You follow his advice.'
+      d:
+        label: Let your parents handle it
+        result: Your family takes charge. You keep a clear mind.
+
+  us_scouts:
+    title: American recruiters
+    text: 'An assistant from an American university came to watch you play. He talks about scholarships, campus life, March Madness. The American dream is knocking.'
+    options:
+      a:
+        label: Show him what you can do
+        result: He leaves with your videos and your number. The university is interested in you.
+      b:
+        label: Work on your English and your grades
+        result: You lay the groundwork. If you leave one day, you will be ready.
+      c:
+        label: Stay focused on your season in France
+        result: You stay polite, but your priority is here. Your coach appreciates it.
+      d:
+        label: Talk it over with your family
+        result: A big debate at home. Everyone wants you to be happy.
+
+  homesick:
+    title: Homesick
+    text: 'Your first winter away from home. At night, in your room, you look at photos of {{city}}. Your mother calls every day, and it is not enough.'
+    options:
+      a:
+        label: Go home every free weekend
+        result: The back-and-forth tires you out, but you get your smile back.
+      b:
+        label: Lean on your teammates
+        result: Video game nights, laughter, support. They become your brothers.
+      c:
+        label: Bury yourself in work
+        result: You wear yourself out at the gym. You improve, but you suffer.
+      d:
+        label: Talk to the academy's youth worker
+        result: He went through the same thing. His words do you good.
+
+  birthday_party:
+    title: The party
+    text: 'Saturday night, your best friend''s birthday. The whole school will be there. Sunday at 3 p.m., you have a game.'
+    options:
+      a:
+        label: Go and come home late
+        result: A great night. The next day's game, much less so.
+      b:
+        label: Stay an hour, then head home
+        result: The right compromise. You saw everyone and you slept.
+      c:
+        label: Stay home
+        result: You look at the photos on your phone. Basketball has a price.
+      d:
+        label: Invite your teammates
+        result: The whole team shows up. The night becomes legendary.
+
+  mixtape:
+    title: The mixtape
+    text: 'A friend edited a video of your best plays. It is everywhere, all the way to accounts followed by thousands of basketball fans.'
+    options:
+      a:
+        label: Share it everywhere and make more
+        result: Your fame explodes. Your coach thinks you are a bit too much on your phone.
+      b:
+        label: Thank your friend and tag your teammates
+        result: Everyone benefits. A great image.
+      c:
+        label: Ignore the buzz and stay focused
+        result: Your coach appreciates your maturity.
+      d:
+        label: Send it to your family
+        result: Your grandmother has watched it twenty times.
+
+  bac:
+    title: The baccalauréat
+    text: 'June, the baccalauréat. Your family cares about it, and so does your future: one injury and everything can stop. At the same time, contract season is approaching.'
+    options:
+      a:
+        label: Study hard
+        result: Diploma in hand, with honors. Your mother cries with joy.
+      b:
+        label: Count on your composure on exam day
+        success: You pass! Not glorious, but you pass.
+        failure: Resit exams, then failure. Your family is disappointed.
+      c:
+        label: Study without neglecting practice
+        result: Diploma earned, without honors. What matters is there.
+      d:
+        label: Take private lessons
+        result: The support pays off. Diploma with honors.
+
+  class_council:
+    title: The report card
+    text: 'End of the school year. The report card arrives at home, with the teachers'' comments. Your parents summon you to the kitchen table.'
+    options:
+      a:
+        label: Promise to do better
+        result: You keep your promise from the first day back. Your parents are reassured.
+      b:
+        label: Go see your teachers to improve
+        result: They appreciate the effort and help you.
+      c:
+        label: Explain that basketball comes first
+        result: The discussion is tense. You stand your ground.
+      d:
+        label: Finally enjoy the holidays
+        result: You switch off completely. It feels good.
+
+  season_review:
+    title: The end-of-season review
+    text: 'Your last meeting of the season with your coach. He puts your stat sheet on the table: "Here is what I want to see you work on this summer."'
+    options:
+      a:
+        label: Work on your outside shot
+        result: Thousands of shots this summer. Your mechanics become reliable.
+      b:
+        label: Put on muscle
+        result: An intensive strength program. You will come back bigger.
+      c:
+        label: Become a leader
+        result: You speak up, you organize. The group follows you.
+      d:
+        label: Ask him for more responsibility
+        success: '"All right. Show me you deserve it."'
+        failure: '"You are not ready yet." That stings.'
+
+  summer_3x3:
+    title: The 3x3 tournament
+    text: 'A big 3x3 tournament right in the city center. Music, crowds, and prize money for the winners. The best street players in the region are here.'
+    options:
+      a:
+        label: Go for the win
+        success: You win the tournament! Prize money, a trophy and a viral video.
+        failure: Knocked out in the semi-final. A great day all the same.
+      b:
+        label: Sharpen your moves against the best
+        result: You hone your handle against ball artists.
+      c:
+        label: Play with your friends, just for fun
+        result: Laughter and sunshine. Basketball the way you love it.
+      d:
+        label: Enjoy the summer with your family
+        result: You put the ball aside for a few days. It is restful.
+
+  summer_camp:
+    title: The summer camp
+    text: 'An international camp brings together the best young players in Europe for a week. NBA coaches, filmed games, skills sessions.'
+    options:
+      a:
+        label: Pay the fee for the international camp
+        result: An intense week. You leave with contacts and progress.
+      b:
+        label: Run your own shooting camp
+        result: Alone in the gym, hours of shooting. It pays off.
+      c:
+        label: A physical program with a trainer
+        result: Leaping, power, core strength. Your body changes.
+      d:
+        label: Rest with your family
+        result: You recharge your batteries. Ready for the season.
+
+  contract_offers:
+    title: Contract summer
+    text: 'The end of your youth years. Your agent, your family and your coach are around the table. The offers have arrived: the next chapter of your career starts here.'
+    results:
+      pro: 'You sign your first professional contract with {{target}}. You are a pro basketball player.'
+      stagiaire: 'You sign a trainee agreement with {{target}}. Off to the Espoirs, with an eye on the first team.'
+      ncaa: 'You accept a scholarship from {{target}}. Off to the United States and college basketball.'
+      amateur: 'You will play senior basketball with {{target}}. Amateur basketball, with the door still open.'
+      stay: 'You stay at {{target}}. One more season to grow.'
+      retire: 'You end your career.'
+      nba: 'You sign in the NBA with {{target}}!'
