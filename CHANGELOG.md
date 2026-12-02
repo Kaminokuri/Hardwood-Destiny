@@ -3,6 +3,14 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
+## [2.11.2] « Bora » — 2026-12-02
+
+Une création qui se termine en beauté.
+
+### Modifié
+
+- **L'étape « Ton destin commence » est redessinée** en fiche de joueur : le pays en pastille, le nom en grand, le lieu de naissance et la main, « Changer de nom » en lien discret, et le poste dans une pastille dorée. Les six valeurs de départ (Tir, Jeu, Déf, Phy, Men, Rép) s'affichent en cases. Origine, adolescence et entourage apparaissent en petites cartes, le rêve de gosse en carte dorée avec sa mise. Un grand bouton orange lance la carrière. Sur téléphone, tout s'empile sur une colonne.
+
 ## [2.11.1] « Bora » — 2026-12-02
 
 Un accueil plus soigné.
