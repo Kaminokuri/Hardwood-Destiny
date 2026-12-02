@@ -21,5 +21,5 @@ export function rememberLanguage(language: string): void {
   } catch {
     // Sans stockage, le choix vaut pour la visite en cours.
   }
-  document.documentElement.lang = language;
+  if (typeof document !== 'undefined') document.documentElement.lang = language;
 }

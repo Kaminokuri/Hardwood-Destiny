@@ -15,4 +15,4 @@ void i18n.use(initReactI18next).init({
 export default i18n;
 
 // La langue de la page suit celle du jeu (lecteurs d'écran, césure, traduction du navigateur).
-document.documentElement.lang = i18n.language;
+if (typeof document !== 'undefined') document.documentElement.lang = i18n.language;
