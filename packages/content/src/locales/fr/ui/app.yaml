@@ -7,12 +7,15 @@ app:
 home:
   newCareer: Nouvelle carrière
   abandon: Abandonner la carrière
-  ironmanNotice: Mode Ironman — une seule sauvegarde, aucun retour en arrière.
   stats: '{{careers}} carrière(s) vécue(s) · record : {{record}} pts · {{badges}}/{{total}} badges'
   noStats: Aucune carrière terminée pour l'instant.
   badges: Badges
   gallery: Vestiaire des légendes
   back: Retour
+  career:
+    ongoingLabel: Ta carrière en cours
+    resume: Reprendre ma carrière
+    title: Écris ta légende
 
 # Barre du haut de l'accueil (2.11) : langue et profil.
 header:
@@ -28,6 +31,11 @@ header:
   streak_other: 'Série de {{count}} jours'
   tokens_one: '{{count}} jeton'
   tokens_other: '{{count}} jetons'
+
+# Pied de page du site.
+footer:
+  tagline: Écrivez votre légende du basketball
+  credit: 'Créé par {{author}}'
 
 dialogs:
   cancel: Annuler
