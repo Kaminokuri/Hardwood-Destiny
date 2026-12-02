@@ -1,0 +1,459 @@
+# College, G League and NBA: context-dependent situations (1.1.1). Variables: {{college}}, {{team}}.
+cx:
+  hot_start:
+    title: Red-hot start
+    text: '{{college}} keeps piling up wins. Reporters are starting to talk about the team on a national level.'
+    options:
+      a:
+        label: Keep your feet on the ground
+        result: The coach appreciates your maturity.
+      b:
+        label: Enjoy the spotlight
+        result: People are talking about you across the country.
+      c:
+        label: Put the team first
+        result: The locker room has never been so united.
+      d:
+        label: Work even harder
+        result: You refuse to ease up.
+
+  cold_spell:
+    title: A rough patch
+    text: 'Several losses in a row. The fans are worried, the student press is getting annoyed.'
+    options:
+      a:
+        label: Hold a players-only meeting
+        success: The meeting does some good. A win in the next game.
+        failure: Nobody agrees on anything.
+      b:
+        label: Stay later at practice
+        result: You lead by example.
+      c:
+        label: Question the coach
+        result: The coach does not appreciate it.
+      d:
+        label: Take a breather to come back fresh
+        result: You come back rested.
+
+  point_guard:
+    title: Master of the tempo
+    text: 'A tense finish. The coach hands you control of the final possessions.'
+    options:
+      a:
+        label: Find the best shot for a teammate
+        success: The assist, and the win.
+        failure: The pass is read. Loss.
+      b:
+        label: Attack yourself
+        success: You slice through the defense. Win.
+        failure: They shut the door. Loss.
+      c:
+        label: Make the difference on defense
+        success: A decisive steal. Win.
+        failure: They find the gap. Loss.
+      d:
+        label: Follow the coach's instructions
+        result: The coach appreciates your discipline.
+
+  catch_and_shoot:
+    title: The shooter
+    text: 'The defense gives you a step of space. A mistake they might regret.'
+    options:
+      a:
+        label: Let it fly from three
+        success: Three straight threes. Win.
+        failure: The rim will have none of it. Loss.
+      b:
+        label: Pump-fake and pull up from mid-range
+        success: The defender leaves his feet, you finish. Win.
+        failure: Missed. Loss.
+      c:
+        label: Focus on defense
+        success: You shut down your man. Win.
+        failure: Your man gives you a hard time. Loss.
+      d:
+        label: Set up the others
+        result: Your teammates appreciate it.
+
+  paint_battle:
+    title: Battle in the paint
+    text: 'The game is decided under the boards, with shoulders and rebounds.'
+    options:
+      a:
+        label: Finish through contact
+        success: And one. Win.
+        failure: You cannot finish. Loss.
+      b:
+        label: Dominate the boards
+        success: Every ball is yours. Win.
+        failure: They win the battle of the boards. Loss.
+      c:
+        label: Protect the rim
+        success: Three blocks that change everything. Win.
+        failure: Foul after foul. Loss.
+      d:
+        label: Study their big man
+        result: You take notes for the next duel.
+
+  earn_minutes:
+    title: Earning minutes
+    text: 'You are barely playing. The coach is waiting for you in his office to take stock.'
+    options:
+      a:
+        label: Show him you understand what he expects
+        success: The coach promises you more minutes.
+        failure: He stays cautious.
+      b:
+        label: Voice your frustration
+        result: The coach digs in his heels.
+      c:
+        label: Offer to be a defensive specialist
+        result: You work on your defense and your stamina.
+      d:
+        label: Put yourself at the team's service
+        result: The locker room appreciates your mindset.
+
+  ranked_opponent:
+    title: Against a top-10 team
+    text: '{{college}} faces one of the best teams in the country. NBA scouts are in the building.'
+    options:
+      a:
+        label: Play the game of your life
+        success: An upset! The scouts talk about nothing but you.
+        failure: The favorite was too strong. Loss.
+      b:
+        label: Shut them down on defense
+        success: A surprise win thanks to your defense.
+        failure: They are too strong. Loss.
+      c:
+        label: Rally the team
+        result: The group gives everything.
+      d:
+        label: Stay calm no matter what
+        result: You gain composure.
+
+  professor:
+    title: The demanding professor
+    text: 'A professor refuses to cut athletes any slack. Your next exam looks tough.'
+    options:
+      a:
+        label: Go see him and show him you are serious
+        result: He changes the way he sees you.
+      b:
+        label: Do not worry about it
+        result: Your grades suffer.
+      c:
+        label: Get a tutor
+        result: You get through it respectably.
+      d:
+        label: Work quietly
+        result: You stay calm.
+gx:
+  hot_streak:
+    title: A team on fire
+    text: 'Your G League team cannot lose. The affiliated NBA team is watching closely.'
+    options:
+      a:
+        label: Show yourself in front of the NBA staff
+        result: The NBA staff writes down your name.
+      b:
+        label: Enjoy it with the group
+        result: The locker room is united.
+      c:
+        label: Work even harder
+        result: You stay hungry.
+      d:
+        label: Enjoy the moment
+        result: Spirits are high.
+
+  cold_streak:
+    title: The losing streak
+    text: 'Loss after loss. In the G League, a bad streak can make people forget about a player.'
+    options:
+      a:
+        label: Rally the group
+        success: The team gets back up. Win.
+        failure: The message does not get through.
+      b:
+        label: Grind alone, again and again
+        result: You never let up.
+      c:
+        label: Take a breather
+        result: You rest, without much enthusiasm.
+      d:
+        label: Call your family
+        result: They lift your spirits.
+
+  big_man:
+    title: Battle of the bigs
+    text: 'A big man who has played in the NBA stands in front of you. A great chance to show yourself.'
+    options:
+      a:
+        label: Work him with your back to the basket
+        success: He can do nothing. Win.
+        failure: He holds firm. Loss.
+      b:
+        label: Dominate the boards and protect the rim
+        success: You own the paint. Win.
+        failure: He dominates you. Loss.
+      c:
+        label: Pull him out with a three
+        success: 'A big who can shoot: the scouts love it.'
+        failure: Missed. Loss.
+      d:
+        label: Study him
+        result: You learn his game.
+
+  guard_show:
+    title: The guards' show
+    text: 'An electric duel between guards. The arena only has eyes for the two of you.'
+    options:
+      a:
+        label: Attack with the ball in your hands
+        success: Your handle wreaks havoc. Win.
+        failure: He blocks you. Loss.
+      b:
+        label: Run the offense
+        success: Your passes win the game for the team.
+        failure: Turnovers. Loss.
+      c:
+        label: Fire from deep
+        success: A shower of threes. An NBA scout takes notes.
+        failure: Nothing goes in. Loss.
+      d:
+        label: Keep it simple
+        result: The coach appreciates it.
+nx:
+  contender:
+    title: Title contender
+    text: 'The {{team}} are among the favorites. Every loss now makes the headlines.'
+    options:
+      a:
+        label: Stay focused on every game
+        result: The coach knows he can count on you.
+      b:
+        label: Promise the title to the reporters
+        result: The statement goes around the country.
+      c:
+        label: Shield the locker room from the pressure
+        result: The group stays calm.
+      d:
+        label: Manage your body for the playoffs
+        result: You save yourself for the spring.
+
+  lost_season:
+    title: A lost season
+    text: 'The {{team}} are among the worst teams in the league. Management is already talking about rebuilding.'
+    options:
+      a:
+        label: Stay and guide the young players
+        result: You become the leader of a team under construction.
+      b:
+        label: Ask to join a contender
+        result: Your agent finds an ambitious team.
+      c:
+        label: Use the minutes to improve
+        result: You work on your game.
+      d:
+        label: Ride out the end of the season
+        result: The weeks are long.
+
+  hot_hand:
+    title: The hot hand
+    text: 'Everything is going your way lately. Opposing defenses are starting to panic.'
+    options:
+      a:
+        label: Keep shooting without thinking
+        success: Another night on fire. Win.
+        failure: The streak ends. Loss.
+      b:
+        label: Use the double teams to set up the others
+        result: Your teammates feast.
+      c:
+        label: Stay humble
+        result: You keep a cool head.
+      d:
+        label: Rest between games
+        result: Your body recovers.
+
+  cold_streak:
+    title: In a slump
+    text: 'The team has lost its last five games. The fans are getting impatient.'
+    options:
+      a:
+        label: Speak up in the locker room
+        success: The message gets through. A win in the next game.
+        failure: The group stays down.
+      b:
+        label: Be the first to arrive at practice
+        result: You lead by example.
+      c:
+        label: Criticize the game plan
+        result: The coach takes it badly.
+      d:
+        label: Switch off completely for one night
+        result: You recharge your batteries.
+
+  playcaller:
+    title: The conductor
+    text: 'The coach lets you call the plays at the end of the game. The win depends on your choices.'
+    options:
+      a:
+        label: Call the set for the open shot
+        success: The play works perfectly. Win.
+        failure: The defense read it all. Loss.
+      b:
+        label: Isolation and a mid-range shot
+        success: Swish. Win.
+        failure: Missed. Loss.
+      c:
+        label: Push the pace in transition
+        success: An easy fast-break basket. Win.
+        failure: Turnover. Loss.
+      d:
+        label: Let the coach decide
+        result: The coach appreciates your trust.
+
+  rim_protector:
+    title: Guardian of the rim
+    text: 'The other team attacks the rim relentlessly. This is your territory.'
+    options:
+      a:
+        label: Block everything that comes your way
+        success: Three decisive blocks. Win.
+        failure: Foul after foul. Loss.
+      b:
+        label: Lock down the boards
+        success: Not a single second chance for them. Win.
+        failure: They win the rebounds. Loss.
+      c:
+        label: Answer on offense
+        success: You punish your man. Win.
+        failure: He holds firm. Loss.
+      d:
+        label: Study their offense
+        result: You read the opponent's game better.
+
+  wing_stopper:
+    title: Duel on the wing
+    text: 'Their best wing is on fire. The coach looks at you.'
+    options:
+      a:
+        label: Guard him yourself
+        success: You shut him down. Win.
+        failure: He keeps scoring. Loss.
+      b:
+        label: Answer him from three
+        success: You match him shot for shot. Win.
+        failure: Missed. Loss.
+      c:
+        label: Attack the rim
+        success: A furious dunk. Win.
+        failure: Blocked. Loss.
+      d:
+        label: Let the others handle it
+        result: You stay in the background.
+
+  veteran_minutes:
+    title: The veteran's role
+    text: 'The coach wants to cut your minutes to play the young guys. He is waiting for your reaction.'
+    options:
+      a:
+        label: Accept and mentor the young players
+        result: Your experience becomes invaluable.
+      b:
+        label: Demand your minutes
+        result: The coach does not appreciate it.
+      c:
+        label: Use it to spare your body
+        result: Your legs thank you.
+      d:
+        label: Become the coach on the floor
+        result: The young players hang on your every word.
+
+  sophomore:
+    title: The second season
+    text: 'People talk about the "sophomore slump". The reporters are waiting to see if you can back it up.'
+    options:
+      a:
+        label: Work like a madman
+        result: You arrive even stronger.
+      b:
+        label: Show your confidence
+        result: The media like your self-assurance.
+      c:
+        label: Ask a veteran for advice
+        result: His advice helps you see clearly.
+      d:
+        label: Put pressure on yourself
+        result: The pressure weighs on you, but you learn to handle it.
+
+  new_star:
+    title: A star arrives
+    text: 'Management signed a star this summer. Roles in the locker room are going to change.'
+    options:
+      a:
+        label: Welcome him with open arms
+        result: A great partnership forms.
+      b:
+        label: Work so you do not lose your spot
+        result: You accept the challenge.
+      c:
+        label: Fall in line with the coach's plan
+        result: The coach appreciates it.
+      d:
+        label: Make it clear this is your team
+        result: Things get tense.
+
+  camp_battle:
+    title: Fighting for a rotation spot
+    text: 'Several players are fighting for the last spots in the rotation. Training camp will decide.'
+    options:
+      a:
+        label: Win every drill
+        success: You prevail. The coach keeps you in the rotation.
+        failure: You wear yourself out.
+      b:
+        label: Show that you can shoot and defend
+        success: The profile the coach is looking for.
+        failure: You have a bad camp.
+      c:
+        label: Be the ideal teammate
+        result: The locker room loves you.
+      d:
+        label: Give up
+        result: You rest, without conviction.
+
+  clinic_abroad:
+    title: Tour abroad
+    text: 'The league offers you a chance to run basketball clinics abroad this summer.'
+    options:
+      a:
+        label: Accept enthusiastically
+        result: Fans on a new continent.
+      b:
+        label: Accept for a fee
+        result: A well-paid summer.
+      c:
+        label: Bring your family
+        result: An unforgettable vacation.
+      d:
+        label: Decline to rest
+        result: You enjoy the summer at home.
+
+  offseason_pickup:
+    title: Summer runs
+    text: 'NBA players meet all summer in a private gym for intense pickup games.'
+    options:
+      a:
+        label: Go every day
+        result: The level is high. You improve.
+      b:
+        label: Bring your teammates along
+        result: The team bonds before the season.
+      c:
+        label: Rest
+        result: You arrive fresh at camp.
+      d:
+        label: Post the videos on social media
+        result: Your fans love it.

@@ -1,0 +1,251 @@
+# NCAA: season life, campus, summer (0.13). Variables: {{college}}.
+c:
+  road_game:
+    title: Hostile arena
+    text: 'A road game in one of the loudest arenas in the country. The opposing students chant your name to rattle you.'
+    options:
+      a:
+        label: Silence them with a three
+        success: Swish. Silence falls over the arena. Win.
+        failure: A miss, and the crowd gets louder. Loss.
+      b:
+        label: Slow it down and run the offense
+        success: You set the tempo. A controlled win.
+        failure: The noise makes you lose the thread. Turnovers, loss.
+      c:
+        label: Make the difference on defense
+        success: Steal after steal. Win.
+        failure: They find the gap. Loss.
+      d:
+        label: Reassure the youngest players in the group
+        result: The freshmen weather the storm thanks to you.
+
+  big_man_duel:
+    title: Battle of the bigs
+    text: 'The best big man in the conference stands in front of you. The game will be decided in the paint.'
+    options:
+      a:
+        label: Work him with your back to the basket
+        success: Your fakes get him off his feet. Win.
+        failure: He holds his ground. Loss.
+      b:
+        label: Shut down the rim on him
+        success: Three blocks, and he no longer dares to attack. Win.
+        failure: He draws fouls on you. Loss.
+      c:
+        label: Dominate the boards
+        success: Every ball is yours. Win.
+        failure: He wins the battle of the boards. Loss.
+      d:
+        label: Study him for next time
+        result: You take notes. The next duel will be different.
+
+  coach_scheme:
+    title: New system
+    text: 'The coach installs a new, more demanding system. Everyone has to adapt.'
+    options:
+      a:
+        label: Learn the system by heart
+        result: You know every option. The coach holds you up as an example.
+      b:
+        label: Say the old system worked better
+        result: The coach does not appreciate it, but you got it off your chest.
+      c:
+        label: Move the ball to help the group
+        result: The team quickly finds its rhythm.
+      d:
+        label: Stay after practice to rehearse
+        result: It is tiring, but everything becomes natural.
+
+  exam_week:
+    title: Exam week
+    text: 'Midterms fall in the middle of the season, between two road trips. Your professors will not cut you any slack.'
+    options:
+      a:
+        label: Study late every night
+        result: Your grades go up. Your legs, however, are heavy.
+      b:
+        label: Go all in on basketball this week
+        result: Your shot improves. Your grades, much less.
+      c:
+        label: Pay a tutor to focus on the essentials
+        result: An effective method. The exams go well.
+      d:
+        label: Do the minimum everywhere
+        result: You get by, without shining.
+
+  national_tv:
+    title: National TV game
+    text: 'Tonight, {{college}} plays on national television. Millions of viewers, NBA scouts in front of their screens.'
+    options:
+      a:
+        label: Go for the highlight play
+        success: Your dunk goes viral across the country.
+        failure: A miss in prime time. Social media has a field day.
+      b:
+        label: Make your teammates shine
+        result: You run the show. The team benefits.
+      c:
+        label: Stay focused on the win
+        success: A game controlled from start to finish. Win.
+        failure: The pressure was too much. Loss.
+      d:
+        label: Dedicate the game to your family
+        result: Your family watches proudly in front of the TV.
+
+  locker_conflict:
+    title: Tension in the locker room
+    text: 'Two teammates nearly come to blows after a loss. Everyone is looking at you.'
+    options:
+      a:
+        label: Speak up to get the group back in line
+        success: Your speech brings the team back together.
+        failure: You pour oil on the fire.
+      b:
+        label: Go see the coach
+        result: The coach settles it. Some think you are a snitch.
+      c:
+        label: Side with one of them
+        result: The locker room splits.
+      d:
+        label: Stay out of it
+        result: The atmosphere stays heavy.
+
+  campus_party:
+    title: Campus party
+    text: 'A big party is happening on campus tonight. Everyone will be there.'
+    options:
+      a:
+        label: Go and come home at dawn
+        result: A memorable night. The coach finds out you were there.
+      b:
+        label: Stay in and rest
+        result: You sleep well. Nothing else to report.
+      c:
+        label: Spend an hour there with the team
+        result: A good time among teammates.
+      d:
+        label: Use the quiet to work on your classes
+        result: You get ahead on your studying.
+
+  injury_scare:
+    title: Physical scare
+    text: 'Ankle pain after a bad landing. The team physio looks at you, puzzled.'
+    options:
+      a:
+        label: Grit your teeth and keep going
+        success: The pain fades. The coach appreciates your courage.
+        failure: You compensate badly. You lose a little speed.
+      b:
+        label: Take a few days off
+        result: Your ankle heals. The coach would have preferred to have you.
+      c:
+        label: See a specialist
+        result: A reassuring diagnosis, effective treatment.
+      d:
+        label: Use the rest to study film
+        result: You come back rested, and smarter.
+
+  midnight_madness:
+    title: Midnight Madness
+    text: 'Midnight on the dot: the season tips off in front of a packed arena. Dunk contest, introductions, music blasting.'
+    options:
+      a:
+        label: Enter the dunk contest
+        success: A crazy dunk. The arena explodes.
+        failure: A miss in front of the whole campus. It happens.
+      b:
+        label: Grab the mic to fire up the crowd
+        result: The campus is behind you and the team.
+      c:
+        label: Greet your family, who came for the occasion
+        result: A lovely, simple moment.
+      d:
+        label: Make a quick appearance and head home
+        result: You save your energy for the season.
+
+  summer_school:
+    title: Summer school
+    text: 'Your GPA is shaky. The academic advisor suggests summer classes to bring it up.'
+    options:
+      a:
+        label: Take summer school seriously
+        result: Your GPA rises clearly.
+      b:
+        label: Hire a private tutor
+        result: Quick progress, but it costs money.
+      c:
+        label: Focus on the weight room instead
+        result: You get stronger. Your grades stall.
+      d:
+        label: Go see your professors one by one
+        result: They appreciate the effort and help you.
+
+  nba_feedback:
+    title: The scouts' verdict
+    text: 'The coach passes on what the NBA scouts think: they have their eye on you, but point out weaknesses.'
+    options:
+      a:
+        label: Work on your outside shot
+        result: You spend the summer shooting. It shows.
+      b:
+        label: Become a complete defender
+        result: Your defense improves across the board.
+      c:
+        label: Put on muscle
+        result: You come back physically stronger.
+      d:
+        label: Stay confident in your game
+        result: You stay yourself, calm and composed.
+
+  pro_am:
+    title: The pro-am
+    text: 'A summer league where pros, college players and playground legends play. The atmosphere is electric.'
+    options:
+      a:
+        label: Take on the pros with the ball in your hands
+        success: You hold your own against the pros. The videos are everywhere.
+        failure: The pros put you in your place.
+      b:
+        label: Learn from the pros
+        result: You pick up tricks and muscle.
+      c:
+        label: Rest this summer
+        result: Your body recovers.
+      d:
+        label: Go with your teammates
+        result: The team bonds before the season.
+
+  summer_job:
+    title: A summer to breathe
+    text: 'The summer before the season. A little money, a few classes, a bit of basketball?'
+    options:
+      a:
+        label: Take a summer job
+        result: Your bank account thanks you.
+      b:
+        label: Do an internship related to your studies
+        result: Useful experience for life after basketball.
+      c:
+        label: Pay for a strength and conditioning camp
+        result: You will come back faster and with more stamina.
+      d:
+        label: Go home and spend the summer with family
+        result: Your family is delighted to have you back.
+
+  preseason_trip:
+    title: Preseason tour
+    text: 'The team goes on a preseason tour abroad: a few exhibition games and lots of time together.'
+    options:
+      a:
+        label: Spend all your time with the team
+        result: The group has never been so close.
+      b:
+        label: Stay focused on the games
+        result: The coach appreciates your seriousness.
+      c:
+        label: Sightsee and enjoy the trip
+        result: Memories to last a lifetime.
+      d:
+        label: Rest as much as possible
+        result: You come back in shape.

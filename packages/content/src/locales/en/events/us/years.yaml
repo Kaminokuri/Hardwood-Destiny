@@ -1,0 +1,279 @@
+# High school: school choice, academics, recruiting, student life.
+hs:
+  school_choice:
+    title: Choosing a high school
+    text: 'Summer is coming to an end. Before starting high school, you and your family have to choose where you will play for the next four years. Each program has its strengths: playing time right away, top-level coaching, or national exposure.'
+    result: "It's decided: you join {{school}}. A new life begins."
+
+a:
+  focus:
+    title: Your priority this season
+    text: 'A new school year. Between practices, games and classes, you cannot give everything to all of it. Where do you put your energy?'
+    variants:
+      freshman: 'First day of high school, and already a choice: between practices, games and classes, you cannot give everything to all of it. Where do you put your energy?'
+      sophomore: 'Second year. You know the place, expectations are rising. This season, where do you put your energy?'
+      junior: 'Junior year, the one college recruiters watch. Basketball, studies: where do you put your energy?'
+      senior: 'Final year of high school. College is decided now, on the court as much as on your report card. Your priority?'
+      postgrad: 'One more year at prep school to get noticed. What are you betting on?'
+    options:
+      a:
+        label: Basketball first
+        result: You live at the gym. You will improve fast, but your grades may slip.
+      b:
+        label: A balance between the two
+        result: Not all basketball, not all classes. A sustainable pace.
+      c:
+        label: Studies first
+        result: Your teachers appreciate it. You will improve a little more slowly on the court.
+      d:
+        label: Studies, with your teacher's help
+        result: She takes you under her wing. Your academic record is going to improve.
+
+  no_pass_no_play:
+    title: No pass, no play
+    text: 'Your GPA has dropped below 2.0. The state rule is clear: until your grades come back up, you do not play. The coach is furious.'
+    options:
+      a:
+        label: Tutoring every evening
+        result: You spend your evenings catching up. Your grades go back up.
+      b:
+        label: Promise to go all in on your studies
+        result: You change priorities. You will have to keep your word.
+      c:
+        label: Blame the teachers
+        result: Nobody is fooled, and the teachers will not forget.
+      d:
+        label: Ask the coach to step in
+        result: He finds you a tutor, but he will make you pay for it in practice.
+
+  cheating:
+    title: The temptation
+    text: 'A classmate offers you the answers to the final exam. Your GPA is shaky, and recruiters look at report cards too.'
+    options:
+      a:
+        label: Accept
+        success: Nobody notices a thing. Your GPA goes up… but you know.
+        failure: The teacher discovers the cheating. A scandal at school, and the universities hear about it.
+      b:
+        label: Refuse
+        result: You refuse flatly. You will sleep soundly.
+      c:
+        label: Tell the teacher
+        result: The teachers respect you. Some of your teammates, much less.
+      d:
+        label: Study for real
+        result: Short nights, but a well-earned grade.
+
+  teacher_mentor:
+    title: The teacher
+    text: 'Your homeroom teacher believes in you. She offers you personalized weekly support to prepare for college.'
+    options:
+      a:
+        label: Accept the support
+        result: Every Tuesday, an hour of targeted work. Your record improves.
+      b:
+        label: Politely decline
+        result: She is disappointed, but respects your choice.
+      c:
+        label: Talk basketball and strategy with her
+        result: She loves chess. You see the game differently.
+      d:
+        label: Offer to help other students
+        result: You become a tutor yourself. The whole school sees you differently.
+
+r:
+  first_offer:
+    title: First offer
+    text: 'Your phone buzzes: a college coach is offering you a scholarship. Your first offer. Your family can hardly believe it.'
+    options:
+      a:
+        label: Announce it on social media
+        result: Your post blows up. Other universities see it too.
+      b:
+        label: Stay humble and thank your coach
+        result: Your high school coach is touched. Recruiters like low-key players.
+      c:
+        label: Celebrate with your family
+        result: An unforgettable evening. Everyone is proud of you.
+      d:
+        label: Head back to the gym tonight
+        result: This is only the beginning. You want more.
+
+  ranking:
+    title: The national rankings
+    text: 'You make your debut in the national high school rankings. Your name is circulating among the best prospects in the country.'
+    options:
+      a:
+        label: Share your ranking everywhere
+        result: Your profile rises. Careful not to get complacent.
+      b:
+        label: Aim higher
+        result: You pin your ranking up in your bedroom. You want to climb.
+      c:
+        label: Thank your teammates
+        result: Without them, you would be nothing. They know it, and appreciate it.
+      d:
+        label: Do not read the rankings
+        result: You stay focused on your game.
+
+  official_visit:
+    title: Official visit
+    text: 'Several universities invite you on official visits: campus, locker rooms, a sold-out game. You cannot do them all.'
+    options:
+      a:
+        label: Visit the most prestigious program
+        result: You are dazzled. You can already see yourself on that floor.
+      b:
+        label: Visit the school closest to your family
+        result: Your family will be able to come to every game. That matters.
+      c:
+        label: Visit the one that promises you minutes
+        result: The coach shows you exactly what your role will be. Reassuring.
+      d:
+        label: Visit nothing, stay focused
+        result: Your high school coach appreciates your focus.
+
+  commitment:
+    title: The commitment
+    text: 'This is the moment. In front of your family and the school cameras, you are going to announce where you will play in college.'
+    result: "It's official: {{target}}."
+
+  transfer_offer:
+    title: The invitation
+    text: 'This summer, the coach of a national prep school calls you: he wants you at his boarding school, against the best high school players in the country.'
+    options:
+      a:
+        label: Accept and leave
+        result: You pack your bags. New school, new teammates, new level.
+      b:
+        label: Stay loyal to your high school
+        result: Your coach and teammates will not forget your loyalty.
+      c:
+        label: Talk it over as a family and stay
+        result: Together, you decide it is not the right time.
+      d:
+        label: Join the best school in the state instead
+        result: A big program, without leaving your region.
+
+y:
+  growth_spurt:
+    title: Growth spurt
+    text: 'You grew this summer. Your pants are too short, and your moves do not feel quite the same.'
+    options:
+      a:
+        label: Relearn your dribble with this new body
+        result: Clumsy at first, then you control your size better.
+      b:
+        label: Build up this new body
+        result: You finally fill out your frame.
+      c:
+        label: Work on your coordination
+        result: You find your bearings again, just taller.
+      d:
+        label: Go after every rebound
+        result: Your new inches work wonders under the basket.
+
+  knee_injury:
+    title: The knee
+    text: 'A bad landing after a rebound. The verdict: a serious knee sprain. The doctor lets you choose the treatment.'
+    options:
+      a:
+        label: Surgery and long rehab
+        result: Difficult weeks, but your knee will be solid.
+      b:
+        label: Come back fast with a knee brace
+        success: Your knee holds. A quick return, and the locker room's respect.
+        failure: The knee gives way again. You lose some explosiveness.
+      c:
+        label: Intensive rehab with the trainer
+        result: Painstaking work. You come back with a stronger upper body.
+      d:
+        label: Shut it down until the end of the season
+        result: You watch the games from the bench. You learn the game differently.
+
+  captain:
+    title: Captain
+    text: 'For your final year, the coach gathers the team and calls you up in front of everyone: he wants to make you captain.'
+    options:
+      a:
+        label: Accept proudly
+        result: The armband suits you. Everyone follows you.
+      b:
+        label: Share the role with another senior
+        result: Two captains, one locker room. The team appreciates it.
+      c:
+        label: Decline to stay focused on your game
+        result: The coach is surprised, a little disappointed.
+      d:
+        label: Accept and organize extra sessions
+        result: You lead by example, every morning.
+
+  mcdonalds:
+    title: McDonald's All-American
+    text: "The news drops: you are selected for the McDonald's All-American Game, which brings together the best high school players in the country. A crowning achievement."
+    options:
+      a:
+        label: Savor the moment
+        result: Your name enters high school basketball history.
+      b:
+        label: Thank your coach and your team
+        result: You share the spotlight. They will not forget it.
+      c:
+        label: Dedicate the selection to your family
+        result: Tears at home. They sacrificed everything for this.
+      d:
+        label: Prepare for the game like never before
+        result: You want to shine there, not just be there.
+
+  senior_night:
+    title: Senior night
+    text: 'The last home game of your high school career. Your family is in the front row, your framed jersey is waiting for you.'
+    options:
+      a:
+        label: Play for your family
+        success: Your best game of the year. A win, and your family in tears.
+        failure: The emotion freezes you. A loss, but an unforgettable night.
+      b:
+        label: Make your fellow seniors shine
+        success: Every one of your senior teammates scores. A team win.
+        failure: The opposing defense gives you nothing. Loss.
+      c:
+        label: Thank the coach on the mic
+        result: A moving speech. The coach struggles to hide his tears.
+      d:
+        label: Sign autographs for the younger kids
+        result: The neighborhood kids leave with your signature.
+
+  prom:
+    title: Prom
+    text: 'End of the year: it is prom night. The whole school is talking about nothing else.'
+    options:
+      a:
+        label: Go with the whole team
+        result: A memorable evening with your teammates.
+      b:
+        label: Stay and practice
+        result: While the others dance, you shoot.
+      c:
+        label: Become the star of the night
+        result: Everyone is talking about you the next day.
+      d:
+        label: Go, then head home early to the family
+        result: A little partying, a little rest.
+
+  graduation:
+    title: Graduation
+    text: 'Gown, cap, diploma in hand. Four years of high school come to an end. Your parents are here.'
+    options:
+      a:
+        label: Celebrate with your family
+        result: Everyone is together. You realize how far you have come.
+      b:
+        label: Head to the gym right after the ceremony
+        result: The diploma is in the bag, the ball already in your hands.
+      c:
+        label: Give the graduation speech
+        result: A model student-athlete at the mic. Standing ovation.
+      d:
+        label: Thank your high school coach
+        result: 'He hugs you. "Go show them."'
