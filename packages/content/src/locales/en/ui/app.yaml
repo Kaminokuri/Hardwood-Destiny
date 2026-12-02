@@ -7,12 +7,15 @@ app:
 home:
   newCareer: New career
   abandon: Abandon the career
-  ironmanNotice: Ironman mode — a single save, no going back.
   stats: '{{careers}} career(s) played · record: {{record}} pts · {{badges}}/{{total}} badges'
   noStats: No finished career yet.
   badges: Badges
   gallery: Locker Room of Legends
   back: Back
+  career:
+    ongoingLabel: Your current career
+    resume: Resume my career
+    title: Write your legend
 
 # Home top bar (2.11): language and profile.
 header:
@@ -28,6 +31,11 @@ header:
   streak_other: '{{count}}-day streak'
   tokens_one: '{{count}} token'
   tokens_other: '{{count}} tokens'
+
+# Site footer.
+footer:
+  tagline: Write your basketball legend
+  credit: 'Created by {{author}}'
 
 dialogs:
   cancel: Cancel

@@ -378,3 +378,120 @@
 .profile-panel-entry:hover {
   background: #fbeec7;
 }
+
+/* Carte Carrière de l'accueil (2.11) : une carte blanche, le joueur en cours ou l'invitation à commencer. */
+.career-hero {
+  width: min(100%, 560px);
+  margin: 8px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 26px 28px 28px;
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  color: var(--card-ink);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.career-hero-label {
+  align-self: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--card-accent);
+  background: #fbeee4;
+  border-radius: 999px;
+  padding: 4px 14px;
+}
+
+.career-hero-title {
+  margin: 2px 0 0;
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--card-ink);
+}
+
+.career-hero-pitch {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--card-ink-soft);
+}
+
+.career-hero-player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: #f6ede6;
+  text-align: left;
+}
+
+.career-hero-who {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  font-size: 0.9rem;
+  color: var(--card-ink-soft);
+}
+
+.career-hero-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--card-ink);
+}
+
+.career-hero-team {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--card-ink);
+}
+
+.career-hero-overall {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #e9b949, #c8962a);
+  color: #fff;
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.career-hero .career-hero-primary {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 4px;
+  color: #fff;
+  background: linear-gradient(160deg, #e8823a, #c95f1c);
+  box-shadow: 0 6px 0 #9c4511;
+}
+
+.career-hero .career-hero-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 0 #9c4511;
+}
+
+.career-hero .career-hero-secondary {
+  width: 100%;
+  min-height: 48px;
+  color: var(--card-ink);
+  background: none;
+  border: 2px solid #e4d8ce;
+  box-shadow: none;
+}
+
+.career-hero .career-hero-secondary:hover:not(:disabled) {
+  border-color: var(--card-ink);
+}

@@ -1,4 +1,16 @@
-import { BADGES, profileStats, type Profile } from '@hd/engine';
+import {
+  BADGES,
+  ageOn,
+  overallRating,
+  profileStats,
+  seasonStartDate,
+  teamOf,
+  type GameState,
+  type Profile,
+} from '@hd/engine';
+import { flagEmoji } from '../lib/flags';
+import { useTeamName } from '../hooks/useTeamName';
+import { TeamLogo } from '../components/TeamLogo';
 import { useTranslation } from 'react-i18next';
 import type { SaveStatus } from '../save/useIronmanSave';
 import { HomeHeader } from '../components/HomeHeader';
@@ -16,6 +28,36 @@ interface HomeScreenProps {
   onGallery: () => void;
   onQuests: () => void;
   onShop: () => void;
+}
+
+/** Carrière en cours : le joueur, son équipe, sa saison et sa note. */
+function OngoingCareer({ state }: { state: GameState }) {
+  const { t } = useTranslation();
+  const teamName = useTeamName(state);
+  const { identity, position, attributes } = state.player;
+  const age = ageOn(identity.birthDate, state.clock.date ?? seasonStartDate(state.clock.season));
+  const team = teamOf(state);
+  return (
+    <div className="career-hero-player">
+      <div className="career-hero-who">
+        <strong className="career-hero-name">
+          {identity.firstName} {identity.lastName}
+        </strong>
+        <span>
+          {flagEmoji(identity.nationality)} {t(`positions.${position.primary}.short`)} ·{' '}
+          {t('profile.age', { age })}
+        </span>
+        <span className="career-hero-team">
+          {team && <TeamLogo id={team} label={teamName(team)} size="sm" />}
+          {team ? teamName(team) : t(`card.phases.${state.phase}`)} ·{' '}
+          {t('career.season', { season: state.clock.season })}
+        </span>
+      </div>
+      <span className="career-hero-overall" aria-label={t('profile.overall')}>
+        {overallRating(attributes, position.primary)}
+      </span>
+    </div>
+  );
 }
 
 /** Menu d'accueil : la barre du haut (langue, profil), puis la carrière joueur. */
@@ -64,45 +106,51 @@ export function HomeScreen({
           : t('home.noStats')}
       </p>
 
-      <div className="mode-grid">
-        <article className="mode-card mode-career">
-          <span className="mode-label">{t('modes.career.label')}</span>
-          <p>{t('modes.career.pitch')}</p>
-          {careerStatus.kind === 'broken' ? (
-            <>
-              <p className="notice notice-error">
-                {t(
-                  careerStatus.reason === 'obsolete'
-                    ? 'errors.saveObsolete'
-                    : 'errors.saveCorrupted',
-                )}
-              </p>
-              <button className="button" onClick={onAbandonBroken}>
-                {t('home.abandon')}
-              </button>
-            </>
-          ) : (
+      <section className="career-hero" aria-labelledby="career-hero-title">
+        <span className="career-hero-label">
+          {t(ongoing ? 'home.career.ongoingLabel' : 'modes.career.label')}
+        </span>
+        {careerStatus.kind === 'broken' ? (
+          <>
+            <p className="notice notice-error">
+              {t(
+                careerStatus.reason === 'obsolete' ? 'errors.saveObsolete' : 'errors.saveCorrupted',
+              )}
+            </p>
+            <button className="button career-hero-primary" onClick={onAbandonBroken}>
+              {t('home.abandon')}
+            </button>
+          </>
+        ) : ongoing ? (
+          <>
+            <OngoingCareer state={ongoing} />
             <button
-              className="button"
+              className="button career-hero-primary"
+              onClick={onCareer}
+              id="career-hero-title"
+            >
+              {t('home.career.resume')}
+            </button>
+            <button className="button button-ghost career-hero-secondary" onClick={onNewCareer}>
+              {t('home.newCareer')}
+            </button>
+          </>
+        ) : (
+          <>
+            <h2 className="career-hero-title" id="career-hero-title">
+              {t('home.career.title')}
+            </h2>
+            <p className="career-hero-pitch">{t('modes.career.pitch')}</p>
+            <button
+              className="button career-hero-primary"
               onClick={onCareer}
               disabled={careerStatus.kind === 'loading'}
             >
-              {ongoing
-                ? t('modes.career.continue', {
-                    name: `${ongoing.player.identity.firstName} ${ongoing.player.identity.lastName}`,
-                  })
-                : t('modes.career.start')}
+              {t('modes.career.start')}
             </button>
-          )}
-          {ongoing && (
-            <button className="button button-ghost mode-secondary" onClick={onNewCareer}>
-              {t('home.newCareer')}
-            </button>
-          )}
-        </article>
-      </div>
-
-      <p className="notice">{t('home.ironmanNotice')}</p>
+          </>
+        )}
+      </section>
     </main>
   );
 }

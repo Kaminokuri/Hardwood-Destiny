@@ -1,9 +1,10 @@
 {
   "name": "hardwood-destiny",
-  "version": "2.11.0",
+  "version": "2.11.1",
   "private": true,
   "type": "module",
   "description": "Simulateur de carrière de basketteur par choix successifs.",
+  "author": "Mathéo Fauvel",
   "hardwood": {
     "codename": "Bora"
   },

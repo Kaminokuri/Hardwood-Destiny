@@ -24,7 +24,7 @@ import { ShopScreen } from './screens/ShopScreen';
 import { IndexedDbStorage } from './save/storage';
 import { useIronmanSave } from './save/useIronmanSave';
 import { useProfile } from './save/useProfile';
-import { APP_CODENAME, APP_VERSION } from './version';
+import { APP_AUTHOR, APP_CODENAME, APP_VERSION } from './version';
 
 type Page = 'home' | 'career' | 'create' | 'badges' | 'gallery' | 'quests' | 'shop';
 
@@ -179,8 +179,17 @@ export function App() {
           }}
         />
       )}
-      <footer className="version">
-        {t('app.version', { version: APP_VERSION, codename: APP_CODENAME })}
+      <footer className="site-footer">
+        <p className="site-footer-line">
+          <strong>HARDWOOD DESTINY</strong>
+          <span aria-hidden="true">·</span>
+          <span>{t('footer.tagline')}</span>
+          <span aria-hidden="true">·</span>
+          <span>{t('footer.credit', { author: APP_AUTHOR })}</span>
+        </p>
+        <p className="site-footer-version">
+          {t('app.version', { version: APP_VERSION, codename: APP_CODENAME })}
+        </p>
       </footer>
     </div>
   );

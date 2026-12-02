@@ -86,3 +86,38 @@
   line-height: 1.5;
   color: var(--ink-soft);
 }
+
+/* Pied de page du site (2.11) : signature et version, discrets sur le parquet. */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 28px 16px 22px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.site-footer-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.site-footer-line strong {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.site-footer-version {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(46, 24, 10, 0.7);
+}

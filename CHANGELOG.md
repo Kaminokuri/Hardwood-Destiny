@@ -3,6 +3,19 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
+## [2.11.1] « Bora » — 2026-12-02
+
+Un accueil plus soigné.
+
+### Modifié
+
+- **La carte Carrière de l'accueil est redessinée** : une carte blanche assortie au reste du jeu. Sans carrière en cours, elle invite à « Écris ta légende » avec un grand bouton orange. Avec une carrière en cours, elle montre le joueur (nom, drapeau, poste, âge), son équipe et sa saison, sa note, et les boutons « Reprendre ma carrière » et « Nouvelle carrière ».
+- La mention « Mode Ironman — une seule sauvegarde, aucun retour en arrière » disparaît de l'accueil.
+
+### Ajouté
+
+- **Pied de page** sur toutes les pages : « HARDWOOD DESTINY · Écrivez votre légende du basketball · Créé par Mathéo Fauvel », et la version du jeu juste en dessous. Le nom de l'auteur vient du `package.json` racine.
+
 ## [2.11.0] « Bora » — 2026-12-02
 
 Parler au monde : Hardwood Destiny se joue en français ou en anglais.
