@@ -1,0 +1,236 @@
+# Decisive moments, playoffs and summer.
+m:
+  last_shot:
+    title: Last possession
+    text: 'Down one, eight seconds to play. The coach draws up the play on his whiteboard and looks at you: it is yours.'
+    options:
+      a:
+        label: Take the mid-range shot
+        success: 'Pull-up, swish. The buzzer sounds, the gym explodes: win!'
+        failure: The shot bounces off the rim and out. A one-point loss.
+      b:
+        label: Attack the rim
+        success: You beat your man and finish at the rim. A win at the buzzer!
+        failure: Their center blocks you. It is over.
+      c:
+        label: Find the open teammate
+        success: You draw two defenders and kick it out. A three, win!
+        failure: The pass is intercepted. Loss.
+      d:
+        label: Draw the foul
+        success: Foul! You make both free throws. Win.
+        failure: No whistle. The ball gets away from you, loss.
+
+  free_throws:
+    title: Game-winning free throws
+    text: 'Tied, two seconds on the clock. You step to the line for two free throws. The opposing fans are screaming.'
+    options:
+      a:
+        label: Your usual routine
+        success: Two for two. You won it for your team.
+        failure: Two misses. In overtime, your team cracks.
+      b:
+        label: Breathe and visualize the basket
+        success: Ice in your veins. In, in. Win.
+        failure: The first one rolls around the rim and out. Loss.
+      c:
+        label: Stare down the opposing fans and smile
+        success: You silence them with two perfect free throws. Legendary.
+        failure: The provocation backfires. Two bricks, loss.
+      d:
+        label: Let the coach call a timeout
+        success: The timeout breaks the pressure. Two for two, win.
+        failure: Even after the timeout, they do not go in. Loss.
+
+  defensive_stop:
+    title: The defensive stop
+    text: 'Up two, ten seconds to play. Their best player has the ball and is coming right at you.'
+    options:
+      a:
+        label: Guard him tight, no foul
+        success: You force him into an impossible shot. Air ball. Win!
+        failure: He crosses you over and buries a step-back three. Loss.
+      b:
+        label: Go for the steal
+        success: You read the pass and pick it off. Game over!
+        failure: You lunge, he goes by. Easy basket, loss.
+      c:
+        label: Cut off the drive with help
+        success: A two-handed block on the shot. Win.
+        failure: He kicks it to the man you left open. Loss.
+      d:
+        label: Foul right away
+        success: He misses one of the two free throws. You hold on, win.
+        failure: He makes his free throws and you lose in overtime.
+
+  comeback:
+    title: The comeback
+    text: 'Down nine with four minutes left. The bench hangs its head. Someone has to stand up.'
+    options:
+      a:
+        label: Take matters into your own hands
+        success: Three straight baskets, a three to finish. A historic comeback!
+        failure: You force it too much. A loss, despite a few baskets.
+      b:
+        label: Rally the team during the timeout
+        success: Your speech wakes everyone up. A win at the end!
+        failure: Words are not enough tonight. Loss.
+      c:
+        label: Call for a full-court press
+        success: Two steals, the opponent panics. Win!
+        failure: The press is broken, you finish exhausted. Loss.
+      d:
+        label: Stay within the coach's system
+        success: Patience, good options, the comeback happens quietly. Win.
+        failure: Too slow, time runs out. An honorable loss.
+
+  bench_chance:
+    title: Your chance
+    text: 'The starter rolls his ankle. The coach turns to the bench: "You. Go."'
+    options:
+      a:
+        label: Play simple and clean
+        success: No mistakes, two easy baskets. The coach is pleased.
+        failure: You freeze. The coach sits you back down quickly.
+      b:
+        label: Try everything to get noticed
+        success: Eight points in five minutes. Everyone remembers your name.
+        failure: Two turnovers back to back. Back to the bench.
+      c:
+        label: Defend like a madman
+        success: Two steals. The coach nods, satisfied.
+        failure: You run a lot, without much effect.
+      d:
+        label: Look for your teammates
+        success: Three assists. The locker room adopts you.
+        failure: Too timid, you do not affect the game.
+
+  varsity_callup:
+    title: The varsity calls
+    text: 'The varsity coach saw you dominate in JV. He calls you into his office: "You are moving up. If you want to."'
+    options:
+      a:
+        label: Accept right away
+        result: You move up to varsity. Stronger, faster, tougher. It all starts over.
+      b:
+        label: Stay in JV to play a lot
+        result: You would rather lead the JV than sit on the varsity bench. The coach respects your choice.
+      c:
+        label: Accept, on condition that you play
+        result: 'The coach smiles. "Earn your minutes and you will get them." You move up.'
+      d:
+        label: Talk it over with your family first
+        result: Your family is proud. But the coach wanted an answer… and the chance has passed.
+
+  playoff_game:
+    title: Playoffs
+    text: 'Playoff game, overtime. The gym is packed to the rafters, both teams are out of breath.'
+    options:
+      a:
+        label: Demand the ball
+        success: You score your team's last six points. You advance!
+        failure: Your last shot does not fall. The season ends there.
+      b:
+        label: Play for the team
+        success: Every pass finds its man. A team win!
+        failure: Your teammates' shots do not fall. Eliminated.
+      c:
+        label: Go all in on defense
+        success: You hold the opponent scoreless in overtime. Win!
+        failure: Your legs are gone. The opponent wins.
+      d:
+        label: Keep a cool head
+        success: Your free throws seal the game. Win.
+        failure: The pressure catches up with you. Eliminated.
+
+  playoffs_missed:
+    title: No playoffs
+    text: 'The regular season is over, and your team did not make the playoffs. Spring starts earlier than planned.'
+    options:
+      a:
+        label: Work alone all spring
+        result: Empty gym, a hundred free throws a day. You will come back stronger.
+      b:
+        label: Watch the playoffs from the stands
+        result: You watch the best schools in the state. You understand what you are missing.
+      c:
+        label: Take a breather and enjoy it
+        result: Your body and your mind thank you.
+      d:
+        label: Ask the coach for an assessment
+        result: He lists what you need to work on. You know where to go.
+
+  playoff_upset:
+    title: An upset in sight
+    text: 'Playoffs. Across from you, a team much stronger on paper. Nobody gives you the slightest chance.'
+    options:
+      a:
+        label: Take over the game
+        success: You knock off the favorite. What an upset!
+        failure: The favorite was too strong. Season over.
+      b:
+        label: Smother them on defense
+        success: They never find an answer. What an upset!
+        failure: They eventually get through. Loss.
+      c:
+        label: Get the whole team involved
+        success: Everyone scores. A team upset!
+        failure: Teamwork is not enough. Loss.
+      d:
+        label: Enjoy the moment, no pressure
+        result: Whatever happens, you savor it.
+
+s:
+  summer_camp:
+    title: Summer camp
+    text: "A regional summer camp brings together the state's best prospects. Your vacation begins… or not."
+    options:
+      a:
+        label: Go to the camp
+        success: You are one of the camp's breakout players. College coaches write down your name.
+        failure: The level is high. You learn a lot, without shining.
+      b:
+        label: Work on your body
+        result: Weights and jumps all summer. Your body changes.
+      c:
+        label: Take a summer job
+        result: You help your family and learn the value of hard work.
+      d:
+        label: Go on vacation with the family
+        result: Memories, rest. You come back fresh.
+
+  aau_circuit:
+    title: The AAU circuit
+    text: 'Summer is AAU circuit season. College recruiters are everywhere in the stands.'
+    options:
+      a:
+        label: Play the circuit all out
+        success: A 25-point game in front of a dozen recruiters. Your name gets around.
+        failure: You play, but without standing out.
+      b:
+        label: Work on your shot all summer
+        result: Thousands of shots. Your mechanics are cleaner.
+      c:
+        label: Rest
+        result: You recharge your batteries.
+      d:
+        label: Play for the team your agent found you
+        result: Your agent got you a major role. The recruiters notice.
+
+  neighborhood_pro:
+    title: The neighborhood games
+    text: 'A former pro from {{city}} runs games at the neighborhood gym. Your best friend takes you there.'
+    options:
+      a:
+        label: Play against the grown-ups
+        success: You hold your own against adults. The former pro congratulates you.
+        failure: They are too strong for now. You take your lumps.
+      b:
+        label: Ask him for advice
+        result: He talks to you about reading the game for an hour. Pure gold.
+      c:
+        label: Film it for social media
+        result: Your videos go around the neighborhood.
+      d:
+        label: Stay home and rest
+        result: You sit this one out. Rest is part of the job too.

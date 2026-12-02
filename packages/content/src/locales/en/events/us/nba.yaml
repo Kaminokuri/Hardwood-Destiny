@@ -1,0 +1,617 @@
+# NBA career. Variables: {{team}} (NBA team), {{firstName}}.
+n:
+  arrival:
+    title: First day in the NBA
+    text: 'Your name on a {{team}} jersey. The locker room is huge, and so are the players. You made it: the NBA.'
+    options:
+      a:
+        label: First to arrive, last to leave
+        result: The coach notices everything. Your seriousness impresses.
+      b:
+        label: Go up to the veterans
+        result: They adopt you quickly. The locker room opens its doors to you.
+      c:
+        label: Announce on social media that you are here to win it all
+        result: The media love it. The veterans, a little less.
+      d:
+        label: Call your family from the empty court
+        result: The whole road you have traveled flashes through your mind.
+
+  new_team:
+    title: New team
+    text: 'New city, new locker room, new system. With the {{team}}, everything has to be proven.'
+    options:
+      a:
+        label: Invite your new teammates to dinner
+        result: The ice is broken. The group adopts you.
+      b:
+        label: Learn the coach's system by heart
+        result: The coach appreciates your commitment.
+      c:
+        label: Promise the fans they will not regret it
+        result: The city adopts you. The pressure goes up a notch.
+      d:
+        label: Work alone, quietly
+        result: You adapt at your own pace.
+
+  camp:
+    title: Training camp
+    text: '{{team}} training camp begins. Rotation spots are decided now.'
+    options:
+      a:
+        label: Kill yourself working in every session
+        success: You finish at the top of every drill. The coach trusts you.
+        failure: You overdo it. You start the season exhausted.
+      b:
+        label: Show that you understand the system
+        success: You read the game like a veteran. The staff is won over.
+        failure: You get lost in the sets. The coach sighs.
+      c:
+        label: Manage your body for the long season
+        result: You arrive fresh, but the coach wanted more intensity.
+      d:
+        label: Pay for a personal shooting coach
+        result: Thousands of extra shots. Your mechanics get sharper.
+
+  media_day:
+    title: Media day
+    text: 'Photos, interviews, cameras everywhere. One question keeps coming back: what are your goals this season?'
+    options:
+      a:
+        label: Aim for the All-Star Game
+        result: The headline goes around social media. Your teammates take it badly.
+      b:
+        label: Talk only about the team
+        result: Stock answers, but the locker room appreciates it.
+      c:
+        label: Praise the coach's work
+        result: The coach appreciates the message.
+      d:
+        label: Clown around for the cameras
+        result: You have fun, but nobody takes you seriously.
+
+  rookie_wall:
+    title: The rookie wall
+    text: 'February. More games than a whole college season, and it is not over. Your legs are heavy, your shot is short.'
+    options:
+      a:
+        label: Grit your teeth and work even harder
+        result: You break through the wall by sheer willpower.
+      b:
+        label: Take two days off, away from basketball
+        result: You come back fresh and smiling.
+      c:
+        label: Ask a veteran for advice
+        result: '"Everybody goes through it." His advice changes everything.'
+      d:
+        label: Hire a personal physio
+        result: Recovery, cryotherapy, sleep. Your body comes back to life.
+
+  clutch:
+    title: Crunch time
+    text: 'Tied, 12 seconds to play. The coach draws up the play for you. The whole arena is on its feet.'
+    options:
+      a:
+        label: Take the mid-range shot
+        success: Swish. The arena explodes. Your first real game-winner.
+        failure: It rims out. A loss at the wire.
+      b:
+        label: Attack the rim
+        success: You finish through contact. Win.
+        failure: Blocked. Loss.
+      c:
+        label: Draw the defense and find the open man
+        success: A perfect pass, an easy basket. Win.
+        failure: The pass is intercepted. Loss.
+      d:
+        label: Take the three
+        success: Good at the buzzer! Your play is on a loop on social media.
+        failure: Too long. A loss, and the critics.
+
+  star_duel:
+    title: The duel
+    text: 'Tonight, you face one of the league''s superstars. Everyone is waiting for the duel.'
+    options:
+      a:
+        label: Trade blow for blow on offense
+        success: You outscore him. A win, and a new reputation.
+        failure: You force it. Turnovers, loss.
+      b:
+        label: Ask to guard him all night
+        success: You shut him down. A win, and the coach's respect.
+        failure: He makes you suffer. Loss.
+      c:
+        label: Play for your teammates
+        result: You make the others shine. The team appreciates it.
+      d:
+        label: Swap jerseys with him after the game
+        result: A rare moment. The photo goes around the world.
+
+  lockdown:
+    title: Iron defense
+    text: 'Final minute, up by one. You need one last defensive stop.'
+    options:
+      a:
+        label: Stick to their point guard
+        success: Steal! Win.
+        failure: He gets past you. Loss.
+      b:
+        label: Protect the rim
+        success: A monster block. Win.
+        failure: Foul, free throws, loss.
+      c:
+        label: Get the rebound at all costs
+        success: You rip the ball away. Win.
+        failure: Offensive rebound for them. Loss.
+      d:
+        label: Leave it to the starting defenders
+        result: You watch from the bench. You recover.
+
+  minutes:
+    title: Playing time
+    text: 'You are riding the {{team}} bench. A few minutes a game, sometimes none.'
+    options:
+      a:
+        label: Work quietly and wait for your chance
+        success: Your work pays off. The coach gives you more minutes.
+        failure: Nothing changes. Patience has its limits.
+      b:
+        label: Tell the coach you deserve better
+        result: The coach does not appreciate it. You feel better anyway.
+      c:
+        label: Ask your agent for a trade
+        result: Your agent finds a team. You pack your bags.
+      d:
+        label: Pay a trainer to improve faster
+        result: You work on every weakness. The progress shows.
+
+  trade_rumors:
+    title: Trade rumors
+    text: 'Your name is popping up in trade rumors. Your agent calls: "We need to talk."'
+    options:
+      a:
+        label: Declare your attachment to the franchise
+        result: The coach appreciates it. The rumors still weigh on you.
+      b:
+        label: Ask to leave
+        result: The trade is done within 48 hours.
+      c:
+        label: Speak up in the locker room
+        success: The locker room rallies behind you. The rumors die out.
+        failure: The message lands badly. The franchise trades you.
+      d:
+        label: Stay quiet and let it play out
+        result: Doubt creeps in. You play worse.
+
+  traded:
+    title: Traded
+    text: 'Your phone rings at 6 a.m. Your agent: "You have been traded." You have to catch a plane tonight.'
+    options:
+      a:
+        label: See it as a new opportunity
+        result: A fresh start. You arrive fired up.
+      b:
+        label: Take it as a betrayal
+        result: You pack your bags in silence, hurt.
+      c:
+        label: Organize the move with your family
+        result: Your family supports you in this new chapter.
+      d:
+        label: Thank the fans in a long message
+        result: Your message moves the whole city.
+
+  all_star_weekend:
+    title: All-Star Weekend
+    text: 'Here you are among the best players on the planet. All-Star Weekend begins.'
+    options:
+      a:
+        label: Enter the Slam Dunk Contest
+        success: A dunk never seen before. A perfect score, trophy in hand.
+        failure: Missed on the last attempt. The crowd applauds you anyway.
+      b:
+        label: Enter the Three-Point Contest
+        success: A perfect final rack. You win the contest.
+        failure: Eliminated in the first round.
+      c:
+        label: Rest and enjoy your family
+        result: A well-deserved weekend of rest.
+      d:
+        label: Go all out in the game for the MVP award
+        success: You dominate the All-Star Game. All-Star Game MVP trophy!
+        failure: Alley-oops and smiles, but the trophy gets away. The crowd loved it.
+
+  injury_return:
+    title: Coming back from injury
+    text: 'You are injured. The {{team}} medical staff gives you a timeline. You want to skip steps.'
+    options:
+      a:
+        label: Come back earlier than planned
+        success: Your body holds up. You play again ahead of schedule.
+        failure: A setback. You are out for several more weeks.
+      b:
+        label: Follow the protocol and study film
+        result: You will be back on time, with a better basketball IQ.
+      c:
+        label: Pay for the best specialists
+        result: Cutting-edge care. Your return speeds up.
+      d:
+        label: Step back with your loved ones
+        result: You stay calm through the ordeal.
+
+  playing_hurt:
+    title: The pain
+    text: 'Your knee has been hurting for a few days. Tonight, the game matters.'
+    options:
+      a:
+        label: Play through the pain
+        success: You hold on. The locker room salutes your courage.
+        failure: The knee gives way. Injury.
+      b:
+        label: Sit out a few games
+        result: You miss a few games, but you will come back healthy.
+      c:
+        label: Get a personal physio
+        result: The treatment works. The pain disappears.
+      d:
+        label: Ignore the pain completely
+        success: The pain goes away on its own.
+        failure: A tear. A serious injury.
+
+  load_management:
+    title: Load management
+    text: 'The medical staff is worried: your fatigue is too high. They suggest resting you tonight.'
+    options:
+      a:
+        label: Accept the rest
+        result: You recover. The fans who came to see you are disappointed.
+      b:
+        label: Refuse and play
+        result: The coach appreciates it. Your body, a little less.
+      c:
+        label: Pay for a recovery program
+        result: Cryotherapy and massages. Your body comes back to life.
+      d:
+        label: Watch the game and analyze it
+        result: You rest and learn.
+
+  press:
+    title: Facing the reporters
+    text: 'After a loss, a reporter asks you if the coach is the problem.'
+    options:
+      a:
+        label: Defend the coach and the team
+        result: A classy answer. The locker room appreciates it.
+      b:
+        label: Criticize the tactical choices
+        result: The clash makes the headlines. The coach is furious.
+      c:
+        label: Take the loss on yourself
+        result: Your teammates appreciate your leadership.
+      d:
+        label: Crack a joke and walk away
+        result: The clip goes viral. Not necessarily for the right reasons.
+
+  film:
+    title: The film session
+    text: 'A film session with the staff. What should you work on first?'
+    options:
+      a:
+        label: Reading the game and passing
+        result: You see the court differently.
+      b:
+        label: Defensive positioning
+        result: You understand the rotations better.
+      c:
+        label: Shot selection
+        result: You know better which shots to take.
+      d:
+        label: Skip the session to rest
+        result: You rest. The staff will never know.
+
+  road_trip:
+    title: The road trip
+    text: 'Five games in seven days, five cities. The plane becomes your second home.'
+    options:
+      a:
+        label: Go out with your teammates in every city
+        result: Memories, bonds, and short nights.
+      b:
+        label: Sleep whenever possible
+        result: You hold up physically.
+      c:
+        label: Do extra weight work at the hotel
+        result: Your discipline does not take vacations.
+      d:
+        label: Call your family every night
+        result: They keep your feet on the ground.
+
+  mentor_rookie:
+    title: The rookie
+    text: 'A talented rookie joins the team. He looks at you the way you looked at the veterans when you started.'
+    options:
+      a:
+        label: Take him under your wing
+        result: You become a true locker room leader.
+      b:
+        label: Let the coach handle him
+        result: The coach appreciates you staying in your lane.
+      c:
+        label: See him as a threat to your spot
+        result: You are wary. The atmosphere suffers.
+      d:
+        label: Learn from his energy
+        result: This kid reminds you why you play.
+
+  family_money:
+    title: Family
+    text: 'A relative asks you for financial help. Then another. Your money draws people in.'
+    options:
+      a:
+        label: Buy your parents a house
+        result: Your family's dream comes true.
+      b:
+        label: Help, within reason
+        result: You help without putting yourself at risk.
+      c:
+        label: Politely decline
+        result: Some take it badly.
+      d:
+        label: Take care of your whole family
+        result: Nobody will ever go without again. Your bank account, however, has melted.
+
+  spending:
+    title: The lifestyle
+    text: 'Your friends push you to enjoy your money. A villa, cars, or a "safe" investment?'
+    options:
+      a:
+        label: Buy a villa with a pool
+        result: The house of your dreams. Your banker winces.
+      b:
+        label: Treat yourself to a sports car
+        result: A beautiful car, great memories.
+      c:
+        label: Invest in a startup
+        success: The startup takes off. Your investment doubles.
+        failure: The startup goes bankrupt. Money lost.
+      d:
+        label: Put everything with a cautious advisor
+        result: No madness. Your future is protected.
+
+  night_out:
+    title: A night on the town
+    text: 'A day off. A night out on the town is being planned with celebrities.'
+    options:
+      a:
+        label: Go and enjoy it to the fullest
+        result: An unforgettable night. Your body remembers it too.
+      b:
+        label: Stay in and rest
+        result: You sleep like a baby.
+      c:
+        label: Go, but behave
+        success: You polish your image. The photos are flattering.
+        failure: An embarrassing video leaks. The coach is furious.
+      d:
+        label: Organize a team dinner
+        result: A good evening among teammates.
+
+  playoffs:
+    title: The playoffs
+    text: 'The NBA playoffs. Every possession counts, every series is a war. The game that can swing the series is coming.'
+    options:
+      a:
+        label: Attack the rim relentlessly
+        success: You dominate the paint. The series swings.
+        failure: The defense tightens. Loss.
+      b:
+        label: Get everyone involved
+        success: Your passes always find the right player. Win.
+        failure: Too many passes, not enough shots. Loss.
+      c:
+        label: Defend like a madman
+        success: You smother their best player. Win.
+        failure: You cannot do it all. Loss.
+      d:
+        label: Stay calm and follow the plan
+        result: You play your role, nothing more.
+
+  conference_finals:
+    title: Two series to go
+    text: 'The conference finals, then maybe the NBA Finals. The dream of a whole career is within reach.'
+    options:
+      a:
+        label: Take the big shots
+        success: You fear nothing. The shots fall. Win.
+        failure: The rim closes up. Loss.
+      b:
+        label: Dominate physically
+        success: You impose your will. Win.
+        failure: You wear yourself out. Loss.
+      c:
+        label: Fire up the locker room
+        success: Your team plays as one. Win.
+        failure: The message does not get through. Loss.
+      d:
+        label: Lock down the paint
+        success: Nothing gets through. Win.
+        failure: They find the gap. Loss.
+
+  eliminated:
+    title: Eliminated
+    text: 'The season is over. In the locker room, nobody speaks.'
+    options:
+      a:
+        label: Back to the gym tomorrow
+        result: You swear it will never happen again.
+      b:
+        label: Go on vacation with your family
+        result: You recharge your batteries.
+      c:
+        label: Gather the group one last time
+        result: You lay the foundations for next season.
+      d:
+        label: Publicly criticize management
+        result: You vent your anger. Management takes note.
+
+  missed:
+    title: No playoffs
+    text: 'No playoffs this year. You watch the others play from your couch.'
+    options:
+      a:
+        label: Get back to work immediately
+        result: You turn frustration into energy.
+      b:
+        label: Switch off completely
+        result: Your body thanks you.
+      c:
+        label: Treat yourself to a strength camp
+        result: You will come back stronger.
+      d:
+        label: Spend time with your family
+        result: Your family finally gets you back.
+
+  vacation:
+    title: Time off
+    text: 'The season is over for you. How do you spend these weeks?'
+    options:
+      a:
+        label: Head somewhere sunny
+        result: Beaches and rest. You come back tanned.
+      b:
+        label: Watch the playoffs and take notes
+        result: You learn from the best.
+      c:
+        label: Go back to your hometown
+        result: The whole neighborhood comes to say hello.
+      d:
+        label: Analyze the playoffs on TV
+        result: You are comfortable in front of the camera. The networks notice you.
+
+  free_agency:
+    title: Free agency
+    text: 'Your contract is ending. Your agent is making the rounds of all 30 teams: your career is on the line now.'
+    result: "It's decided: {{target}}."
+
+  rookie_extension:
+    title: Extension
+    text: 'The {{team}} want to extend you before your rookie contract ends. Your agent is waiting for your decision.'
+    options:
+      a:
+        label: Accept an extension at market value
+        result: You sign. Your future is secured for a long time.
+      b:
+        label: Take a discount to strengthen the team
+        result: You leave money on the table. The locker room loves you.
+      c:
+        label: Demand more
+        success: The franchise gives in. A huge contract.
+        failure: The negotiations fail. You will go to free agency.
+      d:
+        label: Bet on yourself and wait for free agency
+        result: No signature. You want to prove your worth.
+
+  retirement:
+    title: Is the end near?
+    text: 'Your body reminds you every morning. Your family asks the question: how much longer?'
+    options:
+      a:
+        label: 'Keep going: you still have basketball left'
+        result: You sign up for one more season.
+      b:
+        label: Announce your retirement at the end of the season
+        result: It is decided. Your last season will be a farewell tour.
+      c:
+        label: Become a mentor to the young players
+        result: Your role changes. Your influence grows.
+      d:
+        label: Invest in your body to last
+        result: Trainer, physio, nutrition. You push back the deadline.
+
+  offseason:
+    title: Summer work
+    text: 'The NBA offseason. The best are made during the summer.'
+    options:
+      a:
+        label: Hire an elite strength coach
+        result: You will come back stronger and with more stamina.
+      b:
+        label: Do an intensive shooting camp
+        result: Your shooting mechanics improve.
+      c:
+        label: Rest with your family
+        result: You recover from the long season.
+      d:
+        label: Work alone at the playground
+        result: Work with no frills.
+
+  foundation:
+    title: Your foundation
+    text: 'You have earned a lot of money. Why not give back to your hometown what it gave you?'
+    options:
+      a:
+        label: Create a major foundation
+        result: Renovated courts, scholarships. Your town is proud of you.
+      b:
+        label: Fund a basketball court
+        result: A new court bears your name.
+      c:
+        label: Make a surprise visit to your old high school
+        result: The students can hardly believe it.
+      d:
+        label: Later, maybe
+        result: You put it off for later.
+
+  summer:
+    title: Summer
+    text: 'The summer before the new season. How do you prepare?'
+    options:
+      a:
+        label: Athletic camp with a specialist
+        result: You gain explosiveness.
+      b:
+        label: Work with a former league player
+        result: His advice sharpens your reading of the game.
+      c:
+        label: Rest
+        result: You will arrive fresh at training camp.
+      d:
+        label: Play paid exhibition games
+        result: The crowd loves it. So does your bank account.
+
+  youth_camp:
+    title: Your summer camp
+    text: 'You are asked to run a basketball camp for the kids of your town.'
+    options:
+      a:
+        label: Run a free camp
+        result: Hundreds of happy kids. Your reputation grows.
+      b:
+        label: Run a paid camp
+        result: The camp is profitable.
+      c:
+        label: Bring your family along
+        result: A wonderful week.
+      d:
+        label: Decline
+        result: You prefer to rest.
+
+  free_throws:
+    title: The moment of truth
+    text: 'Down one, one second on the clock. Fouled on the shot. Twenty thousand people hold their breath.'
+    options:
+      a:
+        label: Your routine, nothing else
+        success: Two for two. The arena explodes, the game is yours.
+        failure: The first one goes in, the second rims out. The game slips away.
+      b:
+        label: Breathe, lock onto the rim, shoot
+        success: In, in. A veteran's composure.
+        failure: The rim spits the ball out twice. Loss.
+      c:
+        label: Silence the crowd with a stare before shooting
+        success: Two perfect free throws, and silence in the opposing stands.
+        failure: The provocation backfires. Two bricks.
+      d:
+        label: Let the coach call one last timeout
+        success: The break eases the pressure. Two for two.
+        failure: Even after the timeout, your hand shakes. Loss.

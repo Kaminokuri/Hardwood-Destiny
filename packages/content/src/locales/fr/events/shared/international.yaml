@@ -2,7 +2,7 @@
 i:
   youth_hs:
     title: Convoqué en équipe nationale
-    text: 'La lettre de la fédération est arrivée : tu es retenu avec Team USA pour la {{tournament}} {{year}}. Le maillot du pays, à ton âge.'
+    text: 'La lettre de la fédération est arrivée : tu es retenu avec Team USA pour {{tournament}} {{year}}. Le maillot du pays, à ton âge.'
     options:
       a:
         label: Devenir le leader de cette génération
@@ -21,7 +21,7 @@ i:
 
   youth_ncaa:
     title: Team USA, version universitaire
-    text: 'La fédération te convoque pour la {{tournament}} {{year}}, avec les meilleurs jeunes du pays. Les recruteurs NBA suivront chaque match.'
+    text: 'La fédération te convoque pour {{tournament}} {{year}}, avec les meilleurs jeunes du pays. Les recruteurs NBA suivront chaque match.'
     options:
       a:
         label: Prendre la tête du groupe

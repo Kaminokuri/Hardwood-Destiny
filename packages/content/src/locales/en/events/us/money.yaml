@@ -1,0 +1,175 @@
+# Money: services, side jobs, spending, NIL, temptations.
+f:
+  services:
+    title: Services
+    text: 'Strength coach, private tutor, physiotherapist: professionals offer to support you. Each service is billed every month.'
+    options:
+      a:
+        label: 'A strength coach ($250 a month)'
+        result: A tailored program, checked every week. You will improve faster.
+      b:
+        label: 'Tutoring ($120 a month)'
+        result: Two hours a week with a tutor. Your grades are going to climb.
+      c:
+        label: 'A physio ($150 a month)'
+        result: Massages, stretching, treatment. Your body recovers better.
+      d:
+        label: Take nothing, or cancel everything
+        result: You keep your money for something else.
+
+  elite_camp:
+    title: The elite camp
+    text: 'A national elite camp opens registration: $1,500 for the week, with dozens of recruiters in the stands.'
+    options:
+      a:
+        label: Sign up for the elite camp
+        result: An intense week against the best. The recruiters leave with your name.
+      b:
+        label: Go to the free regional camp
+        result: Less prestigious, but you still get seen.
+      c:
+        label: Work all summer
+        result: Weeks of work. Your bank account thanks you.
+      d:
+        label: Rest
+        result: Complete rest. You come back full of energy.
+
+  sneakers:
+    title: New shoes
+    text: 'Your shoes have holes in them. The new signature model just came out, and everyone at school is talking about it.'
+    options:
+      a:
+        label: 'The signature model ($220)'
+        result: You feel faster. Maybe it is all in your head… maybe not.
+      b:
+        label: 'A second-hand pair ($40)'
+        result: They do the job, without the shine.
+      c:
+        label: Keep your old shoes
+        result: They hurt your feet, but you keep your money.
+      d:
+        label: 'Buy a pair for a teammate too ($440)'
+        result: Your teammate could not afford them. He will never forget it.
+
+  job_offer:
+    title: A side job
+    text: 'To earn a little money, two offers come up: the neighborhood fast-food joint or the front desk at the gym.'
+    options:
+      a:
+        label: 'The fast-food joint ($220 a month, exhausting)'
+        result: Evenings at the fryer. Money, but less energy for basketball.
+      b:
+        label: 'The gym front desk ($130 a month)'
+        result: Lower pay, but you can work out during your breaks.
+      c:
+        label: Turn them down and go all in on basketball
+        result: Your time is worth gold. You keep it for the court.
+      d:
+        label: Ask your family for more pocket money
+        result: They agree, a little reluctantly.
+
+  quit_job:
+    title: The job is weighing on you
+    text: 'Between classes, practices and your job, your days never end. You have to make a choice.'
+    options:
+      a:
+        label: Quit your job
+        result: You get time and energy back. Your wallet, however, gets lighter.
+      b:
+        label: Hang in there
+        result: You grit your teeth. It builds character.
+      c:
+        label: Switch to the gym
+        result: Lower pay, but much less exhausting.
+      d:
+        label: Work overtime
+        result: A nice extra, at the cost of a few short nights.
+
+  family_bills:
+    title: The bills
+    text: 'You catch your parents in the kitchen, the bills spread out on the table. It is going to be a tough month.'
+    options:
+      a:
+        label: 'Give them your savings ($500)'
+        result: They refuse at first, then accept, tears in their eyes.
+      b:
+        label: Take a side job
+        result: You bring home a little money every month. The family can breathe.
+      c:
+        label: Act as if nothing happened
+        result: The silence weighs on the house.
+      d:
+        label: Give up your strength coach
+        result: You give up your strength coach. Your parents are touched.
+
+n:
+  local_deal:
+    title: Your first NIL deal
+    text: 'A {{city}} car dealership wants your face on its billboards and social media. Since 2021, high school players in many states can be paid for their image.'
+    options:
+      a:
+        label: 'Sign ($1,500)'
+        result: Your face is all over town. The check feels good too.
+      b:
+        label: Negotiate a better deal
+        success: He doubles the offer. You have a head for business.
+        failure: He lowers his offer. You sign anyway.
+      c:
+        label: Turn it down and stay focused
+        result: No distractions this year.
+      d:
+        label: Sign and give it all to your family
+        result: Your parents can hardly believe it. This deal is for them.
+
+  camp_counselor:
+    title: Camp counselor
+    text: 'The neighborhood basketball camp is looking for summer counselors: coaching kids aged 8 to 12.'
+    options:
+      a:
+        label: 'Full-time counselor ($600)'
+        result: The kids adore you. You learn to lead a group.
+      b:
+        label: 'Part-time, the rest for you ($300)'
+        result: A good balance. Explaining the game also helps you understand it better.
+      c:
+        label: Turn it down and rest
+        result: Summer is for recovering.
+      d:
+        label: Offer the job to your little sister and help her
+        result: You run the camp together. Precious family moments.
+
+  booster:
+    title: The generous supporter
+    text: 'A man in a suit approaches you outside the gym. He represents "friends" of a big university. He hands you an envelope: $5,000 in cash. This is strictly forbidden by the NCAA.'
+    options:
+      a:
+        label: Take the envelope
+        result: You slip the envelope into your bag. Nobody saw a thing… for now.
+      b:
+        label: Refuse flatly
+        result: You turn on your heel. You will sleep soundly.
+      c:
+        label: Tell your coach
+        result: Your coach reports it. He is proud of you.
+      d:
+        label: Talk it over with your family
+        result: Your family backs you. The man will not come back.
+
+  booster_scandal:
+    title: The investigation
+    text: 'A journalist is investigating illegal payments to high school players. Your name comes up in his notes. The coach calls you in.'
+    options:
+      a:
+        label: Deny everything
+        success: For lack of proof, the story dies down. That was close.
+        failure: Photos come out. The scandal breaks, and the universities keep their distance.
+      b:
+        label: Confess everything and give part of it back
+        result: Your honesty surprises people. The scandal is real, but you keep your dignity.
+      c:
+        label: 'Quietly pay it back ($5,000)'
+        result: You return everything before the story breaks. Only a few rumors remain.
+      d:
+        label: Let your coach handle it
+        success: Your coach calms things down. He will make you pay for it, but the case is closed.
+        failure: Even your coach can do nothing. The scandal breaks.

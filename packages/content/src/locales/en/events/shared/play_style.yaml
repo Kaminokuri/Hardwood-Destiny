@@ -1,0 +1,114 @@
+# Play style (2.7).
+ps:
+  choice:
+    title: What kind of player do you want to be?
+    text: 'The coach is waiting in his office, your season footage paused on the screen. "You are 21. It is time to know who you are on a court. I see three paths for you. Which one is yours?"'
+    result: 'It is decided: you will be a {{target}}. The coach nods: "Then we build everything around that."'
+
+  shooter:
+    title: The hot hand
+    text: 'Three shots in a row, all net. The other bench calls a timeout. When play resumes, your defender is glued to you.'
+    options:
+      a:
+        label: Take the shot anyway, right in his face
+        success: Swish. The arena explodes, the game turns.
+        failure: The shot is blocked. Your defender lets you hear about it.
+      b:
+        label: Stay after practice, 300 more shots
+        result: The motion becomes automatic. Your legs remember it too.
+      c:
+        label: Use the attention to make the others shine
+        result: Two defenders on you, a teammate alone under the rim. He does not miss.
+      d:
+        label: Take it easy tonight
+        result: A quiet evening. You come back fresh.
+
+  playmaker:
+    title: The conductor
+    text: 'The offense has stalled for three games. In the locker room, everyone is looking at you.'
+    options:
+      a:
+        label: Take the reins and run the offense
+        success: Every possession finds the right player. The team breathes again.
+        failure: Your passes find no one. Doubt creeps in.
+      b:
+        label: Spend the night on film with the coach
+        result: You see gaps nobody had seen. The coach is pleased.
+      c:
+        label: Work on your dribble under pressure
+        result: The ball sticks to your hand. The sessions are tough.
+      d:
+        label: Demand more touches for yourself
+        result: You score more. Some teammates grit their teeth.
+
+  slasher:
+    title: Attack the rim
+    text: 'The defense packs the paint against you. Their center is waiting, arms up.'
+    options:
+      a:
+        label: Charge in anyway and finish through contact
+        success: And one! The center stays on the floor, you are already running back on defense.
+        failure: You take the hit head-on. Your body absorbs it.
+      b:
+        label: Hit the weight room to absorb the contact
+        result: Stronger every session. More tired too.
+      c:
+        label: Work on your mid-range to punish them
+        result: One more pull-up in your arsenal. The coach approves.
+      d:
+        label: Go easy on your body this week
+        result: A calmer week. Your knees thank you.
+
+  post:
+    title: The battle in the paint
+    text: 'Their big man has been pushing you, holding you, talking in your ear since tip-off.'
+    options:
+      a:
+        label: Go right at him in the post, possession after possession
+        success: He finally gives in. Every rebound is yours.
+        failure: The duel turns into an exhausting wrestling match, with no winner.
+      b:
+        label: Polish your post footwork
+        result: Pivot, fake, hook. The move becomes second nature.
+      c:
+        label: Kick the ball out to the shooters
+        result: They thank you with a made shot. The locker room appreciates it.
+      d:
+        label: Focus on defensive rebounding
+        result: Every loose ball is yours. The coach notices.
+
+  stopper:
+    title: The defensive assignment
+    text: 'The coach puts a sheet in front of you: the best opposing player. "Tonight, he is yours."'
+    options:
+      a:
+        label: Accept and stick to him all game long
+        success: He never finds his rhythm. The coach shakes your hand.
+        failure: He gives you a rough night. You leave with a lesson.
+      b:
+        label: Study all his habits on film
+        result: You know his strong hand, his fakes, his tics. You are ready.
+      c:
+        label: Organize the whole team's defense
+        result: The rotations finally come on time. The locker room follows your voice.
+      d:
+        label: Refuse, you want to score too
+        result: You take a few more shots. The coach is not pleased.
+
+  all_round:
+    title: Everywhere at once
+    text: 'The coach needs to plug some holes: an injured point guard, a sick forward. He looks at you.'
+    options:
+      a:
+        label: Do everything on the court tonight
+        success: Rebounds, assists, defense. A full stat line, and a win.
+        failure: Trying to do everything, you wear yourself out without making a difference.
+      b:
+        label: Play wherever the coach asks, no questions
+        result: The coach knows he can count on you. So does the locker room.
+      c:
+        label: Add a three-point shot to your arsenal
+        result: One more weapon. The sessions get longer.
+      d:
+        label: Ask for a set role and more spotlight
+        result: You get a bit more visibility. The group has noticed.

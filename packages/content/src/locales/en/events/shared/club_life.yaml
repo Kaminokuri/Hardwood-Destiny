@@ -1,0 +1,253 @@
+# Club life, injuries and offbeat moments (2.8).
+cl:
+  new_coach:
+    title: A new coach
+    text: 'The team changed coaches over the summer. He gathers everyone in his office: new rules, new system, and nobody is guaranteed a spot.'
+    options:
+      a:
+        label: Learn his system before everyone else
+        result: You know his sets by heart within the first week. He notices.
+      b:
+        label: Go see him to talk about your role
+        success: A real conversation. He now knows what you want, and you know what he expects.
+        failure: 'He cuts you off: "Roles are earned in practice."'
+      c:
+        label: Let it be known that you miss the old coach
+        result: The press loves it. The new coach, much less.
+      d:
+        label: Work yourself to the bone from day one
+        result: You give everything. Your body feels it.
+
+  star_signing:
+    title: A star signing
+    text: 'The club just signed a highly anticipated player, at your position. The reporters are already talking about a battle for the starting spot.'
+    options:
+      a:
+        label: Welcome him and learn to play with him
+        result: You quickly build chemistry. The locker room follows.
+      b:
+        label: Show him in practice who is the boss
+        success: You dominate him from the first session. The coach saw it.
+        failure: He schools you in front of everyone. Hard to swallow.
+      c:
+        label: Complain publicly about the competition
+        result: The headlines are yours. The locker room closes up.
+      d:
+        label: Invite him to dinner to get to know him
+        result: A good time. You will see on the court.
+
+  star_signing_after:
+    title: The duo
+    text: 'A few weeks have passed. On the court, you and the new signing are starting to click. The arena is eager to see the duo in action.'
+    options:
+      a:
+        label: Celebrate the first win together
+        result: The duo becomes the pride of the locker room.
+      b:
+        label: Set him up in the best conditions
+        success: Pass after pass, he puts on a show. And so do you.
+        failure: The chemistry is not there yet. It will take time.
+      c:
+        label: Speak up to set the roles
+        result: Everyone knows what to do. The coach appreciates it.
+      d:
+        label: Demand to be the first option
+        result: You get more touches. He gets fewer smiles.
+
+  locker_conflict:
+    title: Things heat up in the locker room
+    text: 'Two teammates nearly come to blows after a loss. Everyone turns to you.'
+    options:
+      a:
+        label: Step in and calm everyone down
+        success: Your voice carries. The locker room rallies around you.
+        failure: Nobody listens. The tension stays.
+      b:
+        label: Tell the coach
+        result: The coach settles it. Some did not like that you spoke up.
+      c:
+        label: Side with your friend
+        result: The locker room splits in two.
+      d:
+        label: Stay out of it
+        result: You keep quiet. The atmosphere stays heavy for a few days.
+
+  fans_anger:
+    title: The fans are angry
+    text: 'A losing streak. Outside the arena, fans are waiting for the team. The cameras are there.'
+    options:
+      a:
+        label: Go talk to them on behalf of the team
+        result: You take responsibility. The fans respect it, and so do your teammates.
+      b:
+        label: Answer questions on camera
+        success: Calm, well-chosen words. The clip plays in your favor.
+        failure: One word too many, replayed all evening long.
+      c:
+        label: Go straight home and rewatch the games
+        result: You spend the night on film. Your morale takes a hit.
+      d:
+        label: Ignore them and post a vacation photo
+        result: The photo causes an uproar. Your mind is elsewhere.
+
+inj:
+  rehab:
+    title: Rehab
+    text: 'The physio shows you the program: weeks of repetitive exercises, far from the court.'
+    options:
+      a:
+        label: Do two sessions a day
+        result: You progress faster than expected. At the cost of some soreness.
+      b:
+        label: Follow the program, nothing more
+        result: You heal at your own pace, with peace of mind.
+      c:
+        label: Pay for a renowned specialist
+        result: His methods work wonders. Your return gets closer.
+      d:
+        label: Study the games from the bench
+        result: You see the game differently. The coach appreciates your involvement.
+
+  early_return:
+    title: Come back early?
+    text: 'The medical staff is hesitant. You feel almost ready, and the team needs you for the end of the season.'
+    options:
+      a:
+        label: Play again tonight
+        success: Your body holds up. Your return lifts the whole team.
+        failure: The pain comes back on the first sprint. Back to the training room.
+      b:
+        label: Listen to the doctors and wait
+        result: Careful. The coach would have liked to see you sooner.
+      c:
+        label: Talk it over with your family before deciding
+        result: They reassure you. You prepare your return calmly.
+      d:
+        label: Work on the mental side while you wait
+        result: You will come back sharper.
+
+  comeback:
+    title: The comeback
+    text: 'First game after the injury. The arena rises to its feet when your name is announced.'
+    options:
+      a:
+        label: Mark your return with a big game
+        success: As if you had never left. The arena chants your name.
+        failure: Your legs are not there yet. Patience.
+      b:
+        label: Ease back in, a few minutes
+        result: The coach manages your minutes. Your body recovers.
+      c:
+        label: Thank your teammates for holding on without you
+        result: A gesture the whole locker room appreciates.
+      d:
+        label: Tell the reporters about your rehab
+        result: Your story touches the public.
+
+  scare:
+    title: A scare
+    text: 'Knee pain at the end of practice. Nothing serious at first glance, but the physio frowns.'
+    options:
+      a:
+        label: Skip the next practice
+        result: The rest does you good. The coach notes your absence.
+      b:
+        label: Grit your teeth and keep going
+        success: The pain fades. The coach admires your toughness.
+        failure: The knee gives a little. A few games on the sideline.
+      c:
+        label: Strengthen the muscles around the knee
+        result: Thankless but useful work.
+      d:
+        label: Take a full week off
+        result: The knee feels better, but you stew on the bench.
+
+ins:
+  lost_luggage:
+    title: Lost luggage
+    text: 'Road trip: the airline lost the team''s bags. You have to play tonight in borrowed shoes, one size too big.'
+    options:
+      a:
+        label: Play as if nothing happened
+        success: Even in clown shoes, you deliver.
+        failure: You slip on every cut. A night to forget.
+      b:
+        label: Laugh about it with your teammates
+        result: The locker room's laughing fit relaxes everyone.
+      c:
+        label: Buy a pair in a hurry
+        result: A brand-new pair, bought two hours before tip-off.
+      d:
+        label: Post a photo of your giant shoes
+        result: The photo goes around social media.
+
+  documentary:
+    title: A film crew
+    text: 'A streaming platform wants to follow you all season for a documentary: practices, private life, behind the scenes.'
+    options:
+      a:
+        label: Accept, cameras everywhere
+        result: The footage is powerful. But the cameras wear you out.
+      b:
+        label: Accept, but show mostly your family
+        result: A touching portrait, far from the court.
+      c:
+        label: Politely decline
+        result: You keep your life to yourself.
+      d:
+        label: Offer to write the script yourself
+        success: The result is striking. The public discovers who you are.
+        failure: The final cut does not look like you. A miss.
+
+  pickup_legend:
+    title: The playground veteran
+    text: 'On a neighborhood court, a former local player, a local legend, challenges you to one-on-one in front of a small crowd.'
+    options:
+      a:
+        label: Accept the challenge
+        success: You win 11-9. The crowd carries you in triumph.
+        failure: He teaches you a lesson. He still has it.
+      b:
+        label: Ask him for his secrets
+        result: An hour listening to him talk about reading the game. Priceless.
+      c:
+        label: Bring your family to watch the game
+        result: Your loved ones adore the neighborhood atmosphere.
+      d:
+        label: Decline and go home to rest
+        result: A quiet evening.
+
+  wrong_jersey:
+    title: The wrong jersey
+    text: 'Ten minutes before tip-off, you discover the equipment manager misspelled your name on your jersey.'
+    options:
+      a:
+        label: Laugh it off and wear it proudly
+        result: The locker room is in stitches. The atmosphere is excellent.
+      b:
+        label: Stay calm and play your game
+        success: Typo or not, tonight your name is on everyone's lips.
+        failure: The story nags at you all game long.
+      c:
+        label: Quietly tell the coach
+        result: The coach fixes it for the next game.
+      d:
+        label: Joke about it at the press conference
+        result: The clip amuses everyone.
+
+  snowed_in:
+    title: Snowed in
+    text: 'A snowstorm: the team is stuck all night in an opponent''s arena, unable to get home.'
+    options:
+      a:
+        label: Organize a giant card tournament
+        result: An unforgettable night. The group comes out of it closer.
+      b:
+        label: Watch game film with the coach
+        result: A studious night. The coach appreciates it.
+      c:
+        label: Sleep in the locker room
+        result: You recover like never before.
+      d:
+        label: Film the adventure for your social media
+        result: The videos make everyone smile.

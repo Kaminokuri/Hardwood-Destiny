@@ -1,0 +1,211 @@
+# National teams. Variables: {{tournament}} (competition), {{year}}.
+i:
+  youth_hs:
+    title: Called up to the national team
+    text: 'The federation letter has arrived: you are selected with Team USA for {{tournament}} {{year}}. Your country''s jersey, at your age.'
+    options:
+      a:
+        label: Become the leader of this generation
+        success: You take charge of the group. The coaches hand you the captain's armband.
+        failure: The group already has its leaders. You stay in line.
+      b:
+        label: Be the team's offensive weapon
+        success: You establish yourself as the group's top scorer.
+        failure: The competition is fierce, your role shrinks.
+      c:
+        label: Play the role you are given
+        result: 'Disciplined and valuable: the coaches love it.'
+      d:
+        label: Decline to rest this summer
+        result: You stay home. The federation takes note.
+
+  youth_ncaa:
+    title: Team USA, college edition
+    text: 'The federation calls you up for {{tournament}} {{year}}, with the best young players in the country. NBA scouts will follow every game.'
+    options:
+      a:
+        label: Take charge of the group
+        success: You become the captain. The scouts love it.
+        failure: The group does not really follow you.
+      b:
+        label: Aim for the top scorer title
+        success: You are the star attraction of the tournament. Your draft stock climbs.
+        failure: You force it too much. The coach takes you out of the starting five.
+      c:
+        label: Do whatever the team needs
+        result: You learn alongside the best of your generation.
+      d:
+        label: Decline to prepare for your season
+        result: You stay on campus.
+
+  senior:
+    title: Team USA
+    text: 'The federation calls: you are one of the twelve players selected for {{tournament}} {{year}}. The whole world is waiting for Team USA.'
+    options:
+      a:
+        label: Be the leader of Team USA
+        success: The other stars follow you. The locker room is yours.
+        failure: Too many stars, not enough balls for a single leader.
+      b:
+        label: Be the team's top scorer
+        success: You carry the American offense.
+        failure: The other stars want the ball too.
+      c:
+        label: Accept a role player's job
+        result: 'Defense, rebounds, energy: you do the dirty work.'
+      d:
+        label: Decline to rest
+        result: Your body thanks you. Some fans, less so.
+
+# French national team. Variables: {{tournament}}, {{year}}.
+if:
+  youth:
+    title: Les Bleuets
+    text: 'The Federation letter has arrived: you are selected for the French youth team for {{tournament}} {{year}}. The blue jersey, the rooster over your heart.'
+    options:
+      a:
+        label: Become the leader of your generation
+        success: The federation coaches hand you the captain's armband.
+        failure: The group already has its leaders. You stay in line.
+      b:
+        label: Be the Bleuets' offensive weapon
+        success: You finish as the team's top scorer.
+        failure: The competition is fierce, your role shrinks.
+      c:
+        label: Play the role you are given
+        result: 'Disciplined and valuable: the staff loves it.'
+      d:
+        label: Decline to rest this summer
+        result: You stay home. The Federation takes note.
+
+  youth_euro:
+    title: Les Bleuets
+    text: 'Your club releases you: you are selected for the French youth team for {{tournament}} {{year}}. NBA scouts will follow every game.'
+    options:
+      a:
+        label: Become the leader of your generation
+        success: The federation coaches hand you the captain's armband.
+        failure: The group already has its leaders. You stay in line.
+      b:
+        label: Be the Bleuets' offensive weapon
+        success: You finish as the team's top scorer.
+        failure: The competition is fierce, your role shrinks.
+      c:
+        label: Do whatever the team needs
+        result: You learn alongside the best of your generation.
+      d:
+        label: Decline to prepare for your season
+        result: You stay at the club for preseason.
+
+  youth_hs:
+    title: The Bleuets come calling
+    text: 'Even across the Atlantic, the Federation has not forgotten you: you are called up for {{tournament}} {{year}}. Back home for the summer.'
+    options:
+      a:
+        label: Become the leader of your generation
+        success: The federation coaches hand you the captain's armband.
+        failure: The group already has its leaders. You stay in line.
+      b:
+        label: Be the Bleuets' offensive weapon
+        success: You finish as the team's top scorer.
+        failure: The competition is fierce, your role shrinks.
+      c:
+        label: Play the role you are given
+        result: You enjoy rediscovering European basketball.
+      d:
+        label: Stay in the United States this summer
+        result: You stay for the American camps.
+
+  youth_ncaa:
+    title: The Bleuets come calling
+    text: 'The Federation calls you up for {{tournament}} {{year}}. Your university lets you go for the summer.'
+    options:
+      a:
+        label: Become the leader of your generation
+        success: The federation coaches hand you the captain's armband.
+        failure: The group already has its leaders. You stay in line.
+      b:
+        label: Be the Bleuets' offensive weapon
+        success: You finish as the team's top scorer.
+        failure: The competition is fierce, your role shrinks.
+      c:
+        label: Do whatever the team needs
+        result: You learn alongside the best of your generation.
+      d:
+        label: Stay on campus
+        result: You prepare for your college season.
+
+  senior_euro:
+    title: The French national team
+    text: 'The head coach calls: you are one of the twelve for {{tournament}} {{year}}. La Marseillaise, the blue jersey, a whole country behind you.'
+    options:
+      a:
+        label: Be one of the leaders of Les Bleus
+        success: The locker room follows you. You carry the French team.
+        failure: Too many veterans, not enough balls for a single leader.
+      b:
+        label: Be the top scorer
+        success: You carry the French offense.
+        failure: The other veterans want the ball too.
+      c:
+        label: Accept a role player's job
+        result: 'Defense, rebounds, energy: you do the dirty work.'
+      d:
+        label: Decline to rest
+        result: Your body thanks you. Some fans, less so.
+
+  senior_nba:
+    title: The French national team
+    text: 'After your NBA season, the head coach calls you up for {{tournament}} {{year}}. Les Bleus are counting on you.'
+    options:
+      a:
+        label: Be one of the leaders of Les Bleus
+        success: The locker room follows you. You carry the French team.
+        failure: Too many veterans, not enough balls for a single leader.
+      b:
+        label: Be the top scorer
+        success: You carry the French offense.
+        failure: The other veterans want the ball too.
+      c:
+        label: Accept a role player's job
+        result: 'Defense, rebounds, energy: you do the dirty work.'
+      d:
+        label: Decline to prepare for your NBA season
+        result: Your franchise is relieved. The French fans, less so.
+
+  senior_gl:
+    title: The French national team
+    text: 'Surprise: the head coach calls you up for {{tournament}} {{year}}. A chance to show yourself.'
+    options:
+      a:
+        label: Be one of the leaders of Les Bleus
+        success: The locker room follows you. You carry the French team.
+        failure: Too many veterans, not enough balls for a single leader.
+      b:
+        label: Be the top scorer
+        success: You carry the French offense.
+        failure: The other veterans want the ball too.
+      c:
+        label: Accept a role player's job
+        result: You do the dirty work with pride.
+      d:
+        label: Decline to work on your game
+        result: You stay focused on your NBA goal.
+
+  window:
+    title: The international window
+    text: 'During the season break, the French national team plays its qualifiers. NBA players are not released: the head coach calls up the best players in Europe. Your phone rings.'
+    options:
+      a:
+        label: Seize your chance with Les Bleus
+        success: You shine in your first cap. The head coach will remember it.
+        failure: You are nervous, but you wore the blue jersey. A first, forever.
+      b:
+        label: Blend into the team
+        result: You play simple and smart. The veterans appreciate it.
+      c:
+        label: Speak up in the locker room
+        result: For a debut, you dare. The group respects your character.
+      d:
+        label: Decline to rest
+        result: You stay at the club. The head coach will call someone else.

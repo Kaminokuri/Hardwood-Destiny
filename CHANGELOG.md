@@ -3,6 +3,22 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
+## [2.11.0] « Bora » — 2026-12-02
+
+Parler au monde : Hardwood Destiny se joue en français ou en anglais.
+
+### Ajouté
+
+- **Le jeu entièrement en anglais** : interface, création, noms de pays et d'États, et les 366 événements (parcours américain et parcours français). Le choix de la langue se fait en haut à gauche de l'accueil (bouton « FR » ou « EN », avec les drapeaux) ; il est retenu d'une visite à l'autre, et à la première visite le jeu prend la langue du navigateur.
+- **Barre du haut de l'accueil** : un bouton rond en haut à droite ouvre le panneau de profil (vestiaire des légendes, badges, quêtes et ta série de jours, boutique et tes jetons).
+- Les nombres, les moyennes et les montants suivent la langue : « 12,4 » et « 1 250 $ » en français, « 12.4 » et « $1,250 » en anglais.
+- Test de traduction : une langue proposée doit avoir toutes les clés du français, avec les mêmes variables.
+
+### Corrigé
+
+- Convocations en sélection : « pour la la Coupe du monde » devient « pour la Coupe du monde ».
+- Le rang de draft dans le palmarès (« 1er », « 12e ») n'est plus écrit en dur dans le code.
+
 ## [2.10.0] « Upa » — 2026-12-02
 
 Recentrage sur la carrière joueur : les autres modes reviendront un par un.

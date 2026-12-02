@@ -1,0 +1,81 @@
+# Money: finances, services, side jobs, sponsors.
+sponsors:
+  title: Sponsors
+  appeal: Popularity
+  image: Image with brands
+  none: No sponsorship deal.
+  categories:
+    shoes: Shoes
+    drink: Drinks
+    tech: Tech
+    gaming: Video games
+    auto: Cars
+    insurance: Insurance
+    luxury: Luxury
+  obligations:
+    light: Light obligations
+    standard: Standard obligations
+    heavy: Heavy obligations
+  offerDetail: '{{amount}} per year · {{count}} year(s)'
+  signature: Signature model
+  negotiate: Drive up the bidding
+  negotiateDetail: Your agent plays the brands against each other. Make or break.
+  noDeal: No deal
+  signed: 'Deal signed: {{brand}} ({{category}})'
+  signedDetail: '{{amount}} per year · {{count}} year(s) starting {{season}}'
+  dropped: '{{brand}} ends your deal: morals clause.'
+  penalty: 'Termination fee: {{amount}}'
+  yearsLeft: '{{count}} season(s) left'
+  upcoming: 'starting {{season}}'
+  endSignature: 'Your signature shoe with {{brand}}'
+  endBrands: 'Partners: {{brands}}'
+
+finances:
+  title: Finances
+  cash: Money
+  perTurn: Per month
+  services: Services
+  noService: No service
+  job: Side job
+  noJob: None
+  tuition: Tuition
+  scholarshipPaid: Covered by a scholarship
+  familyPaid: 'Paid by your family: {{amount}} per month'
+  ledger: Latest transactions
+  cancelled: 'Service cancelled for lack of money: {{service}}'
+  labels:
+    allowance: Pocket money
+    job:
+      fast_food: Fast food
+      gym: Gym
+    service:
+      trainer: Strength coach
+      tutor: Tutoring
+      physio: Physio
+    event: Choice
+    cost: Purchase
+    nil: NIL
+    revenue_share: Revenue sharing
+    salary: Salary
+    ten_day: 10-day contract
+    sponsors: Sponsors
+    royalties: Signature model royalties
+    lifestyle: Lifestyle
+    sponsor_penalty: Termination fee (shoe brand)
+    other: Other transaction
+  # Reason for an event-related transaction: followed by the event title.
+  reasons:
+    cost: Purchase
+    gain: Gain
+    loss: Loss
+  turnBalance: 'Turn balance:'
+  turnDetails: Money this turn
+
+services:
+  trainer: Strength coach
+  tutor: Tutoring
+  physio: Physio
+
+jobs:
+  fast_food: Fast food
+  gym: Gym front desk

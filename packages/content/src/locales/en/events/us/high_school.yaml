@@ -1,0 +1,339 @@
+# High school event texts. Available variables: {{firstName}}, {{lastName}}, {{city}}.
+hs:
+  first_day:
+    title: First day of high school
+    text: 'Huge hallways, slamming lockers, seniors a head taller than you. Your best friend whispers: "So, where do we start?"'
+    options:
+      a:
+        label: Head to the gym to check it out
+        result: The head coach catches you sizing up the court. He remembers your face.
+      b:
+        label: Hang out with the seniors on the team
+        result: They tease you about your size, then let you sit at their table. A good start.
+      c:
+        label: Introduce yourself to your homeroom teacher
+        result: '"A basketball player coming to see me on the first day? That is rare." She will remember.'
+      d:
+        label: Keep a low profile and observe
+        result: You spot who matters, who talks too much, who works. You learn fast.
+
+  tryouts:
+    title: Tryouts
+    text: 'Fifty kids for a handful of spots. The coach writes everything down in his notebook. Only one or two freshmen will make varsity, the rest will play JV. How do you want to get noticed?'
+    options:
+      a:
+        label: Give everything on defense
+        success: You stick to a senior for the whole scrimmage. The coach writes your name at the top of the varsity list.
+        failure: You run everywhere, but get beaten twice. It will be JV this year.
+      b:
+        label: Show off your shot
+        success: Five in a row from beyond the arc. The gym goes quiet. You are on varsity.
+        failure: The rim rejects everything you try. Off to JV.
+      c:
+        label: Play simple, team basketball
+        success: 'Good passes, good choices. "This kid understands the game," an assistant whispers. Varsity.'
+        failure: Clean, but too quiet to stand out. JV to start.
+      d:
+        label: Put on a show
+        success: A dunk on the fast break, the other tryouts stop. Varsity, even if the coach rolls his eyes.
+        failure: The crossover ends up in the stands. The coach does not like it. JV.
+
+  senior_challenge:
+    title: The senior's challenge
+    text: 'At the end of practice, a senior tosses you the ball: "One-on-one, freshman. Show us what you have got." Everyone is watching.'
+    options:
+      a:
+        label: Accept and attack the rim
+        success: Crossover, side step, layup. The benches explode. The senior high-fives you, a good sport.
+        failure: He strips you twice in a row. Laughter in the gym. That stings.
+      b:
+        label: Accept and guard him hard
+        success: He does not score once. The coach, walking by, nods.
+        failure: He backs you down like a featherweight. You finish exhausted.
+      c:
+        label: Decline with a smile
+        result: '"Another time." Some find it smart, others think you are scared.'
+      d:
+        label: Suggest a shooting contest instead
+        success: You win 10 to 8. He laughs and buys you a drink.
+        failure: He wins easily. At least you dared.
+
+  math_test:
+    title: Test tomorrow
+    text: 'Math test tomorrow morning. And tonight, the gym is open for a free shooting session.'
+    options:
+      a:
+        label: Go to the shooting session
+        result: Your shot improves. Your math test, much less.
+      b:
+        label: Study all evening
+        result: A good grade. The coach notices your absence, without a word.
+      c:
+        label: Do both, even if it means little sleep
+        result: You hold up, but you show up at school with dark circles.
+      d:
+        label: Study with a teammate at the gym
+        result: A few shots, lots of fractions. A bit of both.
+
+  sprained_ankle:
+    title: The ankle
+    text: 'A bad landing in practice: your ankle swells up. The first scrimmage is in two days.'
+    options:
+      a:
+        label: Play anyway
+        success: You grit your teeth and have a good game. The coach appreciates your courage.
+        failure: The pain slows you down all night. It will take you weeks to get your footing back.
+      b:
+        label: Rest completely
+        result: Your ankle heals well, but the coach does not like seeing a freshman on the sidelines.
+      c:
+        label: Follow the trainer's treatment
+        result: Ice, tape, exercises. You come back fast and earn the staff's respect.
+      d:
+        label: Tape it up and play less
+        result: A few minutes, without forcing it. Careful.
+
+  film_session:
+    title: Film session
+    text: 'The coach offers an optional film session tomorrow at 7 a.m. Optional… in theory.'
+    options:
+      a:
+        label: Go and take notes
+        result: You finally understand why you get caught on screens. The coach sees you in the front row.
+      b:
+        label: Sleep in
+        result: A welcome lie-in. The coach took note of who was missing.
+      c:
+        label: Go, but nod off
+        result: You remember two or three things. The coach saw you yawn.
+      d:
+        label: Ask for a one-on-one session
+        result: An hour alone with the coach. You see the game differently.
+
+  team_dinner:
+    title: Pizza night
+    text: 'The captain is hosting a pizza night at his place to bring the team together.'
+    options:
+      a:
+        label: Get the party going
+        result: 'You make everyone laugh. You are no longer "the freshman": you are one of them.'
+      b:
+        label: Talk basketball with the seniors
+        result: They tell you about the coach's traps and the opponents'. Priceless.
+      c:
+        label: Leave early to get some sleep
+        result: Fresh the next day, a little apart from the group.
+      d:
+        label: Skip it and go shoot
+        result: A hundred more shots. But people wonder why you are snubbing the team.
+
+  rival_intro:
+    title: The other freshman
+    text: 'Tyrell Banks, also a freshman, plays your position. The coach is already comparing you out loud. There is only one spot left in the rotation.'
+    options:
+      a:
+        label: Use it as motivation
+        result: Every practice becomes a competition. You work harder than ever.
+      b:
+        label: Offer to work together
+        result: He hesitates, then accepts. Two freshmen pushing each other can work.
+      c:
+        label: Ignore him and focus on yourself
+        result: You stay in your bubble. He gives you sideways looks.
+      d:
+        label: Mock him in front of the others
+        result: The others laugh. He does not. War is declared.
+
+  rival_showdown:
+    title: The showdown
+    text: 'Scrimmage: you against Tyrell, under the coach''s eyes. The rotation spot is decided now.'
+    options:
+      a:
+        label: Attack him on every possession
+        success: You beat him off the dribble again and again. The coach has decided.
+        failure: He holds firm and draws fouls on you. The coach stays thoughtful.
+      b:
+        label: Smother him on defense
+        success: He finishes 1 for 9. The coach pats you on the shoulder.
+        failure: He finds answers. You finish on your last legs.
+      c:
+        label: Make the whole team shine
+        success: Your team wins big, and the coach notices who keeps the ball moving.
+        failure: You do too little. The coach expected more character.
+      d:
+        label: Play as a duo with him
+        result: You find each other with your eyes closed. The coach keeps you both in the rotation.
+
+  janitor_keys:
+    title: The gym keys
+    text: 'Mr. Alvarez, the janitor, has seen you shooting late every night. He hands you a key ring: "The gym opens at 6. For you, if you want."'
+    options:
+      a:
+        label: Accept, every morning
+        result: 6 a.m., every day. Your free throws become automatic. Your nights, short.
+      b:
+        label: Only on weekends
+        result: A good compromise between work and sleep.
+      c:
+        label: Decline, sleep matters too
+        result: You sleep well. He understands.
+      d:
+        label: Accept and bring other freshmen
+        result: A small group forms around you at dawn. You become a natural leader.
+
+  street_tournament:
+    title: Street tournament
+    text: 'A street tournament in {{city}} tonight, with $500 for the winners. Same time as practice.'
+    options:
+      a:
+        label: Play the tournament
+        success: You win the tournament. The whole neighborhood is talking about you. The coach, however, noted your absence.
+        failure: An early exit, and a missed practice. A bad night.
+      b:
+        label: Go to practice
+        result: The coach appreciates it. The tournament will be played without you.
+      c:
+        label: Play, then rush to practice
+        result: You arrive late and drained. But your handle got better again.
+      d:
+        label: Bring some teammates along
+        result: A memorable night with friends. The coach, less amused.
+
+  honors_class:
+    title: The honors class
+    text: 'Your teacher suggests you join the honors class: more work, less time in the gym.'
+    options:
+      a:
+        label: Accept
+        result: The days get longer, but your teachers see you differently.
+      b:
+        label: Decline for basketball
+        result: Your teacher is disappointed. Basketball first.
+      c:
+        label: Accept and talk to the coach
+        result: The coach adjusts your schedule. The best of both worlds.
+      d:
+        label: Ask your family for advice
+        result: A long talk at the dinner table. You feel supported, whatever you choose.
+
+  viral_dunk:
+    title: Viral dunk
+    text: 'The video of your dunk in practice passes 200,000 views. The whole school is talking about it.'
+    options:
+      a:
+        label: Post more videos
+        result: The followers pour in. The coach thinks you spend more time on your phone than in the gym.
+      b:
+        label: Stay humble
+        result: '"It is just a dunk." The coach appreciates your level head.'
+      c:
+        label: Publicly thank your teammates
+        result: You highlight the assist. The team loves it.
+      d:
+        label: Launch your own channel
+        result: Editing, filming, posting. Your fame rises, your grades drop.
+
+  skip_practice:
+    title: The temptation
+    text: 'Your friends want to skip the afternoon to go to the amusement park. Practice starts in an hour.'
+    options:
+      a:
+        label: Go
+        result: A great day. The next day, the coach makes you run until you drop.
+      b:
+        label: Refuse
+        result: You go to practice. Your friends think you are serious. Too serious?
+      c:
+        label: Go and make up an excuse for the coach
+        success: The coach buys the dentist appointment story. Phew.
+        failure: A teammate saw your photos on social media. The coach is furious.
+      d:
+        label: Invite them to come watch practice
+        result: They stay ten minutes, then leave. You kept both.
+
+  parent_camera:
+    title: Dad's camera
+    text: 'Your father films every one of your practices and breaks down every play at dinner.'
+    options:
+      a:
+        label: Watch the videos with him
+        result: He has a good eye. You improve, even if it is sometimes a lot.
+      b:
+        label: Ask him to ease off
+        result: He is hurt, but you can finally breathe.
+      c:
+        label: Let it go without saying anything
+        result: Dinners become heavy.
+      d:
+        label: Suggest he only films the games
+        result: Compromise accepted. Everyone wins.
+
+  double_shift:
+    title: Double shifts
+    text: 'Your mother works double shifts to pay for your shoes and the club fees. She comes home exhausted.'
+    options:
+      a:
+        label: Find a side job
+        result: Deliveries on weekends. You help at home, but your legs are heavy.
+      b:
+        label: Promise her it will pay off
+        result: 'She smiles. "I know, sweetheart."'
+      c:
+        label: Take care of the house in the evenings
+        result: Meals, laundry, younger brothers. You grow up fast.
+      d:
+        label: Ask the coach for school-issued shoes
+        result: The coach finds a pair. One less expense.
+
+  brother_playground:
+    title: The big guys' playground
+    text: 'Your big brother takes you to the playground where his old college teammates play. They are twenty and forty pounds heavier than you.'
+    options:
+      a:
+        label: Play against them
+        success: 'You hold your own. "The kid has heart," one of them says.'
+        failure: You get pushed around all afternoon. A lesson in humility.
+      b:
+        label: Watch and ask questions
+        result: You see what college really demands. It is eye-opening.
+      c:
+        label: Work on your shot with your brother
+        result: He fixes your elbow. Already, the ball spins better.
+      d:
+        label: Ask him to tell you about his college years
+        result: He tells you everything, the good and the not so good. You are closer than ever.
+
+  aau_invite:
+    title: Your agent's invitation
+    text: 'The agent following you found you a spot this weekend with a 15U AAU team, against a team from the Nike circuit.'
+    options:
+      a:
+        label: Go and play your game
+        success: You hold your own against older players. Your agent is thrilled.
+        failure: The level is too high for now. Your agent stays confident.
+      b:
+        label: Decline, you are tired
+        result: You rest. Your agent is disappointed.
+      c:
+        label: Go and ask for playing time
+        result: The team's coach trusts you and gives you important minutes.
+      d:
+        label: Offer to bring a teammate
+        result: 'Your teammate is thrilled. Your agent a little less: he does not work for him.'
+
+  ride_home:
+    title: No ride home
+    text: 'End of practice. Everyone else leaves with their parents. Your neighborhood friends are long gone, nobody is coming to pick you up, and it is already dark.'
+    options:
+      a:
+        label: Run home
+        result: Three miles in the dark. Your stamina improves, your legs scream.
+      b:
+        label: Ask a teammate's family
+        result: They gladly drive you home. You feel a little less alone.
+      c:
+        label: Stay and shoot until closing
+        result: The coach finds you still there at 9 p.m. He says nothing, but he saw.
+      d:
+        label: Call your family, once again
+        result: Someone eventually comes, sighing. The ride is silent.

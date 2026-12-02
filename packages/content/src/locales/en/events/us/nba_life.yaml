@@ -1,0 +1,290 @@
+# NBA: 0.13 content. Variables: {{team}}.
+n:
+  back_to_back:
+    title: The back-to-back
+    text: 'Two games on two nights, in two different cities. Your body protests before warm-ups even start.'
+    options:
+      a:
+        label: Go all out in both games
+        result: The coach appreciates it. Your legs, much less.
+      b:
+        label: Ask to sit one night out
+        result: You recover. The coach notes your absence.
+      c:
+        label: Pay for a full recovery session
+        result: 'Cryotherapy, massages, sleep: you come back to life.'
+      d:
+        label: Save energy by playing smart
+        result: You pick your spots. A veteran's lesson.
+
+  trash_talk:
+    title: Trash talk
+    text: 'Your matchup has been talking trash since warm-ups. The cameras are waiting for your reaction.'
+    options:
+      a:
+        label: Answer on the court
+        success: You punish him possession after possession. Win.
+        failure: You lose your cool. Loss.
+      b:
+        label: Stay ice cold
+        success: He wears himself out talking. Win.
+        failure: He takes control. Loss.
+      c:
+        label: Fire back in front of the cameras
+        result: The clip goes viral. The fine lands, the brands wince.
+      d:
+        label: Let your teammates handle it
+        result: The group stands with you.
+
+  overtime:
+    title: Overtime
+    text: 'Tied at the end of regulation. Five more minutes, and legs are empty on both sides.'
+    options:
+      a:
+        label: Dig deep into your reserves
+        success: You score the decisive points. Win.
+        failure: The tank is empty. Loss.
+      b:
+        label: Find the open man
+        success: Your passes make the difference. Win.
+        failure: The defense reads your intentions. Loss.
+      c:
+        label: Grab every rebound
+        success: Every second chance is yours. Win.
+        failure: They dominate the boards. Loss.
+      d:
+        label: Let the others finish the job
+        result: You catch your breath on the bench.
+
+  hometown_game:
+    title: Homecoming
+    text: 'Tonight, the {{team}} play in your hometown. Your family, your old coaches, your childhood friends are in the building.'
+    options:
+      a:
+        label: Give them a big game
+        success: A big night in front of your people. The arena cheers you.
+        failure: The emotion freezes you. A night to forget.
+      b:
+        label: Buy tickets for the whole neighborhood
+        result: A whole section wears your jersey.
+      c:
+        label: Visit your old high school
+        result: The students can hardly believe it. A great image.
+      d:
+        label: Stay focused, no distractions
+        result: You keep a cool head.
+
+  coach_fired:
+    title: The coach is fired
+    text: 'Management just fired the coach in the middle of the season. The reporters want your reaction.'
+    options:
+      a:
+        label: Welcome the new coach and lead by example
+        result: The new coach knows who he can count on.
+      b:
+        label: Publicly thank the old coach
+        result: The locker room appreciates the class. Morale takes a hit.
+      c:
+        label: Criticize management
+        result: You make the headlines. Not necessarily the good ones.
+      d:
+        label: Focus on your work
+        result: You stay out of the noise.
+
+  losing_streak:
+    title: Losing streak
+    text: 'Six losses in a row. The locker room is silent, the fans are booing.'
+    options:
+      a:
+        label: Give a speech to wake the team up
+        success: The message gets through. A win in the very next game.
+        failure: Nobody is really listening.
+      b:
+        label: Lead by example in practice
+        result: You work harder than everyone.
+      c:
+        label: Question the game plan
+        result: The coach does not like it. You feel better.
+      d:
+        label: Ease the pressure with a team night out
+        result: The smiles come back.
+
+  hospital_visit:
+    title: Hospital visit
+    text: "The team organizes a visit to a children's hospital. The kids are waiting for you with jerseys."
+    options:
+      a:
+        label: Spend the afternoon with them
+        result: Unforgettable smiles. You leave moved.
+      b:
+        label: Donate equipment to the ward
+        result: Your gesture is praised everywhere.
+      c:
+        label: Make a quick appearance
+        result: A few photos, a few autographs.
+      d:
+        label: Excuse yourself to rest
+        result: Your absence is noticed.
+
+  referee:
+    title: A disputed call
+    text: 'An imaginary foul called against you at a key moment. You are fuming.'
+    options:
+      a:
+        label: Explode at the referee
+        result: Technical foul and a fine. But you said what you thought.
+      b:
+        label: Keep your composure and play on
+        success: You stay focused. Win.
+        failure: The game slips away. Loss.
+      c:
+        label: Let the coach plead your case
+        result: The coach takes the technical for you.
+      d:
+        label: Laugh it off with your teammates
+        result: The tension drops.
+
+  young_gun:
+    title: The new generation
+    text: 'A young phenom in the league said he was going to "send the old guys into retirement". Tonight, he is across from you.'
+    options:
+      a:
+        label: Give him a basketball lesson
+        success: Experience talks. A win, and a great night.
+        failure: His fresh legs make the difference. Loss.
+      b:
+        label: Guard him yourself
+        success: You read his every move. Win.
+        failure: He is too quick. Loss.
+      c:
+        label: Congratulate him publicly after the game
+        result: A great player's gesture.
+      d:
+        label: Save your strength
+        result: You do not fall into the trap.
+
+  podcast:
+    title: The podcast
+    text: 'A very popular podcast invites you. Two hours of unfiltered conversation.'
+    options:
+      a:
+        label: Talk about your journey sincerely
+        result: Your story touches a lot of people.
+      b:
+        label: Spill locker room stories
+        result: A huge audience. Your teammates grit their teeth.
+      c:
+        label: Talk about your family and your roots
+        result: A moving episode.
+      d:
+        label: Decline the invitation
+        result: You prefer the quiet.
+
+  game_seven:
+    title: Win or go home
+    text: 'It all comes down to one game. The winner moves on, the loser goes on vacation.'
+    options:
+      a:
+        label: Take the decisive shots
+        success: You do not flinch. The series is yours.
+        failure: The rim closes up. Season over.
+      b:
+        label: Attack the rim relentlessly
+        success: You force your way through. Win.
+        failure: The defense holds. Loss.
+      c:
+        label: Take charge of the group
+        success: Your team plays as one. Win.
+        failure: The message does not get through. Loss.
+      d:
+        label: Shut down their best player
+        success: He never touches the ball. Win.
+        failure: He finds a way. Loss.
+
+  finals_pressure:
+    title: Pressure at the summit
+    text: 'Press conference before the biggest game of your career. Hundreds of reporters from around the world.'
+    options:
+      a:
+        label: Guarantee the win
+        success: You keep your promise. Legendary.
+        failure: Your promise comes back to haunt you.
+      b:
+        label: Stay humble and prepare every detail
+        success: Your basketball IQ makes the difference. Win.
+        failure: They had planned for everything. Loss.
+      c:
+        label: Emphasize defense and rebounding
+        success: Your fight makes the difference. Win.
+        failure: They are stronger tonight. Loss.
+      d:
+        label: Stay calm and sleep
+        result: You go into the game at peace.
+
+  world_tour:
+    title: International tour
+    text: 'The NBA sends the {{team}} to play a preseason game abroad. Fans everywhere, endless requests.'
+    options:
+      a:
+        label: Meet as many fans as possible
+        result: You win fans on a new continent.
+      b:
+        label: Enjoy the trip with the team
+        result: The group bonds far from home.
+      c:
+        label: Handle the jet lag quietly
+        result: You come back in shape.
+      d:
+        label: Watch the local basketball
+        result: Another way of seeing the game.
+
+  skills_coach:
+    title: The skills coach
+    text: 'The most sought-after skills coach in the league has an opening this summer. He is expensive, but effective.'
+    options:
+      a:
+        label: Work on ball handling and the mid-range
+        result: Your footwork becomes unpredictable.
+      b:
+        label: Work on the post game
+        result: New weapons near the rim.
+      c:
+        label: Fix your free throws
+        result: Your mechanics are finally consistent.
+      d:
+        label: Spend the summer resting
+        result: Your body thanks you.
+
+  rookie_rival:
+    title: The rookie at your position
+    text: 'The {{team}} just drafted a highly touted rookie at your position. The reporters are already talking about succession.'
+    options:
+      a:
+        label: Work twice as hard this summer
+        result: You will not give up your spot.
+      b:
+        label: Welcome and mentor him
+        result: A leader does not fear competition.
+      c:
+        label: Request a trade
+        result: Your agent finds you a new team.
+      d:
+        label: Sulk
+        result: The atmosphere deteriorates.
+
+  vacation_choice:
+    title: Vacation
+    text: 'A few weeks of freedom before training camp. What do you do with the time?'
+    options:
+      a:
+        label: Travel to the other side of the world
+        result: Beaches, sunshine, and a hefty bill.
+      b:
+        label: Stay with your family
+        result: Simple, precious moments.
+      c:
+        label: Keep a light routine
+        result: You stay in shape without wearing yourself out.
+      d:
+        label: Take part in charity events
+        result: Your image comes out stronger.

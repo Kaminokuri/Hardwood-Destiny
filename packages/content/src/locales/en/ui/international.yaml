@@ -1,0 +1,48 @@
+# National teams and international competitions.
+international:
+  noMedal: No medal this time
+  tournaments:
+    u17_world_cup: U17 World Cup
+    u19_world_cup: U19 World Cup
+    world_cup: FIBA World Cup
+    olympics: Olympic Games
+    u16_eurobasket: U16 EuroBasket
+    u18_eurobasket: U18 EuroBasket
+    u20_eurobasket: U20 EuroBasket
+    eurobasket: EuroBasket
+  inText:
+    u17_world_cup: the U17 World Cup
+    u19_world_cup: the U19 World Cup
+    world_cup: the FIBA World Cup
+    olympics: the Olympic Games
+    u16_eurobasket: the U16 EuroBasket
+    u18_eurobasket: the U18 EuroBasket
+    u20_eurobasket: the U20 EuroBasket
+    eurobasket: the EuroBasket
+  medals:
+    gold: Gold medal!
+    silver: Silver medal
+    bronze: Bronze medal
+  rounds:
+    group: Group stage
+    '1': Quarter-final
+    '2': Semi-final
+    final: Final
+    bronze: Third-place game
+  team: Team USA
+  panelTitle: International career
+  medalShort:
+    gold: Gold medal
+    silver: Silver medal
+    bronze: Bronze medal
+  youth: Youth level
+  senior: Senior team
+  summary: '{{youth}} at youth level · {{senior}} with the senior team · {{medals}} medal(s)'
+  tournamentCount_one: '{{count}} competition'
+  tournamentCount_other: '{{count}} competitions'
+  tournamentLine: '{{games}} games · {{pts}} pts, {{reb}} reb, {{ast}} ast'
+  convocation: 'Call-up · {{team}}'
+  decisive: 'The deciding game'
+  decisiveLine: '{{round}} against {{team}}: {{result}} {{score}} · {{pts}} pts'
+  win: win
+  loss: loss

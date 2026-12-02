@@ -1,0 +1,299 @@
+# France, youth path. Variables: {{club}} (current club), {{city}}, {{target}} (club or school joined).
+fy:
+  club_choice:
+    title: Your age-14 season
+    text: 'The school year is approaching. At home, the options are spread out on the table: stay with your friends at the {{city}} club, join the big club nearby, or aim higher if the coaches have spotted you. One thing is certain: this season matters.'
+    results:
+      home_club: 'You stay at your lifelong club, {{target}}. The same friends, the same gym, and a role to take.'
+      top_club: 'You sign with {{target}}. More competition, a higher level, and longer drives.'
+      pole: 'You join the Pôle Espoirs: middle school and practice every weekday, your club on weekends.'
+      u15_elite: 'You join the U15 Elite team of {{target}}. A real pro club, with its demands.'
+
+  first_training:
+    title: First practice
+    text: 'A new group, new faces. Some have known each other since mini-basketball. The coach blows the whistle to end warm-ups and sizes you up.'
+    options:
+      a:
+        label: Stay after practice to shoot
+        result: The lights go out one by one, except above your basket. The coach notices.
+      b:
+        label: Crack jokes in the locker room
+        result: Within ten minutes, everyone knows your nickname. The group adopts you.
+      c:
+        label: Challenge the best player to one-on-one
+        success: You cross him up, he hits the floor. The gym explodes. They remember your name.
+        failure: He blocks you three times in a row. A lesson in humility, taken with a smile.
+      d:
+        label: Ask the coach what he expects from you
+        result: '"Defend, run, and never give up." At least it is clear.'
+
+  detection:
+    title: Talent scouting
+    text: 'The technical advisor of the departmental committee is in the stands, notebook in hand. Three games to get noticed and make the department selection.'
+    options:
+      a:
+        label: Play simple and get others involved
+        success: Your clean, smart game catches his eye. You make the departmental selection.
+        failure: Too quiet. The notebook stays closed when you have the ball.
+      b:
+        label: Catch fire as a scorer to show yourself
+        success: Twenty-six points and two deep shots in crunch time. Impossible to miss.
+        failure: You force it, lose balls, your coach takes you out. Not this time.
+      c:
+        label: Defend like a dog on their best player
+        success: 'You shut him down completely. Scouts love defenders: you are selected.'
+        failure: You fight, but he scores anyway. At least you improve.
+      d:
+        label: Stay in your corner, intimidated
+        result: You watch the opportunity pass. There will be other scouting days... maybe.
+
+  inter_comites:
+    title: The Inter-Committee Tournament
+    text: 'The TIC: the best departmental selections in the region face off for three days. The league''s scouts use it to choose future Pôle residents and academy targets.'
+    options:
+      a:
+        label: Take the lead of the team
+        success: You direct, you talk, you win. Your name reaches the regional league.
+        failure: The team does not really follow you. You learn what being a leader means.
+      b:
+        label: Be the team's scorer
+        success: Top scorer of the tournament. The academies start calling your home.
+        failure: The opposing defense targeted you. A tough day.
+      c:
+        label: Be the defender nobody gets past
+        success: Your defense is the benchmark of the tournament. The league is talking about you.
+        failure: You run everywhere and finish drained. An experience all the same.
+      d:
+        label: Enjoy the atmosphere with your team
+        result: Three unforgettable days, laughing fits at the hotel. You come back with friends for life.
+
+  pole_life:
+    title: Pôle boarding school
+    text: 'Up at 6:45, classes, practice, homework, lights out. At the Pôle Espoirs, the week runs like clockwork. At night, in your room, {{city}} feels far away.'
+    options:
+      a:
+        label: Never miss a morning weights session
+        result: Your legs burn, but your body is changing. You feel it in the contact.
+      b:
+        label: Bring the boarders together
+        result: Card nights, banter, helping each other with homework. The boarding school becomes a second family.
+      c:
+        label: Call your family every night
+        result: Those fifteen minutes on the phone keep you going. Your mother counts the days with you.
+      d:
+        label: Sneak out for a street tournament
+        success: Nobody saw you. And you turned the playground upside down.
+        failure: The supervisor was waiting for you. A warning, and a furious coach.
+
+  elite_life:
+    title: The U15 Elite level
+    text: 'In U15 Elite, everyone was the star of their old club. Here, minutes are earned in practice, and the academy coach writes everything down.'
+    options:
+      a:
+        label: Accept a defensive role to earn your spot
+        result: You do the dirty work. The coach appreciates it, and your minutes go up.
+      b:
+        label: Stay to watch the pros practice after your session
+        result: You watch, take notes, copy. You get home late, but full of ideas.
+      c:
+        label: Go ask for more playing time
+        success: '"I like your character. Show it on the court." He gives you your chance.'
+        failure: '"Here, you do not ask, you earn." The conversation is cut short.'
+      d:
+        label: Do well at school to keep your academy spot
+        result: The teachers are surprised, your parents reassured. The academy likes serious students.
+
+  amateur_coach:
+    title: The volunteer coach
+    text: 'Your coach has been coaching at the club for thirty years, as a volunteer, after his day job. He knows basketball inside out, and he believes in you more than you do.'
+    options:
+      a:
+        label: Soak up every piece of his advice
+        result: Fundamentals, positioning, reading the game. You understand why he is so respected.
+      b:
+        label: Prefer skills videos on the internet
+        result: Your dribbles are flashier. Your coach sighs a little.
+      c:
+        label: Help him coach the youngest kids
+        result: You discover the other side of the whistle. The little ones adore you, and you learn to lead.
+      d:
+        label: Help him with the equipment
+        result: Putting away balls, pumping them up, locking the gym. He will not forget.
+
+  city_stade:
+    title: At the neighborhood court
+    text: 'The neighborhood court, bent fence, chain nets. The big guys are here, and they play rough. Street basketball, no referee, no excuses.'
+    options:
+      a:
+        label: Demand your spot in the big guys' game
+        success: You hold your own and hit the game-winner. Respect earned.
+        failure: You get pushed around, then sent to the sideline. You will come back tougher.
+      b:
+        label: Work on your moves on your own
+        result: Crossover, step-back, weak-hand finishes. Hours of repetition.
+      c:
+        label: Organize a neighborhood tournament
+        result: Thirty players, a speaker, mismatched jerseys. The whole neighborhood talks about you.
+      d:
+        label: Film your best baskets for social media
+        result: The video goes around the whole department. A little less work, a lot more views.
+
+  nba_night:
+    title: NBA game at 2 a.m.
+    text: 'A huge NBA game tonight, live at 2 a.m. Your alarm is set. Tomorrow, class starts at 8.'
+    options:
+      a:
+        label: Get up and watch the whole thing
+        result: A legendary finish, you muffle your screams in your pillow. A hard day, but what a memory.
+      b:
+        label: Watch the highlights at breakfast
+        result: You see the best plays in three minutes. Sensible.
+      c:
+        label: Study the replay of a player at your position
+        result: You break down his positioning, his cuts, his reads. You understand the game better.
+      d:
+        label: Just sleep
+        result: Eight hours of sleep. Your body thanks you.
+
+  growth_pains:
+    title: Growing pains
+    text: 'Your knees hurt with every jump. The doctor talks about growth, and advises easing off for a few weeks.'
+    options:
+      a:
+        label: Listen to the doctor and rest
+        result: You chomp at the bit in the stands, but your knees settle down.
+      b:
+        label: Grit your teeth and keep playing
+        success: You hold on and your coach admires your toughness.
+        failure: It gives way. You are sidelined for good for a few weeks.
+      c:
+        label: Pay for physio sessions
+        result: The physio relieves you and teaches you exercises for later.
+      d:
+        label: Stretch and strengthen every evening
+        result: A routine that eases your knees and makes you sturdier.
+
+  parents_trips:
+    title: The drives
+    text: 'Practices, weekend games, tournaments: your parents rack up the miles for you. Tonight, your mother fell asleep on the couch waiting for you.'
+    options:
+      a:
+        label: Thank them sincerely
+        result: '"We do it because we believe in it." You will not forget it.'
+      b:
+        label: Learn to get there alone by bus and train
+        result: An hour of travel, but you gain independence and your parents get a break.
+      c:
+        label: Set up a carpool with a teammate
+        result: The rides become time with friends. The two families help each other.
+      d:
+        label: Offer to drop one practice a week
+        result: Your parents breathe a little, and so do you. But you lose some rhythm.
+
+  last_shot:
+    title: Last possession
+    text: 'Tied, 8 seconds to play. Timeout. The coach draws up the set on his whiteboard and looks at you: "It is yours."'
+    options:
+      a:
+        label: Mid-range shot from the top of the key
+        success: Swish at the buzzer! Your teammates jump on you.
+        failure: It rolls around the rim and out. A loss by a hair.
+      b:
+        label: Attack the rim with everything you have
+        success: You finish through contact, the ball rolls and drops. Win!
+        failure: Blocked at the last moment. The opponents celebrate.
+      c:
+        label: Draw two defenders and find the open teammate
+        success: A perfect pass, an easy basket. The coach pumps his fist.
+        failure: The pass is intercepted. Game over.
+      d:
+        label: Take the three
+        success: Good! The gym goes crazy.
+        failure: Too long. The ball bounces off the rim, and it is over.
+
+  finals:
+    title: The finals
+    text: 'The final stage of the season. A packed gym, families in the stands, homemade banners. One game to go all the way.'
+    options:
+      a:
+        label: Take over the game
+        success: You carry the team on your back. A win and cries of joy.
+        failure: You try everything, but the opponent was stronger tonight.
+      b:
+        label: Rain down outside shots
+        success: Four deep shots in the fourth quarter. A masterclass.
+        failure: The rim is too small tonight. Loss.
+      c:
+        label: Go all in on defense
+        success: Steals, blocks, the opponent cracks. You win!
+        failure: You defend well, but the offense does not follow.
+      d:
+        label: Encourage your teammates on the court
+        result: Your energy carries the group, whatever the scoreboard says.
+
+  brevet:
+    title: The brevet exam
+    text: 'End of middle school: the brevet exam is coming. Your parents remind you that academies look at report cards too. The court calls to you every evening.'
+    options:
+      a:
+        label: Study seriously every evening
+        result: Flashcards, past papers, fatigue. But you feel ready, and your teachers can tell.
+      b:
+        label: Basketball first, we will see
+        result: Your shot improves. Your grades, a little less.
+      c:
+        label: Find a balance between the two
+        result: Neither perfect nor a disaster. Your parents appreciate the effort.
+      d:
+        label: Take private lessons
+        result: A university student helps you sort out your math. It pays off.
+
+  crossroads:
+    title: The crossroads at 15
+    text: 'June. The phone rings more than usual. Coaches, academies, sometimes even foreign recruiters: your season did not go unnoticed. This choice will shape the next three years of your life.'
+    textQuiet: 'June. The phone stays silent: no academy has been in touch. Nothing is decided yet, though. You can force your destiny at tryouts, or keep growing at your club.'
+    results:
+      insep: 'You join the Pôle France at INSEP. The baccalauréat and basketball at the highest level, starting in NM1 against adults.'
+      academy: 'You sign an aspirant agreement with {{target}}. Welcome to the academy.'
+      prep_school: 'Off to the United States: {{target}} is offering you a scholarship. New country, new language, new basketball.'
+      trials_success: 'The tryouts go well: {{target}} opens the doors of its academy to you.'
+      trials_failure: 'The tryouts led nowhere. You stay at your club, with a new hunger.'
+      stay: 'You stay at {{target}}. No academy, but playing time, your friends, and all the freedom to grow your own way.'
+
+  summer:
+    title: The summer of the big leap
+    text: 'The holidays are here. In a few weeks, everything changes. How do you spend this summer?'
+    options:
+      a:
+        label: Go to a basketball camp
+        result: An intensive week with renowned coaches. You come back transformed.
+      b:
+        label: Go on vacation with your family
+        result: Beach, laughter, rest. You recharge before the big return.
+      c:
+        label: Shoot alone at the neighborhood court every morning
+        result: Five hundred shots a day. Your mechanics become automatic.
+      d:
+        label: Spend the summer at your grandparents'
+        result: Far from the noise, surrounded by family. You leave at peace, ready for anything.
+
+  defensive_stop:
+    title: Holding the lead
+    text: 'Up by one, six seconds to play. Their best player has the ball. The gym is on its feet.'
+    options:
+      a:
+        label: Stick to the ball handler until the end
+        success: He finds no angle. You touch the ball, it is over.
+        failure: A crossover, a step ahead, basket. They take the lead.
+      b:
+        label: Stay in help to block at the rim
+        success: A block at the buzzer! The bench storms the court.
+        failure: He sees you coming and lays it over your shoulder.
+      c:
+        label: Organize the defense and call out the screens
+        success: Every screen called, every rotation on time. A forced shot, missed.
+        failure: One forgotten screen, one open shooter. Good.
+      d:
+        label: Defend the low post, body as a barrier
+        success: You hold your position, the ball comes back out. Rebound, win.
+        failure: He backs you down with a shoulder and scores.

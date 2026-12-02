@@ -4,7 +4,7 @@ Simulateur de carrière de basketteur par choix successifs : de 14 ans jusqu'à 
 parquet de ton premier club jusqu'à la légende.
 
 À chaque tour, une situation et quatre choix. Sauvegarde unique en mode Ironman : chaque choix est
-définitif. Version actuelle : **2.10.0 « Upa »** ([nouveautés](CHANGELOG.md)).
+définitif. Version actuelle : **2.11.0 « Bora »** ([nouveautés](CHANGELOG.md)). Jouable en français et en anglais.
 
 ## Le jeu
 

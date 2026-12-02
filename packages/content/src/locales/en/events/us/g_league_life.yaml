@@ -1,0 +1,164 @@
+# G League: daily life (0.13).
+g:
+  bus_trip:
+    title: The long trips
+    text: 'Eight hours on a bus to play at the other end of the state. Far, very far from the NBA private jets.'
+    options:
+      a:
+        label: Watch film on the opponents
+        result: You arrive tired, but ready.
+      b:
+        label: Sleep the whole way
+        result: You arrive rested.
+      c:
+        label: Liven up the back of the bus
+        result: 'Cards, music, laughter: the group bonds.'
+      d:
+        label: Call your family
+        result: Their voices remind you why you keep fighting.
+
+  scout:
+    title: A scout in the building
+    text: 'Word is going around: an NBA scout is sitting in the front row tonight. This might be your chance.'
+    options:
+      a:
+        label: Show your whole offensive arsenal
+        success: A big night on offense. The scout takes notes.
+        failure: You force it. A bad night at the worst moment.
+      b:
+        label: Show that you can defend in the NBA
+        success: You smother your man. The scout is sold.
+        failure: Your man gets past you. Loss.
+      c:
+        label: Play team ball, as usual
+        result: Your unselfish game helps the team win.
+      d:
+        label: Do not think about it
+        result: You play free.
+
+  veteran:
+    title: The veteran
+    text: 'A teammate played eight NBA seasons before coming back down. He has seen dozens of young players like you come and go.'
+    options:
+      a:
+        label: Ask him to take you under his wing
+        result: He teaches you the tricks of the trade.
+      b:
+        label: Train next to him every morning
+        result: His discipline becomes yours.
+      c:
+        label: Let him know you are here to take his spot
+        result: Things get tense. But people are talking about you.
+      d:
+        label: Listen to his old stories
+        result: His stories give you perspective.
+
+  side_hustle:
+    title: Tight end of the month
+    text: 'A G League salary is not enough to pay the rent, the car and the bills. You need a solution.'
+    options:
+      a:
+        label: Coach basketball on weekends
+        result: A little money, a lot of fatigue.
+      b:
+        label: Ask your family for help
+        result: They help you, but it puts them in a tough spot.
+      c:
+        label: Make paid appearances at local events
+        result: A small extra income, and a bit of fame.
+      d:
+        label: Tighten the budget as far as it goes
+        result: Pasta every night. It builds character.
+
+  clutch_defense:
+    title: The defensive stop
+    text: 'Last possession, a one-point lead. It all comes down to defense.'
+    options:
+      a:
+        label: Stick to the ball handler
+        success: Steal! Win.
+        failure: He beats you off the dribble. Loss.
+      b:
+        label: Protect the rim
+        success: Game-saving block. Win.
+        failure: Foul, two free throws, loss.
+      c:
+        label: Secure the rebound
+        success: Ball secured. Win.
+        failure: Offensive rebound for them. Loss.
+      d:
+        label: Cheer on your teammates from the bench
+        result: Your energy carries the team.
+
+  affiliate_practice:
+    title: Practice with the NBA team
+    text: 'The affiliated NBA team invites you to a practice. The starters, the staff, the general manager: everyone is watching.'
+    options:
+      a:
+        label: Go all out against the starters
+        success: You hold your own against the starters. The staff writes down your name.
+        failure: The level is too high today.
+      b:
+        label: Watch and learn
+        result: You understand what separates the G League from the NBA.
+      c:
+        label: Get noticed no matter what
+        result: You get noticed. Your G League teammates, less so.
+      d:
+        label: Go without any pressure
+        result: A nice day, nothing more.
+
+  tryout_camp:
+    title: The training camp
+    text: 'Dozens of players for a handful of roster spots. Nothing is guaranteed, not even for you.'
+    options:
+      a:
+        label: Win every sprint, every drill
+        success: You are the best in camp. The coach trusts you.
+        failure: You run out of gas before the end.
+      b:
+        label: Show off your shooting
+        success: Everything goes in. Your spot is secured.
+        failure: Your shot deserts you. The coach has doubts.
+      c:
+        label: Help the newcomers fit in
+        result: The locker room appreciates your attitude.
+      d:
+        label: Save yourself for the season
+        result: The coach would have liked more intensity.
+
+  agent_call:
+    title: The agent's call
+    text: 'Your agent has two options for the summer: Summer League with an NBA team, or a comfortable contract in Europe.'
+    options:
+      a:
+        label: Try the Summer League
+        success: You steal the show. NBA teams call your agent.
+        failure: Few minutes, few touches. A disappointing summer.
+      b:
+        label: Sign in Europe
+        result: A real salary, a new continent.
+      c:
+        label: Stay and work for next season
+        result: You get back to work.
+      d:
+        label: Take time to think it over with your family
+        result: Your family helps you see clearly.
+
+  pro_am:
+    title: The summer pro-am
+    text: "The city's most famous pro-am. NBA players come to stay sharp, and so do the scouts."
+    options:
+      a:
+        label: Challenge the NBA players
+        success: You hold your own. The videos go around social media.
+        failure: The NBA players put you in your place.
+      b:
+        label: Work on your game quietly
+        result: You improve playing against the best.
+      c:
+        label: Rest this summer
+        result: Your body recovers.
+      d:
+        label: Accept a fee to play
+        result: A few bills, a bit of fame.

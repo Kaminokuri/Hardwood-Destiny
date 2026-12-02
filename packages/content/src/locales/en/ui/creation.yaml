@@ -1,0 +1,187 @@
+# Player creation and entourage (characters, texts specific to each nation).
+creation:
+  badge: Creation
+  back: Back
+  next: Next
+  cancel: Cancel
+  start: Start my career
+  dice: Pick at random
+  allRandom: All random
+  steps:
+    nationality: Nationality
+    position: Position
+    origin: Background
+    adolescence: Teenage years
+    entourage: Entourage
+    dream: Dream
+    recap: Summary
+  nationality:
+    title: Your nationality
+    subtitle: The country where you fell in love with basketball.
+  position:
+    title: Your position
+    subtitle: Your growth will decide whether you get to keep it.
+  origin:
+    title: Your background
+    subtitle: What shaped you before you turned 14.
+    birthPlace: 'You were born in {{city}}, {{region}}.'
+  adolescence:
+    title: Your teenage years
+    subtitle: 'Your evenings, your nights, your plate: it all shows on the court in the end.'
+  entourage:
+    title: Your entourage
+    subtitle: The people who speak for you, before you even sign anything.
+  dream:
+    title: Your childhood dream
+    subtitle: 'What you imagined at eight years old, lying in bed. If it comes true, you win its stake in points; if not, you lose it.'
+    stake: 'Stake: ±{{points}} pts'
+    target: 'Target fortune: {{amount}} earned over your career'
+  recap:
+    title: Your destiny begins
+    subtitle: One last check before the first practice.
+    rerollName: Change name
+    born: 'Born in {{city}}, {{region}}'
+  summary:
+    shooting: Sho
+    game: Play
+    defense: Def
+    physical: Phy
+    mental: Men
+    reputation: Rep
+
+scouting:
+  title: The scouts have spotted you
+  subtitle: They came to watch you play. Choose where you will spend your first season.
+  surprise: 'Nobody saw it coming: they made the trip just for you.'
+  tags:
+    public: Public
+    private: Private
+    national_prep: National prep
+    home_club: Your town
+    top_club: Regional
+    pole: Pôle Espoirs
+    u15_elite: Academy
+  pitch:
+    public: 'The neighborhood high school: playing time right away, and your friends in the stands.'
+    private: 'A real program, a demanding coach and recruiters who come by more often.'
+    national_prep: "The nation's elite, televised games: every night, you play against future pros."
+    home_club: 'The club where you learned to dribble: your friends, and the ball in your hands.'
+    top_club: 'A higher level, more competition: you will have to earn your spot.'
+    pole: 'Boarding school, practice every day: the first step toward the top level.'
+    u15_elite: 'A professional club takes you under its wing at age 14.'
+
+hand:
+  right: Right-handed
+  left: Left-handed
+
+positions:
+  PG:
+    short: Point guard
+    description: "The team's brain. You touch every ball: when you win, they talk about your vision; when you lose, about your turnovers."
+  SG:
+    short: Shooting guard
+    description: 'The shooter. On hot nights, you bring the crowd to its feet; on cold nights, everyone counts your bricks.'
+  SF:
+    short: Small forward
+    description: 'The Swiss army knife. You attack, you defend, you run: less glory in the stats, but coaches love you.'
+  PF:
+    short: Power forward
+    description: 'The unsung worker. Rebounds, screens, shoulder bumps: you make the others shine, and it shows less.'
+  C:
+    short: Center
+    description: 'The guardian of the paint. You rule the boards and the blocks… even if the modern game wonders whether it still needs you.'
+
+origins:
+  academy:
+    label: Training academy
+    description: Coaches, film sessions and fundamentals drilled since you were 10.
+  pro_parent:
+    label: Son of a former pro
+    description: A name the recruiters already know… and a shadow you have to step out of.
+  playground:
+    label: Playground kid
+    description: Learned it all outside, five-on-five until nightfall, on a hoop without a net.
+  other_sport:
+    label: Came from another sport
+    description: High jump champion at 12. You are still taming the ball.
+  late_bloomer:
+    label: Late growth spurt
+    description: The smallest on the team until 13, so you learned to make others play.
+
+adolescences:
+  pro_hygiene:
+    label: Iron discipline
+    description: Up at 6, shooting before class, a sugar-free diet. You miss the parties, never the practices.
+  balanced:
+    label: Balanced
+    description: Serious on the court, a bit of life off it. A game downtown on Saturday, video games on Sunday.
+  good_life:
+    label: King of the party
+    description: Nights out, stories, playgrounds until midnight. You are everywhere… except in bed.
+
+entourages:
+  family:
+    label: Your parents in charge
+    description: 'They handle school, money and the recruiters on the phone. Nothing gets signed without them.'
+  agent:
+    label: An agent who thinks big
+    description: He spotted you at a tournament when you were 13. He promises you the top, and he will take his cut.
+  crew:
+    label: Your neighborhood crew
+    description: Your childhood friends follow you everywhere. Loyal, loud, sometimes dangerous for your reputation.
+
+dreams:
+  nba:
+    label: Play in the NBA
+    description: You knew every player in the league before your multiplication tables.
+  family:
+    label: Take care of my family
+    description: You grew up in an apartment that was too small. One day, you will buy your mother a house.
+  national_team:
+    label: Wear my country's jersey
+    description: You sang the anthem in front of the TV, hand on your heart.
+  national_medal:
+    label: A medal with my country
+    description: 'A medal around your neck, and the anthem playing just for you.'
+  all_star:
+    label: Become an All-Star
+    description: You watched All-Star Weekend from start to finish, even the dunk contest at 3 a.m.
+  nba_ring:
+    label: An NBA championship ring
+    description: 'You practiced the last shot of the Finals in the driveway, counting down.'
+  euroleague:
+    label: Win the EuroLeague
+    description: Every spring, you followed the Final Four on your father's phone.
+  fr_champion:
+    label: French champion
+    description: 'Every June, the league final on TV: one day, you will be the one lifting the trophy.'
+  mvp:
+    label: Become MVP
+    description: Voted the best player in the league, even for just one season. Your name next to the greatest.
+
+cast:
+  coach: Your coach
+  parent: Your family
+  mother: Your mother
+  brother: Your big brother
+  mentor: Your agent
+  teammate: A teammate
+  rival: Tyrell Banks
+  teacher: Your teacher
+  friend: Your best friend
+  trainer: The trainer
+  agent: Your agent
+  reporter: A reporter
+
+# Nation-specific texts: replace the key of the same name for a player of that nation.
+byNation:
+  FR:
+    international:
+      team: French national team
+    cast:
+      mentor: Your youth coach
+
+# Characters in texts when no name is known.
+people:
+  coachGeneric: your coach
+  arenaGeneric: the arena

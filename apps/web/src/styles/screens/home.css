@@ -211,3 +211,170 @@
   font-size: 1rem;
   padding: 8px 16px;
 }
+
+/* Barre du haut de l'accueil (2.11) : langue à gauche, profil à droite. */
+.home-header {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+/* La barre du haut ne doit pas recouvrir le titre sur petit écran. */
+.home-menu {
+  padding-top: 56px;
+}
+
+.home-header-side {
+  position: relative;
+  min-width: 48px;
+  display: flex;
+}
+
+.home-header-side.is-end {
+  justify-content: flex-end;
+}
+
+.header-pill,
+.header-round {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  background: #fff;
+  color: var(--card-ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s;
+}
+
+.header-pill {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+}
+
+.header-round {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.header-pill:hover,
+.header-round:hover {
+  transform: translateY(-1px);
+}
+
+.language-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  min-width: 180px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.language-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  color: var(--card-ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.language-menu button:hover,
+.language-menu button.is-current {
+  background: #f6ede6;
+}
+
+/* Panneau de profil : une carte blanche au centre, une ligne par destination. */
+.profile-panel {
+  width: min(100%, 460px);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  color: var(--card-ink);
+  box-shadow: var(--shadow-card);
+}
+
+.profile-panel .back-button {
+  align-self: flex-start;
+  color: var(--card-ink);
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding-left: 0;
+}
+
+.profile-panel-intro {
+  margin: 0;
+  text-align: center;
+  font-style: italic;
+  color: var(--card-ink-soft);
+}
+
+.profile-panel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-panel-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.profile-panel-list small {
+  color: var(--card-ink-soft);
+}
+
+.profile-panel-entry {
+  width: 100%;
+  min-height: 56px;
+  border: 2px solid #e3c15a;
+  border-radius: 999px;
+  background: #fdf6e3;
+  color: #8a6400;
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.profile-panel-entry:hover {
+  background: #fbeec7;
+}

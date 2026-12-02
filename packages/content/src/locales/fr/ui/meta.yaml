@@ -126,6 +126,8 @@ honours:
   varsity_freshman: En varsity dès le freshman
   stars: 'Recrue {{stars}} étoiles'
   drafted: 'Drafté : {{round}} tour, {{pick}} choix'
+  pickFirst: 1er
+  pick: '{{pick}}e'
   nba_debut: Débuts en NBA
   signature_shoe: Chaussure signature
   u17_world_cup_gold: "Médaille d'or · Coupe du monde U17"

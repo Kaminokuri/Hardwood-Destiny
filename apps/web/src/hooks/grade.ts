@@ -1,14 +1,10 @@
 import { frenchGrade, usesFrenchGrades, type GameState } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 
-const gpaFormat = new Intl.NumberFormat('fr-FR', {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-const gradeFormat = new Intl.NumberFormat('fr-FR', {
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-});
+import { formatDecimal } from '../lib/locale';
+
+const gpaFormat = { format: (v: number) => formatDecimal(v, 2) };
+const gradeFormat = { format: (v: number) => formatDecimal(v, 1) };
 
 /**
  * Affichage de la moyenne scolaire : sur 20 pour un joueur scolarisé en France, en GPA aux

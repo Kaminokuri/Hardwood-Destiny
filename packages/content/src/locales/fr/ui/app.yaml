@@ -13,8 +13,21 @@ home:
   badges: Badges
   gallery: Vestiaire des légendes
   back: Retour
-  quests: 'Quêtes · série {{streak}}'
-  shop: 'Boutique · {{tokens}} jetons'
+
+# Barre du haut de l'accueil (2.11) : langue et profil.
+header:
+  language: Langue
+  languages:
+    fr: Français
+    en: English
+  profile: Profil
+  intro: Tes carrières, tes badges, tes quêtes et ta boutique.
+  quests: Quêtes
+  shop: Boutique
+  streak_one: 'Série de {{count}} jour'
+  streak_other: 'Série de {{count}} jours'
+  tokens_one: '{{count}} jeton'
+  tokens_other: '{{count}} jetons'
 
 dialogs:
   cancel: Annuler

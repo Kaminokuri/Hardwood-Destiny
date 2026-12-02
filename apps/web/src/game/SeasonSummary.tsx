@@ -6,6 +6,7 @@ import { TeamLogo } from '../components/TeamLogo';
 import { pct, perGame } from '../lib/stats';
 import { useCollegeName } from '../hooks/useCollegeName';
 import { formatMoney } from '../lib/money';
+import { formatDecimal } from '../lib/locale';
 
 /**
  * Bilan de fin de saison (2.6) : une carte encadrée selon la saison (or : titre ou objectif
@@ -84,7 +85,7 @@ export function SeasonSummary({
         <p className={`notice ${summary.objective.met ? 'notice-highlight' : 'notice-error'}`}>
           {' '}
           {t(`objectives.${summary.objective.kind}`, {
-            target: String(summary.objective.target).replace('.', ','),
+            target: formatDecimal(summary.objective.target, 1, 0),
           })}{' '}
           · {t(summary.objective.met ? 'objectives.met' : 'objectives.missed')}
         </p>

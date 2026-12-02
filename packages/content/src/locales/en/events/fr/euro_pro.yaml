@@ -1,0 +1,513 @@
+# Europe, pro career. Variables: {{club}}, {{coach}}, {{arena}}, {{city}}.
+ep:
+  new_club:
+    title: The unveiling
+    text: 'A press conference in the lounges of {{arena}}. A {{club}} jersey on your shoulders, photographers'' flashes. {{coach}} introduces you to the reporters.'
+    options:
+      a:
+        label: Talk about the team project
+        result: A humble, sincere speech. The fans adopt their new signing right away.
+      b:
+        label: Promise a title
+        result: Big headlines in the press. The locker room veterans wince a little.
+      c:
+        label: Greet your new teammates
+        result: You name each of them. The locker room appreciates the gesture.
+      d:
+        label: Say you are here to work
+        result: '"Exactly what I wanted to hear," {{coach}} says quietly.'
+
+  coach_trust:
+    title: The coach's office
+    text: '{{coach}} is waiting for you in his office, the last game''s footage on the screen. "We need to talk about your role."'
+    options:
+      a:
+        label: Accept the role he gives you
+        result: You do what is expected of you. Trust builds.
+      b:
+        label: Ask for a bigger role
+        success: '"All right. I am handing you the keys this weekend."'
+        failure: Voices rise. You walk out wanting to look elsewhere.
+      c:
+        label: Ask him what you are missing
+        result: He lays out three specific points. You know what to work on.
+      d:
+        label: Talk about the group rather than yourself
+        result: He appreciates your mindset.
+
+  derby:
+    title: The derby
+    text: 'The derby of the season at {{arena}}. The whole region is here, and the two sets of ultras have been trading chants since warm-ups.'
+    options:
+      a:
+        label: Take control of the game
+        success: You hit the decisive baskets. The arena erupts.
+        failure: A frustrating night. The opponent wins.
+      b:
+        label: Shut down their best player
+        success: He never gets through. A win on willpower.
+        failure: He finds the gap. Loss.
+      c:
+        label: Make your teammates shine
+        result: You distribute, everyone scores. A team win.
+      d:
+        label: Answer the opposing crowd
+        result: Booed all night. The press talks about it, {{coach}} a little less.
+
+  euroleague_night:
+    title: EuroLeague night
+    text: 'A road trip to a EuroLeague giant. Fifteen thousand fans, flares, chants that chill your blood. NBA scouts are in the stands.'
+    options:
+      a:
+        label: Take the shots that matter
+        success: You bury three threes through the whistles. The scouts take notes.
+        failure: The atmosphere freezes you. A forgettable night.
+      b:
+        label: Guard their star
+        success: You hold him to eight points. The whole continent is talking about it.
+        failure: He schools you. You learn.
+      c:
+        label: Soak up the experience
+        result: You understand what the highest European level is.
+      d:
+        label: Hold the team together in the storm
+        result: The group stands firm together, whatever happens.
+
+  cup_night:
+    title: European night
+    text: 'A midweek European cup game. A long trip, an unknown opponent, and qualification on the line.'
+    options:
+      a:
+        label: Show yourself on the European stage
+        success: A big performance. Your name gets around outside France.
+        failure: Travel fatigue, an off night.
+      b:
+        label: Learn a different style of basketball
+        result: Another style, other codes. You enrich your game.
+      c:
+        label: Save yourself for the league
+        result: You manage your effort. {{coach}} is only half pleased.
+      d:
+        label: Enjoy the trip with the team
+        result: These trips bring the group together.
+
+  american_teammate:
+    title: The American
+    text: 'Your American teammate has played in the NBA and the EuroLeague. He has seen it all, done it all, and he likes you.'
+    options:
+      a:
+        label: Ask him to take you under his wing
+        result: He passes on his secrets, from reading the game to recovery.
+      b:
+        label: Steal his moves
+        result: After practice, you play one-on-one after one-on-one. You improve.
+      c:
+        label: Show him around the city
+        result: You become friends. The locker room vibe improves.
+      d:
+        label: Take after his professionalism
+        result: 'Diet, weights, sleep: you copy his routine.'
+
+  captain:
+    title: The armband
+    text: 'Before the season starts, {{coach}} gathers the group. "This season, our captain is you."'
+    options:
+      a:
+        label: Accept proudly
+        result: You wear the armband. The locker room follows you.
+      b:
+        label: Offer to share it with a veteran
+        result: A welcome gesture. The group is united.
+      c:
+        label: Accept and speak in public
+        result: You become the face of the club. It takes energy.
+      d:
+        label: Decline, you prefer to talk on the court
+        result: '{{coach}} is disappointed, but respects your choice.'
+
+  fans:
+    title: The fans
+    text: 'The whole arena is chanting your name. After the game, a crowd is waiting outside for photos and autographs.'
+    options:
+      a:
+        label: Take time with each of them
+        result: An hour of selfies. The fans adore you.
+      b:
+        label: Organize a signing session
+        result: An endless line. Your popularity rises, and so does your fatigue.
+      c:
+        label: Put the whole team forward
+        result: You bring your teammates along. A great image.
+      d:
+        label: Go home to rest
+        result: You wave from afar. Recovery first.
+
+  leaders_cup:
+    title: The Leaders Cup
+    text: 'February: the best clubs of the first half of the season face off over a weekend for the Leaders Cup. Three games for a trophy.'
+    options:
+      a:
+        label: Carry the team
+        success: You win the knockout games and lift the Leaders Cup. Your leadership makes the difference.
+        failure: A frustrating exit.
+      b:
+        label: Let your shooting do the talking
+        success: A shooting clinic in the final, the crowd on its feet. The Leaders Cup is yours!
+        failure: The rim closes up. Loss.
+      c:
+        label: Play for the team
+        result: You move the ball. The team plays the right way.
+      d:
+        label: Rest for the league
+        result: '{{coach}} gives you a break. No trophy for you.'
+
+  french_cup:
+    title: The French Cup
+    text: 'A French Cup game in a small, overheated gym. The lower-division team dreams of an upset, and the whole village has come.'
+    options:
+      a:
+        label: Put the game away early
+        success: You wrap it up in twenty minutes. No surprise.
+        failure: The underdogs pull it off! You are knocked out.
+      b:
+        label: Take time for the kids after the game
+        result: Photos, signed jerseys, smiles. A lovely evening.
+      c:
+        label: Lead by example on defense
+        success: Your intensity sets the tone. You advance.
+        failure: The opponent believes until the end and wins.
+      d:
+        label: Let the reserves play
+        result: A welcome rest.
+
+  abroad:
+    title: Life abroad
+    text: 'A new country, a new language. The supermarkets, the signs, the locker room jokes: everything is different. Basketball, however, stays the same.'
+    options:
+      a:
+        label: Learn the language with your teammates
+        result: Your first sentences make the whole locker room laugh. You fit in.
+      b:
+        label: Bring your family over
+        result: The house fills up. You feel at home.
+      c:
+        label: Focus on the coach's system
+        result: You quickly understand what is expected of you on the court.
+      d:
+        label: Feel homesick
+        result: You miss France. Your agent knows it.
+
+  extension:
+    title: The extension
+    text: 'The club wants to keep you. Your agent puts the offer on the table: an extension, with a raise.'
+    options:
+      a:
+        label: Extend for two seasons
+        result: You commit for the long haul. The club and the fans are delighted.
+      b:
+        label: Extend for one season
+        result: A compromise. You keep some freedom.
+      c:
+        label: Turn it down and look elsewhere
+        result: Your agent will test the market.
+      d:
+        label: Put the discussion off until later
+        result: There is no rush. You will talk again.
+
+  mvp_race:
+    title: The MVP race
+    text: 'Your name comes up in every conversation about the MVP award. Reporters follow you everywhere.'
+    options:
+      a:
+        label: Thank the team in every interview
+        result: Humble and appreciated. Your teammates play for you.
+      b:
+        label: Openly go after the award
+        success: You string together big performances. The trophy gets closer.
+        failure: You force your game, and the team suffers.
+      c:
+        label: Ignore the noise
+        result: You stay focused on the work.
+      d:
+        label: Savor the moment
+        result: You enjoy it. It is a great season.
+
+  injury:
+    title: The injury
+    text: 'Your knee twisted on the landing. The club doctor is talking about several weeks. The playoffs are approaching.'
+    options:
+      a:
+        label: Follow the protocol to the letter
+        result: You will miss a few games, but you will come back at 100%.
+      b:
+        label: Play with a knee brace
+        success: You hold up. The locker room salutes your courage.
+        failure: The knee gives way for good. A long absence.
+      c:
+        label: Pay for a renowned specialist
+        result: A precise diagnosis, a faster return.
+      d:
+        label: Go home to recover with your family
+        result: Your loved ones surround you during your recovery.
+
+  euroleague_interest:
+    title: The EuroLeague calls
+    text: 'Your agent calls, overexcited: a EuroLeague club has asked for your file. Here, {{coach}} is counting on you.'
+    options:
+      a:
+        label: Tell your agent to move forward
+        result: The file is open. The summer could change everything.
+      b:
+        label: Stay loyal to your club
+        result: The club finds out and is grateful.
+      c:
+        label: Use the interest to get an extension
+        result: The club puts a better-paid extension on the table.
+      d:
+        label: Do not get carried away and keep working
+        result: You stay focused. Good things will come.
+
+  unpaid:
+    title: Late salaries
+    text: 'The paychecks have stopped coming. The president talks about temporary difficulties, an investor on the way. In the locker room, worry is growing.'
+    options:
+      a:
+        label: Stand with the group
+        result: You close ranks. Moments like these forge a locker room.
+      b:
+        label: Ask your agent to find you a way out
+        result: You prepare your departure.
+      c:
+        label: Help the teammate who is struggling the most
+        result: You lend money to a young father. The locker room will not forget.
+      d:
+        label: Trust the club
+        result: You stay. Let us hope the president is telling the truth.
+
+  young_mentor:
+    title: The academy kid
+    text: 'A kid from the academy follows you everywhere at practice. He reminds you of someone: you, ten years ago.'
+    options:
+      a:
+        label: Take him under your wing
+        result: You pass on what you were taught. The locker room sees a leader.
+      b:
+        label: Point him out to {{coach}}
+        result: The coach appreciates your eye.
+      c:
+        label: Challenge him to one-on-one
+        result: He makes you sweat. It keeps you young.
+      d:
+        label: Keep your energy for yourself
+        result: You focus on your recovery.
+
+  veteran_body:
+    title: An aging body
+    text: 'Preseason hurts more than it used to. Your knees creak, recovery takes longer. You have to adapt.'
+    options:
+      a:
+        label: Hire a specialized trainer
+        result: An adapted program, and you get your energy back.
+      b:
+        label: Play smarter, not faster
+        result: You make up for speed with your reading of the game.
+      c:
+        label: Ease off in preseason
+        result: You spare yourself. {{coach}} worries a little.
+      d:
+        label: Work even harder
+        result: You refuse to get old. Your body protests.
+
+  relegation:
+    title: Staying up
+    text: 'The club is in the relegation zone. Every game is a final, and fear is creeping into the locker room.'
+    options:
+      a:
+        label: Speak up before the game
+        success: Your words wake the group up. A vital win.
+        failure: Nothing works. Another loss.
+      b:
+        label: Work harder than ever
+        result: You set the example. {{coach}} appreciates it.
+      c:
+        label: Already think about your future elsewhere
+        result: Your agent lays the groundwork. The locker room can tell.
+      d:
+        label: Keep smiling through the storm
+        result: Your optimism does everyone good.
+
+  title_race:
+    title: The title race
+    text: 'You are top of the league. Every win brings the title closer, every loss gets people talking.'
+    options:
+      a:
+        label: Take the last shot when it counts
+        success: Good! A win that smells like a title.
+        failure: Missed. The race is back on.
+      b:
+        label: Keep the group focused
+        result: Nobody gets carried away. You keep moving forward.
+      c:
+        label: Manage your body for the playoffs
+        result: You save yourself for the final sprint.
+      d:
+        label: Announce that you will be champions
+        result: The media love it. {{coach}}, much less.
+
+  draft_declare:
+    title: The NBA draft
+    text: 'NBA scouts are coming to see you more and more often. Your agent asks the question: are you entering the draft this year? You can withdraw until mid-June.'
+    options:
+      a:
+        label: Enter the draft
+        result: Your name is on the list of candidates. The summer will be American.
+      b:
+        label: Wait one more season
+        result: You prefer to keep improving. {{coach}} approves.
+      c:
+        label: Enter to test your stock
+        result: Entered, with the option to withdraw if the feedback is bad.
+      d:
+        label: Talk it over with your family
+        result: A long family council. You do not make a decision this time.
+
+  back_from_us:
+    title: Back in Europe
+    text: 'The American adventure is over, for now. Here you are at {{club}}, with your head full of memories and things to prove.'
+    options:
+      a:
+        label: Share your experience with the locker room
+        result: Your teammates hang on your stories. You become a reference.
+      b:
+        label: Simply enjoy playing
+        result: Free of pressure, you get your smile back.
+      c:
+        label: Become the leader of the team
+        result: Your experience makes you the boss.
+      d:
+        label: Think only about getting back to the NBA
+        result: You keep the NBA in your head. Your agent knows it.
+
+  all_star_game:
+    title: The All-Star Game
+    text: 'Late December, a sold-out arena for the league''s All-Star Game. The best players of the season are gathered, and you are one of them: the crowd chants your name during the introductions.'
+    options:
+      a:
+        label: Enter the dunk contest
+        success: A dunk over the mascot. A perfect score, the trophy is yours.
+        failure: Missed on the last attempt. The arena applauds you anyway.
+      b:
+        label: Enter the three-point contest
+        success: A perfect final rack. You win the contest.
+        failure: Eliminated in the first round, cold hands.
+      c:
+        label: Go all out in the game for the MVP award
+        success: You put on a show at both ends of the floor. Game MVP trophy!
+        failure: Another player steals the show. You gave everything.
+      d:
+        label: Enjoy the party with the fans
+        result: Selfies, smiles and a weekend away from the pressure. You leave rested.
+
+  trophy_night:
+    title: Awards night
+    text: 'Black tie required: the league honors the best players of the season at a gala evening. Your name is called, and you walk on stage to applause.'
+    options:
+      a:
+        label: Thank your teammates and the staff
+        result: A sincere speech. Your teammates cheer you from their table.
+      b:
+        label: Dedicate this trophy to your family
+        result: Your family, moved, films every second. A memory forever.
+      c:
+        label: Announce that you are aiming even higher
+        success: Your speech goes around social media. Everyone is waiting for what comes next.
+        failure: Your words are misunderstood. Some find you arrogant.
+      d:
+        label: Cut the evening short to get back to practice
+        result: The trophy on the shelf, and back to the gym first thing the next morning.
+
+  loan:
+    title: A loan to play
+    text: '{{coach}} sees you in his office. "You have talent, but to improve you need minutes, real minutes at senior level. ÉLITE 2 and NM1 clubs want you as a starter. A one-year loan to play, then you come back to us."'
+    result: "It's decided: {{target}}."
+    results:
+      loan: 'Loan signed: a season at {{target}}, with minutes and responsibility.'
+      stay: 'You stay at {{target}} to earn your spot. You will have to deserve it in every practice.'
+
+  loan_life:
+    title: The coach is in the building
+    text: 'Tonight, a familiar figure in the front row: the coach of your parent club has come to watch you play.'
+    options:
+      a:
+        label: Show him what you are worth
+        success: A big performance. He leaves smiling, with a few notes in his notebook.
+        failure: A tough night, you force it too much. He saw your limits.
+      b:
+        label: Make your teammates shine
+        result: You play smart, the team clicks. People talk about your maturity.
+      c:
+        label: Speak up in the locker room
+        result: You establish yourself as a leader, even on loan.
+      d:
+        label: Let him know you want to go elsewhere
+        result: Message received. Your agent will listen to offers.
+
+  loan_return:
+    title: Back from loan
+    text: 'One loan season later, you are back at {{club}}. The locker room discovers a player who has gained confidence, and {{coach}} is waiting to see what you can do.'
+    options:
+      a:
+        label: Thank the coach for the loan
+        result: He appreciates it. He promises you a real chance.
+      b:
+        label: Ask for a spot in the starting five
+        success: Your ambition convinces him. The coach gives you your chance right away.
+        failure: The veterans think you are getting ahead of yourself.
+      c:
+        label: Reunite with your locker room friends
+        result: Hugs and memories. You take your place back in the group.
+      d:
+        label: Ask to leave for good
+        result: Your agent is told. You will listen to offers next summer.
+
+  free_throws:
+    title: Free throws under pressure
+    text: 'Tied, two seconds to play. You step to the line for two free throws. The whistles rain down from the stands.'
+    options:
+      a:
+        label: Your routine, nothing else
+        success: Two for two. The arena explodes, the game is yours.
+        failure: The first one goes in, the second rims out. The game slips away.
+      b:
+        label: Breathe, lock onto the rim, shoot
+        success: In, in. A veteran's composure.
+        failure: The rim spits the ball out twice. Loss.
+      c:
+        label: Silence the crowd with a stare before shooting
+        success: Two perfect free throws, and silence in the opposing stands.
+        failure: The provocation backfires. Two bricks.
+      d:
+        label: Let the coach call one last timeout
+        success: The break eases the pressure. Two for two.
+        failure: Even after the timeout, your hand shakes. Loss.
+
+  defensive_stop:
+    title: The last stop
+    text: 'Up two, nine seconds to play. Their point guard brings the ball up. One stop, and it is won.'
+    options:
+      a:
+        label: Stick to the ball handler until the end
+        success: He finds no angle. You touch the ball, it is over.
+        failure: A crossover, a step ahead, basket. They take the lead.
+      b:
+        label: Stay in help to block at the rim
+        success: A block at the buzzer! The bench storms the court.
+        failure: He sees you coming and lays it over your shoulder.
+      c:
+        label: Organize the defense and call out the screens
+        success: Every screen called, every rotation on time. A forced shot, missed.
+        failure: One forgotten screen, one open shooter. Good.
+      d:
+        label: Defend the low post, body as a barrier
+        success: You hold your position, the ball comes back out. Rebound, win.
+        failure: He backs you down with a shoulder and scores.

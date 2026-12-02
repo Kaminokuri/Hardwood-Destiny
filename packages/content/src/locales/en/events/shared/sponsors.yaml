@@ -1,0 +1,121 @@
+# Sponsors. Variables: {{brand}} (main sponsor), {{signatureBrand}} (signature model brand).
+sp:
+  offers:
+    title: The brands come knocking
+    text: 'Your agent puts several offers on the table. The brands want your face, your name, your style.'
+    result: "It's decided: {{target}}."
+    resultNegotiated: '{{target}} raises its bid to win you over. Deal signed, and improved.'
+    resultNoDeal: 'The brands grow tired of your demands and back off. No deal this time.'
+
+  offers_euro:
+    title: The first brands
+    text: "Your name is making the rounds in arenas across France and Europe. Your agent has received offers: brands want to associate you with their image. Not NBA money, but real recognition."
+    result: "It's signed: {{target}}."
+    resultNegotiated: '{{target}} makes an effort to win you over. Deal signed, and improved.'
+    resultNoDeal: 'The brands find your demands too high and back off. No deal this time.'
+
+  shoot:
+    title: The commercial shoot
+    text: 'A day of shooting for a {{brand}} commercial. Cameras, makeup, and fifteen takes for a single line.'
+    options:
+      a:
+        label: Give it everything, all day long
+        result: The ad is a hit. The brand is thrilled, your legs a little less.
+      b:
+        label: Do the bare minimum
+        result: The brand notices your lack of enthusiasm.
+      c:
+        label: Improvise a legendary line
+        success: Your line goes viral. The brand wants more.
+        failure: The improvisation falls flat. The scene is cut in editing.
+      d:
+        label: Cancel to get some rest
+        result: You recover. The brand, however, does not forget.
+
+  signature_launch:
+    title: Your signature shoe
+    text: "It's the big day: your very own shoe with {{signatureBrand}} hits the stores. Which colorway for the first release?"
+    options:
+      a:
+        label: A colorway paying tribute to your hometown
+        result: Your neighborhood lines up outside the stores. Your family cries with pride.
+      b:
+        label: A flashy colorway, impossible to miss
+        result: Sold out within hours. Critics love to hate it.
+      c:
+        label: A shoe built for performance
+        result: Players all over the world adopt it on the playgrounds.
+      d:
+        label: A limited edition for a charity
+        result: A gesture praised everywhere. Your image has never been better.
+
+  poach:
+    title: A rival brand
+    text: 'A competing brand wants to lure you away from {{brand}}. It promises much more, but you will have to pay to break your contract.'
+    options:
+      a:
+        label: Switch shoe brands
+        result: You sign with the competition. The termination fee has to be paid.
+      b:
+        label: Stay loyal
+        result: Your brand appreciates your loyalty and lets everyone know.
+      c:
+        label: Use the offer to renegotiate
+        success: Your brand matches. Your deal is improved.
+        failure: Your brand does not appreciate the blackmail.
+      d:
+        label: Let it go
+        result: You stay focused on basketball.
+
+  social:
+    title: The sponsored post
+    text: '{{brand}} expects a post on your social media this week. Your community manager has a few ideas.'
+    options:
+      a:
+        label: Post the photo provided by the brand
+        result: A clean post, a little cold. Contract honored.
+      b:
+        label: Make an authentic video, your way
+        result: Your fans love it. So does the brand.
+      c:
+        label: Go provocative to make some noise
+        result: Millions of views. Brands hate controversy.
+      d:
+        label: Forget to post
+        result: The brand chases you up. Not very professional.
+
+  tabloid:
+    title: Rumors in the press
+    text: 'A gossip site publishes rumors about your private life. The brands are watching how you react.'
+    options:
+      a:
+        label: Deny it publicly
+        success: Your denial is convincing. The story dies down.
+        failure: Your denial rings false. The story grows.
+      b:
+        label: Apologize
+        result: You keep a low profile. The brands breathe again.
+      c:
+        label: Hand the matter to lawyers
+        result: The site takes the article down. It costs a lot, but it is settled.
+      d:
+        label: Ignore it
+        result: Your silence feeds the rumors.
+
+  gala:
+    title: The charity gala
+    text: 'An invitation to a big charity gala. Sponsors, celebrities and executives will be there.'
+    options:
+      a:
+        label: Make a large donation
+        result: Your donation makes the headlines. Your image soars.
+      b:
+        label: Make an appearance
+        result: A nice evening, a few photos.
+      c:
+        label: Use it to talk business
+        success: Your main sponsor improves your deal.
+        failure: You overdo it. People find you self-interested.
+      d:
+        label: Stay home
+        result: A quiet evening.

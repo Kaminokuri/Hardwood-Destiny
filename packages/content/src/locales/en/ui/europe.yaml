@@ -1,0 +1,86 @@
+# European path: leagues, academy, seasons and career in Europe.
+# European leagues (professional leagues take their name from the names pack).
+leagues:
+  fr_u15: U15 Regional
+  fr_u15_elite: U15 Elite
+  fr_u18: U18 Regional
+  fr_u18_elite: U18 Elite
+  fr_nm3: NM3
+  fr_nm2: NM2
+  fr_espoirs: Espoirs Elite
+
+# French youth path: club choice (age 14) and the crossroads (age 15).
+formation:
+  kinds:
+    home_club: Your hometown club
+    top_club: The region's big club
+    pole: Pôle Espoirs
+    u15_elite: U15 Elite
+  details:
+    home_club: U15 Regional · your friends, playing time
+    top_club: U15 Regional · more competition, higher level
+    pole: Boarding school and daily training · your club at weekends
+    u15_elite: Academy of a professional club
+  locked: Level too low
+  offers:
+    insep: Pôle France (INSEP)
+    insepDetail: NM1 against adults · baccalauréat · the best coaching in the country
+    academyDetail: 'Aspirant agreement · {{amount}} per year · U18 Elite'
+    prep_school: Prep school in the United States
+    prepDetail: Full scholarship · American high school
+    trials: Try out at an academy
+    trialsDetail: 'Nobody called you: up to you to get noticed'
+    stay: 'Stay at {{club}}'
+    stayDetail: Playing time, freedom, your friends
+  # Contract offers in Europe.
+  euro:
+    proDetail: 'Pro contract · {{amount}} per year · {{count}} seasons · {{league}}'
+    stagiaireDetail: 'Trainee agreement · Espoirs Elite · {{amount}} per year'
+    ncaaTitle: College scholarship in the United States
+    ncaaGeneric: an American university
+    amateurDetail: 'Amateur seniors · {{league}}'
+    stayEspoirs: 'Stay in the Espoirs at {{club}}'
+    stayEspoirsDetail: One more season to mature at the academy
+    stayPro: 'Extend at {{club}}'
+    loanTitle: 'Loan · {{club}}'
+    loanDetail: 'A season as a starter in {{league}}, then back to your club'
+    stayLoan: 'Stay at {{club}} and earn your spot'
+    stayLoanDetail: 'No loan: you fight for minutes in practice'
+    loanBadge: Playing time
+    formationClub: Academy club
+    retire: Retire
+    retireDetail: Hang up your sneakers at the end of the season
+    nbaDetail: NBA contract · your club collects its buyout
+  context: '{{club}} · {{league}} · {{role}} · age {{age}}'
+  contextPreseason: '{{club}} · {{season}} season · age {{age}}'
+
+# European season: standings, playoffs, European cup.
+euroSeason:
+  rank: 'Finished #{{rank}} in the regular season'
+  champion: 'Champion · {{league}}!'
+  eliminated: 'Knocked out in the {{round}}'
+  missed: Did not make the playoffs
+  rounds:
+    '1': quarter-final
+    '2': semi-final
+    '3': final
+  cup:
+    groups: 'Knocked out in the group stage'
+    playoffs: 'Knocked out in the playoffs'
+    semi: 'Knocked out at the Final Four'
+    final: 'Finalist'
+    champion: 'Winner!'
+  cupLine: '{{cup}}: {{result}}'
+  cupStats: '{{pts}} pts, {{reb}} reb, {{ast}} ast in {{games}} games'
+
+euroPanel:
+  title: Career in Europe
+  club: Club
+  loanFrom: 'On loan from {{club}}'
+  contract: Contract
+  seasons: Pro seasons
+  kinds:
+    amateur: Amateur license
+    aspirant: Aspirant agreement
+    stagiaire: Trainee agreement
+    pro: Professional contract
