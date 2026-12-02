@@ -21,7 +21,7 @@ import {
 import type { TFunction } from 'i18next';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { cardEmoji } from '../lib/emoji';
+import { NATURE_EMOJI, cardEmoji } from '../lib/emoji';
 import { TeamLogo } from '../components/TeamLogo';
 import { ContractFacts } from '../components/ContractFacts';
 import { ChoiceList, type ChoiceOption } from '../components/ChoiceList';
@@ -392,7 +392,9 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
   const convocation = event.options.some((o) => o.effects.some((e) => 'nationalTeam' in e));
 
   return (
-    <section className={`turn turn-card ${board ? 'is-moment' : ''}`}>
+    <section
+      className={`turn turn-card ${board ? 'is-moment' : ''} ${event.dynamic === 'nature' ? 'is-nature' : ''}`}
+    >
       {board && <MomentBoardView board={board} />}
       {state.pending?.sequelOf && (
         <p className="sequel-line">
@@ -483,7 +485,7 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
             return {
               id: o.id,
               prefix: o.id.toUpperCase(),
-              title: t(`natures.${o.nature}.name`),
+              title: `${NATURE_EMOJI[o.nature] ?? ''} ${t(`natures.${o.nature}.name`)}`.trim(),
               description: t(`natures.${o.nature}.pitch`),
               extra: (
                 <span className="nature-lines">

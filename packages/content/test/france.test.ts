@@ -35,7 +35,12 @@ const start = (seed: string, talent = 0): GameState => {
   for (const id of Object.keys(s.player.attributes) as (keyof typeof s.player.attributes)[]) {
     s.player.attributes[id] = Math.min(99, s.player.attributes[id] + talent);
   }
-  return prepareTurn(s, content);
+  // La nature (2.14) se choisit au tout premier tour : on la passe pour arriver au club.
+  const first = prepareTurn(s, content);
+  const view = getTurnView(first, content);
+  return view.kind === 'event' && view.event.id === 'nature.choice'
+    ? acknowledgeOutcome(choose(first, content, 'a'))
+    : first;
 };
 
 /** Joue jusqu'au carrefour des 15 ans (choix « pick » au premier tour, puis la 1re option jouable). */
@@ -72,6 +77,19 @@ function cross(state: GameState, kind: string): GameState {
 }
 
 describe('France : saison des 14 ans', () => {
+  it('commence par la nature, hors du temps (2.14)', () => {
+    const s = prepareTurn(
+      newGame({ setup, seed: 'FR-0', gameVersion: 'test', now: '2026-10-04T00:00:00.000Z' }),
+      content,
+    );
+    const view = getTurnView(s, content);
+    expect(view.kind === 'event' && view.event.id).toBe('nature.choice');
+    const after = acknowledgeOutcome(choose(s, content, 'b'));
+    expect(after.personality.nature).toBe('grinder');
+    expect(after.clock.stepIndex).toBe(s.clock.stepIndex);
+    expect(after.clock.turnInStep).toBe(s.clock.turnInStep);
+  });
+
   it('commence par le choix du club, puis le premier entraînement', () => {
     const s = start('FR-1');
     const view = getTurnView(s, content);
@@ -86,13 +104,7 @@ describe('France : saison des 14 ans', () => {
     expect(view.options[0]!.youthClub!.clubId).toBe('am.idf.saint-denis');
     const next = acknowledgeOutcome(choose(s, content, 'b'));
     expect(next.europe!.clubId).toBe('am.idf.paris');
-    // Le premier vrai match (2.12) : la nature se choisit hors du temps, juste après.
-    const nature = getTurnView(next, content);
-    expect(nature.kind === 'event' && nature.event.id).toBe('nature.choice');
-    const afterNature = acknowledgeOutcome(choose(next, content, 'a'));
-    expect(afterNature.clock.stepIndex).toBe(next.clock.stepIndex);
-    expect(afterNature.clock.turnInStep).toBe(next.clock.turnInStep);
-    const second = getTurnView(afterNature, content);
+    const second = getTurnView(next, content);
     expect(second.kind === 'event' && second.event.id).toBe('fy.first_training');
   });
 

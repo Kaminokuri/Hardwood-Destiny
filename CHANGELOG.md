@@ -14,9 +14,14 @@ La refonte des cartes et des choix, sur le principe des meilleurs jeux de carri�
 - **Le bilan de saison devient sa propre carte**, après le résultat du choix (« Continuer »), sans second cadre ni détail des matchs.
 - **Mercato en lignes compactes** (remplace les cartes en grille de la 2.14.0-broly.1). Chaque offre montre le club avec son logo et sa ligue, l'ambition de l'équipe et les clauses en pastilles, puis « salaire par an · durée, jusqu'en … » et le rôle prévu. La prolongation porte l'étiquette « Prolonger ».
 - **Changement d'équipe sans annonce** : la fenêtre plein écran disparaît. La ligne du club s'illumine un instant dans la fiche du joueur.
+- **Ta nature se choisit au tout premier tour** (2.14.0-broly.3), avant le lycée ou le club, toujours hors du temps. Les quatre natures s'affichent l'une sous l'autre, chacune avec son emoji (🎯 la gâchette, 🧱 le besogneux, 🧭 le général, 🌟 le soliste), ce qu'elle sert et ce qu'elle coûte.
+- **L'argent de chaque tour reste en coulisses** : le détail « Argent ce tour-ci » disparaît, et la pastille d'argent ne montre plus que ce que le choix rapporte ou coûte (prix, gain, perte), pas l'argent de poche ni le salaire.
+- L'événement du prof mentor (lycée) demande une relation avec les profs de 12 au lieu de 15 : l'avant-saison, souvent jouée en coulisses, ne lui laissait presque plus de place.
 
 ### Corrigé
 
+- Un « −1 Discipline » apparaissait dès le premier choix : le lent retour de la discipline vers 50 reste en coulisses, seule une discipline bougée par le choix lui-même s'affiche.
+- L'offre surprise des recruteurs reste tirée au premier vrai choix de la carrière, après celui de la nature.
 - Une progression négative s'affichait « +-1 » (par exemple « Finition +-1 ») : elle s'affiche désormais « -1 ».
 
 ## [2.13.0] « Karin » — 2026-12-02

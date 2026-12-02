@@ -13,7 +13,6 @@ import { brandName, teamDisplayName } from '@hd/data';
 import { formatMoney, formatMoneyDelta } from '../lib/money';
 import { DraftResultLine } from './DraftResultLine';
 import { useGrade } from '../hooks/grade';
-import { useLedgerLabel } from '../hooks/ledger';
 import { useQuietFocus } from '../hooks/useQuietFocus';
 import { useSchoolName } from '../hooks/useSchoolName';
 import { useCollegeName } from '../hooks/useCollegeName';
@@ -49,7 +48,6 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
   };
   const schoolName = useSchoolName(state);
   const grade = useGrade(state);
-  const ledgerLabel = useLedgerLabel(state);
   const continueRef = useQuietFocus<HTMLButtonElement>();
   const collegeName = useCollegeName();
   const clubName = useClubName();
@@ -162,7 +160,11 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
     outcome.success !== null && check
       ? Object.entries(check.attributes).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))[0]?.[0]
       : undefined;
-  const money = outcome.money && outcome.money.delta !== 0 ? outcome.money.delta : 0;
+  // Argent (2.14) : seulement ce que le choix lui-même rapporte ou coûte (prix, gain, perte) ;
+  // l'argent de poche, le salaire et les abonnements de chaque tour restent en coulisses.
+  const money = (outcome.money?.entries ?? [])
+    .filter((e) => /^(cost|gain|loss):|^event$|^ten_day$/.test(e.label))
+    .reduce((sum, e) => sum + e.amount, 0);
   // Pas de « Réussite » ni d'« Échec » affichés (2.14) : le cadre prend la couleur du bilan des
   // effets (doré s'il est bon, rouge s'il est mauvais, sarcelle s'il est partagé).
   const momentWin = outcome.moment ? outcome.games?.find((g) => g.featured)?.win : undefined;
@@ -368,21 +370,6 @@ export function OutcomeView({ state, outcome, event, onContinue }: OutcomeViewPr
             </li>
           )}
         </ul>
-      )}
-      {outcome.money?.entries && outcome.money.entries.length > 0 && (
-        <details className="money-details">
-          <summary className="panel-subtitle">{t('finances.turnDetails')}</summary>
-          <ul className="ledger">
-            {outcome.money.entries.map((entry, i) => (
-              <li key={i}>
-                <span>{ledgerLabel(entry)}</span>
-                <span className={entry.amount >= 0 ? 'is-positive' : 'is-danger'}>
-                  {formatMoneyDelta(entry.amount, currencyOf(state.finances))}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </details>
       )}
       {!outcome.seasonSummary && outcome.games && outcome.games.length > 0 && (
         <WeekRecap state={state} games={outcome.games} />

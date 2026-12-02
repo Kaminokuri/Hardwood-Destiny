@@ -26,6 +26,7 @@ import { useSchoolName } from '../hooks/useSchoolName';
 import { flagEmoji } from '../lib/flags';
 import { formatMoney, formatNumber } from '../lib/money';
 import { formatDecimal } from '../lib/locale';
+import { NATURE_EMOJI } from '../lib/emoji';
 import { TeamLogo } from './TeamLogo';
 import { ValueChart, type ValuePoint } from './ValueChart';
 
@@ -226,6 +227,7 @@ export function PlayerCard({ state }: { state: GameState }) {
           </span>
           {state.personality.nature ? (
             <span className="player-card-chip is-nature">
+              {NATURE_EMOJI[state.personality.nature]}{' '}
               {t(`natures.${state.personality.nature}.name`)}
             </span>
           ) : (

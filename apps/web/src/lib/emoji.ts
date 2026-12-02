@@ -146,3 +146,11 @@ export function cardEmoji(event: {
   if (event.dynamic && DYNAMIC_EMOJI[event.dynamic]) return DYNAMIC_EMOJI[event.dynamic]!;
   return SCENE_EMOJI[event.scene?.location ?? ''] ?? '🏀';
 }
+
+/** Natures du joueur (2.12), choisies au tout premier tour. */
+export const NATURE_EMOJI: Record<string, string> = {
+  gunslinger: '🎯',
+  grinder: '🧱',
+  floor_general: '🧭',
+  soloist: '🌟',
+};

@@ -806,3 +806,8 @@
   border-color: #b9a5e8;
   text-transform: uppercase;
 }
+
+/* Choix de la nature (2.14) : au tout premier tour, les quatre natures l'une sous l'autre. */
+.turn-card.is-nature .choices {
+  grid-template-columns: 1fr;
+}

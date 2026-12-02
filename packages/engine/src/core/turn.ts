@@ -1414,7 +1414,8 @@ export function choose(state: GameState, content: ContentPack, optionId: string)
     ...(playStyle ? { playStyle } : {}),
     ...(spirit ? { spirit } : {}),
     ...(view.event.dynamic === 'nature' && optionView.nature ? { nature: optionView.nature } : {}),
-    ...(Math.round(next.personality.discipline) !== Math.round(disciplineBefore)
+    // Le retour lent vers 50 reste en coulisses : seule une discipline bougée par le choix s'affiche.
+    ...(character && Math.round(next.personality.discipline) !== Math.round(disciplineBefore)
       ? {
           discipline: {
             before: Math.round(disciplineBefore),

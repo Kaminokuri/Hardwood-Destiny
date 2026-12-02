@@ -3,8 +3,8 @@
 
 - id: nature.choice
   phase: [high_school, ncaa, draft, g_league, nba, fr_youth, euro_pro]
-  # Après le tout premier choix (lycée ou club de la saison) : le premier vrai match.
-  when: { minTurn: 1, notFlags: [nature_chosen] }
+  # Tout premier choix de la carrière (2.14), avant le lycée ou le club de la saison.
+  when: { notFlags: [nature_chosen] }
   weight: 100000
   once: true
   dynamic: nature
