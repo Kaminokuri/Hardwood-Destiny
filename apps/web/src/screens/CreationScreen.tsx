@@ -291,40 +291,67 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
       )}
 
       {current === 'recap' && (
-        <section className="panel recap">
-          <div className="recap-name">
-            <h3>
-              {identity.firstName} <strong>{identity.lastName}</strong>
-            </h3>
-            <DiceButton label={t('creation.recap.rerollName')} onClick={randomize.recap} />
-          </div>
-          <p className="notice">
-            {flagEmoji(choices.nationality)}{' '}
-            {t('creation.recap.born', { city: birthCity, region: birthRegion })} ·{' '}
-            {t(`hand.${identity.hand}`)}
-          </p>
-          <dl className="profile-facts">
-            <dt>{t('creation.steps.position')}</dt>
-            <dd>
-              {choices.position} · {t(`positions.${choices.position}.short`)}
-            </dd>
-            <dt>{t('creation.steps.origin')}</dt>
-            <dd>{t(`origins.${choices.origin}.label`)}</dd>
-            <dt>{t('creation.steps.adolescence')}</dt>
-            <dd>{t(`adolescences.${choices.adolescence}.label`)}</dd>
-            <dt>{t('creation.steps.entourage')}</dt>
-            <dd>{nt(`entourages.${choices.entourage}.label`)}</dd>
-            <dt>{t('creation.steps.dream')}</dt>
-            <dd>
-              {t(`dreams.${choices.dream}.label`)} ·{' '}
-              {choices.dream && t('creation.dream.stake', { points: DREAMS[choices.dream].stake })}
-            </dd>
-          </dl>
-          <div className="actions">
-            <button type="button" className="button" disabled={!complete} onClick={start}>
-              {t('creation.start')}
-            </button>
-          </div>
+        <section className="recap-card">
+          <header className="recap-head">
+            <div className="recap-identity">
+              <span className="recap-kicker">
+                {flagEmoji(choices.nationality)} {t(`geo:countries.${choices.nationality}`)}
+              </span>
+              <h3 className="recap-player">
+                {identity.firstName} <strong>{identity.lastName}</strong>
+              </h3>
+              <p className="recap-born">
+                {t('creation.recap.born', { city: birthCity, region: birthRegion })} ·{' '}
+                {t(`hand.${identity.hand}`)}
+              </p>
+              <button type="button" className="recap-rename" onClick={randomize.recap}>
+                {t('creation.recap.rerollName')}
+              </button>
+            </div>
+            {choices.position && (
+              <div className="recap-position">
+                <strong>{choices.position}</strong>
+                <span>{t(`positions.${choices.position}.short`)}</span>
+              </div>
+            )}
+          </header>
+
+          {choices.position && choices.origin && (
+            <dl className="recap-values">
+              {[...SUMMARY_IDS, 'reputation' as const].map((id) => (
+                <div key={id}>
+                  <dd>{originPreview(choices.position!, choices.origin!)[id]}</dd>
+                  <dt>{t(`creation.summary.${id}`)}</dt>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          <ul className="recap-choices">
+            <li>
+              <span>{t('creation.steps.origin')}</span>
+              <strong>{t(`origins.${choices.origin}.label`)}</strong>
+            </li>
+            <li>
+              <span>{t('creation.steps.adolescence')}</span>
+              <strong>{t(`adolescences.${choices.adolescence}.label`)}</strong>
+            </li>
+            <li>
+              <span>{t('creation.steps.entourage')}</span>
+              <strong>{nt(`entourages.${choices.entourage}.label`)}</strong>
+            </li>
+            {choices.dream && (
+              <li className="is-dream">
+                <span>{t('creation.steps.dream')}</span>
+                <strong>{t(`dreams.${choices.dream}.label`)}</strong>
+                <em>{t('creation.dream.stake', { points: DREAMS[choices.dream].stake })}</em>
+              </li>
+            )}
+          </ul>
+
+          <button type="button" className="button recap-start" disabled={!complete} onClick={start}>
+            {t('creation.start')}
+          </button>
         </section>
       )}
     </main>
