@@ -3,24 +3,24 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
-## [Non publié] « Broly »
+## [2.14.0] « Baba la voyante » — 2026-12-02
 
 La refonte des cartes et des choix, sur le principe des meilleurs jeux de carrière en choix, adaptée au basket.
 
 ### Modifié
 
-- **Plus de « Réussite » ni d'« Échec »** (2.14.0-broly.2) : le test d'un choix reste caché. Le cadre du résultat prend la couleur du bilan des effets (doré s'il est bon, rouge s'il est mauvais, sarcelle s'il est partagé), et une ligne dit ce qui a pesé : ta nature (« Lumière : à contre-nature, ça a pesé contre toi. ») ou la qualité clé du test (« Sang-froid : ça a pesé. »).
+- **Plus de « Réussite » ni d'« Échec »** : le test d'un choix reste caché. Le cadre du résultat prend la couleur du bilan des effets (doré s'il est bon, rouge s'il est mauvais, sarcelle s'il est partagé), et une ligne dit ce qui a pesé : ta nature (« Lumière : à contre-nature, ça a pesé contre toi. ») ou la qualité clé du test (« Sang-froid : ça a pesé. »).
 - **Carte d'événement épurée** : un emoji de thème au-dessus du titre (lieu de la scène, mercato, moment décisif…), le texte, puis les choix. La ligne de contexte disparaît et l'objectif du coach passe dans la fiche du joueur.
 - **Le bilan de saison devient sa propre carte**, après le résultat du choix (« Continuer »), sans second cadre ni détail des matchs.
-- **Mercato en lignes compactes** (remplace les cartes en grille de la 2.14.0-broly.1). Chaque offre montre le club avec son logo et sa ligue, l'ambition de l'équipe et les clauses en pastilles, puis « salaire par an · durée, jusqu'en … » et le rôle prévu. La prolongation porte l'étiquette « Prolonger ».
+- **Mercato en lignes compactes**. Chaque offre montre le club avec son logo et sa ligue, l'ambition de l'équipe et les clauses en pastilles, puis « salaire par an · durée, jusqu'en … » et le rôle prévu. La prolongation porte l'étiquette « Prolonger ».
 - **Changement d'équipe sans annonce** : la fenêtre plein écran disparaît. La ligne du club s'illumine un instant dans la fiche du joueur.
-- **Ta nature se choisit au tout premier tour** (2.14.0-broly.3), avant le lycée ou le club, toujours hors du temps. Les quatre natures s'affichent l'une sous l'autre, chacune avec son emoji (🎯 la gâchette, 🧱 le besogneux, 🧭 le général, 🌟 le soliste), ce qu'elle sert et ce qu'elle coûte.
+- **Ta nature se choisit au tout premier tour**, avant le lycée ou le club, toujours hors du temps. Les quatre natures s'affichent l'une sous l'autre, chacune avec son emoji (🎯 la gâchette, 🧱 le besogneux, 🧭 le général, 🌟 le soliste), ce qu'elle sert et ce qu'elle coûte.
 - **L'argent de chaque tour reste en coulisses** : le détail « Argent ce tour-ci » disparaît, et la pastille d'argent ne montre plus que ce que le choix rapporte ou coûte (prix, gain, perte), pas l'argent de poche ni le salaire.
 - L'événement du prof mentor (lycée) demande une relation avec les profs de 12 au lieu de 15 : l'avant-saison, souvent jouée en coulisses, ne lui laissait presque plus de place.
 
 ### Ajouté
 
-- **Mention d'inspiration** (2.14.0-broly.4) : le pied de page indique que le jeu est inspiré du jeu de football Destiny Eleven, adapté au basket (lien vers son site), en français et en anglais. Le README le précise aussi : seule l'idée d'une carrière racontée en choix est reprise, tout le reste (code, textes, graphismes, données, réglages) est propre à Hardwood Destiny.
+- **Mention d'inspiration** : le pied de page indique que le jeu est inspiré du jeu de football Destiny Eleven, adapté au basket (lien vers son site), en français et en anglais. Le README le précise aussi : seule l'idée d'une carrière racontée en choix est reprise, tout le reste (code, textes, graphismes, données, réglages) est propre à Hardwood Destiny.
 - **Nouveau README**, avec des captures d'écran du jeu prises automatiquement : `pnpm screenshots` joue une carrière reproductible (hasard et date fixés) dans un navigateur et photographie chaque type d'écran ; une automatisation GitHub les refait à chaque envoi sur `main` et `develop`, et les enregistre si elles ont changé.
 
 ### Retiré
