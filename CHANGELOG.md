@@ -3,6 +3,16 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
+## [Non publié] « Broly »
+
+Des offres de contrat qui se lisent d'un coup d'œil.
+
+### Modifié
+
+- **Les offres de contrat deviennent des cartes** (2.14.0-broly.1), en NBA comme en Europe. Chaque carte montre le logo et le nom du club, sa ligue (ou le type de contrat en NBA), puis trois cases : le salaire par an, la durée (« 2 saisons, jusqu'en 2048 ») et le rôle prévu dans l'effectif. Viennent ensuite des pastilles : l'ambition de l'équipe (prétendant au titre, équipe de playoffs, en reconstruction), le club formateur, la clause de sortie ou la clause NBA, et un contrat NBA non garanti.
+- La prolongation dans ton club affiche aussi ton rôle prévu.
+- En Europe, l'ambition d'un club se calcule face à la moyenne de sa ligue : nettement au-dessus pour un prétendant, au-dessus pour une équipe de playoffs.
+
 ## [2.13.0] « Karin » — 2026-12-02
 
 Un rythme plus rapide : une saison se joue en un ou deux événements, puis le bilan.

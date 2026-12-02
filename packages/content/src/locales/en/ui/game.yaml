@@ -363,3 +363,17 @@ spirits:
   ego: Ego
   with: '{{spirit}}: that is you all over, and it showed.'
   against: '{{spirit}}: against your nature, and it cost you.'
+
+# Contract offer cards (2.14).
+contract:
+  salary: Salary
+  perYear: per year
+  length: Length
+  seasons_one: '{{count}} season'
+  seasons_other: '{{count}} seasons'
+  until: 'through {{year}}'
+  role: Planned role
+  notGuaranteed: Not guaranteed
+  guaranteed: Guaranteed
+  nbaOut: NBA out clause
+  buyout: 'Buyout: {{amount}}'

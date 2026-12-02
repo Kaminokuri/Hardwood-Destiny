@@ -23,6 +23,7 @@ import type { TFunction } from 'i18next';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TeamLogo } from '../components/TeamLogo';
+import { ContractFacts } from '../components/ContractFacts';
 import { ChoiceList, type ChoiceOption } from '../components/ChoiceList';
 import { ProfileBars } from '../components/ProfileBars';
 import { formatMoney, formatNumber } from '../lib/money';
@@ -104,6 +105,8 @@ function offerOption(
   id: OptionView['id'],
   offer: FreeAgencyOffer,
   t: TFunction,
+  role?: OptionView['plannedRole'],
+  outlook?: OptionView['outlook'],
 ): ChoiceOption<OptionView['id']> {
   if (!offer.contract) {
     const exit = offer.exit ?? 'overseas';
@@ -115,17 +118,24 @@ function offerOption(
     };
   }
   const { contract } = offer;
+  // Carte de contrat (2.14) : salaire, durée, rôle prévu, ambition de l'équipe.
   return {
     id,
     prefix: id.toUpperCase(),
     title: teamDisplayName(contract.teamId),
     icon: <TeamLogo id={contract.teamId} label={teamDisplayName(contract.teamId)} size="sm" />,
-    description: `${t(`pro.kinds.${contract.kind}`)} · ${t('pro.offerDetail', {
-      amount: formatMoney(contract.salary),
-      count: contract.years,
-    })}`,
-    badge: t(`pro.ambition.${teamAmbition(offer.teamStrength)}`),
-    badgeTone: teamAmbition(offer.teamStrength) === 'contender' ? 'favorable' : undefined,
+    description: t(`pro.kinds.${contract.kind}`),
+    extra: (
+      <ContractFacts
+        salary={contract.salary}
+        currency="USD"
+        years={contract.years}
+        startSeason={contract.startSeason}
+        role={role}
+        outlook={outlook ?? teamAmbition(offer.teamStrength)}
+        tags={contract.guaranteed ? [] : [{ label: t('contract.notGuaranteed'), tone: 'bad' }]}
+      />
+    ),
   };
 }
 
@@ -519,7 +529,7 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
               description: college ? `${college.mascot} · ${t(`tiers.${o.commit}`)}` : undefined,
             };
           }
-          if (o.offer) return withRole(offerOption(o.id, o.offer, t), o.plannedRole);
+          if (o.offer) return offerOption(o.id, o.offer, t, o.plannedRole, o.outlook);
           if (o.nature) {
             // Nature (2.12) : ce qu'elle sert, ce qu'elle coûte.
             const { favors, costs } = NATURE_AFFINITY[o.nature];
@@ -554,22 +564,51 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
           }
           if (o.youthClub) return youthClubOption(o.id, o.youthClub, o.available, clubName, t);
           if (o.euroOffer) {
-            return withRole(
-              euroOption(
-                o.id,
-                o.euroOffer,
-                state.europe?.formationClubId,
-                {
-                  clubName,
-                  leagueName,
-                  collegeName,
-                  clubLeague: (id) => (id ? leagueOf(worldOf(state), id) : undefined),
-                },
-                t,
-                view.event.dynamic === 'loan_offers',
-              ),
-              o.plannedRole,
+            const offer = o.euroOffer;
+            const loan = view.event.dynamic === 'loan_offers';
+            const clubLeague = (id: string | undefined) =>
+              id ? leagueOf(worldOf(state), id) : undefined;
+            const option = euroOption(
+              o.id,
+              offer,
+              state.europe?.formationClubId,
+              { clubName, leagueName, collegeName, clubLeague },
+              t,
+              loan,
             );
+            // Carte de contrat (2.14) : contrat pro, convention stagiaire ou prolongation.
+            const contract = offer.contract;
+            const withContract =
+              contract &&
+              (offer.kind === 'pro' ||
+                offer.kind === 'stagiaire' ||
+                (offer.kind === 'stay' && offer.level !== 'espoirs' && !loan));
+            if (!withContract) return withRole(option, o.plannedRole);
+            const tags: { label: string; tone?: 'good' | 'bad' }[] = [];
+            if (offer.clubId && offer.clubId === state.europe?.formationClubId)
+              tags.push({ label: t('formation.euro.formationClub'), tone: 'good' });
+            if (contract.nbaOut) tags.push({ label: t('contract.nbaOut'), tone: 'good' });
+            else if (contract.buyout)
+              tags.push({
+                label: t('contract.buyout', { amount: formatMoney(contract.buyout, 'EUR') }),
+              });
+            return {
+              ...option,
+              badge: undefined,
+              badgeTone: undefined,
+              description: leagueName(clubLeague(offer.clubId)),
+              extra: (
+                <ContractFacts
+                  salary={contract.salary}
+                  currency="EUR"
+                  years={contract.years}
+                  startSeason={contract.startSeason}
+                  role={o.plannedRole}
+                  outlook={o.outlook}
+                  tags={tags}
+                />
+              ),
+            };
           }
           if (o.academyOffer) {
             return academyOption(o.id, o.academyOffer, { clubName, schoolName }, t);

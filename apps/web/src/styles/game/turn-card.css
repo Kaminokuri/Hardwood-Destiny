@@ -669,3 +669,102 @@
   text-align: center;
   font-size: 0.75rem;
 }
+
+/* Offres de contrat (2.14) : salaire, durée et rôle prévu en cases, ambition et clauses en
+   pastilles. */
+.contract-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.contract-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 6px;
+}
+
+.contract-fact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  background: #f6ede6;
+}
+
+.contract-fact small {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--card-ink-soft);
+}
+
+.contract-fact strong {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--card-ink);
+}
+
+.contract-fact em {
+  font-style: normal;
+  font-size: 0.72rem;
+  color: var(--card-ink-soft);
+}
+
+.contract-fact.role-star strong {
+  color: #8a6400;
+}
+
+.contract-fact.role-starter strong {
+  color: #2f7d4f;
+}
+
+.contract-fact.role-rotation strong {
+  color: #2b4c8c;
+}
+
+.contract-fact.role-bench strong {
+  color: #b23a3a;
+}
+
+.contract-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.contract-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 1px 10px;
+  border: 1.5px solid #ddd3ca;
+  color: var(--card-ink-soft);
+}
+
+.contract-tag.outlook-contender,
+.contract-tag.is-good {
+  color: #2f7d4f;
+  background: #eaf7ef;
+  border-color: #8fd0a8;
+}
+
+.contract-tag.outlook-playoff {
+  color: #2b4c8c;
+  background: #eaf0fb;
+  border-color: #9fb6e3;
+}
+
+.contract-tag.outlook-rebuilding,
+.contract-tag.is-bad {
+  color: #b23a3a;
+  background: #fcefef;
+  border-color: #e7a3a3;
+}

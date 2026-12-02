@@ -363,3 +363,17 @@ spirits:
   ego: Ego
   with: "{{spirit}} : c'est tout toi, et ça a pesé."
   against: '{{spirit}} : à contre-nature, ça a pesé contre toi.'
+
+# Cartes des offres de contrat (2.14).
+contract:
+  salary: Salaire
+  perYear: par an
+  length: Durée
+  seasons_one: '{{count}} saison'
+  seasons_other: '{{count}} saisons'
+  until: "jusqu'en {{year}}"
+  role: Rôle prévu
+  notGuaranteed: Non garanti
+  guaranteed: Garanti
+  nbaOut: Clause de sortie NBA
+  buyout: 'Clause de sortie : {{amount}}'

@@ -26,14 +26,17 @@ graphique d'un autre jeu n'est réutilisé.
 Décisions : deux à quatre choix par saison (le reste est simulé), des traits au plus fort impact
 possible, une liste de toutes les carrières jouées (chacune conservée ou effacée).
 
-| Statut | Version | Nom            | Contenu                                                                                                                                                                                                                                                                                                               |
-| ------ | ------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ✅     | 2.4     | Colonel Silver | La nouvelle création : thème « Parquet », sous-titre à chaque étape, postes en grandes cartes, origine en parcours de vie avec 5 valeurs, adolescence, entourage aux suites durables, rêve de gosse avec sa mise, « Les recruteurs t'ont repéré » avec une offre surprise rare                                        |
-| ✅     | 2.5     | Général White  | Le nouvel écran de jeu : deux colonnes, carte joueur repliable (note et progression, étoiles, équipe et rôle, valeurs, forme et moral, palmarès, frise, valeur marchande et sa courbe), trois formats de choix, résultats épurés (cadre doré, rouge ou sarcelle, pastilles, « … a pesé »)                             |
-| ✅     | 2.6     | Murasaki       | Le rythme : deux à quatre choix par saison, saison simulée d'un bloc, nouveau bilan (quatre cases, équipe et objectif, compétitions dépliables) ; défi du jour et duel au même rythme                                                                                                                                 |
-| ✅     | 2.7     | Hatchan        | La personnalité : tempérament, traits gagnés au plus fort impact (tests, événements, offres, sponsors, score), identité de jeu vers 21 ans, valeurs de vie (discipline, relation avec le coach, vestiaire)                                                                                                            |
-| ✅     | 2.8     | Général Blue   | Les grands moments : moments décisifs (dernière possession, lancers francs, stop défensif), bilan de saison enrichi (reste du monde, rang dans les courses aux récompenses, « Autour de toi », reportés de la 2.6), cartes du mercato avec rôle prévu, suites signalées, événements de club, de blessure et insolites |
-| ✅     | 2.9     | Arale          | Le vestiaire des légendes, la liste de toutes les carrières (remplace la galerie) : tri, rang, partager, comparer, épingler, effacer ; fiche détaillée avec tableau saison par saison et traits                                                                                                                       |
+| Statut | Version | Nom             | Contenu                                                                                                                                                                                                                                                                                                               |
+| ------ | ------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ✅     | 2.4     | Colonel Silver  | La nouvelle création : thème « Parquet », sous-titre à chaque étape, postes en grandes cartes, origine en parcours de vie avec 5 valeurs, adolescence, entourage aux suites durables, rêve de gosse avec sa mise, « Les recruteurs t'ont repéré » avec une offre surprise rare                                        |
+| ✅     | 2.5     | Général White   | Le nouvel écran de jeu : deux colonnes, carte joueur repliable (note et progression, étoiles, équipe et rôle, valeurs, forme et moral, palmarès, frise, valeur marchande et sa courbe), trois formats de choix, résultats épurés (cadre doré, rouge ou sarcelle, pastilles, « … a pesé »)                             |
+| ✅     | 2.6     | Murasaki        | Le rythme : deux à quatre choix par saison, saison simulée d'un bloc, nouveau bilan (quatre cases, équipe et objectif, compétitions dépliables) ; défi du jour et duel au même rythme                                                                                                                                 |
+| ✅     | 2.7     | Hatchan         | La personnalité : tempérament, traits gagnés au plus fort impact (tests, événements, offres, sponsors, score), identité de jeu vers 21 ans, valeurs de vie (discipline, relation avec le coach, vestiaire)                                                                                                            |
+| ✅     | 2.8     | Général Blue    | Les grands moments : moments décisifs (dernière possession, lancers francs, stop défensif), bilan de saison enrichi (reste du monde, rang dans les courses aux récompenses, « Autour de toi », reportés de la 2.6), cartes du mercato avec rôle prévu, suites signalées, événements de club, de blessure et insolites |
+| ✅     | 2.9     | Arale           | Le vestiaire des légendes, la liste de toutes les carrières (remplace la galerie) : tri, rang, partager, comparer, épingler, effacer ; fiche détaillée avec tableau saison par saison et traits                                                                                                                       |
+| ✅     | 2.12    | Tao Pai Pai     | Ta nature (choisie au premier vrai match) et l'esprit des choix ; carte de choix compacte                                                                                                                                                                                                                             |
+| ✅     | 2.13    | Karin           | Le rythme : un ou deux événements par saison, puis le bilan (avant-saison facultative, playoffs joués avec la saison)                                                                                                                                                                                                 |
+| 🛠️     | 2.14    | Baba la voyante | Les offres de contrat en cartes : salaire, durée, rôle prévu, ambition de l'équipe, clauses                                                                                                                                                                                                                           |
 
 ### Suite de la refonte (décidée le 2026-12-02)
 
@@ -45,8 +48,8 @@ propres à Hardwood (les probabilités sont validées avant d'être appliquées)
   choix compacte qui tient à l'écran.
 - ✅ **2.13 « Karin »** : rythme plus rapide, un ou deux événements par saison, puis le bilan (avant-saison
   facultative, playoffs joués avec la saison régulière sauf décision ou grand soir).
-- ⏳ Offres de contrat plus parlantes : salaire, durée, niveau de l'équipe et rôle prévu sur des
-  cartes compactes.
+- 🛠️ **2.14 « Baba la voyante »** : offres de contrat en cartes (salaire, durée, rôle prévu, ambition de l'équipe,
+  clauses).
 - ⏳ Tournois internationaux match par match (Coupe du monde, JO, EuroBasket) : chances avant
   chaque match, événement de sélection entre deux tours, finale mise en scène.
 - ⏳ Fin de carrière choisie : le déclin annoncé, raccrocher quand on veut, sinon à un âge limite.
@@ -86,38 +89,38 @@ d'équilibre et une validation.
 
 ### Profondeur (États-Unis et France)
 
-| Statut | Version | Nom             | Contenu                                                                                                                                                                               |
-| ------ | ------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ✅     | 2.3     | Bacterian       | Vrais clubs amateurs pour les 137 villes françaises ; projet réorganisé par pays                                                                                                      |
-| ✅     | 2.10    | Upa             | Recentrage sur la carrière joueur : retrait du Défi du jour et du duel entre amis (quêtes, boutique et badges restent) ; les modes reviendront un par un                              |
-| ✅     | 2.11    | Bora            | Parler au monde : le jeu entièrement en anglais, choix de la langue en haut de l'accueil, barre du haut avec le panneau de profil (vestiaire, badges, quêtes, boutique)               |
-| 📋     | 2.12    | Tao Pai Pai     | Les équipes américaines réelles : vrais lycées publics et catholiques, community colleges et universités de Division II et JUCO, avec leurs logos ; logos des clubs amateurs français |
-| 📋     | 2.13    | Karin           | Dépenses en carrière, récompenses universitaires (All-American, joueur de l'année de conférence, Wooden Award), Skills Challenge, partage depuis la liste des carrières               |
-| 📋     | 2.14    | Baba la voyante | La ligue NBA vivante : population de joueurs simulés, classements, play-in, tableau des playoffs, course au MVP, loterie de la draft, barèmes 2026-27                                 |
-| 📋     | 2.15    | Dracula Man     | Le marché : transferts négociés (destination, clause de non-transfert, date limite), règles de contrat avancées, prêts à l'étranger, vie de sponsor en Europe                         |
-| 📋     | 2.16    | Tenshinhan      | Le corps : blessures détaillées (zone, opération), rééducation jouable, retour après un arrêt de carrière                                                                             |
-| 📋     | 2.17    | Chaozu          | Après les parquets : reconversion jouable (coach, consultant, dirigeant), classement face aux légendes                                                                                |
+| Statut | Version | Nom            | Contenu                                                                                                                                                                               |
+| ------ | ------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ✅     | 2.3     | Bacterian      | Vrais clubs amateurs pour les 137 villes françaises ; projet réorganisé par pays                                                                                                      |
+| ✅     | 2.10    | Upa            | Recentrage sur la carrière joueur : retrait du Défi du jour et du duel entre amis (quêtes, boutique et badges restent) ; les modes reviendront un par un                              |
+| ✅     | 2.11    | Bora           | Parler au monde : le jeu entièrement en anglais, choix de la langue en haut de l'accueil, barre du haut avec le panneau de profil (vestiaire, badges, quêtes, boutique)               |
+| 📋     | 2.15    | Dracula Man    | Les équipes américaines réelles : vrais lycées publics et catholiques, community colleges et universités de Division II et JUCO, avec leurs logos ; logos des clubs amateurs français |
+| 📋     | 2.16    | Tenshinhan     | Dépenses en carrière, récompenses universitaires (All-American, joueur de l'année de conférence, Wooden Award), Skills Challenge, partage depuis la liste des carrières               |
+| 📋     | 2.17    | Chaozu         | La ligue NBA vivante : population de joueurs simulés, classements, play-in, tableau des playoffs, course au MVP, loterie de la draft, barèmes 2026-27                                 |
+| 📋     | 2.18    | Piccolo Daimaô | Le marché : transferts négociés (destination, clause de non-transfert, date limite), règles de contrat avancées, prêts à l'étranger, vie de sponsor en Europe                         |
+| 📋     | 2.19    | Tambourine     | Le corps : blessures détaillées (zone, opération), rééducation jouable, retour après un arrêt de carrière                                                                             |
+| 📋     | 2.20    | Cymbale        | Après les parquets : reconversion jouable (coach, consultant, dirigeant), classement face aux légendes                                                                                |
 
 ### Fondations mondiales
 
-| Statut | Version | Nom            | Contenu                                                                                                                                                                                 |
-| ------ | ------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 📋     | 2.18    | Piccolo Daimaô | Le cadre des nations : moteur générique piloté par les données, États-Unis et France migrés sans changement de jeu, outils d'import, écran des nations, NCAA complète, vraies personnes |
-| 📋     | 2.19    | Tambourine     | Jeu installable sur téléphone depuis le navigateur (la version anglaise est arrivée en 2.11)                                                                                            |
+| Statut | Version | Nom       | Contenu                                                                                                                                                                                 |
+| ------ | ------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 📋     | 2.21    | Yajirobe  | Le cadre des nations : moteur générique piloté par les données, États-Unis et France migrés sans changement de jeu, outils d'import, écran des nations, NCAA complète, vraies personnes |
+| 📋     | 2.22    | Kami-sama | Jeu installable sur téléphone depuis le navigateur (la version anglaise est arrivée en 2.11)                                                                                            |
 
 ### L'Europe, jusqu'à la 3.0
 
 | Statut | Version | Nom          | Nations                                                                                                                                                                            |
 | ------ | ------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 📋     | 2.20    | Cymbale      | Espagne                                                                                                                                                                            |
-| 📋     | 2.21    | Yajirobe     | Serbie, avec la ligue adriatique (ABA)                                                                                                                                             |
-| 📋     | 2.22    | Kami-sama    | Lituanie                                                                                                                                                                           |
-| 📋     | 2.23    | Mr. Popo     | Allemagne                                                                                                                                                                          |
-| 📋     | 2.24    | Piccolo      | Grèce et Turquie                                                                                                                                                                   |
-| 📋     | 2.25    | Raditz       | Italie                                                                                                                                                                             |
-| 📋     | 2.26    | Gohan        | Slovénie, Croatie, Monténégro, Bosnie (ligue adriatique au complet)                                                                                                                |
-| 📋     | 2.27    | Nappa        | Baltique et Europe centrale : Lettonie, Estonie, Pologne, Tchéquie, Hongrie, Slovaquie                                                                                             |
-| 📋     | 2.28    | Vegeta       | Europe de l'Ouest et du Nord : Belgique, Pays-Bas, Luxembourg, Suisse, Autriche, Royaume-Uni, Irlande, pays nordiques, Portugal                                                    |
+| 📋     | 2.23    | Mr. Popo     | Espagne                                                                                                                                                                            |
+| 📋     | 2.24    | Piccolo      | Serbie, avec la ligue adriatique (ABA)                                                                                                                                             |
+| 📋     | 2.25    | Raditz       | Lituanie                                                                                                                                                                           |
+| 📋     | 2.26    | Gohan        | Allemagne                                                                                                                                                                          |
+| 📋     | 2.27    | Nappa        | Grèce et Turquie                                                                                                                                                                   |
+| 📋     | 2.28    | Vegeta       | Italie                                                                                                                                                                             |
+| 📋     | 2.29    | Freezer      | Slovénie, Croatie, Monténégro, Bosnie (ligue adriatique au complet)                                                                                                                |
+| 📋     | 2.30    | Trunks       | Baltique et Europe centrale : Lettonie, Estonie, Pologne, Tchéquie, Hongrie, Slovaquie                                                                                             |
+| 📋     | 2.31    | C-18         | Europe de l'Ouest et du Nord : Belgique, Pays-Bas, Luxembourg, Suisse, Autriche, Royaume-Uni, Irlande, pays nordiques, Portugal                                                    |
 | 📋     | 3.0     | Super Saiyan | Toute l'Europe : nations restantes (Ukraine, Géorgie, Roumanie, Bulgarie, Israël, Macédoine du Nord, Albanie, Kosovo, Chypre…), qualifications de l'EuroBasket, EuroLeague simulée |
 
 ### Les autres continents, jusqu'à la 4.0
