@@ -3,6 +3,22 @@
 Toutes les évolutions notables du jeu sont consignées ici.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de version : [docs/VERSIONING.md](docs/VERSIONING.md).
 
+## [2.11.3] « Bora » — 2026-12-02
+
+Les emojis sont de retour pour habiller le jeu, et les pages du profil sont redessinées.
+
+### Modifié
+
+- **Badges, Quêtes et Boutique ont un nouvel en-tête** : bouton Retour à gauche, titre centré précédé de son emoji (🏅, 🎯, 🛒).
+- **Badges** : la progression et le Platine sont regroupés dans une carte blanche, chaque catégorie a sa propre carte avec son emoji et son compteur en pastille. Un badge débloqué devient doré avec l'emoji de sa catégorie (bleu pour le Platine 💎), un badge à débloquer reste lisible avec un petit cadenas.
+- **Quêtes** : la série s'ouvre sur une flamme 🔥, les sections ont leur emoji (📅 du jour, 🗓️ de la semaine, 👑 légendaire), les récompenses sont en pastilles et le défi légendaire en carte dorée.
+- **Boutique** : les jetons 🪙 et l'introduction tiennent dans une carte, chaque section et chaque avantage a son emoji, les objets sont des cartes claires.
+- **Création** : les cartes d'origine, d'adolescence, d'entourage et de rêve affichent un emoji au-dessus du titre (le drapeau du pays pour les rêves en sélection).
+
+### Technique
+
+- Les emojis sont choisis à un seul endroit (`apps/web/src/lib/emoji.ts`) : des objets et des symboles, jamais de visages ni de personnages, affichés en décoration (masqués aux lecteurs d'écran) et jamais dans les textes traduits.
+
 ## [2.11.2] « Bora » — 2026-12-02
 
 Une création qui se termine en beauté.

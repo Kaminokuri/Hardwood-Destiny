@@ -11,6 +11,19 @@ import {
 } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
 import { CAST_COLORS, JERSEY_COLORS } from '../theme/cast';
+import { PageHeader } from '../components/PageHeader';
+import { EMOJI, SHOP_EMOJI } from '../lib/emoji';
+
+function ShopTitle({ emoji, children }: { emoji: string; children: string }) {
+  return (
+    <h3 className="panel-subtitle shop-section-title">
+      <span className="section-emoji" aria-hidden="true">
+        {emoji}
+      </span>
+      {children}
+    </h3>
+  );
+}
 
 interface ShopScreenProps {
   profile: Profile;
@@ -36,15 +49,17 @@ export function ShopScreen({ profile, onBuy, onTogglePerk, onWear, onBack }: Sho
 
   return (
     <main className="badges-screen shop-screen">
-      <button className="button button-ghost back-button" onClick={onBack}>
-        ← {t('home.back')}
-      </button>
-      <h2 className="screen-title">{t('shop.title')}</h2>
-      <p className="shop-tokens">{t('shop.tokens', { count: profile.tokens })}</p>
-      <p className="notice">{t('shop.intro')}</p>
+      <PageHeader emoji={EMOJI.shop} title={t('shop.title')} onBack={onBack} />
+      <section className="panel page-summary shop-summary">
+        <p className="shop-tokens">
+          <span aria-hidden="true">{EMOJI.tokens}</span>{' '}
+          {t('shop.tokens', { count: profile.tokens })}
+        </p>
+        <p className="notice">{t('shop.intro')}</p>
+      </section>
 
       <section className="panel">
-        <h3 className="panel-subtitle">{t('shop.perksTitle')}</h3>
+        <ShopTitle emoji={EMOJI.perks}>{t('shop.perksTitle')}</ShopTitle>
         <p className="notice">
           {t('shop.perksNote', { count: profile.equippedPerks.length, max: MAX_EQUIPPED_PERKS })}
         </p>
@@ -53,6 +68,9 @@ export function ShopScreen({ profile, onBuy, onTogglePerk, onWear, onBack }: Sho
             const equipped = profile.equippedPerks.includes(perk);
             return (
               <article key={perk} className={`shop-item ${equipped ? 'is-equipped' : ''}`}>
+                <span className="shop-icon" aria-hidden="true">
+                  {SHOP_EMOJI[perk]}
+                </span>
                 <div>
                   <strong>{t(`shop.items.${perk}.name`)}</strong>
                   <small>{t(`shop.items.${perk}.description`)}</small>
@@ -76,7 +94,7 @@ export function ShopScreen({ profile, onBuy, onTogglePerk, onWear, onBack }: Sho
       </section>
 
       <section className="panel">
-        <h3 className="panel-subtitle">{t('shop.jerseysTitle')}</h3>
+        <ShopTitle emoji={EMOJI.jerseys}>{t('shop.jerseysTitle')}</ShopTitle>
         <p className="notice">{t('shop.jerseysNote')}</p>
         <div className="shop-grid shop-jerseys">
           {[undefined, ...JERSEYS].map((jersey) => {
@@ -116,8 +134,11 @@ export function ShopScreen({ profile, onBuy, onTogglePerk, onWear, onBack }: Sho
       </section>
 
       <section className="panel">
-        <h3 className="panel-subtitle">{t('shop.upgradesTitle')}</h3>
+        <ShopTitle emoji={EMOJI.upgrades}>{t('shop.upgradesTitle')}</ShopTitle>
         <article className="shop-item">
+          <span className="shop-icon" aria-hidden="true">
+            {SHOP_EMOJI.streak_joker}
+          </span>
           <div>
             <strong>{t('shop.items.streak_joker.name')}</strong>
             <small>

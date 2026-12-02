@@ -8,6 +8,19 @@ import {
   type Profile,
 } from '@hd/engine';
 import { useTranslation } from 'react-i18next';
+import { PageHeader } from '../components/PageHeader';
+import { EMOJI } from '../lib/emoji';
+
+function SectionTitle({ emoji, children }: { emoji: string; children: string }) {
+  return (
+    <h3 className="quests-heading">
+      <span className="section-emoji" aria-hidden="true">
+        {emoji}
+      </span>
+      {children}
+    </h3>
+  );
+}
 
 interface QuestsScreenProps {
   profile: Profile;
@@ -28,12 +41,12 @@ export function QuestsScreen({ profile, today, onReroll, onBack }: QuestsScreenP
 
   return (
     <main className="badges-screen quests-screen">
-      <button className="button button-ghost back-button" onClick={onBack}>
-        ← {t('home.back')}
-      </button>
-      <h2 className="screen-title">{t('quests.title')}</h2>
+      <PageHeader emoji={EMOJI.quests} title={t('quests.title')} onBack={onBack} />
 
       <section className="panel streak-card">
+        <span className="streak-flame" aria-hidden="true">
+          {EMOJI.streak}
+        </span>
         <strong className="streak-count">{streak.current}</strong>
         <span>{t('quests.streakDays', { count: streak.current })}</span>
         <p className="notice">
@@ -46,12 +59,15 @@ export function QuestsScreen({ profile, today, onReroll, onBack }: QuestsScreenP
             <strong>{streak.best}</strong> {t('quests.best')}
           </span>
           <span>
-            <strong>{profile.tokens}</strong> {t('quests.tokens')}
+            <strong>
+              <span aria-hidden="true">{EMOJI.tokens}</span> {profile.tokens}
+            </strong>{' '}
+            {t('quests.tokens')}
           </span>
         </div>
       </section>
 
-      <h3 className="quests-heading">{t('quests.daily')}</h3>
+      <SectionTitle emoji={EMOJI.daily}>{t('quests.daily')}</SectionTitle>
       {quests.map((quest, slot) => {
         const done = day.done.includes(quest.id);
         return (
@@ -76,7 +92,7 @@ export function QuestsScreen({ profile, today, onReroll, onBack }: QuestsScreenP
         );
       })}
 
-      <h3 className="quests-heading">{t('quests.weekly')}</h3>
+      <SectionTitle emoji={EMOJI.weekly}>{t('quests.weekly')}</SectionTitle>
       <article className={`panel quest ${progress.done ? 'is-done' : ''}`}>
         <div>
           <strong>{t(`quests.list.${weekly.id}`, { goal: weekly.goal })}</strong>
@@ -94,7 +110,7 @@ export function QuestsScreen({ profile, today, onReroll, onBack }: QuestsScreenP
         </span>
       </article>
 
-      <h3 className="quests-heading">{t('quests.legendary')}</h3>
+      <SectionTitle emoji={EMOJI.legendary}>{t('quests.legendary')}</SectionTitle>
       <article className={`panel quest quest-legendary ${progress.legendaryDone ? 'is-done' : ''}`}>
         <div>
           <strong>{t(`quests.list.${legendary.id}`)}</strong>

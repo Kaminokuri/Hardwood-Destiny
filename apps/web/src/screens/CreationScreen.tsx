@@ -24,6 +24,7 @@ import { useLayoutEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DiceButton } from '../components/DiceButton';
 import { OptionCards } from '../components/OptionCards';
+import { CREATION_EMOJI, DREAM_EMOJI } from '../lib/emoji';
 import { Stepper } from '../components/Stepper';
 import { useNationText, useRegionName } from '../hooks/nationText';
 import { flagEmoji } from '../lib/flags';
@@ -235,6 +236,7 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
             onPick={(o) => choose('origin', o)}
             options={ORIGINS.map((o) => ({
               id: o,
+              symbol: CREATION_EMOJI[o],
               title: t(`origins.${o}.label`),
               description: t(`origins.${o}.description`),
               footer: summaryLine(o),
@@ -249,6 +251,7 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
           onPick={(a) => choose('adolescence', a)}
           options={ADOLESCENCES.map((a) => ({
             id: a,
+            symbol: CREATION_EMOJI[a],
             title: t(`adolescences.${a}.label`),
             description: t(`adolescences.${a}.description`),
           }))}
@@ -261,6 +264,7 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
           onPick={(e) => choose('entourage', e)}
           options={ENTOURAGES.map((e) => ({
             id: e,
+            symbol: CREATION_EMOJI[e],
             title: nt(`entourages.${e}.label`),
             description: nt(`entourages.${e}.description`),
           }))}
@@ -273,10 +277,11 @@ export function CreationScreen({ onCancel, onConfirm }: CreationScreenProps) {
           onPick={(d) => choose('dream', d)}
           options={dreams.map((d) => ({
             id: d,
-            title:
+            symbol:
               d === 'national_team' || d === 'national_medal'
-                ? `${flagEmoji(choices.nationality)} ${t(`dreams.${d}.label`)}`
-                : t(`dreams.${d}.label`),
+                ? flagEmoji(choices.nationality)
+                : DREAM_EMOJI[d],
+            title: t(`dreams.${d}.label`),
             description: t(`dreams.${d}.description`),
             ...(d === 'family'
               ? {
