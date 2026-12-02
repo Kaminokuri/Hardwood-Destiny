@@ -1,0 +1,466 @@
+# High school: context-dependent situations (1.1.1).
+hc:
+  win_streak:
+    title: Winning streak
+    text: 'Four wins in a row, and the whole school talks about nothing but the team. The stands are filling up.'
+    options:
+      a:
+        label: Stay focused, nothing is won yet
+        result: The coach appreciates your maturity.
+      b:
+        label: Celebrate with the team
+        result: The group has a great time.
+      c:
+        label: Promote yourself on social media
+        result: People talk about you. Your teammates grit their teeth a little.
+      d:
+        label: Analyze what is working so well
+        result: You understand your team's game better.
+
+  losing_streak:
+    title: Nothing is working
+    text: 'Loss after loss. Faces are closed in the locker room, the coach has stopped talking.'
+    options:
+      a:
+        label: Speak up before the next game
+        success: Your words wake the team up. A win, at last.
+        failure: Your speech falls flat.
+      b:
+        label: Stay later at practice
+        result: You lead by example, at the cost of your freshness.
+      c:
+        label: Tell the coach he is the problem
+        result: The coach does not appreciate it at all.
+      d:
+        label: Talk to your family about it
+        result: They help you put things in perspective.
+
+  floor_general:
+    title: The floor general
+    text: 'The game is close and everything goes through you. The coach hands you the keys to the offense.'
+    options:
+      a:
+        label: Move the ball until you find the perfect shot
+        success: Your passes always find the right teammate. Win.
+        failure: Too many passes, turnovers. Loss.
+      b:
+        label: Take over the game
+        success: You drive and finish. Win.
+        failure: The defense was waiting for you. Loss.
+      c:
+        label: Push the pace
+        success: Fast break after fast break. Win.
+        failure: You rush everything. Loss.
+      d:
+        label: Run the coach's sets to the letter
+        result: Disciplined. The coach appreciates it.
+
+  shooting_slump:
+    title: The rim got smaller
+    text: 'Three games and nothing is going in. Your shot, your main weapon, is betraying you.'
+    options:
+      a:
+        label: Shoot 500 times a day until the feeling comes back
+        result: The mechanics return, through sheer repetition.
+      b:
+        label: Attack the rim to regain confidence
+        result: Easy baskets, and your morale picks up.
+      c:
+        label: Work on the mental side with the people around you
+        result: You release the pressure.
+      d:
+        label: Change nothing and wait
+        result: The waiting weighs on your morale.
+
+  foul_trouble:
+    title: Three fouls at halftime
+    text: 'Three fouls already in the second quarter. Without you in the paint, the team is struggling.'
+    options:
+      a:
+        label: Defend without fouling
+        success: Clean, effective defense. Win.
+        failure: Too careful, you let everything through. Loss.
+      b:
+        label: Make up for it on offense, back to the basket
+        success: You punish your defender. Win.
+        failure: Their center holds firm. Loss.
+      c:
+        label: Accept staying on the bench
+        result: The coach appreciates your discipline.
+      d:
+        label: Focus on rebounding
+        success: Every ball is yours. Win.
+        failure: They dominate the boards. Loss.
+
+  bench_spark:
+    title: Spark off the bench
+    text: 'The coach sends you in at the end of the quarter. A few minutes to change the game.'
+    options:
+      a:
+        label: Give everything, every second
+        success: Your energy transforms the game. The coach is won over.
+        failure: You run around without affecting the game.
+      b:
+        label: Make the difference on defense
+        success: Two steals that change everything.
+        failure: You blow your chance.
+      c:
+        label: Cheer on the starters from the bench
+        result: The bench becomes the sixth man.
+      d:
+        label: Accept your role and keep working
+        result: You chomp at the bit, but you work.
+
+  double_team:
+    title: Double team
+    text: 'The defense sends two players at you on every possession. You are their only target.'
+    options:
+      a:
+        label: Find the open teammate
+        success: Your passes punish the double team. Win.
+        failure: Your teammates miss their open shots. Loss.
+      b:
+        label: Force your way through anyway
+        success: Nobody can stop you. Win.
+        failure: Turnover after turnover. Loss.
+      c:
+        label: Crash the offensive glass
+        success: You feed on the chaos. Win.
+        failure: Nothing falls your way. Loss.
+      d:
+        label: Watch how they defend
+        result: You will know what to do next time.
+
+  jv_dominance:
+    title: Too good for JV
+    text: 'In JV, you dominate every game. You wonder what you are still doing there.'
+    options:
+      a:
+        label: Keep dominating to force the decision
+        success: The varsity coach comes to watch you play. He is impressed.
+        failure: The varsity coach did not show up.
+      b:
+        label: Demand your spot on varsity
+        result: The coach does not like being pushed around.
+      c:
+        label: Become the leader of the JV
+        result: The young players follow you.
+      d:
+        label: Work on what you still lack
+        result: You improve at reading the game.
+
+  crosstown_rival:
+    title: The crosstown derby
+    text: 'The derby against the school next door. The whole town is here, and the grudges go back generations.'
+    options:
+      a:
+        label: Catch fire from the opening tip
+        success: You set the gym on fire. Derby win.
+        failure: The stakes freeze you. Derby loss.
+      b:
+        label: Play the smartest game of your life
+        success: You read everything. Win.
+        failure: They prepared better for the game. Loss.
+      c:
+        label: Trash-talk the opponents before the game
+        result: The crowd loves it. The coach, much less.
+      d:
+        label: Bring the group together before the derby
+        result: The team stands as one.
+
+  senior_night:
+    title: Senior night
+    text: 'The last home game. Your name echoes through the gym, your family is waiting for you at center court.'
+    options:
+      a:
+        label: Give them one last great game
+        success: A perfect game for your farewell. Win.
+        failure: The emotion overwhelms you a little.
+      b:
+        label: Thank your teammates
+        result: An unforgettable shared moment.
+      c:
+        label: Dedicate the night to your family
+        result: Your family is in tears, of pride.
+      d:
+        label: Thank your coach
+        result: Your coach is deeply moved.
+
+  freshman_prank:
+    title: Hazing
+    text: 'The seniors are setting up a prank for the new players on the team. You are their target.'
+    options:
+      a:
+        label: Laugh along and play the game
+        result: The seniors adopt you.
+      b:
+        label: Refuse flatly
+        result: You earn respect, but people find you distant.
+      c:
+        label: Tell the coach
+        result: The coach steps in. The locker room holds it against you a little.
+      d:
+        label: Prepare a counter-prank
+        result: The locker room is in stitches.
+
+  class_project:
+    title: The presentation
+    text: 'A big presentation is due this week, right in the middle of the season.'
+    options:
+      a:
+        label: Spend your evenings on it
+        result: An excellent grade. Your teachers are impressed.
+      b:
+        label: Rush it to save time for the gym
+        result: Your dribble improves. Your grade, much less.
+      c:
+        label: Do it with teammates
+        result: Good teamwork, on the court as in class.
+      d:
+        label: Take the lead of the group
+        result: You lead the project. That is so you.
+
+  relationship:
+    title: Someone in your life
+    text: 'You are spending more and more time with someone. Between basketball, classes and your heart, you need to find balance.'
+    options:
+      a:
+        label: Enjoy every moment
+        result: You are happy. Your nights are shorter.
+      b:
+        label: Keep basketball as the priority
+        result: You stay focused. It is not easy.
+      c:
+        label: Let your classes slide a little
+        result: You are happy, your grades a little less.
+      d:
+        label: Introduce this person to your family
+        result: Your family is delighted.
+
+  youth_clinic:
+    title: Coaching the little ones
+    text: 'The neighborhood recreation center is looking for someone to coach the kids on Saturdays.'
+    options:
+      a:
+        label: Volunteer
+        result: The kids adore you. So does the neighborhood.
+      b:
+        label: Accept for a small wage
+        result: A little money and lots of smiles.
+      c:
+        label: Keep your Saturdays to recover
+        result: You rest.
+      d:
+        label: Bring your little cousin along
+        result: Your family appreciates the gesture.
+
+  ankle_sprain:
+    title: The ankle
+    text: 'A bad step in practice. Your ankle swells before your eyes.'
+    options:
+      a:
+        label: Play anyway this weekend
+        success: Your ankle holds up. The coach salutes your courage.
+        failure: You compensate badly and lose some speed.
+      b:
+        label: Rest for a week
+        result: You heal completely.
+      c:
+        label: See a physio
+        result: Effective treatment, a quick recovery.
+      d:
+        label: Study game film while you recover
+        result: You come back rested and smarter.
+
+  local_paper:
+    title: The local paper
+    text: 'The town paper wants to run a profile on you for its weekend edition.'
+    options:
+      a:
+        label: Talk mostly about the team
+        result: A nice article. Your teammates appreciate it.
+      b:
+        label: Talk about your personal ambitions
+        result: The headline makes noise. The locker room, much less.
+      c:
+        label: Thank your coach
+        result: The coach clips the article.
+      d:
+        label: Tell your family's story
+        result: Your family frames the article.
+
+  viral_highlight:
+    title: Your video goes viral
+    text: 'A spectacular play filmed from the stands: the video passes a million views.'
+    options:
+      a:
+        label: Ride the buzz
+        result: The recruiters have seen the video.
+      b:
+        label: Stay humble and get back to work
+        result: You keep a cool head.
+      c:
+        label: Launch your own video channel
+        result: Your subscribers explode. The coach finds it distracting.
+      d:
+        label: Share the spotlight with your teammates
+        result: The group benefits.
+
+  conditioning_test:
+    title: The fitness test
+    text: 'First day of preseason: the coach runs the fitness tests. Nobody likes this day.'
+    options:
+      a:
+        label: Go for the best sprint time
+        success: The best time on the team. The coach writes down your name.
+        failure: You finish completely out of breath.
+      b:
+        label: Shine in the strength and jump tests
+        success: Your numbers are impressive.
+        failure: Average results.
+      c:
+        label: Encourage the slower ones
+        result: The group bonds through the effort.
+      d:
+        label: Do the bare minimum
+        result: The coach is not fooled.
+
+  captain_vote:
+    title: The captain vote
+    text: 'The team votes for its captain. Your name is going around.'
+    options:
+      a:
+        label: Run and win them over
+        success: You are elected captain.
+        failure: Someone else wins, narrowly.
+      b:
+        label: Back a teammate
+        result: Your teammates appreciate the gesture.
+      c:
+        label: Let the coach decide
+        result: The coach appreciates your trust.
+      d:
+        label: Lead by example without a title
+        result: You lead by example.
+
+  position_switch:
+    title: Switch positions?
+    text: 'The coach asks you to try another position to help the team this season.'
+    options:
+      a:
+        label: Accept the challenge
+        result: You see the game from a new angle.
+      b:
+        label: Refuse and keep your position
+        result: The coach is not thrilled.
+      c:
+        label: Offer to play both positions
+        result: You become more versatile.
+      d:
+        label: Ask your mentor for advice
+        result: His advice helps you decide calmly.
+
+  school_club:
+    title: School life
+    text: 'Clubs are recruiting: debate, music, robotics… A chance to get out of the gym.'
+    options:
+      a:
+        label: Join a science club
+        result: Your teachers see you differently.
+      b:
+        label: Join the music club
+        result: You enjoy yourself.
+      c:
+        label: Run for student council
+        result: You become a well-known face at school.
+      d:
+        label: Stay focused on basketball
+        result: Nothing distracts you from your goal.
+
+  scrimmage:
+    title: The scrimmage
+    text: 'A scrimmage against a nearby school. The coach is watching before setting his rotation.'
+    options:
+      a:
+        label: Show off your offensive game
+        success: You score at will. The coach is convinced.
+        failure: Nothing goes in today.
+      b:
+        label: Show off your defense
+        success: Iron defense. The coach loves it.
+        failure: Your man gives you a hard time.
+      c:
+        label: Get the others involved
+        result: The team runs smoothly.
+      d:
+        label: Watch the opponents
+        result: You learn from others.
+
+  summer_league:
+    title: The summer league
+    text: "A summer league brings together the region's best high school players on the playgrounds."
+    options:
+      a:
+        label: Show what you are worth
+        success: You finish as the league's top scorer.
+        failure: A so-so summer.
+      b:
+        label: Play with your teammates
+        result: The team bonds before the season.
+      c:
+        label: Work on your team game
+        result: You see the court differently.
+      d:
+        label: Rest
+        result: You will come back in top shape.
+
+  family_trip:
+    title: Family vacation
+    text: 'Your family is planning a few days of vacation. The gym will be closed anyway.'
+    options:
+      a:
+        label: Go and switch off completely
+        result: Family memories, and real rest.
+      b:
+        label: Stay and train alone
+        result: Your family is disappointed, but you improve.
+      c:
+        label: Go, and run every morning
+        result: The best of both worlds.
+      d:
+        label: Go with a friend
+        result: A great week.
+
+  camp_counselor:
+    title: Camp counselor
+    text: "A kids' basketball camp is looking for counselors for the summer."
+    options:
+      a:
+        label: Supervise all week
+        result: Tiring, but formative and paid.
+      b:
+        label: Run the skills stations
+        result: Explaining the game helps you understand it.
+      c:
+        label: Decline to rest
+        result: You enjoy the summer.
+      d:
+        label: Work alongside your coach
+        result: Your coach appreciates your commitment.
+
+  banquet:
+    title: The end-of-season banquet
+    text: "The team's annual banquet: speeches, trophies, and a look back at the season."
+    options:
+      a:
+        label: Thank the coach in your speech
+        result: The coach is touched.
+      b:
+        label: Pay tribute to the team
+        result: Your teammates applaud.
+      c:
+        label: Thank your family
+        result: Your family is proud.
+      d:
+        label: Promise an even better season
+        result: The work starts again tomorrow.
