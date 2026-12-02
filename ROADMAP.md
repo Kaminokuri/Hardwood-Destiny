@@ -13,7 +13,7 @@ Statuts : 💡 idée · 📋 planifié · 🚧 en cours · ✅ livré · ❌ aba
   sur 20), 2.2 « Giran », le partage de carrière (carte image et défi entre amis), 2.3 « Bacterian »,
   les vrais clubs amateurs français et le projet réorganisé par pays.
 - ✅ **Refonte de la carrière** (voir ci-dessous) : de la 2.4 « Colonel Silver » à la 2.9 « Arale », puis sa suite en 2.12 « Tao Pai Pai » (nature et esprit des choix) et 2.13 « Karin » (rythme plus rapide). La 2.10 « Upa » a recentré le jeu sur la carrière joueur, la 2.11 « Bora » l'a traduit en anglais.
-- 🛠️ **En cours** : 2.14 « Baba la voyante », les offres de contrat en cartes.
+- 🛠️ **En cours** : 2.14 « Baba la voyante », la refonte des cartes et des choix.
 - 🔎 **Revue des objectifs (2026-12-02)** : tout le plan est conservé (suite de la refonte, profondeur États-Unis et France, cap mondial jusqu'à la 4.0) ; les modes de jeu et les applications restent en idées, sans changement.
 - 🧭 **Cap** : un jeu mondial. Toute l'Europe jouable en 3.0, puis tous les continents en 4.0.
 
@@ -39,7 +39,7 @@ carrières jouées (chacune conservée ou effacée).
 | ✅     | 2.9     | Arale           | Le vestiaire des légendes, la liste de toutes les carrières (remplace la galerie) : tri, rang, partager, comparer, épingler, effacer ; fiche détaillée avec tableau saison par saison et traits                                                                                                                       |
 | ✅     | 2.12    | Tao Pai Pai     | Ta nature (choisie au premier vrai match) et l'esprit des choix ; carte de choix compacte                                                                                                                                                                                                                             |
 | ✅     | 2.13    | Karin           | Le rythme : un ou deux événements par saison, puis le bilan (avant-saison facultative, playoffs joués avec la saison)                                                                                                                                                                                                 |
-| 🛠️     | 2.14    | Baba la voyante | Les offres de contrat en cartes : salaire, durée, rôle prévu, ambition de l'équipe, clauses                                                                                                                                                                                                                           |
+| 🛠️     | 2.14    | Baba la voyante | La refonte des cartes et des choix : plus de réussite ni d'échec affichés (ce qui a pesé), carte d'événement épurée, bilan en carte à part, mercato en lignes compactes, changement d'équipe sans annonce                                                                                                             |
 
 ### Suite de la refonte (décidée le 2026-12-02)
 
@@ -51,8 +51,8 @@ propres à Hardwood (les probabilités sont validées avant d'être appliquées)
   choix compacte qui tient à l'écran.
 - ✅ **2.13 « Karin »** : rythme plus rapide, un ou deux événements par saison, puis le bilan (avant-saison
   facultative, playoffs joués avec la saison régulière sauf décision ou grand soir).
-- 🛠️ **2.14 « Baba la voyante »** : offres de contrat en cartes (salaire, durée, rôle prévu, ambition de l'équipe,
-  clauses).
+- 🛠️ **2.14 « Baba la voyante »** : refonte des cartes et des choix (plus de réussite ni d'échec
+  affichés, carte d'événement épurée, bilan à part, mercato en lignes, changement d'équipe sans annonce).
 - 📋 Tournois internationaux match par match (Coupe du monde, JO, EuroBasket) : chances avant
   chaque match, événement de sélection entre deux tours, finale mise en scène.
 - 📋 Fin de carrière choisie : le déclin annoncé, raccrocher quand on veut, sinon à un âge limite.

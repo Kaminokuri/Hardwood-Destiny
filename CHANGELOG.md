@@ -5,13 +5,19 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Règles de ve
 
 ## [Non publié] « Broly »
 
-Des offres de contrat qui se lisent d'un coup d'œil.
+La refonte des cartes et des choix, sur le principe des meilleurs jeux de carrière en choix, adaptée au basket.
 
 ### Modifié
 
-- **Les offres de contrat deviennent des cartes** (2.14.0-broly.1), en NBA comme en Europe. Chaque carte montre le logo et le nom du club, sa ligue (ou le type de contrat en NBA), puis trois cases : le salaire par an, la durée (« 2 saisons, jusqu'en 2048 ») et le rôle prévu dans l'effectif. Viennent ensuite des pastilles : l'ambition de l'équipe (prétendant au titre, équipe de playoffs, en reconstruction), le club formateur, la clause de sortie ou la clause NBA, et un contrat NBA non garanti.
-- La prolongation dans ton club affiche aussi ton rôle prévu.
-- En Europe, l'ambition d'un club se calcule face à la moyenne de sa ligue : nettement au-dessus pour un prétendant, au-dessus pour une équipe de playoffs.
+- **Plus de « Réussite » ni d'« Échec »** (2.14.0-broly.2) : le test d'un choix reste caché. Le cadre du résultat prend la couleur du bilan des effets (doré s'il est bon, rouge s'il est mauvais, sarcelle s'il est partagé), et une ligne dit ce qui a pesé : ta nature (« Lumière : à contre-nature, ça a pesé contre toi. ») ou la qualité clé du test (« Sang-froid : ça a pesé. »).
+- **Carte d'événement épurée** : un emoji de thème au-dessus du titre (lieu de la scène, mercato, moment décisif…), le texte, puis les choix. La ligne de contexte disparaît et l'objectif du coach passe dans la fiche du joueur.
+- **Le bilan de saison devient sa propre carte**, après le résultat du choix (« Continuer »), sans second cadre ni détail des matchs.
+- **Mercato en lignes compactes** (remplace les cartes en grille de la 2.14.0-broly.1). Chaque offre montre le club avec son logo et sa ligue, l'ambition de l'équipe et les clauses en pastilles, puis « salaire par an · durée, jusqu'en … » et le rôle prévu. La prolongation porte l'étiquette « Prolonger ».
+- **Changement d'équipe sans annonce** : la fenêtre plein écran disparaît. La ligne du club s'illumine un instant dans la fiche du joueur.
+
+### Corrigé
+
+- Une progression négative s'affichait « +-1 » (par exemple « Finition +-1 ») : elle s'affiche désormais « -1 ».
 
 ## [2.13.0] « Karin » — 2026-12-02
 

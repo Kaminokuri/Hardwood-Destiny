@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { formatMoney } from '../lib/money';
 
 /**
- * Carte d'une offre de contrat (2.14) : salaire, durée et rôle prévu en trois cases, puis
- * l'ambition de l'équipe et les clauses en pastilles.
+ * Offre de contrat en lignes compactes (2.14) : pastilles (ambition de l'équipe, clauses), puis
+ * « salaire par an · durée », puis le rôle prévu. Le club et sa ligue sont le titre de l'option.
  */
 export function ContractFacts({
   salary,
@@ -28,24 +28,6 @@ export function ContractFacts({
   const lastYear = Number(startSeason.slice(0, 4)) + years;
   return (
     <span className="contract-card">
-      <span className="contract-facts">
-        <span className="contract-fact">
-          <small>{t('contract.salary')}</small>
-          <strong>{formatMoney(salary, currency)}</strong>
-          <em>{t('contract.perYear')}</em>
-        </span>
-        <span className="contract-fact">
-          <small>{t('contract.length')}</small>
-          <strong>{t('contract.seasons', { count: years })}</strong>
-          <em>{t('contract.until', { year: lastYear })}</em>
-        </span>
-        {role && (
-          <span className={`contract-fact role-${role}`}>
-            <small>{t('contract.role')}</small>
-            <strong>{t(`roles.${role}`)}</strong>
-          </span>
-        )}
-      </span>
       {(outlook || tags.length > 0) && (
         <span className="contract-tags">
           {outlook && (
@@ -58,6 +40,18 @@ export function ContractFacts({
               {tag.label}
             </span>
           ))}
+        </span>
+      )}
+      <span className="contract-line">
+        {t('contract.line', {
+          amount: formatMoney(salary, currency),
+          count: years,
+          year: lastYear,
+        })}
+      </span>
+      {role && (
+        <span className={`contract-role role-${role}`}>
+          {t('sequel.plannedRole', { role: t(`roles.${role}`) })}
         </span>
       )}
     </span>

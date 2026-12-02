@@ -29,9 +29,9 @@ game:
   choice: 'Choice {{number}}'
   confirm: Confirm this choice
   continue: Continue
-  success: Success
-  failure: Failure
-  weighed: 'Decisive: {{what}}'
+  # What weighed on a choice's outcome (2.14), without showing success or failure.
+  weighedWith: '{{what}}: it made the difference.'
+  weighedAgainst: '{{what}}: it was not enough.'
   tiles:
     games: Games
     record: Record
@@ -366,14 +366,9 @@ spirits:
 
 # Contract offer cards (2.14).
 contract:
-  salary: Salary
-  perYear: per year
-  length: Length
-  seasons_one: '{{count}} season'
-  seasons_other: '{{count}} seasons'
-  until: 'through {{year}}'
-  role: Planned role
+  extend: Extend
+  line_one: '{{amount}} per year · {{count}} season, through {{year}}'
+  line_other: '{{amount}} per year · {{count}} seasons, through {{year}}'
   notGuaranteed: Not guaranteed
-  guaranteed: Guaranteed
   nbaOut: NBA out clause
   buyout: 'Buyout: {{amount}}'

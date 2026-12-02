@@ -29,9 +29,9 @@ game:
   choice: 'Choix {{number}}'
   confirm: Valider ce choix
   continue: Continuer
-  success: Réussite
-  failure: Échec
-  weighed: 'Décisif : {{what}}'
+  # Ce qui a pesé dans l'issue d'un choix (2.14), sans afficher réussite ni échec.
+  weighedWith: '{{what}} : ça a pesé.'
+  weighedAgainst: "{{what}} : ça n'a pas suffi."
   tiles:
     games: Matchs
     record: Bilan
@@ -366,14 +366,9 @@ spirits:
 
 # Cartes des offres de contrat (2.14).
 contract:
-  salary: Salaire
-  perYear: par an
-  length: Durée
-  seasons_one: '{{count}} saison'
-  seasons_other: '{{count}} saisons'
-  until: "jusqu'en {{year}}"
-  role: Rôle prévu
+  extend: Prolonger
+  line_one: '{{amount}} par an · {{count}} saison, jusqu’en {{year}}'
+  line_other: '{{amount}} par an · {{count}} saisons, jusqu’en {{year}}'
   notGuaranteed: Non garanti
-  guaranteed: Garanti
   nbaOut: Clause de sortie NBA
   buyout: 'Clause de sortie : {{amount}}'

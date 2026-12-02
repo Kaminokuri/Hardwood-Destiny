@@ -675,61 +675,37 @@
 .contract-card {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 8px;
-  width: 100%;
-  margin-top: 4px;
-}
-
-.contract-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
-  gap: 6px;
-}
-
-.contract-fact {
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 1px;
-  padding: 6px 4px;
-  border-radius: 10px;
-  background: #f6ede6;
+  gap: 3px;
+  width: 100%;
+  margin-top: 2px;
 }
 
-.contract-fact small {
-  font-size: 0.64rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--card-ink-soft);
-}
-
-.contract-fact strong {
-  font-size: 0.98rem;
-  font-weight: 800;
+.contract-line {
+  font-size: 0.9rem;
+  font-weight: 700;
   color: var(--card-ink);
 }
 
-.contract-fact em {
-  font-style: normal;
-  font-size: 0.72rem;
+.contract-role {
+  font-size: 0.8rem;
+  font-weight: 800;
   color: var(--card-ink-soft);
 }
 
-.contract-fact.role-star strong {
+.contract-role.role-star {
   color: #8a6400;
 }
 
-.contract-fact.role-starter strong {
+.contract-role.role-starter {
   color: #2f7d4f;
 }
 
-.contract-fact.role-rotation strong {
+.contract-role.role-rotation {
   color: #2b4c8c;
 }
 
-.contract-fact.role-bench strong {
+.contract-role.role-bench {
   color: #b23a3a;
 }
 
@@ -767,4 +743,66 @@
   color: #b23a3a;
   background: #fcefef;
   border-color: #e7a3a3;
+}
+
+/* Refonte des cartes (2.14) : emoji de thème au-dessus du titre, bilan de saison en carte à part. */
+.turn-card .turn-header,
+.result-card .turn-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.turn-emoji {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.result-card.season-page {
+  border-color: #2ab0a7;
+}
+
+/* Le bilan est la carte elle-même : pas de second cadre à l'intérieur. */
+.result-card.season-page .season-card {
+  border: none;
+  padding: 0;
+}
+
+/* Changement d'équipe (2.14) : la ligne du club s'illumine un instant dans la fiche du joueur. */
+.player-card-team.is-new-team {
+  animation: new-team 2.6s ease-out;
+  border-radius: 14px;
+}
+
+@keyframes new-team {
+  0%,
+  35% {
+    background: #fff1c9;
+    box-shadow: 0 0 0 3px #e3b93c;
+  }
+  100% {
+    background: transparent;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-card-team.is-new-team {
+    animation: none;
+    background: #fff1c9;
+  }
+}
+
+.player-card-objective {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--card-ink-soft);
+}
+
+.turn-card .choice-badge.tag-extend {
+  color: #7a4fd1;
+  background: #f1ebfc;
+  border-color: #b9a5e8;
+  text-transform: uppercase;
 }
