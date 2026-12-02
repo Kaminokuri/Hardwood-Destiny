@@ -1,0 +1,6 @@
+# Player nature (2.12).
+nature:
+  choice:
+    title: Your first real game
+    text: 'Three minutes left, down two, and the coach turns to the bench: "You. You are in." You pull off your warm-up. What you do with those three minutes will say who you are.'
+    result: 'The buzzer sounds. On the way to the locker room, you already know it: you are {{target}}, and that will not change.'

@@ -17,7 +17,9 @@ export function matches(condition: Condition, state: GameState, step: CalendarSt
   const { identity, attributes, position } = state.player;
   if (!oneOf(condition.stage, step.stage)) return false;
   if (!oneOf(condition.schoolYear, step.schoolYear)) return false;
-  if (condition.minTurn !== undefined && state.clock.turnNumber < condition.minTurn) return false;
+  // Le choix de la nature (2.12) se joue hors du temps : il ne compte pas dans les tours du récit.
+  const turn = state.clock.turnNumber - (state.flags.includes('nature_chosen') ? 1 : 0);
+  if (condition.minTurn !== undefined && turn < condition.minTurn) return false;
   if (condition.flags?.some((f) => !state.flags.includes(f))) return false;
   if (condition.notFlags?.some((f) => state.flags.includes(f))) return false;
   if (!oneOf(condition.position, position.primary)) return false;

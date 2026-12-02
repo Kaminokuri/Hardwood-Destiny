@@ -86,7 +86,13 @@ describe('France : saison des 14 ans', () => {
     expect(view.options[0]!.youthClub!.clubId).toBe('am.idf.saint-denis');
     const next = acknowledgeOutcome(choose(s, content, 'b'));
     expect(next.europe!.clubId).toBe('am.idf.paris');
-    const second = getTurnView(next, content);
+    // Le premier vrai match (2.12) : la nature se choisit hors du temps, juste après.
+    const nature = getTurnView(next, content);
+    expect(nature.kind === 'event' && nature.event.id).toBe('nature.choice');
+    const afterNature = acknowledgeOutcome(choose(next, content, 'a'));
+    expect(afterNature.clock.stepIndex).toBe(next.clock.stepIndex);
+    expect(afterNature.clock.turnInStep).toBe(next.clock.turnInStep);
+    const second = getTurnView(afterNature, content);
     expect(second.kind === 'event' && second.event.id).toBe('fy.first_training');
   });
 

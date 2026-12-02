@@ -11,7 +11,68 @@ export const CHARACTER_TAGS = ['worker', 'bold', 'leader', 'loyal', 'star'] as c
 export const CharacterTagSchema = z.enum(CHARACTER_TAGS);
 export type CharacterTag = z.infer<typeof CharacterTagSchema>;
 
+/**
+ * Nature du joueur (2.12) : choisie au début de la carrière. Elle sert certains esprits de choix et
+ * en dessert d'autres : un test de réussite devient plus ou moins facile, un choix sans test donne
+ * ou coûte un peu de moral.
+ */
+export const NATURES = ['gunslinger', 'grinder', 'floor_general', 'soloist'] as const;
+export const NatureSchema = z.enum(NATURES);
+export type Nature = z.infer<typeof NatureSchema>;
+
+/** Familles de caractère que chaque nature sert, et celles qu'elle dessert. */
+export const NATURE_AFFINITY: Record<Nature, { favors: CharacterTag[]; costs: CharacterTag[] }> = {
+  gunslinger: { favors: ['bold'], costs: ['worker'] },
+  grinder: { favors: ['worker'], costs: ['bold'] },
+  floor_general: { favors: ['leader', 'loyal'], costs: ['star'] },
+  soloist: { favors: ['star'], costs: ['leader', 'loyal'] },
+};
+
+/** Bonus (ou malus) de réussite d'un test quand l'esprit du choix sert (ou dessert) la nature. */
+export const NATURE_CHANCE = 0.08;
+/** Moral gagné (ou perdu) par un choix sans test, dans sa nature (ou à contre-nature). */
+export const NATURE_MORALE = 3;
+
+/** Mots d'esprit : une nuance par famille de caractère. */
+export const SPIRITS = [
+  'effort',
+  'rigor',
+  'patience',
+  'all_in',
+  'nerve',
+  'instinct',
+  'team',
+  'example',
+  'voice',
+  'loyalty',
+  'roots',
+  'spotlight',
+  'business',
+  'ego',
+] as const;
+export const SpiritSchema = z.enum(SPIRITS);
+
+/** Mots d'esprit de chaque famille de caractère (affichés au choix de la nature). */
+export const FAMILY_SPIRITS: Record<CharacterTag, Spirit[]> = {
+  worker: ['effort', 'rigor', 'patience'],
+  bold: ['all_in', 'nerve', 'instinct'],
+  leader: ['team', 'example', 'voice'],
+  loyal: ['loyalty', 'roots'],
+  star: ['spotlight', 'business', 'ego'],
+};
+export type Spirit = z.infer<typeof SpiritSchema>;
+export type Stance = 'with' | 'against';
+
+const NatureTallySchema = z.object({
+  choices: z.number().int().min(0),
+  happy: z.number().int().min(0),
+});
+
 export const PersonalitySchema = z.object({
+  /** Nature choisie au début de la carrière (2.12). */
+  nature: NatureSchema.optional(),
+  /** Choix faits dans sa nature et à contre-nature, et combien ont bien tourné (2.12). */
+  natureLog: z.object({ with: NatureTallySchema, against: NatureTallySchema }).optional(),
   /** Nombre de choix faits pour chaque caractère. */
   tags: z.partialRecord(CharacterTagSchema, z.number().int().min(0)),
   /** Discipline (0-100) : monte avec le travail, baisse avec les écarts ; joue sur la progression. */
@@ -151,4 +212,53 @@ export function temperamentAffinity(
   const share =
     event.options.filter((o) => characterOf(o) === temperament).length / event.options.length;
   return 1 + 0.5 * share;
+}
+
+/** Position d'une famille de caractère face à une nature : servie, desservie, ou sans effet. */
+export function stanceOf(nature: Nature | undefined, family: CharacterTag): Stance | undefined {
+  if (!nature) return undefined;
+  if (NATURE_AFFINITY[nature].favors.includes(family)) return 'with';
+  if (NATURE_AFFINITY[nature].costs.includes(family)) return 'against';
+  return undefined;
+}
+
+/** Mot d'esprit d'une option, dans sa famille de caractère, selon ce qu'elle engage. */
+export function spiritWord(option: EventOption, family: CharacterTag): Spirit {
+  const effects = allEffects(option);
+  const has = (test: (e: Effect) => boolean) => effects.some(test);
+  switch (family) {
+    case 'worker':
+      if (option.check) return 'effort';
+      if (has((e) => 'gpa' in e || ('relation' in e && e.relation === 'teachers'))) return 'rigor';
+      return 'patience';
+    case 'bold':
+      if (has((e) => 'relation' in e && e.relation === 'coach' && e.delta < 0)) return 'nerve';
+      if (!option.check) return 'nerve';
+      return option.onSuccess.some((e) => 'gameResult' in e) ? 'instinct' : 'all_in';
+    case 'leader':
+      if (has((e) => 'attribute' in e && e.attribute === 'leadership' && e.delta > 0))
+        return 'example';
+      if (has((e) => 'relation' in e && e.relation === 'teammates' && e.delta > 0)) return 'team';
+      return 'voice';
+    case 'loyal':
+      return has((e) => 'relation' in e && e.relation === 'family' && e.delta > 0)
+        ? 'roots'
+        : 'loyalty';
+    case 'star':
+      if (has((e) => 'money' in e && e.money > 0)) return 'business';
+      if (has((e) => 'image' in e || ('status' in e && e.status === 'reputation')))
+        return 'spotlight';
+      return 'ego';
+  }
+}
+
+/** Compte un choix fait dans sa nature (ou à contre-nature), et s'il a bien tourné. */
+export function recordNature(personality: Personality, stance: Stance, happy: boolean): void {
+  const log = personality.natureLog ?? {
+    with: { choices: 0, happy: 0 },
+    against: { choices: 0, happy: 0 },
+  };
+  log[stance].choices += 1;
+  if (happy) log[stance].happy += 1;
+  personality.natureLog = log;
 }

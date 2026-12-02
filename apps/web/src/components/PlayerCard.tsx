@@ -212,10 +212,16 @@ export function PlayerCard({ state }: { state: GameState }) {
           <span className="player-card-chip">
             {position.primary} · {t(`positions.${position.primary}.short`)}
           </span>
-          {temperament && (
-            <span className={`player-card-chip is-temperament tag-${temperament}`}>
-              {t(`personality.temperaments.${temperament}`)}
+          {state.personality.nature ? (
+            <span className="player-card-chip is-nature">
+              {t(`natures.${state.personality.nature}.name`)}
             </span>
+          ) : (
+            temperament && (
+              <span className={`player-card-chip is-temperament tag-${temperament}`}>
+                {t(`personality.temperaments.${temperament}`)}
+              </span>
+            )
           )}
         </div>
         <div className="player-card-rating">

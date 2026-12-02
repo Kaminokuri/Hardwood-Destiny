@@ -302,6 +302,8 @@ export const EventSchema = z
         'loan_offers',
         /** Vers 21 ans : identité de jeu, trois propositions selon le profil (2.7). */
         'play_style',
+        /** Début de carrière : nature du joueur, quatre propositions fixes (2.12). */
+        'nature',
       ])
       .optional(),
     scene: z

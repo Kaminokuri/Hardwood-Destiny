@@ -1,6 +1,11 @@
 import { z } from 'zod';
 import { MomentBoardSchema } from '../season/moment';
-import { CharacterTagSchema, PersonalitySchema } from '../player/personality';
+import {
+  CharacterTagSchema,
+  NatureSchema,
+  PersonalitySchema,
+  SpiritSchema,
+} from '../player/personality';
 import { TraitIdSchema } from '../player/traits';
 import { PlayStyleChoiceSchema, PlayStyleSchema } from '../player/playStyle';
 import { RelationIdSchema, StatusIdSchema } from '../events/schema';
@@ -66,6 +71,10 @@ export const OutcomeSchema = z.object({
   traits: z.array(TraitIdSchema).optional(),
   /** Caractère du choix fait (2.7). */
   character: CharacterTagSchema.optional(),
+  /** Esprit du choix fait, face à la nature du joueur (2.12). */
+  spirit: z.object({ word: SpiritSchema, stance: z.enum(['with', 'against']) }).optional(),
+  /** Nature choisie pendant le tour (2.12). */
+  nature: NatureSchema.optional(),
   /** Discipline avant et après le choix (2.7). */
   discipline: z.object({ before: z.number(), after: z.number() }).optional(),
   turn: z.number().int().min(1),

@@ -15,6 +15,9 @@ import {
   type GameState,
   type OptionView,
   type TurnView as EngineTurnView,
+  FAMILY_SPIRITS,
+  NATURE_AFFINITY,
+  type CharacterTag,
 } from '@hd/engine';
 import type { TFunction } from 'i18next';
 import { useEffect } from 'react';
@@ -130,7 +133,6 @@ function offerOption(
 function sponsorOption(
   id: OptionView['id'],
   offer: SponsorOffer,
-  odds: OptionView['odds'],
   t: TFunction,
 ): ChoiceOption<OptionView['id']> {
   if (!offer.contract) {
@@ -139,7 +141,6 @@ function sponsorOption(
       prefix: id.toUpperCase(),
       title: t('sponsors.negotiate'),
       description: t('sponsors.negotiateDetail'),
-      ...(odds ? { badge: `${t(`game.odds.${odds}`)}`, badgeTone: odds } : {}),
     };
   }
   const { contract } = offer;
@@ -188,7 +189,6 @@ function youthClubOption(
 function academyOption(
   id: OptionView['id'],
   offer: AcademyOffer,
-  odds: OptionView['odds'],
   names: {
     clubName: (id: string | undefined) => string;
     schoolName: (school: NonNullable<AcademyOffer['school']>) => string;
@@ -224,7 +224,6 @@ function academyOption(
         ...base,
         title: t('formation.offers.trials'),
         description: t('formation.offers.trialsDetail'),
-        ...(odds ? { badge: `${t(`game.odds.${odds}`)}`, badgeTone: odds } : {}),
       };
     case 'stay':
       return {
@@ -521,6 +520,26 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
             };
           }
           if (o.offer) return withRole(offerOption(o.id, o.offer, t), o.plannedRole);
+          if (o.nature) {
+            // Nature (2.12) : ce qu'elle sert, ce qu'elle coûte.
+            const { favors, costs } = NATURE_AFFINITY[o.nature];
+            const words = (families: CharacterTag[]) =>
+              families.flatMap((f) => FAMILY_SPIRITS[f].map((w) => t(`spirits.${w}`))).join(', ');
+            return {
+              id: o.id,
+              prefix: o.id.toUpperCase(),
+              title: t(`natures.${o.nature}.name`),
+              description: t(`natures.${o.nature}.pitch`),
+              extra: (
+                <span className="nature-lines">
+                  <span className="nature-favors">
+                    {t('natures.favors', { list: words(favors) })}
+                  </span>
+                  <span className="nature-costs">{t('natures.costs', { list: words(costs) })}</span>
+                </span>
+              ),
+            };
+          }
           if (o.playStyle) {
             // Identité de jeu : la première proposition est celle qui colle le mieux au profil.
             return {
@@ -553,9 +572,9 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
             );
           }
           if (o.academyOffer) {
-            return academyOption(o.id, o.academyOffer, o.odds, { clubName, schoolName }, t);
+            return academyOption(o.id, o.academyOffer, { clubName, schoolName }, t);
           }
-          if (o.sponsorOffer) return sponsorOption(o.id, o.sponsorOffer, o.odds, t);
+          if (o.sponsorOffer) return sponsorOption(o.id, o.sponsorOffer, t);
           if (view.event.dynamic === 'transfer_portal') {
             return o.transfer
               ? {
@@ -583,19 +602,15 @@ export function TurnView({ state, view, onChoose }: TurnViewProps) {
             prefix: o.id.toUpperCase(),
             title: text(`${event.id}.options.${o.id}.label`),
             disabled: !o.available,
-            ...(o.character
-              ? { tag: { id: o.character, label: t(`personality.tags.${o.character}`) } }
+            // Esprit du choix (2.12) : seulement quand il sert ou dessert la nature du joueur.
+            ...(o.spirit
+              ? { tag: { id: `spirit-${o.spirit.stance}`, label: t(`spirits.${o.spirit.word}`) } }
               : {}),
             ...(o.followUp ? { sequel: t('sequel.badge') } : {}),
-            badge: !o.available
-              ? t('game.unavailable')
-              : o.odds
-                ? `${t(`game.odds.${o.odds}`)}`
-                : undefined,
-            badgeTone: o.available ? o.odds : undefined,
+            badge: !o.available ? t('game.unavailable') : undefined,
             ...(o.cost
               ? {
-                  badge: `${formatMoney(o.cost, currencyOf(state.finances))}${o.odds ? ` · ${t(`game.odds.${o.odds}`)}` : ''}`,
+                  badge: formatMoney(o.cost, currencyOf(state.finances)),
                   badgeTone: state.finances.cash >= o.cost ? undefined : ('risky' as const),
                 }
               : {}),

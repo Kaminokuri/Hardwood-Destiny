@@ -40,10 +40,6 @@ game:
     ast: Assists/game
   allGames_one: See the game
   allGames_other: 'See all {{count}} games'
-  odds:
-    favorable: Favorable
-    uncertain: Uncertain
-    risky: Risky
   unavailable: Unavailable
   exhausted: 'Exhausted: injury risk'
   profile: Profile
@@ -131,7 +127,7 @@ end:
     starter: 'A long career, respected in every locker room you passed through.'
     journeyman: 'Several NBA seasons, several jerseys. You made your place in the best league in the world.'
     cup_of_coffee: 'A short stint in the NBA. Few players can say they made it.'
-    euro_legend: 'Your name echoes in every arena in Europe. The continent''s biggest clubs will remember you.'
+    euro_legend: "Your name echoes in every arena in Europe. The continent's biggest clubs will remember you."
     euro_star: 'Titles, awards, packed arenas: you were a star of European basketball.'
     euro_pro: 'Long seasons at the highest European level. A solid career, respected everywhere.'
     never_made_it: 'The NBA never opened its doors to you. But your journey made you who you are.'
@@ -326,3 +322,44 @@ sequel:
   badge: To be continued
   of: 'Follow-up: {{title}}'
   plannedRole: 'Planned role: {{role}}'
+
+# Player nature and spirit of choices (2.12).
+natures:
+  title: Nature
+  favors: 'Suits you: {{list}}'
+  costs: 'Costs you: {{list}}'
+  log: 'True to your nature: {{with}} choices, {{withHappy}} paid off · against your nature: {{against}} choices, {{againstHappy}} paid off.'
+  gunslinger:
+    name: The gunslinger
+    target: a gunslinger
+    pitch: Call for the ball and take the shot, without flinching.
+  grinder:
+    name: The grinder
+    target: a grinder
+    pitch: Defend, run, dive on every loose ball.
+  floor_general:
+    name: The floor general
+    target: a floor general
+    pitch: Organize, talk, set the others up.
+  soloist:
+    name: The soloist
+    target: a soloist
+    pitch: Create your own shot, and own it.
+
+spirits:
+  effort: Effort
+  rigor: Rigor
+  patience: Patience
+  all_in: All-in
+  nerve: Nerve
+  instinct: Instinct
+  team: Team-first
+  example: By example
+  voice: Voice
+  loyalty: Loyalty
+  roots: Roots
+  spotlight: Spotlight
+  business: Business
+  ego: Ego
+  with: '{{spirit}}: that is you all over, and it showed.'
+  against: '{{spirit}}: against your nature, and it cost you.'

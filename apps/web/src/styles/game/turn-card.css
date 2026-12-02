@@ -533,3 +533,139 @@
 .season-list li.is-down strong {
   color: #b23a3a;
 }
+
+/* Esprit d'un choix (2.12) : rare, doré s'il sert la nature du joueur, prune s'il la dessert. */
+.turn-card .choice-badge.tag-spirit-with {
+  color: #8a5a00;
+  background: linear-gradient(135deg, #fff6d6, #ffe7a3);
+  border-color: #e3b93c;
+}
+
+.turn-card .choice-badge.tag-spirit-against {
+  color: #7a3b5e;
+  background: #f8ecf2;
+  border-color: #d5a3bf;
+}
+
+.spirit-line {
+  margin: 0;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 6px 12px;
+  border-radius: 12px;
+}
+
+.spirit-line.is-with {
+  color: #8a5a00;
+  background: #fff3cf;
+}
+
+.spirit-line.is-against {
+  color: #7a3b5e;
+  background: #f8ecf2;
+}
+
+/* Choix de la nature : ce qu'elle sert, ce qu'elle coûte. */
+.nature-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.nature-favors {
+  color: #2f7d4f;
+}
+
+.nature-costs {
+  color: #b23a3a;
+}
+
+.player-card-chip.is-nature {
+  margin-left: 6px;
+  color: #8a5a00;
+  background: #fff3cf;
+  border: 1.5px solid #e3b93c;
+}
+
+/* Carte de choix compacte (2.12) : elle tient à l'écran sans défiler. */
+.turn-card {
+  padding: 16px 20px 18px;
+  gap: 10px;
+}
+
+.turn-card .turn-header {
+  font-size: 0.85rem;
+}
+
+.turn-card .context-line,
+.turn-card .objective-line {
+  margin: -6px 0 0;
+  font-size: 0.85rem;
+}
+
+.turn-card .turn-text {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.turn-card .choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.turn-card .choice {
+  padding: 12px 14px;
+  gap: 4px;
+  min-height: 64px;
+}
+
+.turn-card .choice-title {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.turn-card .choice-text {
+  font-size: 0.86rem;
+}
+
+.moment-board {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 22px;
+  row-gap: 2px;
+  margin: -4px -8px 2px;
+  padding: 8px 16px;
+}
+
+.moment-label {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: 0.72rem;
+}
+
+.moment-side {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.moment-side strong {
+  font-size: 1.6rem;
+}
+
+.moment-clock {
+  font-size: 1.05rem;
+  padding: 2px 8px;
+}
+
+.moment-stakes {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: 0.75rem;
+}

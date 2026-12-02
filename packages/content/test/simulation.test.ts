@@ -183,10 +183,12 @@ describe('simulation de carrières, du lycée à la retraite', () => {
     }
   });
 
-  it('commence par le choix du lycée puis le premier jour', () => {
+  it('commence par le choix du lycée puis le premier jour, la nature dans les premiers tours', () => {
     for (const c of careers) {
       expect(c.log[0]?.eventId).toBe('hs.school_choice');
-      expect(c.log[1]?.eventId).toBe('hs.first_day');
+      expect(c.log.filter((l) => l.eventId !== 'nature.choice')[1]?.eventId).toBe('hs.first_day');
+      // La nature se choisit dans les premiers tours, hors du temps.
+      expect(c.log.slice(1, 5).map((l) => l.eventId)).toContain('nature.choice');
       expect(c.school).toBeDefined();
     }
   });
@@ -195,6 +197,8 @@ describe('simulation de carrières, du lycée à la retraite', () => {
     const seen = new Set(careers.flatMap((c) => c.log.map((l) => l.eventId)));
     // Événements aux conditions exigeantes : tolérés s'ils manquent dans l'échantillon.
     const rare = new Set([
+      // Série de défaites en NCAA (au plus 1 victoire sur 5) : rare selon le tirage (2.12).
+      'cx.cold_spell',
       'y.mcdonalds',
       'a.no_pass_no_play',
       'a.cheating',
@@ -298,8 +302,7 @@ describe('simulation de carrières, du lycée à la retraite', () => {
     const perSeason = mean(
       careers.map(
         (c) =>
-          c.log.filter((l) => moments.has(l.eventId)).length /
-          Math.max(1, c.career.seasons.length),
+          c.log.filter((l) => moments.has(l.eventId)).length / Math.max(1, c.career.seasons.length),
       ),
     );
     expect(perSeason).toBeGreaterThanOrEqual(0.35);
